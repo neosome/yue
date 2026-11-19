@@ -3786,3 +3786,85 @@ unk6_v := simple_transitive-verb-lex &
 unk6_a := pred-adj-optspr-lex &
   [ STEM < "unk6" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk6_a_unknown_rel" ].
+
+;;; Commas and class-specific placeholders for unknown words (2026-11)
+
+，_conj := conj-lex &
+  [ STEM < "，" >,
+    SYNSEM.LKEYS.KEYREL.PRED "implicit_conj_rel",
+    CFORM "3" ].
+
+，_mark := comma-mark-lex &
+  [ STEM < "，" > ].
+
+unk1n_only := common-noun-lex &
+  [ STEM < "unk1n" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk1n_n_unknown_rel" ].
+
+unk1v_only := simple_transitive-verb-lex &
+  [ STEM < "unk1v" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk1v_v_unknown_rel" ].
+
+unk1a_only := pred-adj-optspr-lex &
+  [ STEM < "unk1a" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk1a_a_unknown_rel" ].
+
+unk2n_only := common-noun-lex &
+  [ STEM < "unk2n" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk2n_n_unknown_rel" ].
+
+unk2v_only := simple_transitive-verb-lex &
+  [ STEM < "unk2v" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk2v_v_unknown_rel" ].
+
+unk2a_only := pred-adj-optspr-lex &
+  [ STEM < "unk2a" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk2a_a_unknown_rel" ].
+
+unk3n_only := common-noun-lex &
+  [ STEM < "unk3n" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk3n_n_unknown_rel" ].
+
+unk3v_only := simple_transitive-verb-lex &
+  [ STEM < "unk3v" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk3v_v_unknown_rel" ].
+
+unk3a_only := pred-adj-optspr-lex &
+  [ STEM < "unk3a" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk3a_a_unknown_rel" ].
+
+unk4n_only := common-noun-lex &
+  [ STEM < "unk4n" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk4n_n_unknown_rel" ].
+
+unk4v_only := simple_transitive-verb-lex &
+  [ STEM < "unk4v" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk4v_v_unknown_rel" ].
+
+unk4a_only := pred-adj-optspr-lex &
+  [ STEM < "unk4a" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk4a_a_unknown_rel" ].
+
+unk5n_only := common-noun-lex &
+  [ STEM < "unk5n" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk5n_n_unknown_rel" ].
+
+unk5v_only := simple_transitive-verb-lex &
+  [ STEM < "unk5v" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk5v_v_unknown_rel" ].
+
+unk5a_only := pred-adj-optspr-lex &
+  [ STEM < "unk5a" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk5a_a_unknown_rel" ].
+
+unk6n_only := common-noun-lex &
+  [ STEM < "unk6n" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk6n_n_unknown_rel" ].
+
+unk6v_only := simple_transitive-verb-lex &
+  [ STEM < "unk6v" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk6v_v_unknown_rel" ].
+
+unk6a_only := pred-adj-optspr-lex &
+  [ STEM < "unk6a" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk6a_a_unknown_rel" ].

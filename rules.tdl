@@ -106,10 +106,15 @@ vp2-bottom-mk-coord := vp2-bottom-mk-coord-rule.
 vp2-bottom-int-coord := vp2-bottom-int-coord-rule.
 vp2-bottom-scop-coord := vp2-bottom-scop-coord-rule.
 vp2-bottom-top-coord := vp2-bottom-top-coord-rule.
+;; 2026-11: clauses are joined by a comma (strategy 3 below), no longer by
+;; juxtaposition.  Compared with the ERG's analysis of the translations,
+;; juxtaposition gave about 2,600 coordinations too many.
+#|
 s2-top-coord := s2-top-coord-rule.
 s2-bottom-subj-coord := s2-bottom-subj-coord-rule.
 s2-bottom-scop-coord := s2-bottom-scop-coord-rule.
 s2-bottom-int-coord := s2-bottom-int-coord-rule.
+|#
 vp2-bottom-say-coord := vp2-bottom-say-coord-rule.
 ge-mod := ge-mod-phrase.
 frag-clp := frag-clp-phrase.
@@ -121,3 +126,11 @@ clp-n-bare := clp-n-bare-phrase.
 frag-mod-int-adv := frag-mod-int-adv-phrase.
 frag-mod-int-adp := frag-mod-int-adp-phrase.
 frag-mod-scop-adv := frag-mod-scop-adv-phrase.
+
+s3-top-coord := s3-top-coord-rule.
+s3-mid-coord := s3-mid-coord-rule.
+s3-bottom-coord := s3-bottom-coord-rule.
+vp3-top-coord := vp3-top-coord-rule.
+vp3-mid-coord := vp3-mid-coord-rule.
+vp3-bottom-coord := vp3-bottom-coord-rule.
+mod-comma := mod-comma-phrase.

@@ -2504,3 +2504,65 @@ control-verb-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
 ; markers) said nothing, which left the list open: every handle constraint
 ; that came later in the sentence was then missing from the MRS.
 verbal-marker :+ [ SYNSEM.LOCAL.CONT.HCONS.LIST < > ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Commas (2026-11)
+;;;
+;;; As in Zhong, the comma between two clauses or verb phrases is a
+;;; conjunction (coordination strategy 3).  With commas in the input,
+;;; clauses are no longer joined without one: the juxtaposition rules for
+;;; clauses (s2) are switched off in rules.tdl; verb phrases can still be
+;;; juxtaposed (serial verbs, 去 餐廳 食 麵).
+;;; A comma after a fronted adverbial, connective or subordinate clause is
+;;; a mark with no meaning (mod-comma-phrase).
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+s3-top-coord-rule := basic-s-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+
+s3-mid-coord-rule := basic-s-mid-coord-rule & monopoly-mid-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+
+s3-bottom-coord-rule := conj-first-bottom-coord-rule & s-bottom-coord-phrase &
+  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+
+vp3-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+
+vp3-mid-coord-rule := basic-vp-mid-coord-rule & monopoly-mid-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+
+vp3-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase &
+  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+
+comma-mark-lex := empty-marker-lex
+"""
+The comma after a fronted modifier.  See mod-comma-phrase.
+""".
+
+mod-comma-phrase := basic-binary-phrase &
+"""
+A fronted adverbial, connective or subordinate clause followed by a
+comma.  The result is the same modifier.
+
+<ex> 但係 ， 佢 食 蘋果
+<ex> 今日 ， 佢 食 蘋果
+<ex> 如果 你 食 蘋果 ， 我 食 麵
+<nex> 佢 ， 食 蘋果 ， 貓
+"""
+  [ SYNSEM [ LOCAL [ CAT #cat,
+                     COORD -,
+                     CONT.HOOK #hook ],
+             NON-LOCAL #nonloc ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT #cat & [ HEAD +rp & [ MOD < [ ] > ],
+                                           VAL [ SUBJ < >,
+                                                 COMPS < > ] ],
+                              COORD -,
+                              CONT.HOOK #hook ],
+                      NON-LOCAL #nonloc ] ],
+           comma-mark-lex > ].
