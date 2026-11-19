@@ -23,6 +23,7 @@
 
 :begin :instance :status lex-entry.
 :include "lexicon".
+:include "lexicon-auto".
 :end :instance.
 
 ;;

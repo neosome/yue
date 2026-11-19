@@ -656,8 +656,8 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 				 LTOP #lbl, INDEX #arg1 ]] > ],
 			   HEAD num & [ MOD < > ] ],
 		     CONT [ HOOK [ LTOP #lbl ],
-			    RELS <! #rel !>,
-			    HCONS <! !> ] ],
+			    RELS.LIST < #rel >,
+			    HCONS.LIST < > ] ],
 	     LKEYS.KEYREL card-relation & #rel & [ LBL #lbl,
 						   ARG1 #arg1 ] ] ].
 
@@ -758,11 +758,13 @@ basic-adposition-lex :+ [ SYNSEM.LOCAL.CAT [ HEAD.POSSESSOR nonpossessive,
 ;Constraint on MC used to be part of matrix.tdl
 ;;it applies to all wo implementations, except for v2
 
-; The head of head-comp-phrase can't be: ['comp' or 'adp']
+; The head of head-comp-phrase can't be 'comp'.  Adpositions are allowed
+; if they are head-initial ([ INIT + ]): prepositions such as 喺.  The
+; head-final possessive 嘅 is [ INIT - ] and uses comp-head-phrase.
 
 head-comp-phrase := basic-head-1st-comp-phrase & head-initial &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.INIT +,
-    SYNSEM.LOCAL.CAT.HEAD +nvjrdmo ].
+    SYNSEM.LOCAL.CAT.HEAD +nvjrpdmo ].
 
 subj-head-phrase := decl-head-subj-phrase & head-final &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
@@ -1028,6 +1030,9 @@ This is the main type for predicative adjectives. In principle, these ought to b
 ZZF FB LMC 2016-2-24 SPR OPT changed from - to bool to allow adj predicate without specifier (adv) 姑娘　漂亮 ;
 2016-4-20 taking out linking of NON-LOCAL.SLASH with that of its SUBJ
 
+2026-11 QUE and REL are empty: left unspecified, every adjectival clause
+also parsed as an in-situ wh-question, e.g. 佢 靚 呀
+
 2021.01.27 -- LMC and FCB put back the linking of NON-LOCAL.SLASH with its SUBJ. We need to do a regression test. This was to remove bad analysis with optional subjects in relative clauses of Adjectives.
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD [ MOD <> ],
@@ -1036,7 +1041,9 @@ ZZF FB LMC 2016-2-24 SPR OPT changed from - to bool to allow adj predicate witho
 						CONT.HOOK.INDEX #index ],
 					 NON-LOCAL.SLASH  #slash ] >,
 				 COMPS < > ] ] ],
-	     NON-LOCAL.SLASH  #slash,
+	     NON-LOCAL [ SLASH  #slash,
+			 QUE.LIST < >,
+			 REL.LIST < > ],
 	     LKEYS.KEYREL.ARG1 #index ] ].
 
 
@@ -1094,6 +1101,12 @@ This top rule lays out some restrictions:
 
 Blocks aspect on both daughters with SPEC < [] >.
 
+2026-11 Both daughters must be words: a transitive verb whose object has
+been dropped (basic-head-opt-comp) is not a result, and the first verb cannot
+already be modified.  Without this any two verbs combine:
+<nex> 佢 喺 食 麵
+<nex> 我 食 想 蘋果
+
 Introduces a rslt relation R is the result of V.  This must allow scope, as R can be negated.
 
 Joanna and Dan observe:
@@ -1131,6 +1144,7 @@ See also "When lions eat die gazelles, they give them to their cubs."
 			 POSTHEAD #posthead
 			 ],
 	     NON-LOCAL #nonloc ],
+    HEAD-DTR word-or-lexrule,
     HEAD-DTR.SYNSEM lex-synsem &
                 [ LIGHT +,
 		  LOCAL [ CAT [ HEAD #head & verb,
@@ -1146,12 +1160,13 @@ See also "When lions eat die gazelles, they give them to their cubs."
 			  CONT [ HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ] ],
                   NON-LOCAL #nonloc ],
-    NON-HEAD-DTR.SYNSEM lex-synsem &
+    NON-HEAD-DTR word-or-lexrule &
+      [ SYNSEM lex-synsem &
 	        [ LIGHT +,
 		  LOCAL [ CAT [ HEAD +vj,
 				VAL.SPEC < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT #asp] >,
 				MC na-or-- ],
-			  CONT.HOOK.LTOP #larg ] ],
+			  CONT.HOOK.LTOP #larg ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #arg1 & [ E.ASPECT #asp] ],
 	     RELS.LIST < [ LBL #ltop,
@@ -1160,7 +1175,7 @@ See also "When lions eat die gazelles, they give them to their cubs."
 		       ARG2 #harg ] >,
 	     HCONS.LIST < [ HARG #harg,
 			    LARG #larg ] >, 
-	     ICONS <! !> ] ].
+	     ICONS.LIST < > ] ].
 	     
 rslt-1_1-phrase := rslt-compound-phrase & 
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < >,
@@ -1222,3 +1237,1270 @@ rslt-event-phrase := rslt-compound-phrase & event-oriented-phrase
 """
 <ex>我 食 掂 麵 FIXME better example
 """.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Adverbs and prepositions
+;;;
+;;; These follow the analyses in Zhong (zhong.tdl); the Zhong type each
+;;; one corresponds to is given in its documentation.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+deg-adv-lex := basic-adv-lex & norm-ltop-lex-item & no-hcons-lex-item &
+               non-local-none-lex-item &
+"""
+Degree adverbs.  They are the specifier of an adjective (compare
+pred-adj-optspr-lex) and take the adjective's index as their ARG1.
+The Matrix (basic-adjective-lex) identifies the XARG of an adjective's
+specifier with the adjective's ARG0, so ARG1 is reached through XARG.
+Zhong: deg-int-adv-vp-pre (adv_-_deg-pre_le), e.g. 很, 非常.
+
+<ex> 佢 好 靚
+<ex> 隻 狗 最 肥
+<nex> 佢 靚 好
+<nex> 佢 好 跑
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD.MOD < >,
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < [ LOCAL [ CAT.HEAD adj,
+                                                  CONT.HOOK [ LTOP #lbl,
+                                                              INDEX #ind ] ] ] > ] ],
+                     CONT.HOOK [ LTOP #lbl,
+                                 XARG #ind ] ],
+             LKEYS.KEYREL arg1-ev-relation &
+                          [ LBL #lbl,
+                            ARG1 #ind ] ] ].
+
+deg-spec-head-phrase := basic-head-spec-phrase-super & head-compositional &
+                        head-final &
+"""
+Combines a degree adverb with the adjective it specifies.  Unlike
+spec-head-phrase (determiners), the semantic head is the adjective, so
+that the phrase still exposes the adjective's subject as XARG.
+
+The adjective must not have found its subject yet.
+
+<ex> 佢 好 靚
+<nex> 佢 靚 好
+<nex> 好 佢 靚
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD adj,
+                                VAL.SUBJ cons ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD adv ].
+
+vp-pre-adv := lex-item &
+"""
+Constraints shared by adverbs that stand between the subject and the
+predicate: they attach to a verbal or adjectival phrase that has found
+its complements but not yet its subject, and they precede it.
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD +vj,
+                                                VAL [ SUBJ cons,
+                                                      COMPS < > ] ] ] >,
+                       VAL [ SUBJ < >,
+                             COMPS < >,
+                             SPR < >,
+                             SPEC < > ],
+                       POSTHEAD - ] ].
+
+int-adv-vp-pre-lex := basic-adv-lex & intersective-mod-lex &
+                      norm-hook-lex-item & non-local-none-lex-item &
+                      vp-pre-adv &
+"""
+Intersective pre-VP adverbs: time, manner and frequency adverbs.
+Zhong: int-adv-vp-pre (adv_-_vp-pre_le), e.g. 已经, 一起, 常常.
+
+<ex> 佢 已經 食 咗 蘋果
+<ex> 我哋 一齊 食 麵
+<nex> 佢 食 已經 蘋果
+<nex> 已經 佢 食 咗 蘋果
+"""
+  [ SYNSEM.LKEYS.KEYREL arg1-ev-relation ].
+
+scop-adv-vp-pre-lex := basic-scopal-adv-lex & non-local-none-lex-item &
+                       vp-pre-adv
+"""
+Scopal pre-VP adverbs.
+Zhong: scop-adv-prehd-lex (adv_-_scop-prehd_le), e.g. 都, 也.
+
+<ex> 佢 都 跑
+<ex> 佢 都 唔 食 蘋果
+<nex> 佢 跑 都
+<nex> 都 佢 跑
+""".
+
+prep-lex := basic-int-mod-adposition-lex & non-local-none-lex-item &
+"""
+Prepositions.  They take a noun phrase complement to their right and
+the resulting phrase modifies a following verb phrase.
+Zhong: prep-n-mod-lex (p_-_n-mod_le), e.g. 在, 跟, 对.
+
+<ex> 佢 喺 餐廳 食 麵
+<ex> 我 同 佢 去 餐廳
+<nex> 佢 喺 食 麵
+<nex> 佢 餐廳 喺 食 麵
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD [ INIT +,
+                              MOD < [ LOCAL.CAT [ HEAD verb,
+                                                  VAL [ SUBJ cons,
+                                                        COMPS < > ] ] ] > ],
+                       VAL [ SUBJ < >,
+                             SPR < >,
+                             SPEC < >,
+                             COMPS < [ OPT -,
+                                       LOCAL.CAT [ HEAD noun,
+                                                   VAL.SPR < > ] ] > ],
+                       POSTHEAD - ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Verbs with clausal and verbal complements
+;;;
+;;; As with the adverbs above, these follow Zhong; the Zhong type each
+;;; one corresponds to is given in its documentation.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+clause-comp-verb-lex := verb-lex & clausal-second-arg-trans-lex-item &
+"""
+Verbs of saying and thinking: the complement is a clause that has found
+its subject (or dropped it) and its complements.  The clause is ARG2,
+under a qeq.  The complement is obligatory (2026-11: a dropped clause
+left its qeq without a label).  A reporting frame whose content is given
+as a quotation (明恩 話 : 「 ... 」) uses the verb's transitive entry with
+the object dropped.
+Zhong: v_s-comp-lex (v_s_le), e.g. 说, 觉得, 知道.
+
+<ex> 佢 話 我 食 蘋果
+<ex> 佢 覺得 隻 狗 好 肥
+<nex> 佢 我 食 蘋果 話
+"""
+  [ ARG-ST < [ LOCAL.CAT.HEAD noun ],
+             #comp &
+             [ OPT -,
+               LOCAL.CAT [ HEAD +vj,
+                           VAL [ SUBJ < >,
+                                 COMPS < > ] ] ] >,
+    SYNSEM.LOCAL.CAT [ VAL.COMPS < #comp >,
+                       HEAD.INIT + ] ].
+
+vp-comp-verb := verb-lex &
+"""
+Constraints shared by verbs that take a verb phrase: the complement has
+found its complements but still lacks its subject, which it shares with
+the higher verb.
+"""
+  [ ARG-ST < [ LOCAL.CAT.HEAD noun ],
+             #comp &
+             [ LOCAL.CAT [ HEAD +vj,
+                           VAL [ SUBJ < [ ] >,
+                                 COMPS < > ] ] ] >,
+    SYNSEM.LOCAL.CAT [ VAL.COMPS < #comp >,
+                       HEAD.INIT + ] ].
+
+aux-verb-lex := vp-comp-verb & trans-first-arg-raising-lex-item-1
+"""
+Auxiliaries (modals): subject raising.  The subject is not a semantic
+argument of the auxiliary; its only argument (ARG1) is the verb phrase,
+under a qeq.
+Zhong: v_aux-aux-lex (v_vp_aux_le), e.g. 会, 可以, 要.
+
+<ex> 佢 會 食 蘋果
+<ex> 佢 唔 會 跑
+<nex> 佢 食 蘋果 會
+""".
+
+control-verb-lex := vp-comp-verb & trans-first-arg-control-lex-item
+"""
+Subject control (equi) verbs.  The subject is ARG1 and is also the
+understood subject of the verb phrase, which is ARG2 under a qeq.
+Zhong: v_sequi-lex (v_vp_sequi_le), e.g. 想, 开始.
+
+<ex> 我 想 食 蘋果
+<ex> 佢 鍾意 食 麵
+<nex> 我 食 想 蘋果
+""".
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Punctuation
+;;;
+;;; Zhong treats punctuation as marker-like words attached by the marker
+;;; rule (punctuation-end, ques-mark; punct-comp), and records on SYNSEM
+;;; whether a phrase is PUNCTUATED.  The same idea is used here in a
+;;; minimal form, with the sentence-marker machinery of the sentence-final
+;;; particles: only the marker rule sets PUNCTUATED, and only markers and
+;;; clause-taking verbs check it.  Commas are not handled.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+synsem :+ [ PUNCTUATED bool ].
+
+head-marker-phrase :+
+  [ SYNSEM.PUNCTUATED #punct,
+    ARGS < [ ], [ SYNSEM.PUNCTUATED #punct ] > ].
+
+; Nothing attaches to a phrase that already ends in punctuation:
+; not: 佢 跑 。 呀
+; not: 佢 跑 。 。
+verbal-marker :+
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ PUNCTUATED - ] > ].
+
+; A complement clause is not punctuated; the punctuation belongs to the
+; whole sentence.
+clause-comp-verb-lex :+
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ PUNCTUATED - ] > ].
+
+aspect-marker :+ [ SYNSEM.PUNCTUATED - ].
+sfp-withrel :+ [ SYNSEM.PUNCTUATED - ].
+
+punct-end-lex := sfp-norels &
+"""
+Sentence-final punctuation: attaches to a main clause that has found its
+subject and complements, and adds no relation.
+
+e.g. 佢 跑 。
+not: 佢 。 跑
+"""
+  [ SYNSEM [ PUNCTUATED +,
+             LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL [ SUBJ < >,
+                                                     COMPS < > ] ] > ] ].
+
+punct-ques-lex := punct-end-lex &
+"""
+The question mark makes the clause a question.
+
+e.g. 你 係 警察 嗎 ？
+"""
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Connectives, subordinators and time nouns (2026-11)
+;;;
+;;; These follow Zhong; the Zhong type each one corresponds to is given
+;;; in its documentation.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+conn-adv-lex := basic-scopal-adv-lex & non-local-none-lex-item &
+"""
+Sentence connectives: scopal adverbs that stand before a whole clause
+(one that has found its subject) and link it to the preceding discourse.
+Zhong: scop-adv-lex and conj-lex used sentence-initially
+(adv_-_scop_le, conj_-_le), e.g. 然后, 但是, 所以.
+
+<ex> 但係 佢 食 蘋果
+<ex> 所以 佢 唔 食 蘋果
+<ex> 然後 佢 就 跑
+<nex> 佢 但係 食 蘋果
+<nex> 佢 食 蘋果 但係
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD +vj,
+                                                VAL [ SUBJ < >,
+                                                      COMPS < > ] ] ] >,
+                       VAL [ SUBJ < >,
+                             COMPS < >,
+                             SPR < >,
+                             SPEC < > ],
+                       POSTHEAD - ] ].
+
+subord-conj-lex := single-rel-lex-item & norm-ltop-lex-item &
+                   basic-icons-lex-item & raise-index-mod-lex-item &
+                   basic-non-wh-word-lex & non-local-none-lex-item &
+"""
+Subordinators.  They take a clause to their right, and the result
+stands before the main clause.
+Zhong: subord-conj-pre-lex (conj_-_sub-pre_le), e.g. 如果, 因为.
+
+The semantics follows the ERG (_if_x_then): the relation has an event of
+its own and two handle arguments, the main clause (ARG1) and the
+subordinate clause (ARG2), each under a qeq.  (The Matrix's
+subord-relation has L-HNDL and R-HNDL but no ARG0, which is not a
+well-formed predication.)
+
+<ex> 如果 你 食 蘋果 我 食 麵
+<ex> 如果 你 食 蘋果 我 就 食 麵
+<ex> 因為 佢 靚 我 鍾意 佢
+<nex> 如果 我 食 麵
+<nex> 你 食 蘋果 如果 我 食 麵
+"""
+  [ ARG-ST < #comps >,
+    SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ HEAD adv &
+                           [ INIT +,
+                             MOD < [ LOCAL scopal-mod &
+                                     [ CAT [ HEAD +vj,
+                                             VAL [ SUBJ < >,
+                                                   COMPS < > ] ],
+                                       CONT.HOOK.LTOP #main ] ] > ],
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 SPEC < >,
+                                 COMPS < #comps &
+                                         [ OPT -,
+                                           PUNCTUATED -,
+                                           LOCAL [ CAT [ HEAD +vj,
+                                                         VAL [ SUBJ < >,
+                                                               COMPS < > ] ],
+                                                   CONT.HOOK.LTOP #sub ] ] > ],
+                           POSTHEAD - ],
+                     CONT.HCONS.LIST < qeq &
+                                       [ HARG #harg1,
+                                         LARG #main ],
+                                       qeq &
+                                       [ HARG #harg2,
+                                         LARG #sub ] > ],
+             LKEYS.KEYREL arg12-ev-relation &
+                          [ ARG1 #harg1,
+                            ARG2 #harg2 ] ] ].
+
+; TIME marks the nouns that np-time-adv-phrase may turn into modifiers.
+; (Zhong uses the semantic sort of the index, which this grammar lacks.)
+noun :+ [ TIME bool ].
+
+common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+proper-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+role-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+wh-pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+
+; A coordination of noun phrases is not a time expression (for now), and
+; neither is the conjunct that carries the conjunction.
+np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+np-bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+
+time-noun-lex := noun-lex &
+"""
+Nouns that name a time.  They are ordinary nouns (今日 係 星期日), and
+np-time-adv-phrase lets them modify a clause or a predicate.
+Zhong: time-noun-lex (n_-_tm_le), e.g. 今天, 现在.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD common & [ TIME + ] ].
+
+np-time-adv-phrase := unary-phrase &
+"""
+Turns a time noun phrase into a modifier of a following predicate or
+clause, adding a relation between the event and the time.
+Zhong: np-time-adp-phrase.
+
+<ex> 今日 佢 食 蘋果
+<ex> 佢 今日 食 蘋果
+<ex> 佢 而家 好 靚
+<nex> 佢 食 今日 蘋果
+<nex> 佢 食 蘋果 今日
+<nex> 蘋果 佢 食 麵
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD adp &
+                         [ MOD < [ LOCAL intersective-mod &
+                                   [ CAT [ HEAD +vj,
+                                           VAL.COMPS < > ],
+                                     CONT.HOOK [ LTOP #ltop,
+                                                 INDEX #modind ] ] ] > ],
+                         VAL [ SUBJ < >,
+                               COMPS < >,
+                               SPR < >,
+                               SPEC < > ],
+                         POSTHEAD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #event ],
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "time_p_rel",
+                           LBL #ltop,
+                           ARG0 #event,
+                           ARG1 #modind,
+                           ARG2 #index ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME + ],
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              CONT.HOOK.INDEX #index ],
+                      NON-LOCAL non-local-none ] ] > ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Fragments (2026-11)
+;;;
+;;; Utterances that are not clauses: a noun phrase on its own (a call or
+;;; an answer) and interjections.  As in Zhong (frag-np-rule and the root
+;;; frag), a fragment has its own head type, so that nothing else in the
+;;; grammar can pick it up, and it is licensed by a separate root.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+fragment-head := head.
+; Fragments built on a noun phrase (with an underspecified predicate above
+; it) can take modifiers; adverb and interjection fragments cannot.
+nom-fragment-head := fragment-head.
+other-fragment-head := fragment-head.
+interj := head.
+
+frag-np-phrase := unary-phrase &
+"""
+A noun phrase used as an utterance.  The rule adds an underspecified
+predicate with the noun phrase as its argument.
+Zhong: frag-np-rule.
+
+<ex> 媽媽
+<ex> 一 個 蘋果
+<ex> 我 嘅 朋友
+<nex> 媽媽 蘋果
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD nom-fragment-head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #event ],
+             RELS.LIST < arg1-ev-relation &
+                         [ PRED "unknown_v_rel",
+                           LBL #ltop,
+                           ARG0 #event,
+                           ARG1 #index ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun,
+                                    VAL [ SUBJ < >,
+                                          COMPS < >,
+                                          SPR < > ] ],
+                              COORD -,
+                              CONT.HOOK.INDEX #index ],
+                      NON-LOCAL [ SLASH.LIST < >,
+                                  REL.LIST < > ] ] ] > ].
+
+interj-lex := norm-sem-lex-item & basic-icons-lex-item &
+              no-hcons-lex-item & non-local-none-lex-item &
+              non-mod-lex-item & basic-non-wh-word-lex &
+"""
+Interjections.  They only occur as an utterance on their own, through
+frag-interj-phrase.  (Zhong also lets them attach to a clause,
+interjection-lex; that is not done here yet.)
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD interj & [ MOD < > ],
+                         VAL [ SUBJ < >,
+                               COMPS < >,
+                               SPR < >,
+                               SPEC < > ] ],
+             LKEYS.KEYREL event-relation ] ].
+
+frag-interj-phrase := unary-phrase &
+"""
+An interjection used as an utterance.
+
+<ex> 哎吔
+<ex> 啊
+<nex> 佢 哎吔
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD other-fragment-head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT.HEAD interj,
+                              CONT.HOOK #hook ],
+                      NON-LOCAL non-local-none ] ] > ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Verbal particles, localizers and question adverbs (2026-11)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+vpart-lex := verbal-marker & norm-sem-lex-item &
+"""
+Verbal particles: they follow the verb like the aspect markers, but add
+a predicate of their own over the verb's event (晒 'all, completely',
+返 'back, again', 埋 'as well', 完 'finish', 到 'reach, manage').
+
+<ex> 佢 食 晒 蘋果
+<ex> 佢 買 返 一 個 西瓜
+<nex> 佢 晒 食 蘋果
+<nex> 佢 食 蘋果 晒
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CONT.RELS.LIST < [ LBL #lbl,
+                                        ARG1 #arg1 ] >,
+                     CAT.VAL [ COMPS < lex-synsem &
+                                       [ MODIFIED notmod,
+                                         LOCAL [ CAT [ HEAD verb,
+                                                       VAL.SPEC #spec ],
+                                                 CONT.HOOK [ LTOP #lbl,
+                                                             INDEX #arg1 ] ] ] >,
+                               SPEC #spec ] ] ] ].
+
+
+localizer-noun-lex := noun-lex &
+"""
+Localizers: nouns for a place relative to something.  They are ordinary
+nouns (佢 喺 入面); loc-np-phrase combines them with the noun phrase that
+names the reference object (餐廳 入面).
+Zhong treats these as postpositions (p_loc_post_le); here they stay
+nouns so that 喺 can take them like any other noun phrase.
+"""
+  [ SYNSEM [ LOCAL.CAT.HEAD common & [ TIME - ],
+             LKEYS.KEYREL noun-arg1-relation ] ].
+
+loc-np-phrase := head-final & binary-nonloc-phrase &
+"""
+A noun phrase followed by a localizer: the noun phrase is the argument
+of the localizer, and the result is a noun like the localizer itself.
+
+<ex> 佢 喺 餐廳 入面
+<ex> 佢 喺 入面
+<ex> 餐廳 入面 有 貓
+<nex> 佢 喺 入面 餐廳
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL #val,
+                         POSSESSUM #possessum ],
+                   COORD - ],
+    HEAD-DTR localizer-noun-lex &
+             [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
+                                      VAL #val,
+                                      POSSESSUM #possessum ],
+                                CONT.HOOK #hook ],
+                        LKEYS.KEYREL.ARG1 #index ] ],
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun,
+                                      VAL [ SPR < >,
+                                            SUBJ < >,
+                                            COMPS < > ] ],
+                                COORD -,
+                                CONT.HOOK.INDEX #index ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+wh-adv-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
+              non-local-none-lex-item &
+"""
+Question adverbs (why, how, when).  They stand before the predicate or
+before the whole clause and make it a question.  The question is marked
+on the clause they modify; they are not yet treated as wh-words for the
+in-situ question rule.
+Zhong: adv_-_wh types, e.g. 为什么, 怎么.
+
+<ex> 點解 佢 食 蘋果
+<ex> 佢 點解 食 蘋果
+<ex> 佢 點樣 去 餐廳
+<nex> 佢 食 點解 蘋果
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL [ CAT [ HEAD +vj,
+                                                    VAL.COMPS < > ],
+                                              CONT.HOOK.INDEX.SF ques ] ] >,
+                         VAL [ SUBJ < >,
+                               COMPS < >,
+                               SPR < >,
+                               SPEC < > ],
+                         POSTHEAD - ],
+             LKEYS.KEYREL arg1-ev-relation ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Coverage batch (2026-11): fragments with particles, subjectless
+;;; adjectives, attributive adjectives, possessors, titles, juxtaposed
+;;; verb phrases and clauses.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+frag-marker-phrase := basic-binary-phrase &
+"""
+A fragment followed by a sentence-final particle.
+
+<ex> 媽媽 呀
+<ex> 點解 呀
+<nex> 呀 媽媽
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD #head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none,
+             PUNCTUATED #punct ],
+    C-CONT [ HOOK #mhook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT.HEAD #head & fragment-head,
+                              CONT.HOOK #fhook ],
+                      PUNCTUATED - ] ],
+           sentence-marker &
+           [ SYNSEM [ LOCAL [ CAT.VAL.COMPS < [ LOCAL.CONT.HOOK #fhook ] >,
+                              CONT.HOOK #mhook ],
+                      PUNCTUATED #punct ] ] > ].
+
+frag-adv-phrase := unary-phrase &
+"""
+An adverb or connective used as an utterance.  A scopal adverb (但係,
+所以) gets an underspecified predicate to scope over, as in Zhong's
+frag-vmod-scop-rule.
+
+<ex> 點解
+<ex> 但係
+<nex> 點解 但係
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD other-fragment-head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK #hook,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < word-or-lexrule &
+           [ SYNSEM [ LOCAL [ CAT [ HEAD adv & [ MOD < [ ] > ],
+                                    VAL [ SUBJ < >,
+                                          COMPS < > ] ],
+                              CONT.HOOK #hook ],
+                      NON-LOCAL non-local-none ] ] > ].
+
+frag-adv-int-phrase := frag-adv-phrase &
+  [ C-CONT.RELS.LIST < >,
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL intersective-mod ] > ] > ].
+
+frag-adv-scop-phrase := frag-adv-phrase &
+  [ C-CONT.RELS.LIST < arg0-relation &
+                       [ PRED "unknown_v_rel",
+                         LBL #larg,
+                         ARG0 event ] >,
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL scopal-mod &
+                                               [ CONT.HOOK.LTOP #larg ] ] > ] > ].
+
+adj-opt-subj-phrase := head-only & declarative-clause &
+"""
+An adjectival predicate without a subject.  The general rule for dropped
+subjects does not apply to adjectives, because they pass their subject's
+SLASH up (for relative clauses).
+
+<ex> 好 靚
+<ex> 靚 呀
+"""
+  [ INFLECTED #infl,
+    SYNSEM canonical-synsem &
+           [ LOCAL.CAT [ VAL [ SUBJ < >,
+                               COMPS #comps,
+                               SPR #spr,
+                               SPEC #spec ],
+                         POSTHEAD #ph,
+                         MC #mc,
+                         WH #wh ],
+             NON-LOCAL non-local-none,
+             MODIFIED #mod ],
+    HEAD-DTR [ INFLECTED #infl & infl-satisfied,
+               SYNSEM [ LOCAL [ CAT [ HEAD adj & [ MOD < > ],
+                                      VAL [ SUBJ < [ ] >,
+                                            COMPS #comps & < >,
+                                            SPR #spr,
+                                            SPEC #spec ],
+                                      POSTHEAD #ph,
+                                      MC #mc,
+                                      WH #wh ],
+                                CONT.HOOK.INDEX event ],
+                        MODIFIED #mod ] ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+attr-adj-phrase := unary-phrase &
+"""
+An adjective used before a noun.  The adjective's subject becomes the
+noun it modifies.
+
+<ex> 佢 係 好 朋友
+<ex> 大 貓 食 蘋果
+<nex> 貓 大 食 蘋果
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD adj &
+                         [ MOD < [ LOCAL intersective-mod &
+                                   [ CAT [ HEAD noun,
+                                           VAL.SPR < [ ] > ],
+                                     CONT.HOOK [ INDEX #index,
+                                                 LTOP #ltop ] ] ] > ],
+                         VAL [ SUBJ < >,
+                               COMPS < >,
+                               SPR < >,
+                               SPEC < > ],
+                         POSTHEAD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK #hook & [ LTOP #ltop ],
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < pred-adj-lex &
+           [ SYNSEM.LOCAL [ CAT.VAL.SUBJ < [ LOCAL.CONT.HOOK.INDEX #index ] >,
+                            CONT.HOOK #hook ] ] > ].
+
+poss-cl-np-phrase := head-final & binary-nonloc-phrase &
+"""
+A possessor before a classifier and noun, without 嘅.
+
+<ex> 佢 個 朋友 食 蘋果
+<ex> 我 摸 佢 個 頭
+<nex> 個 朋友 佢 食 蘋果
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL #val ],
+                   COORD - ],
+    HEAD-DTR bare-cl-np-phrase &
+             [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                                    VAL #val ],
+                              CONT.HOOK #hook & [ INDEX #possessum ] ] ],
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun,
+                                      VAL [ SPR < >,
+                                            SUBJ < >,
+                                            COMPS < > ] ],
+                                COORD -,
+                                CONT.HOOK.INDEX #possessor ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "poss_p_rel",
+                           ARG1 #possessum,
+                           ARG2 #possessor ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+title-noun-lex := noun-lex &
+"""
+Titles and kin terms that follow a name: 獅子 先生, 陳 老師.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD common & [ TIME - ] ].
+
+title-np-phrase := head-final & binary-nonloc-phrase &
+"""
+A name followed by a title.
+
+<ex> 明恩 先生 食 蘋果
+<nex> 先生 明恩 食 蘋果 貓
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL #val,
+                         POSSESSUM #possessum ],
+                   COORD - ],
+    HEAD-DTR title-noun-lex &
+             [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                                    VAL #val,
+                                    POSSESSUM #possessum ],
+                              CONT.HOOK #hook & [ LTOP #ltop,
+                                                  INDEX #title ] ] ],
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun,
+                                      VAL [ SPR < >,
+                                            SUBJ < >,
+                                            COMPS < > ] ],
+                                COORD -,
+                                CONT.HOOK.INDEX #name ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "compound_rel",
+                           LBL #ltop,
+                           ARG1 #title,
+                           ARG2 #name ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+deg-adv-vp-lex := int-adv-vp-pre-lex &
+"""
+Degree adverbs before a verb: 好 鍾意, 好 想, 最 驚.
+
+<ex> 我 好 鍾意 佢
+<nex> 佢 好 跑
+
+The verb must already have a complement (a phrase): 好 does not go with
+a bare action verb.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < phr-synsem & [ LOCAL.CAT.HEAD verb ] > ].
+
+;;; Coordination Strategy 2: juxtaposition, for serial verb phrases
+;;; (去 餐廳 食 麵, 笑 住 講) and clauses written one after another.
+;;;
+;;; Juxtaposition is restricted by the shape of the conjuncts, to keep it
+;;; from applying to every pair of adjacent verbs:
+;;;  - a verb phrase conjunct is a verb with an overt complement or a
+;;;    marker (not a bare verb, and not one with a dropped object), or, on
+;;;    the right, a modified verb phrase or a further juxtaposition;
+;;;  - the second clause has an overt subject or starts with a connective
+;;;    or other modifier.
+
+vp2-top-coord-rule := basic-vp-top-coord-rule & apoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "2" ].
+
+vp2-top-hc-coord-rule := vp2-top-coord-rule &
+  [ LCOORD-DTR head-comp-phrase ].
+
+vp2-top-mk-coord-rule := vp2-top-coord-rule &
+  [ LCOORD-DTR head-marker-phrase ].
+
+vp2-bottom-coord-rule := unary-bottom-coord-rule & vp-bottom-coord-phrase &
+  [ SYNSEM.LOCAL [ COORD-STRAT "2",
+                   COORD-REL.PRED "_and_coord_rel" ],
+    NONCONJ-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+vp2-bottom-hc-coord-rule := vp2-bottom-coord-rule &
+  [ NONCONJ-DTR head-comp-phrase ].
+
+vp2-bottom-mk-coord-rule := vp2-bottom-coord-rule &
+  [ NONCONJ-DTR head-marker-phrase ].
+
+vp2-bottom-int-coord-rule := vp2-bottom-coord-rule &
+  [ NONCONJ-DTR adj-head-int-phrase ].
+
+vp2-bottom-scop-coord-rule := vp2-bottom-coord-rule &
+  [ NONCONJ-DTR adj-head-scop-phrase ].
+
+vp2-bottom-top-coord-rule := vp2-bottom-coord-rule &
+  [ NONCONJ-DTR vp2-top-coord-rule ].
+
+; a transitive verb with nothing after it, as in the reporting frame 笑 住 講
+vp2-bottom-say-coord-rule := vp2-bottom-coord-rule &
+  [ NONCONJ-DTR basic-head-opt-comp-phrase &
+                [ HEAD-DTR simple_transitive-verb-lex ] ].
+
+s2-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "2" ].
+
+s2-bottom-coord-rule := unary-bottom-coord-rule & s-bottom-coord-phrase &
+  [ SYNSEM.LOCAL [ COORD-STRAT "2",
+                   COORD-REL.PRED "_and_coord_rel" ] ].
+
+s2-bottom-subj-coord-rule := s2-bottom-coord-rule &
+  [ NONCONJ-DTR subj-head-phrase ].
+
+s2-bottom-scop-coord-rule := s2-bottom-coord-rule &
+  [ NONCONJ-DTR adj-head-scop-phrase ].
+
+s2-bottom-int-coord-rule := s2-bottom-coord-rule &
+  [ NONCONJ-DTR adj-head-int-phrase ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Second coverage batch (2026-11)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+aux-verb-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
+
+adjpart-lex := verbal-marker & norm-sem-lex-item &
+"""
+Particles after an adjective: comparative 啲 (快 啲, 高 啲).
+
+<ex> 佢 高 啲
+<nex> 啲 高 佢
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CONT.RELS.LIST < [ LBL #lbl,
+                                        ARG1 #arg1 ] >,
+                     CAT.VAL [ COMPS < lex-synsem &
+                                       [ MODIFIED notmod,
+                                         LOCAL [ CAT [ HEAD adj,
+                                                       VAL.SPEC #spec ],
+                                                 CONT.HOOK [ LTOP #lbl,
+                                                             INDEX #arg1 ] ] ] >,
+                               SPEC #spec ] ] ] ].
+
+ge-rel-lex := empty-marker-lex
+"""
+嘅 after an adjective or verb phrase that modifies a noun; it has no
+meaning of its own.  See ge-mod-phrase.
+""".
+
+gam-adv-lex := empty-marker-lex
+"""
+噉 after an adjective phrase that describes the manner of the following
+verb phrase.  See gam-adv-phrase.
+""".
+
+empty-marker-lex := no-icons-lex-item &
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ HEAD marker & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     CONT [ RELS.LIST < >,
+                            HCONS.LIST < > ] ],
+             NON-LOCAL [ SLASH.LIST < >,
+                         REL.LIST < >,
+                         QUE.LIST < > ] ] ].
+
+ge-mod-phrase := basic-binary-phrase &
+"""
+An adjective or verb phrase with 嘅, modifying the noun that follows:
+the noun is the missing subject of the phrase (subject relative clauses
+and attributive adjectives).
+
+<ex> 好 靚 嘅 貓 食 蘋果
+<ex> 食 蘋果 嘅 貓 跑
+<nex> 貓 好 靚 嘅 食 蘋果 貓
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD adj &
+                           [ MOD < [ LOCAL intersective-mod &
+                                     [ CAT [ HEAD noun,
+                                             VAL.SPR < [ ] > ],
+                                       CONT.HOOK [ INDEX #index,
+                                                   LTOP #ltop ] ] ] > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ],
+                           POSTHEAD - ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #event ],
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ COORD -,
+                              CAT [ HEAD +vj,
+                                    VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #index ] >,
+                                          COMPS < > ] ],
+                              CONT.HOOK [ LTOP #ltop,
+                                          INDEX #event ] ],
+                      NON-LOCAL non-local-none ] ],
+           ge-rel-lex > ].
+
+obj-control-verb-lex := verb-lex & non-local-none-lex-item &
+                        basic-icons-lex-item &
+"""
+Verbs with an object and a verb phrase whose subject is that object
+(the pivot construction): 請 你 去, 叫 佢 食 飯, 幫 我 做.
+Zhong: v_a-equi-lex types.
+
+<ex> 我 請 你 去 餐廳
+<ex> 媽媽 叫 佢 食 蘋果
+<nex> 我 請 去 餐廳 你
+"""
+  [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
+                       CONT.HOOK.INDEX #subj ] ],
+             #obj &
+             [ OPT -,
+               LOCAL [ CAT [ HEAD noun,
+                             VAL [ SPR < >,
+                                   COMPS < > ] ],
+                       CONT.HOOK.INDEX #pivot ] ],
+             #vp &
+             [ OPT -,
+               LOCAL [ CAT [ HEAD +vj,
+                             VAL [ SUBJ < [ ] >,
+                                   COMPS < > ] ],
+                       CONT.HOOK [ XARG #pivot,
+                                   LTOP #larg ] ] ] >,
+    SYNSEM [ LOCAL [ CAT [ VAL.COMPS < #obj, #vp >,
+                           HEAD.INIT + ],
+                     CONT.HCONS.LIST < qeq &
+                                       [ HARG #harg,
+                                         LARG #larg ] > ],
+             LKEYS.KEYREL arg123-ev-relation &
+                          [ ARG1 #subj,
+                            ARG2 #pivot,
+                            ARG3 #harg ] ] ].
+
+frag-clp-phrase := unary-phrase &
+"""
+A number and classifier used as an utterance: 兩 個.
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD nom-fragment-head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #event ],
+             RELS.LIST < arg1-ev-relation &
+                         [ PRED "unknown_v_rel",
+                           LBL #ltop,
+                           ARG0 #event,
+                           ARG1 #index ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD cls,
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              CONT.HOOK.XARG #index ],
+                      NON-LOCAL non-local-none ] ] > ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Third coverage batch (2026-11)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+gam-adv-phrase := basic-binary-phrase &
+"""
+An adjective phrase with 噉, describing the manner of the verb phrase
+that follows.
+
+<ex> 佢 好 嬲 噉 走 咗
+<nex> 佢 走 咗 好 嬲 噉 貓
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD adv &
+                           [ MOD < [ LOCAL intersective-mod &
+                                     [ CAT [ HEAD verb,
+                                             VAL [ SUBJ cons,
+                                                   COMPS < > ] ],
+                                       CONT.HOOK [ XARG #xarg,
+                                                   LTOP #ltop ] ] ] > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ],
+                           POSTHEAD - ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #event ],
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ COORD -,
+                              CAT [ HEAD adj,
+                                    VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #xarg ] >,
+                                          COMPS < > ] ],
+                              CONT.HOOK [ LTOP #ltop,
+                                          INDEX #event ] ],
+                      NON-LOCAL non-local-none ] ],
+           gam-adv-lex > ].
+
+frag-clause-phrase := basic-binary-phrase &
+"""
+A clause with a fragment before it: an interjection, a connective with
+a particle, or someone addressed with a particle.  The subtypes say
+which fragments.
+
+<ex> 哎吔 佢 跑
+<ex> 媽媽 呀 佢 食 蘋果
+<ex> 但係 呢 佢 食 蘋果
+<nex> 佢 跑 哎吔 貓
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
+                           VAL #val,
+                           MC #mc ],
+                     COORD - ],
+             NON-LOCAL #nonloc,
+             PUNCTUATED #punct ],
+    C-CONT [ HOOK #hook & [ LTOP #ltop,
+                            INDEX #event ],
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "discourse_x_rel",
+                           LBL #ltop,
+                           ARG1 #fragment,
+                           ARG2 #event ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM.LOCAL [ CAT.HEAD fragment-head,
+                            CONT.HOOK.INDEX #fragment ] ],
+           [ SYNSEM [ LOCAL [ COORD -,
+                              CAT [ HEAD #head & +vj,
+                                    VAL #val & [ SUBJ < >,
+                                                 COMPS < > ],
+                                    MC #mc ],
+                              CONT.HOOK #hook ],
+                      NON-LOCAL #nonloc,
+                      PUNCTUATED #punct ] ] > ].
+
+frag-interj-clause-phrase := frag-clause-phrase &
+  [ ARGS.FIRST frag-interj-phrase ].
+
+frag-marker-clause-phrase := frag-clause-phrase &
+  [ ARGS.FIRST frag-marker-phrase & [ SYNSEM.PUNCTUATED - ] ].
+
+clp-n-phrase := unary-phrase &
+"""
+A classifier phrase with no noun after it, standing for 'one' or 'ones':
+呢 個 'this one', 兩 個 'two (of them)'.  The rule supplies an
+underspecified noun; the result combines with a demonstrative, or forms
+a noun phrase by itself, like a classifier and noun.
+
+<ex> 我 要 呢 個
+<ex> 呢 個 好 靚
+<ex> 我 要 兩 個
+<nex> 我 要 個
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD common & [ TIME -,
+                                           MOD < >,
+                                           POSSESSOR nonpossessive ],
+                           POSSESSUM nonpossessive,
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < [ LOCAL.CAT [ HEAD det & [ PRON - ],
+                                                     VAL.SPR < > ] ] >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #index ],
+             RELS.LIST < noun-relation &
+                         [ PRED "generic_entity_rel",
+                           LBL #ltop,
+                           ARG0 #index ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD cls,
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              CONT.HOOK [ LTOP #ltop,
+                                          XARG #index ] ],
+                      NON-LOCAL non-local-none ] ] > ].
+
+; number + classifier: may be a noun phrase by itself
+clp-n-num-phrase := clp-n-phrase &
+  [ ARGS < spec-head-phrase > ].
+
+; bare classifier: needs a demonstrative
+clp-n-bare-phrase := clp-n-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT - ] >,
+    ARGS < bare-clp-phrase > ].
+
+ditrans-verb-lex := verb-lex & ditransitive-lex-item &
+"""
+Verbs with two noun phrase objects: 畀 佢 一 個 蘋果, 教 我 廣東話.
+Zhong: v_np-np_le.
+
+<ex> 我 畀 佢 一 個 蘋果
+<nex> 我 畀 一 個 蘋果 佢 貓
+"""
+  [ ARG-ST < [ LOCAL.CAT.HEAD noun ],
+             #obj1 &
+             [ OPT -,
+               LOCAL.CAT [ HEAD noun,
+                           VAL [ SPR < >,
+                                 COMPS < > ] ] ],
+             #obj2 &
+             [ OPT -,
+               LOCAL.CAT [ HEAD noun,
+                           VAL [ SPR < >,
+                                 COMPS < > ] ] ] >,
+    SYNSEM.LOCAL.CAT [ VAL.COMPS < #obj1, #obj2 >,
+                       HEAD.INIT + ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Modifiers of fragments (2026-11)
+;;;
+;;; A fragment has an underspecified predicate above the noun phrase
+;;; (unknown_v_rel).  As in the ERG (aj-np_int-frg_c, aj-np_frg_c), an
+;;; adverbial before the fragment modifies that predicate: an intersective
+;;; one shares its label and takes its event as argument, a scopal one
+;;; takes its label under a qeq.  This also gives noun-phrase predicates
+;;; with only a time or adverb before them: 今日 星期日.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+frag-mod-phrase := basic-binary-phrase &
+  [ SYNSEM [ LOCAL [ CAT [ HEAD nom-fragment-head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none,
+             PUNCTUATED #punct ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD +rp & [ MOD < [ ] > ],
+                                    VAL [ SUBJ < >,
+                                          COMPS < >,
+                                          SPR < > ],
+                                    POSTHEAD - ],
+                              COORD - ],
+                      NON-LOCAL non-local-none ] ],
+           [ SYNSEM [ LOCAL [ CAT.HEAD nom-fragment-head,
+                              CONT.HOOK.INDEX event ],
+                      PUNCTUATED #punct ] ] > ].
+
+frag-mod-int-phrase := frag-mod-phrase &
+"""
+<ex> 今日 星期日
+<ex> 而家 三 個 蘋果
+<nex> 蘋果 今日 貓
+"""
+  [ C-CONT.HOOK #hook,
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL intersective-mod &
+                                               [ CONT.HOOK #hook ] ] > ],
+           [ SYNSEM.LOCAL.CONT.HOOK #hook ] > ].
+
+frag-mod-scop-phrase := frag-mod-phrase &
+"""
+<ex> 但係 今日 星期日
+
+"""
+  [ C-CONT.HOOK #hook,
+    ARGS < [ SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL scopal-mod &
+                                               [ CONT.HOOK #fhook ] ] >,
+                            CONT.HOOK #hook ] ],
+           [ SYNSEM.LOCAL.CONT.HOOK #fhook ] > ].
+
+; The modifier is a single adverb or an adpositional phrase (a time noun
+; phrase or a preposition with its object), not a subordinate clause.
+frag-mod-int-adv-phrase := frag-mod-int-phrase &
+  [ ARGS.FIRST word-or-lexrule & [ SYNSEM.LOCAL.CAT.HEAD adv ] ].
+
+frag-mod-int-adp-phrase := frag-mod-int-phrase &
+  [ ARGS.FIRST.SYNSEM.LOCAL.CAT.HEAD adp ].
+
+frag-mod-scop-adv-phrase := frag-mod-scop-phrase &
+  [ ARGS.FIRST word-or-lexrule & [ SYNSEM.LOCAL.CAT.HEAD adv ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Semantic repairs (2026-11), found by checking the MRSs with pydelphin
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+; Coordination of verb phrases and clauses: the coordination relation
+; points to the label of each conjunct (L-HNDL, R-HNDL).  The right
+; conjunct is first wrapped by a bottom rule, which did not pass the
+; conjunct's label up, so R-HNDL pointed nowhere.
+vp-bottom-coord-phrase :+
+  [ C-CONT.HOOK [ LTOP #ltop,
+                  XARG #xarg ],
+    NONCONJ-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+                                         XARG #xarg ] ].
+
+s-bottom-coord-phrase :+
+  [ C-CONT.HOOK.LTOP #ltop,
+    NONCONJ-DTR.SYNSEM.LOCAL.CONT.HOOK.LTOP #ltop ].
+
+; Coordinated verb phrases share their subject, also when the subject is
+; raised from above (邊個 可以 幫 我 出 書).
+vp-coord-phrase :+
+  [ SYNSEM.LOCAL.CONT.HOOK.XARG #xarg,
+    LCOORD-DTR.SYNSEM.LOCAL.CONT.HOOK.XARG #xarg,
+    RCOORD-DTR.SYNSEM.LOCAL.CONT.HOOK.XARG #xarg ].
+
+; Resultatives: the result predicate of a subject-oriented resultative
+; takes the subject of the first verb (跌 死: the one who falls dies).
+subject-oriented-phrase :+
+  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.XARG #subj,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.XARG #subj ].
+
+; Neither part of a resultative is a verb with a clause or verb phrase
+; argument (想, 識, 未): those have a handle constraint of their own.
+rslt-compound-phrase :+
+  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HCONS.LIST < >,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CONT.HCONS.LIST < > ].
+
+; The label of a predicative adjective is its top handle, so that a verb
+; taking it as a complement (係 動聽) scopes over the adjective.
+pred-adj-lex :+
+  [ SYNSEM [ LOCAL.CONT.HOOK.LTOP #ltop,
+             LKEYS.KEYREL.LBL #ltop ] ].
+
+; A verb phrase complement cannot be dropped: it would leave the handle
+; constraint of the control verb without a label.
+control-verb-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
+
+; Lists of handle constraints must be closed.  Numerals still used the old
+; difference-list notation (<! !>), and the markers (particles, aspect
+; markers) said nothing, which left the list open: every handle constraint
+; that came later in the sentence was then missing from the MRS.
+verbal-marker :+ [ SYNSEM.LOCAL.CONT.HCONS.LIST < > ].

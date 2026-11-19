@@ -551,7 +551,3238 @@ Sentence final particle for polar questions
 爛 := pred-adj-optspr-lex &
   [ STEM < "爛" >,
     SYNSEM.LKEYS.KEYREL.PRED "_爛_a_rel" ].
-    
+
+;;; Degree adverbs
+
+好_deg := deg-adv-lex &
+  [ STEM < "好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好_x_deg_rel" ].
+
+最_deg := deg-adv-lex &
+  [ STEM < "最" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_最_x_deg_rel" ].
+
+太_deg := deg-adv-lex &
+  [ STEM < "太" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_太_x_deg_rel" ].
+
+非常_deg := deg-adv-lex &
+  [ STEM < "非常" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_非常_x_deg_rel" ].
+
+幾_deg := deg-adv-lex &
+  [ STEM < "幾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾_x_deg_rel" ].
+
+咁_deg := deg-adv-lex &
+  [ STEM < "咁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咁_x_deg_rel" ].
+
+十分_deg := deg-adv-lex &
+  [ STEM < "十分" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_十分_x_deg_rel" ].
+
+更_deg := deg-adv-lex &
+  [ STEM < "更" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_更_x_deg_rel" ].
+
+更加_deg := deg-adv-lex &
+  [ STEM < "更加" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_更加_x_deg_rel" ].
+
+真係_deg := deg-adv-lex &
+  [ STEM < "真係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_真係_x_deg_rel" ].
+
+;;; Scopal pre-VP adverbs
+
+都_adv := scop-adv-vp-pre-lex &
+  [ STEM < "都" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_都_a_rel" ].
+
+亦_adv := scop-adv-vp-pre-lex &
+  [ STEM < "亦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_亦_a_rel" ].
+
+亦都_adv := scop-adv-vp-pre-lex &
+  [ STEM < "亦都" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_亦都_a_rel" ].
+
+仲_adv := scop-adv-vp-pre-lex &
+  [ STEM < "仲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仲_a_rel" ].
+
+;;; Intersective pre-VP adverbs
+
+就_adv := int-adv-vp-pre-lex &
+  [ STEM < "就" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_就_a_rel" ].
+
+又_adv := int-adv-vp-pre-lex &
+  [ STEM < "又" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_又_a_rel" ].
+
+再_adv := int-adv-vp-pre-lex &
+  [ STEM < "再" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_再_a_rel" ].
+
+先_adv := int-adv-vp-pre-lex &
+  [ STEM < "先" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_先_a_rel" ].
+
+已經_adv := int-adv-vp-pre-lex &
+  [ STEM < "已經" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_已經_a_rel" ].
+
+一齊_adv := int-adv-vp-pre-lex &
+  [ STEM < "一齊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一齊_a_rel" ].
+
+成日_adv := int-adv-vp-pre-lex &
+  [ STEM < "成日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_成日_a_rel" ].
+
+常常_adv := int-adv-vp-pre-lex &
+  [ STEM < "常常" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_常常_a_rel" ].
+
+終於_adv := int-adv-vp-pre-lex &
+  [ STEM < "終於" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_終於_a_rel" ].
+
+突然_adv := int-adv-vp-pre-lex &
+  [ STEM < "突然" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_突然_a_rel" ].
+
+即刻_adv := int-adv-vp-pre-lex &
+  [ STEM < "即刻" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_即刻_a_rel" ].
+
+馬上_adv := int-adv-vp-pre-lex &
+  [ STEM < "馬上" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_馬上_a_rel" ].
+
+啱啱_adv := int-adv-vp-pre-lex &
+  [ STEM < "啱啱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啱啱_a_rel" ].
+
+一定_adv := int-adv-vp-pre-lex &
+  [ STEM < "一定" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一定_a_rel" ].
+
+淨係_adv := int-adv-vp-pre-lex &
+  [ STEM < "淨係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_淨係_a_rel" ].
+
+只_adv := int-adv-vp-pre-lex &
+  [ STEM < "只" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_只_a_rel" ].
+
+一路_adv := int-adv-vp-pre-lex &
+  [ STEM < "一路" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一路_a_rel" ].
+
+慢慢_adv := int-adv-vp-pre-lex &
+  [ STEM < "慢慢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_慢慢_a_rel" ].
+
+;;; Prepositions
+
+喺_p := prep-lex &
+  [ STEM < "喺" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喺_p_rel" ].
+
+同_p := prep-lex &
+  [ STEM < "同" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_同_p_rel" ].
+
+畀_p := prep-lex &
+  [ STEM < "畀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_畀_p_rel" ].
+
+對_p := prep-lex &
+  [ STEM < "對" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_對_p_rel" ].
+
+向_p := prep-lex &
+  [ STEM < "向" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_向_p_rel" ].
+
+由_p := prep-lex &
+  [ STEM < "由" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_由_p_rel" ].
+
+從_p := prep-lex &
+  [ STEM < "從" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_從_p_rel" ].
+
+用_p := prep-lex &
+  [ STEM < "用" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_用_p_rel" ].
+
+幫_p := prep-lex &
+  [ STEM < "幫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幫_p_rel" ].
+
+跟_p := prep-lex &
+  [ STEM < "跟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_跟_p_rel" ].
+
+為_p := prep-lex &
+  [ STEM < "為" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_為_p_rel" ].
+
+為咗_p := prep-lex &
+  [ STEM < "為咗" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_為咗_p_rel" ].
+
+離_p := prep-lex &
+  [ STEM < "離" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_離_p_rel" ].
+
+;;; Locative verb
+
+喺_v := strict_transitive-verb-lex &
+  [ STEM < "喺" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喺_v_rel" ].
+
+;;; Clause-taking verbs
+
+話_vs := clause-comp-verb-lex &
+  [ STEM < "話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_話_v_rel" ].
+
+講_vs := clause-comp-verb-lex &
+  [ STEM < "講" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_講_v_rel" ].
+
+問_vs := clause-comp-verb-lex &
+  [ STEM < "問" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_問_v_rel" ].
+
+答_vs := clause-comp-verb-lex &
+  [ STEM < "答" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_答_v_rel" ].
+
+知_vs := clause-comp-verb-lex &
+  [ STEM < "知" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_知_v_rel" ].
+
+知道_vs := clause-comp-verb-lex &
+  [ STEM < "知道" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_知道_v_rel" ].
+
+諗_vs := clause-comp-verb-lex &
+  [ STEM < "諗" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_諗_v_rel" ].
+
+估_vs := clause-comp-verb-lex &
+  [ STEM < "估" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_估_v_rel" ].
+
+覺得_vs := clause-comp-verb-lex &
+  [ STEM < "覺得" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_覺得_v_rel" ].
+
+以為_vs := clause-comp-verb-lex &
+  [ STEM < "以為" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_以為_v_rel" ].
+
+發現_vs := clause-comp-verb-lex &
+  [ STEM < "發現" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_發現_v_rel" ].
+
+;;; Auxiliaries
+
+會_aux := aux-verb-lex &
+  [ STEM < "會" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_會_v_modal_rel" ].
+
+可以_aux := aux-verb-lex &
+  [ STEM < "可以" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_可以_v_modal_rel" ].
+
+要_aux := aux-verb-lex &
+  [ STEM < "要" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_要_v_modal_rel" ].
+
+應該_aux := aux-verb-lex &
+  [ STEM < "應該" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_應該_v_modal_rel" ].
+
+能夠_aux := aux-verb-lex &
+  [ STEM < "能夠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_能夠_v_modal_rel" ].
+
+使_aux := aux-verb-lex &
+  [ STEM < "使" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_使_v_modal_rel" ].
+
+;;; Subject control verbs
+
+想_vc := control-verb-lex &
+  [ STEM < "想" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_想_v_rel" ].
+
+鍾意_vc := control-verb-lex &
+  [ STEM < "鍾意" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鍾意_v_rel" ].
+
+識_vc := control-verb-lex &
+  [ STEM < "識" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_識_v_rel" ].
+
+開始_vc := control-verb-lex &
+  [ STEM < "開始" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_開始_v_rel" ].
+
+打算_vc := control-verb-lex &
+  [ STEM < "打算" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打算_v_rel" ].
+
+敢_vc := control-verb-lex &
+  [ STEM < "敢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_敢_v_rel" ].
+
+肯_vc := control-verb-lex &
+  [ STEM < "肯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_肯_v_rel" ].
+
+試_vc := control-verb-lex &
+  [ STEM < "試" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_試_v_rel" ].
+
+;;; Punctuation
+
+period-punct := punct-end-lex &
+  [ STEM < "。" > ].
+
+period-hw-punct := punct-end-lex &
+  [ STEM < "." > ].
+
+excl-punct := punct-end-lex &
+  [ STEM < "！" > ].
+
+excl-hw-punct := punct-end-lex &
+  [ STEM < "!" > ].
+
+ques-punct := punct-ques-lex &
+  [ STEM < "？" > ].
+
+ques-hw-punct := punct-ques-lex &
+  [ STEM < "?" > ].
+
+;;; Verbs of saying with a noun phrase object (問 媽媽, 答 佢, 講 故事)
+
+問_vt := simple_transitive-verb-lex &
+  [ STEM < "問" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_問_v_2_rel" ].
+
+答_vt := simple_transitive-verb-lex &
+  [ STEM < "答" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_答_v_2_rel" ].
+
+講_vt := simple_transitive-verb-lex &
+  [ STEM < "講" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_講_v_2_rel" ].
 
 
-    
+;;; Cantonese-specific words with no Mandarin counterpart to copy a type
+;;; from (2026-11), using existing types.
+
+; plural / mass classifier: 呢 啲 蘋果
+啲_cl := classifier-lex &
+  [ STEM < "啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啲_x_rel" ].
+
+; variant of 呢
+依 := demonstrative-determiner-lex &
+  [ STEM < "依" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢_q_rel" ].
+
+; 'not have'; the negation is not decomposed
+冇_vt := strict_transitive-verb-lex &
+  [ STEM < "冇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_冇_v_rel" ].
+
+; prohibitive 'don't': 你 唔好 食 蘋果
+唔好_aux := aux-verb-lex &
+  [ STEM < "唔好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔好_v_modal_rel" ].
+
+; progressive 'be in the middle of': 佢 喺度 食 蘋果
+喺度_adv := int-adv-vp-pre-lex &
+  [ STEM < "喺度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喺度_a_rel" ].
+
+送_vt := simple_transitive-verb-lex &
+  [ STEM < "送" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_送_v_rel" ].
+
+攞_vt := simple_transitive-verb-lex &
+  [ STEM < "攞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_攞_v_rel" ].
+
+搭_vt := simple_transitive-verb-lex &
+  [ STEM < "搭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_搭_v_rel" ].
+
+企_vi := simple_intransitive-verb-lex &
+  [ STEM < "企" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_企_v_rel" ].
+
+凍_a := pred-adj-optspr-lex &
+  [ STEM < "凍" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_凍_a_rel" ].
+
+;;; Sentence connectives
+
+但係_conn := conn-adv-lex &
+  [ STEM < "但係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_但係_a_rel" ].
+
+但_conn := conn-adv-lex &
+  [ STEM < "但" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_但係_a_rel" ].
+
+不過_conn := conn-adv-lex &
+  [ STEM < "不過" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_不過_a_rel" ].
+
+所以_conn := conn-adv-lex &
+  [ STEM < "所以" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_所以_a_rel" ].
+
+然後_conn := conn-adv-lex &
+  [ STEM < "然後" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_然後_a_rel" ].
+
+跟住_conn := conn-adv-lex &
+  [ STEM < "跟住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_跟住_a_rel" ].
+
+於是_conn := conn-adv-lex &
+  [ STEM < "於是" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_於是_a_rel" ].
+
+而且_conn := conn-adv-lex &
+  [ STEM < "而且" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_而且_a_rel" ].
+
+其實_conn := conn-adv-lex &
+  [ STEM < "其實" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_其實_a_rel" ].
+
+原來_conn := conn-adv-lex &
+  [ STEM < "原來" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_原來_a_rel" ].
+
+或者_conn := conn-adv-lex &
+  [ STEM < "或者" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_或者_a_rel" ].
+
+點知_conn := conn-adv-lex &
+  [ STEM < "點知" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_點知_a_rel" ].
+
+;;; Subordinators
+
+如果_sub := subord-conj-lex &
+  [ STEM < "如果" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_如果_x_rel" ].
+
+因為_sub := subord-conj-lex &
+  [ STEM < "因為" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_因為_x_rel" ].
+
+雖然_sub := subord-conj-lex &
+  [ STEM < "雖然" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_雖然_x_rel" ].
+
+就算_sub := subord-conj-lex &
+  [ STEM < "就算" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_就算_x_rel" ].
+
+;;; Time nouns
+
+今日_tm := time-noun-lex &
+  [ STEM < "今日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_今日_n_rel" ].
+
+聽日_tm := time-noun-lex &
+  [ STEM < "聽日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聽日_n_rel" ].
+
+琴日_tm := time-noun-lex &
+  [ STEM < "琴日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_琴日_n_rel" ].
+
+而家_tm := time-noun-lex &
+  [ STEM < "而家" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_而家_n_rel" ].
+
+依家_tm := time-noun-lex &
+  [ STEM < "依家" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_而家_n_rel" ].
+
+頭先_tm := time-noun-lex &
+  [ STEM < "頭先" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_頭先_n_rel" ].
+
+之後_tm := time-noun-lex &
+  [ STEM < "之後" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_之後_n_rel" ].
+
+之前_tm := time-noun-lex &
+  [ STEM < "之前" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_之前_n_rel" ].
+
+最後_tm := time-noun-lex &
+  [ STEM < "最後" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_最後_n_rel" ].
+
+嗰陣_tm := time-noun-lex &
+  [ STEM < "嗰陣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰陣_n_rel" ].
+
+嗰陣時_tm := time-noun-lex &
+  [ STEM < "嗰陣時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰陣_n_rel" ].
+
+一陣_tm := time-noun-lex &
+  [ STEM < "一陣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一陣_n_rel" ].
+
+平時_tm := time-noun-lex &
+  [ STEM < "平時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_平時_n_rel" ].
+
+朝早_tm := time-noun-lex &
+  [ STEM < "朝早" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_朝早_n_rel" ].
+
+晏晝_tm := time-noun-lex &
+  [ STEM < "晏晝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_晏晝_n_rel" ].
+
+夜晚_tm := time-noun-lex &
+  [ STEM < "夜晚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_夜晚_n_rel" ].
+
+以前_tm := time-noun-lex &
+  [ STEM < "以前" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_以前_n_rel" ].
+
+剛才_tm := time-noun-lex &
+  [ STEM < "剛才" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_剛才_n_rel" ].
+
+;;; Interjections
+
+哦_int := interj-lex &
+  [ STEM < "哦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哦_x_rel" ].
+
+啊_int := interj-lex &
+  [ STEM < "啊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啊_x_rel" ].
+
+哎吔_int := interj-lex &
+  [ STEM < "哎吔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哎吔_x_rel" ].
+
+嘩_int := interj-lex &
+  [ STEM < "嘩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘩_x_rel" ].
+
+唉_int := interj-lex &
+  [ STEM < "唉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唉_x_rel" ].
+
+咦_int := interj-lex &
+  [ STEM < "咦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咦_x_rel" ].
+
+吓_int := interj-lex &
+  [ STEM < "吓" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_吓_x_rel" ].
+
+誒_int := interj-lex &
+  [ STEM < "誒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_誒_x_rel" ].
+
+喂_int := interj-lex &
+  [ STEM < "喂" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喂_x_rel" ].
+
+嗱_int := interj-lex &
+  [ STEM < "嗱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗱_x_rel" ].
+
+哎_int := interj-lex &
+  [ STEM < "哎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哎_x_rel" ].
+
+哇_int := interj-lex &
+  [ STEM < "哇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哇_x_rel" ].
+
+;;; Function words added 2026-11 (batch B)
+
+晒_vpart := vpart-lex &
+  [ STEM < "晒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_晒_x_rel" ].
+
+返_vpart := vpart-lex &
+  [ STEM < "返" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返_x_rel" ].
+
+埋_vpart := vpart-lex &
+  [ STEM < "埋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_埋_x_rel" ].
+
+完_vpart := vpart-lex &
+  [ STEM < "完" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_完_x_rel" ].
+
+到_vpart := vpart-lex &
+  [ STEM < "到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_到_x_rel" ].
+
+倒_vpart := vpart-lex &
+  [ STEM < "倒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_倒_x_rel" ].
+
+唔到_vpart := vpart-lex &
+  [ STEM < "唔到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔到_x_rel" ].
+
+好_vpart := vpart-lex &
+  [ STEM < "好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好_x_rel" ].
+
+起_vpart := vpart-lex &
+  [ STEM < "起" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_起_x_rel" ].
+
+親_vpart := vpart-lex &
+  [ STEM < "親" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_親_x_rel" ].
+
+;;; Localizers
+
+上面_loc := localizer-noun-lex &
+  [ STEM < "上面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上面_n_rel" ].
+
+下面_loc := localizer-noun-lex &
+  [ STEM < "下面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_下面_n_rel" ].
+
+入面_loc := localizer-noun-lex &
+  [ STEM < "入面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入面_n_rel" ].
+
+裏面_loc := localizer-noun-lex &
+  [ STEM < "裏面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_裏面_n_rel" ].
+
+外面_loc := localizer-noun-lex &
+  [ STEM < "外面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_外面_n_rel" ].
+
+出面_loc := localizer-noun-lex &
+  [ STEM < "出面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出面_n_rel" ].
+
+前面_loc := localizer-noun-lex &
+  [ STEM < "前面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_前面_n_rel" ].
+
+後面_loc := localizer-noun-lex &
+  [ STEM < "後面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_後面_n_rel" ].
+
+對面_loc := localizer-noun-lex &
+  [ STEM < "對面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_對面_n_rel" ].
+
+旁邊_loc := localizer-noun-lex &
+  [ STEM < "旁邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_旁邊_n_rel" ].
+
+隔籬_loc := localizer-noun-lex &
+  [ STEM < "隔籬" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_隔籬_n_rel" ].
+
+側邊_loc := localizer-noun-lex &
+  [ STEM < "側邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_側邊_n_rel" ].
+
+中間_loc := localizer-noun-lex &
+  [ STEM < "中間" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_中間_n_rel" ].
+
+度_loc := localizer-noun-lex &
+  [ STEM < "度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_度_n_rel" ].
+
+上_loc := localizer-noun-lex &
+  [ STEM < "上" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上_n_rel" ].
+
+入邊_loc := localizer-noun-lex &
+  [ STEM < "入邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入邊_n_rel" ].
+
+附近_loc := localizer-noun-lex &
+  [ STEM < "附近" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_附近_n_rel" ].
+
+周圍_loc := localizer-noun-lex &
+  [ STEM < "周圍" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_周圍_n_rel" ].
+
+後便_loc := localizer-noun-lex &
+  [ STEM < "後便" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_後便_n_rel" ].
+
+出便_loc := localizer-noun-lex &
+  [ STEM < "出便" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出便_n_rel" ].
+
+入便_loc := localizer-noun-lex &
+  [ STEM < "入便" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入便_n_rel" ].
+
+下低_loc := localizer-noun-lex &
+  [ STEM < "下低" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_下低_n_rel" ].
+
+上高_loc := localizer-noun-lex &
+  [ STEM < "上高" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上高_n_rel" ].
+
+裡面_loc := localizer-noun-lex &
+  [ STEM < "裡面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_裡面_n_rel" ].
+
+;;; Question adverbs
+
+點解_wh := wh-adv-lex &
+  [ STEM < "點解" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_點解_a_rel" ].
+
+點_wh := wh-adv-lex &
+  [ STEM < "點" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_點_a_rel" ].
+
+點樣_wh := wh-adv-lex &
+  [ STEM < "點樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_點樣_a_rel" ].
+
+幾時_wh := wh-adv-lex &
+  [ STEM < "幾時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾時_a_rel" ].
+
+做乜_wh := wh-adv-lex &
+  [ STEM < "做乜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_做乜_a_rel" ].
+
+做咩_wh := wh-adv-lex &
+  [ STEM < "做咩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_做咩_a_rel" ].
+
+為乜_wh := wh-adv-lex &
+  [ STEM < "為乜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_為乜_a_rel" ].
+
+;;; More function words with existing types
+
+噉_conn := conn-adv-lex &
+  [ STEM < "噉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_噉_a_rel" ].
+
+噉樣_conn := conn-adv-lex &
+  [ STEM < "噉樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_噉樣_a_rel" ].
+
+即係_conn := conn-adv-lex &
+  [ STEM < "即係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_即係_a_rel" ].
+
+而_conn := conn-adv-lex &
+  [ STEM < "而" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_而_a_rel" ].
+
+仲有_conn := conn-adv-lex &
+  [ STEM < "仲有" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仲有_a_rel" ].
+
+好彩_conn := conn-adv-lex &
+  [ STEM < "好彩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好彩_a_rel" ].
+
+結果_conn := conn-adv-lex &
+  [ STEM < "結果" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_結果_a_rel" ].
+
+不如_conn := conn-adv-lex &
+  [ STEM < "不如" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_不如_a_rel" ].
+
+嗱_conn := conn-adv-lex &
+  [ STEM < "嗱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗱_a_rel" ].
+
+幸好_conn := conn-adv-lex &
+  [ STEM < "幸好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幸好_a_rel" ].
+
+之但係_conn := conn-adv-lex &
+  [ STEM < "之但係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_之但係_a_rel" ].
+
+之不過_conn := conn-adv-lex &
+  [ STEM < "之不過" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_之不過_a_rel" ].
+
+同埋_conn := conn-adv-lex &
+  [ STEM < "同埋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_同埋_a_rel" ].
+
+同時_conn := conn-adv-lex &
+  [ STEM < "同時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_同時_a_rel" ].
+
+另外_conn := conn-adv-lex &
+  [ STEM < "另外" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_另外_a_rel" ].
+
+首先_conn := conn-adv-lex &
+  [ STEM < "首先" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_首先_a_rel" ].
+
+噉_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "噉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_噉_a_rel" ].
+
+噉樣_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "噉樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_噉樣_a_rel" ].
+
+咪_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "咪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咪_a_rel" ].
+
+係噉_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "係噉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_係噉_a_rel" ].
+
+特登_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "特登" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_特登_a_rel" ].
+
+靜靜_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "靜靜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_靜靜_a_rel" ].
+
+即管_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "即管" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_即管_a_rel" ].
+
+仲係_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "仲係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仲係_a_rel" ].
+
+啱啱先_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "啱啱先" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啱啱先_a_rel" ].
+
+就嚟_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "就嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_就嚟_a_rel" ].
+
+先至_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "先至" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_先至_a_rel" ].
+
+至_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "至" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_至_a_rel" ].
+
+唔使_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "唔使" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔使_a_rel" ].
+
+千祈_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "千祈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_千祈_a_rel" ].
+
+快啲_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "快啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_快啲_a_rel" ].
+
+一樣_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "一樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一樣_a_rel" ].
+
+好似_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "好似" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好似_a_rel" ].
+
+反而_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "反而" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_反而_a_rel" ].
+
+竟然_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "竟然" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_竟然_a_rel" ].
+
+居然_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "居然" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_居然_a_rel" ].
+
+繼續_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "繼續" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_繼續_a_rel" ].
+
+順便_adv2 := int-adv-vp-pre-lex &
+  [ STEM < "順便" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_順便_a_rel" ].
+
+呢度_pro := pronoun-noun-lex &
+  [ STEM < "呢度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢度_n_rel" ].
+
+嗰度_pro := pronoun-noun-lex &
+  [ STEM < "嗰度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰度_n_rel" ].
+
+呢啲_pro := pronoun-noun-lex &
+  [ STEM < "呢啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢啲_n_rel" ].
+
+嗰啲_pro := pronoun-noun-lex &
+  [ STEM < "嗰啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰啲_n_rel" ].
+
+呢樣_pro := pronoun-noun-lex &
+  [ STEM < "呢樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢樣_n_rel" ].
+
+嗰樣_pro := pronoun-noun-lex &
+  [ STEM < "嗰樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰樣_n_rel" ].
+
+大家_pro := pronoun-noun-lex &
+  [ STEM < "大家" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大家_n_rel" ].
+
+自己_pro := pronoun-noun-lex &
+  [ STEM < "自己" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_自己_n_rel" ].
+
+人哋_pro := pronoun-noun-lex &
+  [ STEM < "人哋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_人哋_n_rel" ].
+
+呢邊_pro := pronoun-noun-lex &
+  [ STEM < "呢邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢邊_n_rel" ].
+
+嗰邊_pro := pronoun-noun-lex &
+  [ STEM < "嗰邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰邊_n_rel" ].
+
+其他人_pro := pronoun-noun-lex &
+  [ STEM < "其他人" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_其他人_n_rel" ].
+
+邊度_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "邊度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_邊度_n_rel" ].
+
+咩_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "咩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咩_n_rel" ].
+
+乜_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "乜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_乜_n_rel" ].
+
+邊樣_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "邊樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_邊樣_n_rel" ].
+
+邊啲_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "邊啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_邊啲_n_rel" ].
+
+幾多_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "幾多" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾多_n_rel" ].
+
+次_cl2 := classifier-lex &
+  [ STEM < "次" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_次_x_rel" ].
+
+日_cl2 := classifier-lex &
+  [ STEM < "日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_日_x_rel" ].
+
+年_cl2 := classifier-lex &
+  [ STEM < "年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_年_x_rel" ].
+
+個月_cl2 := classifier-lex &
+  [ STEM < "個月" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_個月_x_rel" ].
+
+分鐘_cl2 := classifier-lex &
+  [ STEM < "分鐘" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_分鐘_x_rel" ].
+
+樣_cl2 := classifier-lex &
+  [ STEM < "樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_樣_x_rel" ].
+
+種_cl2 := classifier-lex &
+  [ STEM < "種" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_種_x_rel" ].
+
+啖_cl2 := classifier-lex &
+  [ STEM < "啖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啖_x_rel" ].
+
+班_cl2 := classifier-lex &
+  [ STEM < "班" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_班_x_rel" ].
+
+堆_cl2 := classifier-lex &
+  [ STEM < "堆" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_堆_x_rel" ].
+
+對_cl2 := classifier-lex &
+  [ STEM < "對" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_對_x_rel" ].
+
+塊_cl2 := classifier-lex &
+  [ STEM < "塊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_塊_x_rel" ].
+
+張_cl2 := classifier-lex &
+  [ STEM < "張" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_張_x_rel" ].
+
+條_cl2 := classifier-lex &
+  [ STEM < "條" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_條_x_rel" ].
+
+把_cl2 := classifier-lex &
+  [ STEM < "把" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_把_x_rel" ].
+
+架_cl2 := classifier-lex &
+  [ STEM < "架" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_架_x_rel" ].
+
+粒_cl2 := classifier-lex &
+  [ STEM < "粒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_粒_x_rel" ].
+
+碗_cl2 := classifier-lex &
+  [ STEM < "碗" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_碗_x_rel" ].
+
+杯_cl2 := classifier-lex &
+  [ STEM < "杯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_杯_x_rel" ].
+
+本_cl2 := classifier-lex &
+  [ STEM < "本" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_本_x_rel" ].
+
+位_cl2 := classifier-lex &
+  [ STEM < "位" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_位_x_rel" ].
+
+棵_cl2 := classifier-lex &
+  [ STEM < "棵" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_棵_x_rel" ].
+
+朵_cl2 := classifier-lex &
+  [ STEM < "朵" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_朵_x_rel" ].
+
+份_cl2 := classifier-lex &
+  [ STEM < "份" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_份_x_rel" ].
+
+套_cl2 := classifier-lex &
+  [ STEM < "套" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_套_x_rel" ].
+
+聲_cl2 := classifier-lex &
+  [ STEM < "聲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聲_x_rel" ].
+
+下_cl2 := classifier-lex &
+  [ STEM < "下" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_下_x_rel" ].
+
+返_vt2 := simple_transitive-verb-lex &
+  [ STEM < "返" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返_v_rel" ].
+
+入_vt2 := simple_transitive-verb-lex &
+  [ STEM < "入" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入_v_rel" ].
+
+出_vt2 := simple_transitive-verb-lex &
+  [ STEM < "出" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出_v_rel" ].
+
+落_vt2 := simple_transitive-verb-lex &
+  [ STEM < "落" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_落_v_rel" ].
+
+上_vt2 := simple_transitive-verb-lex &
+  [ STEM < "上" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上_v_rel" ].
+
+過_vt2 := simple_transitive-verb-lex &
+  [ STEM < "過" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_過_v_rel" ].
+
+到_vt2 := simple_transitive-verb-lex &
+  [ STEM < "到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_到_v_rel" ].
+
+嚟_vt2 := simple_transitive-verb-lex &
+  [ STEM < "嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嚟_v_rel" ].
+
+去到_vt2 := simple_transitive-verb-lex &
+  [ STEM < "去到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_去到_v_rel" ].
+
+返到_vt2 := simple_transitive-verb-lex &
+  [ STEM < "返到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返到_v_rel" ].
+
+嚟到_vt2 := simple_transitive-verb-lex &
+  [ STEM < "嚟到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嚟到_v_rel" ].
+
+行到_vt2 := simple_transitive-verb-lex &
+  [ STEM < "行到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_行到_v_rel" ].
+
+離開_vt2 := simple_transitive-verb-lex &
+  [ STEM < "離開" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_離開_v_rel" ].
+
+;;; Numerals (2026-11)
+
+零_num := numeral-lex &
+  [ STEM < "零" >,
+    SYNSEM.LKEYS.KEYREL.CARG "0" ].
+
+二_num := numeral-lex &
+  [ STEM < "二" >,
+    SYNSEM.LKEYS.KEYREL.CARG "2" ].
+
+六_num := numeral-lex &
+  [ STEM < "六" >,
+    SYNSEM.LKEYS.KEYREL.CARG "6" ].
+
+七_num := numeral-lex &
+  [ STEM < "七" >,
+    SYNSEM.LKEYS.KEYREL.CARG "7" ].
+
+八_num := numeral-lex &
+  [ STEM < "八" >,
+    SYNSEM.LKEYS.KEYREL.CARG "8" ].
+
+九_num := numeral-lex &
+  [ STEM < "九" >,
+    SYNSEM.LKEYS.KEYREL.CARG "9" ].
+
+十_num := numeral-lex &
+  [ STEM < "十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10" ].
+
+十一_num := numeral-lex &
+  [ STEM < "十一" >,
+    SYNSEM.LKEYS.KEYREL.CARG "11" ].
+
+十二_num := numeral-lex &
+  [ STEM < "十二" >,
+    SYNSEM.LKEYS.KEYREL.CARG "12" ].
+
+二十_num := numeral-lex &
+  [ STEM < "二十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "20" ].
+
+三十_num := numeral-lex &
+  [ STEM < "三十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "30" ].
+
+一百_num := numeral-lex &
+  [ STEM < "一百" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100" ].
+
+百_num := numeral-lex &
+  [ STEM < "百" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100" ].
+
+千_num := numeral-lex &
+  [ STEM < "千" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000" ].
+
+萬_num := numeral-lex &
+  [ STEM < "萬" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10000" ].
+
+幾_num := numeral-lex &
+  [ STEM < "幾" >,
+    SYNSEM.LKEYS.KEYREL.CARG "several" ].
+
+;;; Batch D (2026-11): particles, degree adverbs before verbs, titles
+
+呢_sfp2 := sfp-lex &
+  [ STEM < "呢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢_d_rel" ].
+
+嘅_sfp2 := sfp-lex &
+  [ STEM < "嘅" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘅_d_rel" ].
+
+先_sfp2 := sfp-lex &
+  [ STEM < "先" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_先_d_rel" ].
+
+啫_sfp2 := sfp-lex &
+  [ STEM < "啫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啫_d_rel" ].
+
+囖_sfp2 := sfp-lex &
+  [ STEM < "囖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_囖_d_rel" ].
+
+唧_sfp2 := sfp-lex &
+  [ STEM < "唧" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唧_d_rel" ].
+
+㗎嘛_sfp2 := sfp-lex &
+  [ STEM < "㗎嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_㗎嘛_d_rel" ].
+
+吖嘛_sfp2 := sfp-lex &
+  [ STEM < "吖嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_吖嘛_d_rel" ].
+
+嘞_sfp2 := sfp-lex &
+  [ STEM < "嘞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘞_d_rel" ].
+
+喎_sfp2 := sfp-lex &
+  [ STEM < "喎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喎_d_rel" ].
+
+㗎_sfp2 := sfp-lex &
+  [ STEM < "㗎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_㗎_d_rel" ].
+
+喇_sfp2 := sfp-lex &
+  [ STEM < "喇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喇_d_rel" ].
+
+啦_sfp2 := sfp-lex &
+  [ STEM < "啦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啦_d_rel" ].
+
+吖_sfp2 := sfp-lex &
+  [ STEM < "吖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_吖_d_rel" ].
+
+喔_sfp2 := sfp-lex &
+  [ STEM < "喔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喔_d_rel" ].
+
+噃_sfp2 := sfp-lex &
+  [ STEM < "噃" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_噃_d_rel" ].
+
+囉_sfp2 := sfp-lex &
+  [ STEM < "囉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_囉_d_rel" ].
+
+咋_sfp2 := sfp-lex &
+  [ STEM < "咋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咋_d_rel" ].
+
+嘛_sfp2 := sfp-lex &
+  [ STEM < "嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘛_d_rel" ].
+
+啩_sfp2 := sfp-lex &
+  [ STEM < "啩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啩_d_rel" ].
+
+添_sfp2 := sfp-lex &
+  [ STEM < "添" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_添_d_rel" ].
+
+㗎喇_sfp2 := sfp-lex &
+  [ STEM < "㗎喇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_㗎喇_d_rel" ].
+
+㗎啦_sfp2 := sfp-lex &
+  [ STEM < "㗎啦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_㗎啦_d_rel" ].
+
+未_sfpq := sfp-q-lex &
+  [ STEM < "未" > ].
+
+嘛_sfpq := sfp-q-lex &
+  [ STEM < "嘛" > ].
+
+下_ten := ten-marker-lex &
+  [ STEM < "下" > ].
+
+好_degv := deg-adv-vp-lex &
+  [ STEM < "好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好_x_deg_rel" ].
+
+最_degv := deg-adv-vp-lex &
+  [ STEM < "最" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_最_x_deg_rel" ].
+
+太_degv := deg-adv-vp-lex &
+  [ STEM < "太" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_太_x_deg_rel" ].
+
+非常_degv := deg-adv-vp-lex &
+  [ STEM < "非常" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_非常_x_deg_rel" ].
+
+幾_degv := deg-adv-vp-lex &
+  [ STEM < "幾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾_x_deg_rel" ].
+
+咁_degv := deg-adv-vp-lex &
+  [ STEM < "咁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咁_x_deg_rel" ].
+
+十分_degv := deg-adv-vp-lex &
+  [ STEM < "十分" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_十分_x_deg_rel" ].
+
+更_degv := deg-adv-vp-lex &
+  [ STEM < "更" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_更_x_deg_rel" ].
+
+更加_degv := deg-adv-vp-lex &
+  [ STEM < "更加" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_更加_x_deg_rel" ].
+
+真係_degv := deg-adv-vp-lex &
+  [ STEM < "真係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_真係_x_deg_rel" ].
+
+好想_degv := deg-adv-vp-lex &
+  [ STEM < "好想" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好想_x_deg_rel" ].
+
+仲_degv := deg-adv-vp-lex &
+  [ STEM < "仲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仲_x_deg_rel" ].
+
+有啲_degv := deg-adv-vp-lex &
+  [ STEM < "有啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有啲_x_deg_rel" ].
+
+先生_title := title-noun-lex &
+  [ STEM < "先生" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_先生_n_rel" ].
+
+太太_title := title-noun-lex &
+  [ STEM < "太太" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_太太_n_rel" ].
+
+小姐_title := title-noun-lex &
+  [ STEM < "小姐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_小姐_n_rel" ].
+
+sir_title := title-noun-lex &
+  [ STEM < "sir" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_sir_n_rel" ].
+
+醫生_title := title-noun-lex &
+  [ STEM < "醫生" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_醫生_n_rel" ].
+
+叔叔_title := title-noun-lex &
+  [ STEM < "叔叔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_叔叔_n_rel" ].
+
+姨姨_title := title-noun-lex &
+  [ STEM < "姨姨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_姨姨_n_rel" ].
+
+伯伯_title := title-noun-lex &
+  [ STEM < "伯伯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_伯伯_n_rel" ].
+
+婆婆_title := title-noun-lex &
+  [ STEM < "婆婆" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_婆婆_n_rel" ].
+
+公公_title := title-noun-lex &
+  [ STEM < "公公" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_公公_n_rel" ].
+
+哥哥_title := title-noun-lex &
+  [ STEM < "哥哥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哥哥_n_rel" ].
+
+姐姐_title := title-noun-lex &
+  [ STEM < "姐姐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_姐姐_n_rel" ].
+
+姑娘_title := title-noun-lex &
+  [ STEM < "姑娘" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_姑娘_n_rel" ].
+
+校長_title := title-noun-lex &
+  [ STEM < "校長" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_校長_n_rel" ].
+
+阿姨_title := title-noun-lex &
+  [ STEM < "阿姨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿姨_n_rel" ].
+
+爺爺_title := title-noun-lex &
+  [ STEM < "爺爺" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爺爺_n_rel" ].
+
+嫲嫲_title := title-noun-lex &
+  [ STEM < "嫲嫲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嫲嫲_n_rel" ].
+
+媽媽_title := title-noun-lex &
+  [ STEM < "媽媽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_媽媽_n_rel" ].
+
+爸爸_title := title-noun-lex &
+  [ STEM < "爸爸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爸爸_n_rel" ].
+
+仔_title := title-noun-lex &
+  [ STEM < "仔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仔_n_rel" ].
+
+女_title := title-noun-lex &
+  [ STEM < "女" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_女_n_rel" ].
+
+同學_title := title-noun-lex &
+  [ STEM < "同學" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_同學_n_rel" ].
+
+國王_title := title-noun-lex &
+  [ STEM < "國王" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_國王_n_rel" ].
+
+大王_title := title-noun-lex &
+  [ STEM < "大王" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大王_n_rel" ].
+
+畀_vt := simple_transitive-verb-lex &
+  [ STEM < "畀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_畀_v_rel" ].
+
+俾_vt := simple_transitive-verb-lex &
+  [ STEM < "俾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_畀_v_rel" ].
+
+;;; Motion verbs followed by a verb phrase: 去 玩, 出嚟 食 飯
+
+去_vc2 := control-verb-lex &
+  [ STEM < "去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_去_v_rel" ].
+
+嚟_vc2 := control-verb-lex &
+  [ STEM < "嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嚟_v_rel" ].
+
+返去_vc2 := control-verb-lex &
+  [ STEM < "返去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返去_v_rel" ].
+
+返嚟_vc2 := control-verb-lex &
+  [ STEM < "返嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返嚟_v_rel" ].
+
+出去_vc2 := control-verb-lex &
+  [ STEM < "出去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出去_v_rel" ].
+
+出嚟_vc2 := control-verb-lex &
+  [ STEM < "出嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出嚟_v_rel" ].
+
+入去_vc2 := control-verb-lex &
+  [ STEM < "入去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入去_v_rel" ].
+
+入嚟_vc2 := control-verb-lex &
+  [ STEM < "入嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入嚟_v_rel" ].
+
+過去_vc2 := control-verb-lex &
+  [ STEM < "過去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_過去_v_rel" ].
+
+過嚟_vc2 := control-verb-lex &
+  [ STEM < "過嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_過嚟_v_rel" ].
+
+上去_vc2 := control-verb-lex &
+  [ STEM < "上去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上去_v_rel" ].
+
+上嚟_vc2 := control-verb-lex &
+  [ STEM < "上嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上嚟_v_rel" ].
+
+落去_vc2 := control-verb-lex &
+  [ STEM < "落去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_落去_v_rel" ].
+
+落嚟_vc2 := control-verb-lex &
+  [ STEM < "落嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_落嚟_v_rel" ].
+
+走去_vc2 := control-verb-lex &
+  [ STEM < "走去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_走去_v_rel" ].
+
+返_vc2 := control-verb-lex &
+  [ STEM < "返" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返_v_rel" ].
+
+幫_vc2 := control-verb-lex &
+  [ STEM < "幫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幫_v_rel" ].
+
+幫手_vc2 := control-verb-lex &
+  [ STEM < "幫手" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幫手_v_rel" ].
+
+叫_vc2 := control-verb-lex &
+  [ STEM < "叫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_叫_v_rel" ].
+
+等_vc2 := control-verb-lex &
+  [ STEM < "等" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_等_v_rel" ].
+
+請_vc2 := control-verb-lex &
+  [ STEM < "請" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_請_v_rel" ].
+
+帶_vc2 := control-verb-lex &
+  [ STEM < "帶" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_帶_v_rel" ].
+
+陪_vc2 := control-verb-lex &
+  [ STEM < "陪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_陪_v_rel" ].
+
+教_vc2 := control-verb-lex &
+  [ STEM < "教" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_教_v_rel" ].
+
+學_vc2 := control-verb-lex &
+  [ STEM < "學" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_學_v_rel" ].
+
+繼續_vc2 := control-verb-lex &
+  [ STEM < "繼續" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_繼續_v_rel" ].
+
+準備_vc2 := control-verb-lex &
+  [ STEM < "準備" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_準備_v_rel" ].
+
+決定_vc2 := control-verb-lex &
+  [ STEM < "決定" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_決定_v_rel" ].
+
+需要_vc2 := control-verb-lex &
+  [ STEM < "需要" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_需要_v_rel" ].
+
+唔使_vc2 := control-verb-lex &
+  [ STEM < "唔使" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔使_v_rel" ].
+
+記得_vc2 := control-verb-lex &
+  [ STEM < "記得" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_記得_v_rel" ].
+
+唔記得_vc2 := control-verb-lex &
+  [ STEM < "唔記得" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔記得_v_rel" ].
+
+忍唔住_vc2 := control-verb-lex &
+  [ STEM < "忍唔住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_忍唔住_v_rel" ].
+
+諗住_vc2 := control-verb-lex &
+  [ STEM < "諗住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_諗住_v_rel" ].
+
+好想_vc2 := control-verb-lex &
+  [ STEM < "好想" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好想_v_rel" ].
+
+可唔可以_vc2 := control-verb-lex &
+  [ STEM < "可唔可以" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_可唔可以_v_rel" ].
+
+要_vc2 := control-verb-lex &
+  [ STEM < "要" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_要_v_rel" ].
+
+愛_vc2 := control-verb-lex &
+  [ STEM < "愛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_愛_v_rel" ].
+
+驚_vc2 := control-verb-lex &
+  [ STEM < "驚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_驚_v_rel" ].
+
+怕_vc2 := control-verb-lex &
+  [ STEM < "怕" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_怕_v_rel" ].
+
+負責_vc2 := control-verb-lex &
+  [ STEM < "負責" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_負責_v_rel" ].
+
+用嚟_vc2 := control-verb-lex &
+  [ STEM < "用嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_用嚟_v_rel" ].
+
+嘗試_vc2 := control-verb-lex &
+  [ STEM < "嘗試" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘗試_v_rel" ].
+
+;;; Batch E (2026-11)
+
+嘅_rel := ge-rel-lex &
+  [ STEM < "嘅" > ].
+
+啲_adjpart := adjpart-lex &
+  [ STEM < "啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啲_x_comp_rel" ].
+
+啲_pro := pronoun-noun-lex &
+  [ STEM < "啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啲_n_rel" ].
+
+請_voc := obj-control-verb-lex &
+  [ STEM < "請" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_請_v_3_rel" ].
+
+叫_voc := obj-control-verb-lex &
+  [ STEM < "叫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_叫_v_3_rel" ].
+
+幫_voc := obj-control-verb-lex &
+  [ STEM < "幫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幫_v_3_rel" ].
+
+帶_voc := obj-control-verb-lex &
+  [ STEM < "帶" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_帶_v_3_rel" ].
+
+畀_voc := obj-control-verb-lex &
+  [ STEM < "畀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_畀_v_3_rel" ].
+
+俾_voc := obj-control-verb-lex &
+  [ STEM < "俾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_俾_v_3_rel" ].
+
+等_voc := obj-control-verb-lex &
+  [ STEM < "等" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_等_v_3_rel" ].
+
+陪_voc := obj-control-verb-lex &
+  [ STEM < "陪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_陪_v_3_rel" ].
+
+教_voc := obj-control-verb-lex &
+  [ STEM < "教" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_教_v_3_rel" ].
+
+送_voc := obj-control-verb-lex &
+  [ STEM < "送" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_送_v_3_rel" ].
+
+要_voc := obj-control-verb-lex &
+  [ STEM < "要" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_要_v_3_rel" ].
+
+搵_voc := obj-control-verb-lex &
+  [ STEM < "搵" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_搵_v_3_rel" ].
+
+揾_voc := obj-control-verb-lex &
+  [ STEM < "揾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_揾_v_3_rel" ].
+
+同_voc := obj-control-verb-lex &
+  [ STEM < "同" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_同_v_3_rel" ].
+
+令_voc := obj-control-verb-lex &
+  [ STEM < "令" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_令_v_3_rel" ].
+
+嗌_voc := obj-control-verb-lex &
+  [ STEM < "嗌" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗌_v_3_rel" ].
+
+邀請_voc := obj-control-verb-lex &
+  [ STEM < "邀請" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_邀請_v_3_rel" ].
+
+提醒_voc := obj-control-verb-lex &
+  [ STEM < "提醒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_提醒_v_3_rel" ].
+
+鼓勵_voc := obj-control-verb-lex &
+  [ STEM < "鼓勵" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鼓勵_v_3_rel" ].
+
+話_voc := obj-control-verb-lex &
+  [ STEM < "話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_話_v_3_rel" ].
+
+逼_voc := obj-control-verb-lex &
+  [ STEM < "逼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_逼_v_3_rel" ].
+
+出嚟_vpart := vpart-lex &
+  [ STEM < "出嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出嚟_x_rel" ].
+
+返嚟_vpart := vpart-lex &
+  [ STEM < "返嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返嚟_x_rel" ].
+
+落去_vpart := vpart-lex &
+  [ STEM < "落去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_落去_x_rel" ].
+
+入去_vpart := vpart-lex &
+  [ STEM < "入去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入去_x_rel" ].
+
+出去_vpart := vpart-lex &
+  [ STEM < "出去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出去_x_rel" ].
+
+上去_vpart := vpart-lex &
+  [ STEM < "上去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上去_x_rel" ].
+
+上嚟_vpart := vpart-lex &
+  [ STEM < "上嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上嚟_x_rel" ].
+
+過嚟_vpart := vpart-lex &
+  [ STEM < "過嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_過嚟_x_rel" ].
+
+過去_vpart := vpart-lex &
+  [ STEM < "過去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_過去_x_rel" ].
+
+返去_vpart := vpart-lex &
+  [ STEM < "返去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返去_x_rel" ].
+
+起身_vpart := vpart-lex &
+  [ STEM < "起身" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_起身_x_rel" ].
+
+入嚟_vpart := vpart-lex &
+  [ STEM < "入嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入嚟_x_rel" ].
+
+落嚟_vpart := vpart-lex &
+  [ STEM < "落嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_落嚟_x_rel" ].
+
+走_vpart := vpart-lex &
+  [ STEM < "走" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_走_x_rel" ].
+
+開_vpart := vpart-lex &
+  [ STEM < "開" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_開_x_rel" ].
+
+埋嚟_vpart := vpart-lex &
+  [ STEM < "埋嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_埋嚟_x_rel" ].
+
+去_vpart := vpart-lex &
+  [ STEM < "去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_去_x_rel" ].
+
+嚟_vpart := vpart-lex &
+  [ STEM < "嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嚟_x_rel" ].
+
+出_vpart := vpart-lex &
+  [ STEM < "出" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出_x_rel" ].
+
+入_vpart := vpart-lex &
+  [ STEM < "入" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入_x_rel" ].
+
+落_vpart := vpart-lex &
+  [ STEM < "落" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_落_x_rel" ].
+
+上_vpart := vpart-lex &
+  [ STEM < "上" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上_x_rel" ].
+
+低_vpart := vpart-lex &
+  [ STEM < "低" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_低_x_rel" ].
+
+埋去_vpart := vpart-lex &
+  [ STEM < "埋去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_埋去_x_rel" ].
+
+開嚟_vpart := vpart-lex &
+  [ STEM < "開嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_開嚟_x_rel" ].
+
+返轉頭_vpart := vpart-lex &
+  [ STEM < "返轉頭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返轉頭_x_rel" ].
+
+住_vpart := vpart-lex &
+  [ STEM < "住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_住_x_rel" ].
+
+掂_vpart := vpart-lex &
+  [ STEM < "掂" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_掂_x_rel" ].
+
+飽_vpart := vpart-lex &
+  [ STEM < "飽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_飽_x_rel" ].
+
+壞_vpart := vpart-lex &
+  [ STEM < "壞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_壞_x_rel" ].
+
+爛_vpart := vpart-lex &
+  [ STEM < "爛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爛_x_rel" ].
+
+乾淨_vpart := vpart-lex &
+  [ STEM < "乾淨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_乾淨_x_rel" ].
+
+清楚_vpart := vpart-lex &
+  [ STEM < "清楚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_清楚_x_rel" ].
+
+明_vpart := vpart-lex &
+  [ STEM < "明" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_明_x_rel" ].
+
+見_vpart := vpart-lex &
+  [ STEM < "見" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_見_x_rel" ].
+
+中_vpart := vpart-lex &
+  [ STEM < "中" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_中_x_rel" ].
+
+冇_vt2 := simple_transitive-verb-lex &
+  [ STEM < "冇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_冇_v_rel" ].
+
+冇_aux := aux-verb-lex &
+  [ STEM < "冇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_冇_v_modal_rel" ].
+
+有_vt2 := simple_transitive-verb-lex &
+  [ STEM < "有" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有_v_rel" ].
+
+未_aux := aux-verb-lex &
+  [ STEM < "未" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_未_v_modal_rel" ].
+
+好多_a2 := pred-adj-optspr-lex &
+  [ STEM < "好多" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好多_a_rel" ].
+
+多_a2 := pred-adj-optspr-lex &
+  [ STEM < "多" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_多_a_rel" ].
+
+少_a2 := pred-adj-optspr-lex &
+  [ STEM < "少" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_少_a_rel" ].
+
+好少_a2 := pred-adj-optspr-lex &
+  [ STEM < "好少" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好少_a_rel" ].
+
+多啲_a2 := pred-adj-optspr-lex &
+  [ STEM < "多啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_多啲_a_rel" ].
+
+少少_a2 := pred-adj-optspr-lex &
+  [ STEM < "少少" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_少少_a_rel" ].
+
+驚_a2 := pred-adj-optspr-lex &
+  [ STEM < "驚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_驚_a_rel" ].
+
+嬲_a2 := pred-adj-optspr-lex &
+  [ STEM < "嬲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嬲_a_rel" ].
+
+亂_a2 := pred-adj-optspr-lex &
+  [ STEM < "亂" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_亂_a_rel" ].
+
+細個_a2 := pred-adj-optspr-lex &
+  [ STEM < "細個" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_細個_a_rel" ].
+
+低_a2 := pred-adj-optspr-lex &
+  [ STEM < "低" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_低_a_rel" ].
+
+攰_a2 := pred-adj-optspr-lex &
+  [ STEM < "攰" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_攰_a_rel" ].
+
+悶_a2 := pred-adj-optspr-lex &
+  [ STEM < "悶" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_悶_a_rel" ].
+
+煩_a2 := pred-adj-optspr-lex &
+  [ STEM < "煩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_煩_a_rel" ].
+
+忙_a2 := pred-adj-optspr-lex &
+  [ STEM < "忙" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_忙_a_rel" ].
+
+痛_a2 := pred-adj-optspr-lex &
+  [ STEM < "痛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_痛_a_rel" ].
+
+熱_a2 := pred-adj-optspr-lex &
+  [ STEM < "熱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_熱_a_rel" ].
+
+餓_a2 := pred-adj-optspr-lex &
+  [ STEM < "餓" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_餓_a_rel" ].
+
+得意_a2 := pred-adj-optspr-lex &
+  [ STEM < "得意" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_得意_a_rel" ].
+
+乖_a2 := pred-adj-optspr-lex &
+  [ STEM < "乖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_乖_a_rel" ].
+
+辛苦_a2 := pred-adj-optspr-lex &
+  [ STEM < "辛苦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_辛苦_a_rel" ].
+
+緊張_a2 := pred-adj-optspr-lex &
+  [ STEM < "緊張" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_緊張_a_rel" ].
+
+安全_a2 := pred-adj-optspr-lex &
+  [ STEM < "安全" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_安全_a_rel" ].
+
+危險_a2 := pred-adj-optspr-lex &
+  [ STEM < "危險" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_危險_a_rel" ].
+
+重要_a2 := pred-adj-optspr-lex &
+  [ STEM < "重要" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_重要_a_rel" ].
+
+特別_a2 := pred-adj-optspr-lex &
+  [ STEM < "特別" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_特別_a_rel" ].
+
+奇怪_a2 := pred-adj-optspr-lex &
+  [ STEM < "奇怪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_奇怪_a_rel" ].
+
+可愛_a2 := pred-adj-optspr-lex &
+  [ STEM < "可愛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_可愛_a_rel" ].
+
+好玩_a2 := pred-adj-optspr-lex &
+  [ STEM < "好玩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好玩_a_rel" ].
+
+好睇_a2 := pred-adj-optspr-lex &
+  [ STEM < "好睇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好睇_a_rel" ].
+
+好聽_a2 := pred-adj-optspr-lex &
+  [ STEM < "好聽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好聽_a_rel" ].
+
+啱_a2 := pred-adj-optspr-lex &
+  [ STEM < "啱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啱_a_rel" ].
+
+錯_a2 := pred-adj-optspr-lex &
+  [ STEM < "錯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_錯_a_rel" ].
+
+唔同_a2 := pred-adj-optspr-lex &
+  [ STEM < "唔同" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔同_a_rel" ].
+
+唔錯_a2 := pred-adj-optspr-lex &
+  [ STEM < "唔錯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔錯_a_rel" ].
+
+大力_a2 := pred-adj-optspr-lex &
+  [ STEM < "大力" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大力_a_rel" ].
+
+得_a2 := pred-adj-optspr-lex &
+  [ STEM < "得" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_得_a_rel" ].
+
+夠_a2 := pred-adj-optspr-lex &
+  [ STEM < "夠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_夠_a_rel" ].
+
+唔該_a2 := pred-adj-optspr-lex &
+  [ STEM < "唔該" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔該_a_rel" ].
+
+啱啱好_a2 := pred-adj-optspr-lex &
+  [ STEM < "啱啱好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啱啱好_a_rel" ].
+
+成_a2 := pred-adj-optspr-lex &
+  [ STEM < "成" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_成_a_rel" ].
+
+另一_a2 := pred-adj-optspr-lex &
+  [ STEM < "另一" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_另一_a_rel" ].
+
+全部_a2 := pred-adj-optspr-lex &
+  [ STEM < "全部" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_全部_a_rel" ].
+
+幾多_a2 := pred-adj-optspr-lex &
+  [ STEM < "幾多" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾多_a_rel" ].
+
+好多_pro := pronoun-noun-lex &
+  [ STEM < "好多" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好多_n_rel" ].
+
+一啲_pro := pronoun-noun-lex &
+  [ STEM < "一啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一啲_n_rel" ].
+
+少少_pro := pronoun-noun-lex &
+  [ STEM < "少少" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_少少_n_rel" ].
+
+全部_pro := pronoun-noun-lex &
+  [ STEM < "全部" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_全部_n_rel" ].
+
+好少_pro := pronoun-noun-lex &
+  [ STEM < "好少" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好少_n_rel" ].
+
+第一_num := numeral-lex &
+  [ STEM < "第一" >,
+    SYNSEM.LKEYS.KEYREL.CARG "第一" ].
+
+第二_num := numeral-lex &
+  [ STEM < "第二" >,
+    SYNSEM.LKEYS.KEYREL.CARG "第二" ].
+
+第三_num := numeral-lex &
+  [ STEM < "第三" >,
+    SYNSEM.LKEYS.KEYREL.CARG "第三" ].
+
+第四_num := numeral-lex &
+  [ STEM < "第四" >,
+    SYNSEM.LKEYS.KEYREL.CARG "第四" ].
+
+第五_num := numeral-lex &
+  [ STEM < "第五" >,
+    SYNSEM.LKEYS.KEYREL.CARG "第五" ].
+
+早晨_int := interj-lex &
+  [ STEM < "早晨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_早晨_x_rel" ].
+
+對唔住_int := interj-lex &
+  [ STEM < "對唔住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_對唔住_x_rel" ].
+
+唔好_int := interj-lex &
+  [ STEM < "唔好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔好_x_rel" ].
+
+唏_int := interj-lex &
+  [ STEM < "唏" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唏_x_rel" ].
+
+欸_int := interj-lex &
+  [ STEM < "欸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_欸_x_rel" ].
+
+唻_int := interj-lex &
+  [ STEM < "唻" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唻_x_rel" ].
+
+吖_int := interj-lex &
+  [ STEM < "吖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_吖_x_rel" ].
+
+呀_int := interj-lex &
+  [ STEM < "呀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呀_x_rel" ].
+
+喇_int := interj-lex &
+  [ STEM < "喇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喇_x_rel" ].
+
+啦_int := interj-lex &
+  [ STEM < "啦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啦_x_rel" ].
+
+㗎_int := interj-lex &
+  [ STEM < "㗎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_㗎_x_rel" ].
+
+咩_int := interj-lex &
+  [ STEM < "咩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咩_x_rel" ].
+
+拜拜_int := interj-lex &
+  [ STEM < "拜拜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_拜拜_x_rel" ].
+
+多謝_int := interj-lex &
+  [ STEM < "多謝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_多謝_x_rel" ].
+
+唔該_int := interj-lex &
+  [ STEM < "唔該" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔該_x_rel" ].
+
+唔使_int := interj-lex &
+  [ STEM < "唔使" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔使_x_rel" ].
+
+係呀_int := interj-lex &
+  [ STEM < "係呀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_係呀_x_rel" ].
+
+好嘢_int := interj-lex &
+  [ STEM < "好嘢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好嘢_x_rel" ].
+
+哈哈_int := interj-lex &
+  [ STEM < "哈哈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哈哈_x_rel" ].
+
+嗯_int := interj-lex &
+  [ STEM < "嗯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗯_x_rel" ].
+
+嗚_int := interj-lex &
+  [ STEM < "嗚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗚_x_rel" ].
+
+鈴_int := interj-lex &
+  [ STEM < "鈴" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鈴_x_rel" ].
+
+唔好意思_int := interj-lex &
+  [ STEM < "唔好意思" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔好意思_x_rel" ].
+
+冇錯_int := interj-lex &
+  [ STEM < "冇錯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_冇錯_x_rel" ].
+
+梗係_int := interj-lex &
+  [ STEM < "梗係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_梗係_x_rel" ].
+
+死啦_int := interj-lex &
+  [ STEM < "死啦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_死啦_x_rel" ].
+
+弊_int := interj-lex &
+  [ STEM < "弊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_弊_x_rel" ].
+
+嗰時_tm := time-noun-lex &
+  [ STEM < "嗰時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰時_n_rel" ].
+
+第二日_tm := time-noun-lex &
+  [ STEM < "第二日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_第二日_n_rel" ].
+
+今_tm := time-noun-lex &
+  [ STEM < "今" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_今_n_rel" ].
+
+今晚_tm := time-noun-lex &
+  [ STEM < "今晚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_今晚_n_rel" ].
+
+聽晚_tm := time-noun-lex &
+  [ STEM < "聽晚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聽晚_n_rel" ].
+
+琴晚_tm := time-noun-lex &
+  [ STEM < "琴晚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_琴晚_n_rel" ].
+
+今年_tm := time-noun-lex &
+  [ STEM < "今年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_今年_n_rel" ].
+
+舊年_tm := time-noun-lex &
+  [ STEM < "舊年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_舊年_n_rel" ].
+
+出年_tm := time-noun-lex &
+  [ STEM < "出年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出年_n_rel" ].
+
+星期日_tm := time-noun-lex &
+  [ STEM < "星期日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星期日_n_rel" ].
+
+星期一_tm := time-noun-lex &
+  [ STEM < "星期一" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星期一_n_rel" ].
+
+星期二_tm := time-noun-lex &
+  [ STEM < "星期二" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星期二_n_rel" ].
+
+星期三_tm := time-noun-lex &
+  [ STEM < "星期三" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星期三_n_rel" ].
+
+星期四_tm := time-noun-lex &
+  [ STEM < "星期四" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星期四_n_rel" ].
+
+星期五_tm := time-noun-lex &
+  [ STEM < "星期五" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星期五_n_rel" ].
+
+星期六_tm := time-noun-lex &
+  [ STEM < "星期六" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星期六_n_rel" ].
+
+朝頭早_tm := time-noun-lex &
+  [ STEM < "朝頭早" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_朝頭早_n_rel" ].
+
+下晝_tm := time-noun-lex &
+  [ STEM < "下晝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_下晝_n_rel" ].
+
+夜晚黑_tm := time-noun-lex &
+  [ STEM < "夜晚黑" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_夜晚黑_n_rel" ].
+
+啱先_tm := time-noun-lex &
+  [ STEM < "啱先" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啱先_n_rel" ].
+
+啱啱_tm := time-noun-lex &
+  [ STEM < "啱啱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啱啱_n_rel" ].
+
+後來_tm := time-noun-lex &
+  [ STEM < "後來" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_後來_n_rel" ].
+
+有一日_tm := time-noun-lex &
+  [ STEM < "有一日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有一日_n_rel" ].
+
+嗰日_tm := time-noun-lex &
+  [ STEM < "嗰日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰日_n_rel" ].
+
+呢排_tm := time-noun-lex &
+  [ STEM < "呢排" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢排_n_rel" ].
+
+近排_tm := time-noun-lex &
+  [ STEM < "近排" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_近排_n_rel" ].
+
+將來_tm := time-noun-lex &
+  [ STEM < "將來" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_將來_n_rel" ].
+
+從前_tm := time-noun-lex &
+  [ STEM < "從前" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_從前_n_rel" ].
+
+好耐_tm := time-noun-lex &
+  [ STEM < "好耐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好耐_n_rel" ].
+
+一早_tm := time-noun-lex &
+  [ STEM < "一早" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一早_n_rel" ].
+
+前_loc2 := localizer-noun-lex &
+  [ STEM < "前" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_前_n_rel" ].
+
+後_loc2 := localizer-noun-lex &
+  [ STEM < "後" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_後_n_rel" ].
+
+之間_loc2 := localizer-noun-lex &
+  [ STEM < "之間" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_之間_n_rel" ].
+
+左面_loc2 := localizer-noun-lex &
+  [ STEM < "左面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_左面_n_rel" ].
+
+右面_loc2 := localizer-noun-lex &
+  [ STEM < "右面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_右面_n_rel" ].
+
+身邊_loc2 := localizer-noun-lex &
+  [ STEM < "身邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_身邊_n_rel" ].
+
+面前_loc2 := localizer-noun-lex &
+  [ STEM < "面前" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_面前_n_rel" ].
+
+附近_loc2 := localizer-noun-lex &
+  [ STEM < "附近" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_附近_n_rel" ].
+
+裏便_loc2 := localizer-noun-lex &
+  [ STEM < "裏便" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_裏便_n_rel" ].
+
+外便_loc2 := localizer-noun-lex &
+  [ STEM < "外便" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_外便_n_rel" ].
+
+上便_loc2 := localizer-noun-lex &
+  [ STEM < "上便" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上便_n_rel" ].
+
+下便_loc2 := localizer-noun-lex &
+  [ STEM < "下便" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_下便_n_rel" ].
+
+隔離_loc2 := localizer-noun-lex &
+  [ STEM < "隔離" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_隔離_n_rel" ].
+
+底_loc2 := localizer-noun-lex &
+  [ STEM < "底" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_底_n_rel" ].
+
+底下_loc2 := localizer-noun-lex &
+  [ STEM < "底下" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_底下_n_rel" ].
+
+後面_loc2 := localizer-noun-lex &
+  [ STEM < "後面" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_後面_n_rel" ].
+
+嗰度_loc2 := localizer-noun-lex &
+  [ STEM < "嗰度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰度_n_rel" ].
+
+呢度_loc2 := localizer-noun-lex &
+  [ STEM < "呢度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢度_n_rel" ].
+
+邊_loc2 := localizer-noun-lex &
+  [ STEM < "邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_邊_n_rel" ].
+
+嗰邊_loc2 := localizer-noun-lex &
+  [ STEM < "嗰邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗰邊_n_rel" ].
+
+呢邊_loc2 := localizer-noun-lex &
+  [ STEM < "呢邊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呢邊_n_rel" ].
+
+定係_conn2 := conn-adv-lex &
+  [ STEM < "定係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_定係_a_rel" ].
+
+唔通_conn2 := conn-adv-lex &
+  [ STEM < "唔通" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔通_a_rel" ].
+
+真係_conn2 := conn-adv-lex &
+  [ STEM < "真係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_真係_a_rel" ].
+
+其中_conn2 := conn-adv-lex &
+  [ STEM < "其中" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_其中_a_rel" ].
+
+原來_conn2 := conn-adv-lex &
+  [ STEM < "原來" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_原來_a_rel" ].
+
+跟住_conn2 := conn-adv-lex &
+  [ STEM < "跟住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_跟住_a_rel" ].
+
+之後_conn2 := conn-adv-lex &
+  [ STEM < "之後" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_之後_a_rel" ].
+
+然之後_conn2 := conn-adv-lex &
+  [ STEM < "然之後" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_然之後_a_rel" ].
+
+點知_conn2 := conn-adv-lex &
+  [ STEM < "點知" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_點知_a_rel" ].
+
+好彩_conn2 := conn-adv-lex &
+  [ STEM < "好彩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好彩_a_rel" ].
+
+最後_conn2 := conn-adv-lex &
+  [ STEM < "最後" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_最後_a_rel" ].
+
+不如_conn2 := conn-adv-lex &
+  [ STEM < "不如" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_不如_a_rel" ].
+
+反而_conn2 := conn-adv-lex &
+  [ STEM < "反而" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_反而_a_rel" ].
+
+總之_conn2 := conn-adv-lex &
+  [ STEM < "總之" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_總之_a_rel" ].
+
+例如_conn2 := conn-adv-lex &
+  [ STEM < "例如" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_例如_a_rel" ].
+
+譬如_conn2 := conn-adv-lex &
+  [ STEM < "譬如" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_譬如_a_rel" ].
+
+即係話_conn2 := conn-adv-lex &
+  [ STEM < "即係話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_即係話_a_rel" ].
+
+怪唔之得_conn2 := conn-adv-lex &
+  [ STEM < "怪唔之得" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_怪唔之得_a_rel" ].
+
+難怪_conn2 := conn-adv-lex &
+  [ STEM < "難怪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_難怪_a_rel" ].
+
+其實_conn2 := conn-adv-lex &
+  [ STEM < "其實" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_其實_a_rel" ].
+
+真係_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "真係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_真係_a_rel" ].
+
+仲要_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "仲要" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仲要_a_rel" ].
+
+仲_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "仲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仲_a_rel" ].
+
+都係_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "都係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_都係_a_rel" ].
+
+淨係_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "淨係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_淨係_a_rel" ].
+
+先_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "先" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_先_a_rel" ].
+
+又_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "又" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_又_a_rel" ].
+
+再_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "再" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_再_a_rel" ].
+
+已經_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "已經" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_已經_a_rel" ].
+
+成日_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "成日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_成日_a_rel" ].
+
+一齊_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "一齊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一齊_a_rel" ].
+
+一直_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "一直" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一直_a_rel" ].
+
+突然_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "突然" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_突然_a_rel" ].
+
+即刻_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "即刻" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_即刻_a_rel" ].
+
+啱啱_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "啱啱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啱啱_a_rel" ].
+
+差啲_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "差啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_差啲_a_rel" ].
+
+幾乎_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "幾乎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾乎_a_rel" ].
+
+一定_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "一定" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一定_a_rel" ].
+
+可能_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "可能" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_可能_a_rel" ].
+
+應該_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "應該" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_應該_a_rel" ].
+
+梗係_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "梗係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_梗係_a_rel" ].
+
+當然_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "當然" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_當然_a_rel" ].
+
+終於_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "終於" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_終於_a_rel" ].
+
+好似_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "好似" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好似_a_rel" ].
+
+的確_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "的確" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_的確_a_rel" ].
+
+根本_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "根本" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_根本_a_rel" ].
+
+始終_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "始終" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_始終_a_rel" ].
+
+仍然_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "仍然" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仍然_a_rel" ].
+
+從來_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "從來" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_從來_a_rel" ].
+
+永遠_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "永遠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_永遠_a_rel" ].
+
+有時_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "有時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有時_a_rel" ].
+
+有陣時_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "有陣時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有陣時_a_rel" ].
+
+通常_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "通常" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_通常_a_rel" ].
+
+平時_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "平時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_平時_a_rel" ].
+
+不如_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "不如" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_不如_a_rel" ].
+
+快啲_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "快啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_快啲_a_rel" ].
+
+慢慢_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "慢慢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_慢慢_a_rel" ].
+
+靜靜_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "靜靜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_靜靜_a_rel" ].
+
+細細聲_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "細細聲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_細細聲_a_rel" ].
+
+大聲_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "大聲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大聲_a_rel" ].
+
+一路_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "一路" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一路_a_rel" ].
+
+自己_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "自己" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_自己_a_rel" ].
+
+親手_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "親手" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_親手_a_rel" ].
+
+特別_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "特別" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_特別_a_rel" ].
+
+專登_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "專登" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_專登_a_rel" ].
+
+即管_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "即管" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_即管_a_rel" ].
+
+唔好_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "唔好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔好_a_rel" ].
+
+千祈_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "千祈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_千祈_a_rel" ].
+
+未_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "未" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_未_a_rel" ].
+
+未曾_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "未曾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_未曾_a_rel" ].
+
+差唔多_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "差唔多" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_差唔多_a_rel" ].
+
+咁_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "咁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咁_a_rel" ].
+
+幾_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "幾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾_a_rel" ].
+
+點_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "點" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_點_a_rel" ].
+
+點樣_adv3 := int-adv-vp-pre-lex &
+  [ STEM < "點樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_點樣_a_rel" ].
+
+有啲_deg := deg-adv-lex &
+  [ STEM < "有啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有啲_x_deg_rel" ].
+
+好鍾意_vc := control-verb-lex &
+  [ STEM < "好鍾意" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鍾意_v_rel" ].
+
+中意_vc := control-verb-lex &
+  [ STEM < "中意" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鍾意_v_rel" ].
+
+中意_vt := simple_transitive-verb-lex &
+  [ STEM < "中意" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鍾意_v_rel" ].
+
+可_aux := aux-verb-lex &
+  [ STEM < "可" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_可以_v_modal_rel" ].
+
+唔准_aux := aux-verb-lex &
+  [ STEM < "唔准" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔准_v_modal_rel" ].
+
+説話_n := common-noun-lex &
+  [ STEM < "説話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_説話_n_rel" ].
+
+栗子_n := common-noun-lex &
+  [ STEM < "栗子" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_栗子_n_rel" ].
+
+要_vt := simple_transitive-verb-lex &
+  [ STEM < "要" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_要_v_rel" ].
+
+;;; Batch F (2026-11)
+
+噉_gam := gam-adv-lex &
+  [ STEM < "噉" > ].
+
+咁_gam := gam-adv-lex &
+  [ STEM < "咁" > ].
+
+噉樣_gam := gam-adv-lex &
+  [ STEM < "噉樣" > ].
+
+早晨_n := common-noun-lex &
+  [ STEM < "早晨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_早晨_n_rel" ].
+
+係_aux := aux-verb-lex &
+  [ STEM < "係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_係_v_focus_rel" ].
+
+喺度_pro := pronoun-noun-lex &
+  [ STEM < "喺度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喺度_n_rel" ].
+
+喺度_vpart := vpart-lex &
+  [ STEM < "喺度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喺度_x_rel" ].
+
+一陣_vpart := vpart-lex &
+  [ STEM < "一陣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一陣_x_rel" ].
+
+一下_vpart := vpart-lex &
+  [ STEM < "一下" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一下_x_rel" ].
+
+一次_vpart := vpart-lex &
+  [ STEM < "一次" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一次_x_rel" ].
+
+幾次_vpart := vpart-lex &
+  [ STEM < "幾次" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾次_x_rel" ].
+
+好耐_vpart := vpart-lex &
+  [ STEM < "好耐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好耐_x_rel" ].
+
+一陣間_vpart := vpart-lex &
+  [ STEM < "一陣間" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一陣間_x_rel" ].
+
+多一陣_vpart := vpart-lex &
+  [ STEM < "多一陣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_多一陣_x_rel" ].
+
+兩次_vpart := vpart-lex &
+  [ STEM < "兩次" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_兩次_x_rel" ].
+
+亂_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "亂" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_亂_a_rel" ].
+
+再_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "再" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_再_a_rel" ].
+
+快_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "快" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_快_a_rel" ].
+
+慢_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "慢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_慢_a_rel" ].
+
+早_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "早" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_早_a_rel" ].
+
+遲_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "遲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_遲_a_rel" ].
+
+一樣_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "一樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一樣_a_rel" ].
+
+即係_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "即係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_即係_a_rel" ].
+
+就係_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "就係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_就係_a_rel" ].
+
+只係_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "只係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_只係_a_rel" ].
+
+淨係_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "淨係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_淨係_a_rel" ].
+
+先_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "先" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_先_a_rel" ].
+
+到底_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "到底" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_到底_a_rel" ].
+
+究竟_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "究竟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_究竟_a_rel" ].
+
+仲_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "仲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仲_a_rel" ].
+
+又_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "又" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_又_a_rel" ].
+
+都_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "都" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_都_a_rel" ].
+
+就_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "就" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_就_a_rel" ].
+
+亦_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "亦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_亦_a_rel" ].
+
+正式_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "正式" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_正式_a_rel" ].
+
+輕輕_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "輕輕" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_輕輕_a_rel" ].
+
+慢慢_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "慢慢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_慢慢_a_rel" ].
+
+偷偷_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "偷偷" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_偷偷_a_rel" ].
+
+乖乖_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "乖乖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_乖乖_a_rel" ].
+
+好好_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "好好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好好_a_rel" ].
+
+大大_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "大大" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大大_a_rel" ].
+
+細細_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "細細" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_細細_a_rel" ].
+
+靜雞雞_adv4 := int-adv-vp-pre-lex &
+  [ STEM < "靜雞雞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_靜雞雞_a_rel" ].
+
+畀_vdt := ditrans-verb-lex &
+  [ STEM < "畀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_畀_v_2_rel" ].
+
+俾_vdt := ditrans-verb-lex &
+  [ STEM < "俾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_俾_v_2_rel" ].
+
+送_vdt := ditrans-verb-lex &
+  [ STEM < "送" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_送_v_2_rel" ].
+
+教_vdt := ditrans-verb-lex &
+  [ STEM < "教" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_教_v_2_rel" ].
+
+問_vdt := ditrans-verb-lex &
+  [ STEM < "問" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_問_v_2_rel" ].
+
+話_vdt := ditrans-verb-lex &
+  [ STEM < "話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_話_v_2_rel" ].
+
+講_vdt := ditrans-verb-lex &
+  [ STEM < "講" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_講_v_2_rel" ].
+
+關_vdt := ditrans-verb-lex &
+  [ STEM < "關" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_關_v_2_rel" ].
+
+叫_vdt := ditrans-verb-lex &
+  [ STEM < "叫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_叫_v_2_rel" ].
+
+借_vdt := ditrans-verb-lex &
+  [ STEM < "借" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_借_v_2_rel" ].
+
+還_vdt := ditrans-verb-lex &
+  [ STEM < "還" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_還_v_2_rel" ].
+
+賣_vdt := ditrans-verb-lex &
+  [ STEM < "賣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_賣_v_2_rel" ].
+
+買_vdt := ditrans-verb-lex &
+  [ STEM < "買" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_買_v_2_rel" ].
+
+寫_vdt := ditrans-verb-lex &
+  [ STEM < "寫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_寫_v_2_rel" ].
+
+攞_vdt := ditrans-verb-lex &
+  [ STEM < "攞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_攞_v_2_rel" ].
+
+遞_vdt := ditrans-verb-lex &
+  [ STEM < "遞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_遞_v_2_rel" ].
+
+欠_vdt := ditrans-verb-lex &
+  [ STEM < "欠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_欠_v_2_rel" ].
+
+俾返_vdt := ditrans-verb-lex &
+  [ STEM < "俾返" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_俾返_v_2_rel" ].
+
+畀返_vdt := ditrans-verb-lex &
+  [ STEM < "畀返" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_畀返_v_2_rel" ].
+
+話畀_vdt := ditrans-verb-lex &
+  [ STEM < "話畀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_話畀_v_2_rel" ].
+
+講畀_vdt := ditrans-verb-lex &
+  [ STEM < "講畀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_講畀_v_2_rel" ].
+
+與_conj := conj-lex &
+  [ STEM < "與" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+同埋_conj := conj-lex &
+  [ STEM < "同埋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+定_conj := conj-lex &
+  [ STEM < "定" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+定係_conj := conj-lex &
+  [ STEM < "定係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+或者_conj := conj-lex &
+  [ STEM < "或者" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+或_conj := conj-lex &
+  [ STEM < "或" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+及_conj := conj-lex &
+  [ STEM < "及" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+和_conj := conj-lex &
+  [ STEM < "和" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+跟_conj := conj-lex &
+  [ STEM < "跟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+加_conj := conj-lex &
+  [ STEM < "加" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    CFORM "1" ].
+
+一百_num2 := numeral-lex &
+  [ STEM < "一百" >,
+    SYNSEM.LKEYS.KEYREL.CARG "一百" ].
+
+三十_num2 := numeral-lex &
+  [ STEM < "三十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "三十" ].
+
+四十_num2 := numeral-lex &
+  [ STEM < "四十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "四十" ].
+
+五十_num2 := numeral-lex &
+  [ STEM < "五十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "五十" ].
+
+十六_num2 := numeral-lex &
+  [ STEM < "十六" >,
+    SYNSEM.LKEYS.KEYREL.CARG "十六" ].
+
+十五_num2 := numeral-lex &
+  [ STEM < "十五" >,
+    SYNSEM.LKEYS.KEYREL.CARG "十五" ].
+
+十四_num2 := numeral-lex &
+  [ STEM < "十四" >,
+    SYNSEM.LKEYS.KEYREL.CARG "十四" ].
+
+十三_num2 := numeral-lex &
+  [ STEM < "十三" >,
+    SYNSEM.LKEYS.KEYREL.CARG "十三" ].
+
+十八_num2 := numeral-lex &
+  [ STEM < "十八" >,
+    SYNSEM.LKEYS.KEYREL.CARG "十八" ].
+
+二十_num2 := numeral-lex &
+  [ STEM < "二十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "二十" ].
+
+九十_num2 := numeral-lex &
+  [ STEM < "九十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "九十" ].
+
+一千_num2 := numeral-lex &
+  [ STEM < "一千" >,
+    SYNSEM.LKEYS.KEYREL.CARG "一千" ].
+
+一萬_num2 := numeral-lex &
+  [ STEM < "一萬" >,
+    SYNSEM.LKEYS.KEYREL.CARG "一萬" ].
+
+半_num2 := numeral-lex &
+  [ STEM < "半" >,
+    SYNSEM.LKEYS.KEYREL.CARG "半" ].
+
+幾多_num2 := numeral-lex &
+  [ STEM < "幾多" >,
+    SYNSEM.LKEYS.KEYREL.CARG "幾多" ].
+
+好多_num2 := numeral-lex &
+  [ STEM < "好多" >,
+    SYNSEM.LKEYS.KEYREL.CARG "好多" ].
+
+少少_num2 := numeral-lex &
+  [ STEM < "少少" >,
+    SYNSEM.LKEYS.KEYREL.CARG "少少" ].
+
+一啲_num2 := numeral-lex &
+  [ STEM < "一啲" >,
+    SYNSEM.LKEYS.KEYREL.CARG "一啲" ].
+
+;;; Transitive entries for clause-taking verbs, for bare reporting frames
+
+以為_vt3 := simple_transitive-verb-lex &
+  [ STEM < "以為" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_以為_v_2_rel" ].
+
+估_vt3 := simple_transitive-verb-lex &
+  [ STEM < "估" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_估_v_2_rel" ].
+
+知_vt3 := simple_transitive-verb-lex &
+  [ STEM < "知" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_知_v_2_rel" ].
+
+知道_vt3 := simple_transitive-verb-lex &
+  [ STEM < "知道" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_知道_v_2_rel" ].
+
+覺得_vt3 := simple_transitive-verb-lex &
+  [ STEM < "覺得" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_覺得_v_2_rel" ].
+
+話_vt3 := simple_transitive-verb-lex &
+  [ STEM < "話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_話_v_2_rel" ].
+
+諗_vt3 := simple_transitive-verb-lex &
+  [ STEM < "諗" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_諗_v_2_rel" ].
+
+
+;;; Placeholders for unknown words (2026-11).  The parsing pipeline replaces a
+;;; word that is not in the lexicon by one of these, so that the word can be a
+;;; noun, a verb or an adjective, and puts the word back in the result.
+
+unk1_n := common-noun-lex &
+  [ STEM < "unk1" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk1_n_unknown_rel" ].
+
+unk1_v := simple_transitive-verb-lex &
+  [ STEM < "unk1" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk1_v_unknown_rel" ].
+
+unk1_a := pred-adj-optspr-lex &
+  [ STEM < "unk1" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk1_a_unknown_rel" ].
+
+unk2_n := common-noun-lex &
+  [ STEM < "unk2" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk2_n_unknown_rel" ].
+
+unk2_v := simple_transitive-verb-lex &
+  [ STEM < "unk2" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk2_v_unknown_rel" ].
+
+unk2_a := pred-adj-optspr-lex &
+  [ STEM < "unk2" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk2_a_unknown_rel" ].
+
+unk3_n := common-noun-lex &
+  [ STEM < "unk3" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk3_n_unknown_rel" ].
+
+unk3_v := simple_transitive-verb-lex &
+  [ STEM < "unk3" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk3_v_unknown_rel" ].
+
+unk3_a := pred-adj-optspr-lex &
+  [ STEM < "unk3" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk3_a_unknown_rel" ].
+
+unk4_n := common-noun-lex &
+  [ STEM < "unk4" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk4_n_unknown_rel" ].
+
+unk4_v := simple_transitive-verb-lex &
+  [ STEM < "unk4" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk4_v_unknown_rel" ].
+
+unk4_a := pred-adj-optspr-lex &
+  [ STEM < "unk4" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk4_a_unknown_rel" ].
+
+unk5_n := common-noun-lex &
+  [ STEM < "unk5" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk5_n_unknown_rel" ].
+
+unk5_v := simple_transitive-verb-lex &
+  [ STEM < "unk5" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk5_v_unknown_rel" ].
+
+unk5_a := pred-adj-optspr-lex &
+  [ STEM < "unk5" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk5_a_unknown_rel" ].
+
+unk6_n := common-noun-lex &
+  [ STEM < "unk6" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk6_n_unknown_rel" ].
+
+unk6_v := simple_transitive-verb-lex &
+  [ STEM < "unk6" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk6_v_unknown_rel" ].
+
+unk6_a := pred-adj-optspr-lex &
+  [ STEM < "unk6" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_unk6_a_unknown_rel" ].
