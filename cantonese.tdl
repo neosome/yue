@@ -2584,13 +2584,14 @@ A clause with an adjectival predicate can be a conjunct (佢哋 對 腳 太 短
 喇 ， 踩 唔到 單車); the Matrix asks for [ HEAD verb ] on every conjunct.
 Until marker phrases kept their part of speech, an adjective with a
 particle passed as a verb, which hid this.  The coordination itself is
-[ HEAD verb ].
+[ HEAD verb ] and takes no specifier (see coord-phrase).
 
 <ex> 佢 好 靚 ， 我 食 麵
 <ex> 佢 食 麵 ， 我 好 靚 呀
 """
   [ SYNSEM [ LOCAL.CAT [ HEAD verb,
-                         VAL.SUBJ < > ],
+                         VAL [ SUBJ < >,
+                               SPR < > ] ],
              NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ],
     LCOORD-DTR.SYNSEM [ LOCAL.CAT.HEAD +vj,
                         NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ],
@@ -2608,3 +2609,57 @@ coordination may be adjectival (see s-coord-phrase).
     NONCONJ-DTR.SYNSEM [ LOCAL.CAT [ HEAD +vj,
                                      VAL.SUBJ < > ],
                          NON-LOCAL non-local-none ] ].
+
+coord-phrase := binary-phrase &
+"""
+2026-11-21: redefinition of a Matrix type.  The Matrix identifies the
+whole VAL of the two conjuncts and the mother.  Here SUBJ, COMPS and
+SPEC are still shared, but SPR is left to each kind of coordination:
+clauses (s-coord-phrase) take no specifier, verb phrases share it as
+before and noun phrases have none (see the addenda below).
+
+The reason: an adjective that has not taken its optional degree
+specifier still has it on SPR, and that specifier points at the
+adjective's own event.  With SPR identified, two coordinated adjectival
+clauses shared one event (佢 靚 啲 ， 我 肥 啲 had the same ARG0 for 靚
+and 肥).
+
+<ex> 佢 靚 啲 ， 我 肥 啲
+"""
+  [ SYNSEM [ LOCAL [ COORD-STRAT #cstrat,
+                     CAT [ WH.OR #wh,
+                           HEAD.MOD #mod,
+                           VAL [ SUBJ #subj,
+                                 COMPS #comps,
+                                 SPEC #spec ] ] ],
+             NON-LOCAL [ SLASH #slash, REL #rel, QUE #que2 ] ],
+    LCOORD-DTR #ldtr & sign &
+               [ SYNSEM [ LOCAL [ CAT [ WH.OR #wh,
+                                        HEAD.MOD #mod,
+                                        VAL [ SUBJ #subj,
+                                              COMPS #comps,
+                                              SPEC #spec ] ] ],
+                          NON-LOCAL [ SLASH #slash, REL #rel,
+                                      QUE append-list ] ] ],
+    RCOORD-DTR #rdtr & sign &
+               [ SYNSEM [ LOCAL [ COORD-STRAT #cstrat,
+                                  CAT [ WH.OR #wh,
+                                        HEAD.MOD #mod,
+                                        VAL [ SUBJ #subj,
+                                              COMPS #comps,
+                                              SPEC #spec ] ] ],
+                          NON-LOCAL [ SLASH #slash, REL #rel, QUE #que2 ] ] ],
+    ARGS < #ldtr, #rdtr > ].
+
+; 2026-11-21: what each kind of coordination does with SPR, now that
+; coord-phrase leaves it open.  Verb phrases: shared, as in the Matrix.
+vp-coord-phrase :+
+  [ SYNSEM.LOCAL.CAT.VAL.SPR #spr,
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR #spr,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR #spr ].
+
+; Noun phrases: none.  The Matrix says so on the mother; the conjuncts
+; had it through the shared VAL.
+np-coord-phrase :+
+  [ LCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < >,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < > ].
