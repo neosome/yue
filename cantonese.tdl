@@ -2575,3 +2575,36 @@ comma.  The result is the same modifier.
                               CONT.HOOK #hook ],
                       NON-LOCAL #nonloc ] ],
            comma-mark-lex > ].
+
+
+s-coord-phrase := event-coord-phrase &
+"""
+2026-11-20: redefinition of a Matrix type (with s-bottom-coord-phrase).
+A clause with an adjectival predicate can be a conjunct (佢哋 對 腳 太 短
+喇 ， 踩 唔到 單車); the Matrix asks for [ HEAD verb ] on every conjunct.
+Until marker phrases kept their part of speech, an adjective with a
+particle passed as a verb, which hid this.  The coordination itself is
+[ HEAD verb ].
+
+<ex> 佢 好 靚 ， 我 食 麵
+<ex> 佢 食 麵 ， 我 好 靚 呀
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD verb,
+                         VAL.SUBJ < > ],
+             NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ],
+    LCOORD-DTR.SYNSEM [ LOCAL.CAT.HEAD +vj,
+                        NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ],
+    RCOORD-DTR.SYNSEM [ LOCAL.CAT.HEAD verb,
+                        NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ] ].
+
+s-bottom-coord-phrase := bottom-coord-phrase &
+"""
+Redefinition of a Matrix type: the last conjunct of a clause
+coordination may be adjectival (see s-coord-phrase).
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD verb,
+                         VAL.SUBJ < > ],
+             NON-LOCAL non-local-none ],
+    NONCONJ-DTR.SYNSEM [ LOCAL.CAT [ HEAD +vj,
+                                     VAL.SUBJ < > ],
+                         NON-LOCAL non-local-none ] ].
