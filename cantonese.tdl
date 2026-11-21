@@ -2682,7 +2682,8 @@ coord-phrase := binary-phrase &
 whole VAL of the two conjuncts and the mother.  Here SUBJ, COMPS and
 SPEC are still shared, but SPR is left to each kind of coordination:
 clauses (s-coord-phrase) take no specifier, verb phrases share it as
-before and noun phrases have none (see the addenda below).
+before, noun phrases have none, and adjectives get one for the whole
+coordination (see the addenda below).
 
 The reason: an adjective that has not taken its optional degree
 specifier still has it on SPR, and that specifier points at the
@@ -2729,3 +2730,62 @@ vp-coord-phrase :+
 np-coord-phrase :+
   [ LCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < >,
     RCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < > ].
+
+adj-coord-phrase :+
+"""
+2026-11-21: adjectives joined by a conjunction.  The coordination has an
+optional degree specifier of its own, which points at the event of the
+coordination, so that a degree adverb can take both adjectives in its
+scope: 好 受歡迎 同 方便 'very popular and convenient'.  Each conjunct may
+also have taken its own (好 靚 同埋 好 肥).  As in the ERG, where very in
+'very tall and thin' has either tall or the coordination as its ARG1.
+
+The conjuncts have not found their subject (SUBJ is shared), so this
+is not a coordination of clauses, and the coordination exposes that
+subject as its XARG, as an adjective does.
+
+Not covered: adjectives set side by side with the degree word repeated
+(好 藍 好 靚) and 又 ... 又 ... 'both ... and ...'.
+"""
+  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT +,
+                                   LOCAL [ CAT [ HEAD adv,
+                                                 VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ],
+                                           CONT.HOOK.XARG #index ] ] >,
+                   CONT.HOOK [ INDEX #index,
+                               XARG #xarg & ref-ind ] ],
+    LCOORD-DTR.SYNSEM.LOCAL [ CAT.VAL [ SUBJ cons,
+                                        SPR olist ],
+                              CONT.HOOK.XARG #xarg ],
+    RCOORD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR olist,
+                              CONT.HOOK.XARG #xarg ] ].
+
+adj1-top-coord-rule := basic-adj-top-coord-rule & monopoly-top-coord-rule &
+"""
+Two adjectives and a conjunction (同, 同埋): see adj-coord-phrase.
+
+<ex> 佢 靚 同埋 肥
+<ex> 佢 好 靚 同埋 肥
+<ex> 佢 好 靚 同埋 好 肥
+<nex> 佢 靚 同埋
+<nex> 佢 同埋 靚 肥
+"""
+  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+
+adj1-mid-coord-rule := basic-adj-mid-coord-rule & monopoly-mid-coord-rule &
+"""
+A further adjective before the last two, with no conjunction of its
+own: three or more adjectives with one conjunction before the last.
+
+<ex> 佢 靚 肥 同埋 高
+<nex> 佢 靚 肥 高
+"""
+  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+
+adj1-bottom-coord-rule := conj-first-bottom-coord-rule & adj-bottom-coord-phrase &
+"""
+The conjunction and the last adjective.  The conjunctions are those of
+noun and verb-phrase coordination, 'or' (定, 定係) among them.
+
+<ex> 佢 啱 定係 錯
+"""
+  [ SYNSEM.LOCAL.COORD-STRAT "1" ].

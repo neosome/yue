@@ -49,6 +49,10 @@ vp1-bottom-coord := vp1-bottom-coord-rule.
 
 in-situ-ques := insitu-int-cl.
 
+adj1-top-coord := adj1-top-coord-rule.
+adj1-mid-coord := adj1-mid-coord-rule.
+adj1-bottom-coord := adj1-bottom-coord-rule.
+
 mod-head-scop := adj-head-scop-phrase.
 
 ;============================================================================
