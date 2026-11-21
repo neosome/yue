@@ -30,11 +30,15 @@ PRON is used in ClP to show if something has been explicitly counted
      CTD in the paper
 
 POLAR is used to show polar questions, made by A-not-A or -maa3/me1/aa4 or ding6hai6
+
+SERIAL is - on verbs that cannot be the first verb of a serial verb
+       phrase (see vp2-top-coord-rule)
 """
 [ PRON bool,
   POSSESSOR poss,
   INIT bool,
-  POLAR bool].
+  POLAR bool,
+  SERIAL bool].
 
 png :+ [ PER person ].
 
@@ -268,7 +272,52 @@ simple_transitive-verb-lex := transitive-verb-lex &
 strict_transitive-verb-lex := transitive-verb-lex &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT - ].
 
-copula-verb-lex := simple_transitive-verb-lex.
+copula-verb-lex := simple_transitive-verb-lex &
+"""
+The copula 係.  [ SERIAL - ]: a verb phrase after 係 and its noun phrase
+is not a second event.
+
+<ex> 佢 係 學生
+<nex> 佢 係 學生 食 飯
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.SERIAL - ].
+
+no-serial-transitive-verb-lex := transitive-verb-lex &
+"""
+Transitive verbs that cannot be the first verb of a serial verb phrase
+(see vp2-top-coord-rule): existential 有 and 冇, and unknown words.
+The examples are on the subtypes.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.SERIAL - ].
+
+exist-verb-lex := no-serial-transitive-verb-lex &
+"""
+Existential and possessive 有 and 冇.  The object is optional, for
+short answers.  2026-11-21: one entry for each verb; there were two,
+with an obligatory and with an optional object, which gave every
+sentence with an object two readings.
+
+A verb phrase after the object makes a pivot, not a serial verb phrase:
+有 人 叫 我 is the entry 有_voc (obj-control-verb-lex).  That analysis is
+interim: 有 keeps an unfilled ARG1 and the second event is embedded as
+its ARG3, where the ERG would have a quantified subject (someone called
+me).
+
+<ex> 我 有 書
+<ex> 我 冇
+<ex> 有 人 叫 我
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT + ].
+
+unknown-verb-lex := no-serial-transitive-verb-lex &
+"""
+The verb reading of a word the lexicon does not have (the unk
+placeholders): the most restricted transitive verb, with an optional
+object and no serial verb phrase after it, so that a guessed verb does
+not license a second event.  No examples: the placeholders are not
+words.
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT + ].
 
 no-obj-drop-verb-lex := transitive-verb-lex &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT - ].
@@ -1391,7 +1440,8 @@ Zhong: v_s-comp-lex (v_s_le), e.g. 说, 觉得, 知道.
                            VAL [ SUBJ < >,
                                  COMPS < > ] ] ] >,
     SYNSEM.LOCAL.CAT [ VAL.COMPS < #comp >,
-                       HEAD.INIT + ] ].
+                       HEAD [ INIT +,
+                              SERIAL - ] ] ].
 
 vp-comp-verb := verb-lex &
 """
@@ -1405,7 +1455,8 @@ the higher verb.
                            VAL [ SUBJ < [ ] >,
                                  COMPS < > ] ] ] >,
     SYNSEM.LOCAL.CAT [ VAL.COMPS < #comp >,
-                       HEAD.INIT + ] ].
+                       HEAD [ INIT +,
+                              SERIAL - ] ] ].
 
 aux-verb-lex := vp-comp-verb & trans-first-arg-raising-lex-item-1
 """
@@ -2041,7 +2092,21 @@ a bare action verb.
 ;;;    or other modifier.
 
 vp2-top-coord-rule := basic-vp-top-coord-rule & apoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "2" ].
+"""
+Serial verb phrases.  2026-11: the first verb must be an ordinary verb
+with a noun phrase object.  A verb that takes a verb phrase or a clause,
+the copula, existential 有/冇 and unknown words are [ SERIAL - ]: with
+them a following verb phrase is a complement, a pivot or a parse of
+something else, not a second event.  有 人 ... is a pivot (有_voc).
+
+<ex> 我 去 餐廳 食 麵
+<ex> 有 人 叫 我
+<ex> 我 知道 佢 靚
+<nex> 佢 係 學生 食 飯
+<nex> 我 知道 佢 靚 食 麵
+"""
+  [ SYNSEM.LOCAL.COORD-STRAT "2",
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SERIAL + ].
 
 vp2-top-hc-coord-rule := vp2-top-coord-rule &
   [ LCOORD-DTR head-comp-phrase ].
@@ -2204,7 +2269,8 @@ Zhong: v_a-equi-lex types.
                        CONT.HOOK [ XARG #pivot,
                                    LTOP #larg ] ] ] >,
     SYNSEM [ LOCAL [ CAT [ VAL.COMPS < #obj, #vp >,
-                           HEAD.INIT + ],
+                           HEAD [ INIT +,
+                                  SERIAL - ] ],
                      CONT.HCONS.LIST < qeq &
                                        [ HARG #harg,
                                          LARG #larg ] > ],

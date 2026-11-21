@@ -22,7 +22,7 @@
   [ STEM < "係" >,
     SYNSEM.LKEYS.KEYREL.PRED "_係_v_rel" ].
 
-有 := strict_transitive-verb-lex &
+有 := exist-verb-lex &
   [ STEM < "有" >,
     SYNSEM.LKEYS.KEYREL.PRED "_有_v_rel" ].
 
@@ -901,7 +901,7 @@ ques-hw-punct := punct-ques-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_呢_q_rel" ].
 
 ; 'not have'; the negation is not decomposed
-冇_vt := strict_transitive-verb-lex &
+冇_vt := exist-verb-lex &
   [ STEM < "冇" >,
     SYNSEM.LKEYS.KEYREL.PRED "_冇_v_rel" ].
 
@@ -2419,17 +2419,9 @@ sir_title := title-noun-lex &
   [ STEM < "中" >,
     SYNSEM.LKEYS.KEYREL.PRED "_中_x_rel" ].
 
-冇_vt2 := simple_transitive-verb-lex &
-  [ STEM < "冇" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_冇_v_rel" ].
-
 冇_aux := aux-verb-lex &
   [ STEM < "冇" >,
     SYNSEM.LKEYS.KEYREL.PRED "_冇_v_modal_rel" ].
-
-有_vt2 := simple_transitive-verb-lex &
-  [ STEM < "有" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_有_v_rel" ].
 
 未_aux := aux-verb-lex &
   [ STEM < "未" >,
@@ -3570,7 +3562,7 @@ unk1_n := common-noun-lex &
   [ STEM < "unk1" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk1_n_unknown_rel" ].
 
-unk1_v := simple_transitive-verb-lex &
+unk1_v := unknown-verb-lex &
   [ STEM < "unk1" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk1_v_unknown_rel" ].
 
@@ -3582,7 +3574,7 @@ unk2_n := common-noun-lex &
   [ STEM < "unk2" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk2_n_unknown_rel" ].
 
-unk2_v := simple_transitive-verb-lex &
+unk2_v := unknown-verb-lex &
   [ STEM < "unk2" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk2_v_unknown_rel" ].
 
@@ -3594,7 +3586,7 @@ unk3_n := common-noun-lex &
   [ STEM < "unk3" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk3_n_unknown_rel" ].
 
-unk3_v := simple_transitive-verb-lex &
+unk3_v := unknown-verb-lex &
   [ STEM < "unk3" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk3_v_unknown_rel" ].
 
@@ -3606,7 +3598,7 @@ unk4_n := common-noun-lex &
   [ STEM < "unk4" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk4_n_unknown_rel" ].
 
-unk4_v := simple_transitive-verb-lex &
+unk4_v := unknown-verb-lex &
   [ STEM < "unk4" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk4_v_unknown_rel" ].
 
@@ -3618,7 +3610,7 @@ unk5_n := common-noun-lex &
   [ STEM < "unk5" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk5_n_unknown_rel" ].
 
-unk5_v := simple_transitive-verb-lex &
+unk5_v := unknown-verb-lex &
   [ STEM < "unk5" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk5_v_unknown_rel" ].
 
@@ -3630,7 +3622,7 @@ unk6_n := common-noun-lex &
   [ STEM < "unk6" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk6_n_unknown_rel" ].
 
-unk6_v := simple_transitive-verb-lex &
+unk6_v := unknown-verb-lex &
   [ STEM < "unk6" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk6_v_unknown_rel" ].
 
@@ -3652,7 +3644,7 @@ unk1n_only := common-noun-lex &
   [ STEM < "unk1n" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk1n_n_unknown_rel" ].
 
-unk1v_only := simple_transitive-verb-lex &
+unk1v_only := unknown-verb-lex &
   [ STEM < "unk1v" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk1v_v_unknown_rel" ].
 
@@ -3664,7 +3656,7 @@ unk2n_only := common-noun-lex &
   [ STEM < "unk2n" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk2n_n_unknown_rel" ].
 
-unk2v_only := simple_transitive-verb-lex &
+unk2v_only := unknown-verb-lex &
   [ STEM < "unk2v" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk2v_v_unknown_rel" ].
 
@@ -3676,7 +3668,7 @@ unk3n_only := common-noun-lex &
   [ STEM < "unk3n" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk3n_n_unknown_rel" ].
 
-unk3v_only := simple_transitive-verb-lex &
+unk3v_only := unknown-verb-lex &
   [ STEM < "unk3v" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk3v_v_unknown_rel" ].
 
@@ -3688,7 +3680,7 @@ unk4n_only := common-noun-lex &
   [ STEM < "unk4n" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk4n_n_unknown_rel" ].
 
-unk4v_only := simple_transitive-verb-lex &
+unk4v_only := unknown-verb-lex &
   [ STEM < "unk4v" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk4v_v_unknown_rel" ].
 
@@ -3700,7 +3692,7 @@ unk5n_only := common-noun-lex &
   [ STEM < "unk5n" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk5n_n_unknown_rel" ].
 
-unk5v_only := simple_transitive-verb-lex &
+unk5v_only := unknown-verb-lex &
   [ STEM < "unk5v" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk5v_v_unknown_rel" ].
 
@@ -3712,10 +3704,36 @@ unk6n_only := common-noun-lex &
   [ STEM < "unk6n" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk6n_n_unknown_rel" ].
 
-unk6v_only := simple_transitive-verb-lex &
+unk6v_only := unknown-verb-lex &
   [ STEM < "unk6v" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk6v_v_unknown_rel" ].
 
 unk6a_only := pred-adj-optspr-lex &
   [ STEM < "unk6a" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk6a_a_unknown_rel" ].
+
+;;; Pivot with existential verbs (2026-11): 有 人 叫 我
+;;; Interim analysis, see exist-verb-lex.
+
+有_voc := obj-control-verb-lex &
+  [ STEM < "有" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有_v_rel" ].
+
+冇_voc := obj-control-verb-lex &
+  [ STEM < "冇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_冇_v_rel" ].
+
+有冇_voc := obj-control-verb-lex &
+  [ STEM < "有冇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有冇_v_rel" ].
+
+; question form of perfective 有 before a verb: 佢 有冇 食 飯
+有冇_aux := aux-verb-lex &
+  [ STEM < "有冇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有_v_modal_rel",
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].
+
+有_冇_aux := aux-verb-lex &
+  [ STEM < "有", "冇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_有_v_modal_rel",
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].
