@@ -328,21 +328,30 @@ second dtr = non-marker
 ;; daughter and mother, needed for example to enable a question-forming marker
 ;; that combines only with non-questions.
 ;;
+;; 2026-11-22: changed.  The whole HEAD is now shared between the non-marker
+;; daughter and the mother, POLAR included, so the rule no longer allows
+;; the two to differ in POLAR.  No marker used that: the question particles
+;; are heads that take the clause as a complement.  See the docstring.
+;;
 head-marker-phrase := basic-head-marker-phrase &
- [ SYNSEM.LOCAL.CAT.HEAD +vj & [ MOD #mod,
-				 PRD #prd,
-				 KEYS #keys,
-				 PRON #pron,
-				 POSSESSOR #poss,
-				 INIT #init,
-				 POLAR #polar],
-   ARGS < [ SYNSEM.LOCAL.CAT.HEAD [ MOD #mod,
-				    PRD #prd,
-				    KEYS #keys,
-				    PRON #pron,
-				    POSSESSOR #poss,
-				    INIT #init ] ],
-	  [ SYNSEM.LOCAL.CAT.HEAD marker & [ POLAR #polar ] ] > ].
+"""
+A verbal or adjectival head and a marker after it: aspect markers and
+sentence-final particles.  The mother has the HEAD of the non-marker
+daughter.  Before 2026-11-22 the mother was +vj with selected head
+features copied one by one, which lost two things.  The part of speech:
+a verb with a marker also counted as an adjective and got the adjective
+subject-drop rule as a second, identical reading.  And POLAR: an A-not-A
+question with a particle no longer counted as a question, so the
+question particle 嗎 could follow it.
+
+<ex> 佢 食 咗 蘋果
+<ex> 佢 好 靚 呀
+<ex> 佢 靚唔靚 呀
+<nex> 佢 靚唔靚 呀 嗎
+"""
+ [ SYNSEM.LOCAL.CAT.HEAD #head & +vj,
+   ARGS < [ SYNSEM.LOCAL.CAT.HEAD #head ],
+	  [ SYNSEM.LOCAL.CAT.HEAD marker ] > ].
  
 no-aspect := aspect.
 has-aspect := aspect.
