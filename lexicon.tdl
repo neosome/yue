@@ -1483,10 +1483,6 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "自己" >,
     SYNSEM.LKEYS.KEYREL.PRED "_自己_n_rel" ].
 
-人哋_pro := pronoun-noun-lex &
-  [ STEM < "人哋" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_人哋_n_rel" ].
-
 呢邊_pro := pronoun-noun-lex &
   [ STEM < "呢邊" >,
     SYNSEM.LKEYS.KEYREL.PRED "_呢邊_n_rel" ].
@@ -2911,10 +2907,6 @@ sir_title := title-noun-lex &
   [ STEM < "面前" >,
     SYNSEM.LKEYS.KEYREL.PRED "_面前_n_rel" ].
 
-附近_loc2 := localizer-noun-lex &
-  [ STEM < "附近" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_附近_n_rel" ].
-
 裏便_loc2 := localizer-noun-lex &
   [ STEM < "裏便" >,
     SYNSEM.LKEYS.KEYREL.PRED "_裏便_n_rel" ].
@@ -2942,10 +2934,6 @@ sir_title := title-noun-lex &
 底下_loc2 := localizer-noun-lex &
   [ STEM < "底下" >,
     SYNSEM.LKEYS.KEYREL.PRED "_底下_n_rel" ].
-
-後面_loc2 := localizer-noun-lex &
-  [ STEM < "後面" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_後面_n_rel" ].
 
 嗰度_loc2 := localizer-noun-lex &
   [ STEM < "嗰度" >,
@@ -2983,14 +2971,6 @@ sir_title := title-noun-lex &
   [ STEM < "其中" >,
     SYNSEM.LKEYS.KEYREL.PRED "_其中_a_rel" ].
 
-原來_conn2 := conn-adv-lex &
-  [ STEM < "原來" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_原來_a_rel" ].
-
-跟住_conn2 := conn-adv-lex &
-  [ STEM < "跟住" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_跟住_a_rel" ].
-
 之後_conn2 := conn-adv-lex &
   [ STEM < "之後" >,
     SYNSEM.LKEYS.KEYREL.PRED "_之後_a_rel" ].
@@ -2999,21 +2979,9 @@ sir_title := title-noun-lex &
   [ STEM < "然之後" >,
     SYNSEM.LKEYS.KEYREL.PRED "_然之後_a_rel" ].
 
-點知_conn2 := conn-adv-lex &
-  [ STEM < "點知" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_點知_a_rel" ].
-
-好彩_conn2 := conn-adv-lex &
-  [ STEM < "好彩" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_好彩_a_rel" ].
-
 最後_conn2 := conn-adv-lex &
   [ STEM < "最後" >,
     SYNSEM.LKEYS.KEYREL.PRED "_最後_a_rel" ].
-
-不如_conn2 := conn-adv-lex &
-  [ STEM < "不如" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_不如_a_rel" ].
 
 反而_conn2 := conn-adv-lex &
   [ STEM < "反而" >,
@@ -3043,10 +3011,6 @@ sir_title := title-noun-lex &
   [ STEM < "難怪" >,
     SYNSEM.LKEYS.KEYREL.PRED "_難怪_a_rel" ].
 
-其實_conn2 := conn-adv-lex &
-  [ STEM < "其實" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_其實_a_rel" ].
-
 真係_adv3 := int-adv-vp-pre-lex &
   [ STEM < "真係" >,
     SYNSEM.LKEYS.KEYREL.PRED "_真係_a_rel" ].
@@ -3063,49 +3027,9 @@ sir_title := title-noun-lex &
   [ STEM < "都係" >,
     SYNSEM.LKEYS.KEYREL.PRED "_都係_a_rel" ].
 
-淨係_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "淨係" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_淨係_a_rel" ].
-
-先_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "先" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_先_a_rel" ].
-
-又_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "又" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_又_a_rel" ].
-
-再_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "再" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_再_a_rel" ].
-
-已經_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "已經" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_已經_a_rel" ].
-
-成日_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "成日" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_成日_a_rel" ].
-
-一齊_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "一齊" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一齊_a_rel" ].
-
 一直_adv3 := int-adv-vp-pre-lex &
   [ STEM < "一直" >,
     SYNSEM.LKEYS.KEYREL.PRED "_一直_a_rel" ].
-
-突然_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "突然" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_突然_a_rel" ].
-
-即刻_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "即刻" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_即刻_a_rel" ].
-
-啱啱_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "啱啱" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_啱啱_a_rel" ].
 
 差啲_adv3 := int-adv-vp-pre-lex &
   [ STEM < "差啲" >,
@@ -3114,10 +3038,6 @@ sir_title := title-noun-lex &
 幾乎_adv3 := int-adv-vp-pre-lex &
   [ STEM < "幾乎" >,
     SYNSEM.LKEYS.KEYREL.PRED "_幾乎_a_rel" ].
-
-一定_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "一定" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一定_a_rel" ].
 
 可能_adv3 := int-adv-vp-pre-lex &
   [ STEM < "可能" >,
@@ -3134,14 +3054,6 @@ sir_title := title-noun-lex &
 當然_adv3 := int-adv-vp-pre-lex &
   [ STEM < "當然" >,
     SYNSEM.LKEYS.KEYREL.PRED "_當然_a_rel" ].
-
-終於_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "終於" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_終於_a_rel" ].
-
-好似_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "好似" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_好似_a_rel" ].
 
 的確_adv3 := int-adv-vp-pre-lex &
   [ STEM < "的確" >,
@@ -3187,18 +3099,6 @@ sir_title := title-noun-lex &
   [ STEM < "不如" >,
     SYNSEM.LKEYS.KEYREL.PRED "_不如_a_rel" ].
 
-快啲_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "快啲" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_快啲_a_rel" ].
-
-慢慢_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "慢慢" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_慢慢_a_rel" ].
-
-靜靜_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "靜靜" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_靜靜_a_rel" ].
-
 細細聲_adv3 := int-adv-vp-pre-lex &
   [ STEM < "細細聲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_細細聲_a_rel" ].
@@ -3206,10 +3106,6 @@ sir_title := title-noun-lex &
 大聲_adv3 := int-adv-vp-pre-lex &
   [ STEM < "大聲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_大聲_a_rel" ].
-
-一路_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "一路" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一路_a_rel" ].
 
 自己_adv3 := int-adv-vp-pre-lex &
   [ STEM < "自己" >,
@@ -3227,17 +3123,9 @@ sir_title := title-noun-lex &
   [ STEM < "專登" >,
     SYNSEM.LKEYS.KEYREL.PRED "_專登_a_rel" ].
 
-即管_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "即管" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_即管_a_rel" ].
-
 唔好_adv3 := int-adv-vp-pre-lex &
   [ STEM < "唔好" >,
     SYNSEM.LKEYS.KEYREL.PRED "_唔好_a_rel" ].
-
-千祈_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "千祈" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_千祈_a_rel" ].
 
 未_adv3 := int-adv-vp-pre-lex &
   [ STEM < "未" >,
@@ -3366,10 +3254,6 @@ sir_title := title-noun-lex &
   [ STEM < "亂" >,
     SYNSEM.LKEYS.KEYREL.PRED "_亂_a_rel" ].
 
-再_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "再" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_再_a_rel" ].
-
 快_adv4 := int-adv-vp-pre-lex &
   [ STEM < "快" >,
     SYNSEM.LKEYS.KEYREL.PRED "_快_a_rel" ].
@@ -3386,10 +3270,6 @@ sir_title := title-noun-lex &
   [ STEM < "遲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_遲_a_rel" ].
 
-一樣_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "一樣" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一樣_a_rel" ].
-
 即係_adv4 := int-adv-vp-pre-lex &
   [ STEM < "即係" >,
     SYNSEM.LKEYS.KEYREL.PRED "_即係_a_rel" ].
@@ -3402,14 +3282,6 @@ sir_title := title-noun-lex &
   [ STEM < "只係" >,
     SYNSEM.LKEYS.KEYREL.PRED "_只係_a_rel" ].
 
-淨係_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "淨係" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_淨係_a_rel" ].
-
-先_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "先" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_先_a_rel" ].
-
 到底_adv4 := int-adv-vp-pre-lex &
   [ STEM < "到底" >,
     SYNSEM.LKEYS.KEYREL.PRED "_到底_a_rel" ].
@@ -3418,21 +3290,9 @@ sir_title := title-noun-lex &
   [ STEM < "究竟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_究竟_a_rel" ].
 
-仲_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "仲" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_仲_a_rel" ].
-
-又_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "又" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_又_a_rel" ].
-
 都_adv4 := int-adv-vp-pre-lex &
   [ STEM < "都" >,
     SYNSEM.LKEYS.KEYREL.PRED "_都_a_rel" ].
-
-就_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "就" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_就_a_rel" ].
 
 亦_adv4 := int-adv-vp-pre-lex &
   [ STEM < "亦" >,
@@ -3445,10 +3305,6 @@ sir_title := title-noun-lex &
 輕輕_adv4 := int-adv-vp-pre-lex &
   [ STEM < "輕輕" >,
     SYNSEM.LKEYS.KEYREL.PRED "_輕輕_a_rel" ].
-
-慢慢_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "慢慢" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_慢慢_a_rel" ].
 
 偷偷_adv4 := int-adv-vp-pre-lex &
   [ STEM < "偷偷" >,
@@ -3560,11 +3416,6 @@ sir_title := title-noun-lex &
 
 與_conj := conj-lex &
   [ STEM < "與" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
-    CFORM "1" ].
-
-同埋_conj := conj-lex &
-  [ STEM < "同埋" >,
     SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
     CFORM "1" ].
 
