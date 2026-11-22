@@ -2974,6 +2974,34 @@ common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 localizer-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Right-edge punctuation (RPUNCT) (2026-11-20)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+synsem :+
+"""
+RPUNCT: the sign ends in the comma that sets off a dislocated phrase.
+Words are [ RPUNCT - ]; phrases take the value of their last daughter;
+only the rpunct rules give +.  After the ERG's PUNCT.RPUNCT, which
+records the punctuation at the right edge of a sign; here it is a
+boolean and only the dislocation comma is recorded.
+"""
+  [ RPUNCT bool ].
+lex-item :+ [ SYNSEM.RPUNCT - ].
+lex-rule :+ [ SYNSEM.RPUNCT #rpunct,
+              DTR.SYNSEM.RPUNCT #rpunct ].
+basic-unary-phrase :+ [ SYNSEM.RPUNCT #rpunct,
+                        ARGS < [ SYNSEM.RPUNCT #rpunct ] > ].
+basic-binary-phrase :+ [ SYNSEM.RPUNCT #rpunct,
+                         ARGS < [ ], [ SYNSEM.RPUNCT #rpunct ] > ].
+
+; nothing is added to the left of a clause marked for dislocation, and it
+; is not a complement or a conjunct
+basic-head-mod-phrase-simple :+ [ HEAD-DTR.SYNSEM.RPUNCT - ].
+basic-head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.RPUNCT - ].
+bottom-coord-phrase :+ [ NONCONJ-DTR.SYNSEM.RPUNCT - ].
+
 s-coord-phrase := event-coord-phrase &
 """
 2026-11-20: redefinition of a Matrix type (with s-bottom-coord-phrase).
