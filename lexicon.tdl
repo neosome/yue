@@ -326,7 +326,7 @@ sei2 := simple_intransitive-verb-lex &
   [ STEM < "鍾意" >,
     SYNSEM.LKEYS.KEYREL.PRED "_鍾意_v_rel" ].
     
-去 := simple_transitive-verb-lex &
+去 := dir-verb-lex &
   [ STEM < "去" >,
     SYNSEM.LKEYS.KEYREL.PRED "_去_v_rel" ].
 
@@ -1627,35 +1627,35 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "下" >,
     SYNSEM.LKEYS.KEYREL.PRED "_下_x_rel" ].
 
-返_vt2 := simple_transitive-verb-lex &
+返_vt2 := dir-verb-lex &
   [ STEM < "返" >,
     SYNSEM.LKEYS.KEYREL.PRED "_返_v_rel" ].
 
-入_vt2 := simple_transitive-verb-lex &
+入_vt2 := dir-verb-lex &
   [ STEM < "入" >,
     SYNSEM.LKEYS.KEYREL.PRED "_入_v_rel" ].
 
-出_vt2 := simple_transitive-verb-lex &
+出_vt2 := dir-verb-lex &
   [ STEM < "出" >,
     SYNSEM.LKEYS.KEYREL.PRED "_出_v_rel" ].
 
-落_vt2 := simple_transitive-verb-lex &
+落_vt2 := dir-verb-lex &
   [ STEM < "落" >,
     SYNSEM.LKEYS.KEYREL.PRED "_落_v_rel" ].
 
-上_vt2 := simple_transitive-verb-lex &
+上_vt2 := dir-verb-lex &
   [ STEM < "上" >,
     SYNSEM.LKEYS.KEYREL.PRED "_上_v_rel" ].
 
-過_vt2 := simple_transitive-verb-lex &
+過_vt2 := dir-verb-lex &
   [ STEM < "過" >,
     SYNSEM.LKEYS.KEYREL.PRED "_過_v_rel" ].
 
-到_vt2 := simple_transitive-verb-lex &
+到_vt2 := dir-verb-lex &
   [ STEM < "到" >,
     SYNSEM.LKEYS.KEYREL.PRED "_到_v_rel" ].
 
-嚟_vt2 := simple_transitive-verb-lex &
+嚟_vt2 := dir-verb-lex &
   [ STEM < "嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_嚟_v_rel" ].
 

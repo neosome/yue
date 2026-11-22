@@ -33,12 +33,15 @@ POLAR is used to show polar questions, made by A-not-A or -maa3/me1/aa4 or ding6
 
 SERIAL is - on verbs that cannot be the first verb of a serial verb
        phrase (see vp2-top-coord-rule)
+DIR is + on directional verbs, which can follow a bare motion verb
+    (see vp2-top-dir-coord-rule)
 """
 [ PRON bool,
   POSSESSOR poss,
   INIT bool,
   POLAR bool,
-  SERIAL bool].
+  SERIAL bool,
+  DIR bool].
 
 png :+ [ PER person ].
 
@@ -266,11 +269,19 @@ transitive-verb-lex := verb-lex & transitive-lex-item &
 
 simple_intransitive-verb-lex := intransitive-verb-lex.
 
-simple_transitive-verb-lex := transitive-verb-lex &
+opt-obj-verb-lex := transitive-verb-lex &
+"""
+Transitive verbs whose object can be dropped: the ordinary ones
+(simple_transitive-verb-lex) and the directional ones (dir-verb-lex).
+"""
   [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT + ].
 
+simple_transitive-verb-lex := opt-obj-verb-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+
 strict_transitive-verb-lex := transitive-verb-lex &
-  [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT - ].
+  [ SYNSEM.LOCAL.CAT [ HEAD.DIR -,
+                       VAL.COMPS.FIRST.OPT - ] ].
 
 copula-verb-lex := simple_transitive-verb-lex &
 """
@@ -288,7 +299,8 @@ Transitive verbs that cannot be the first verb of a serial verb phrase
 (see vp2-top-coord-rule): existential 有 and 冇, and unknown words.
 The examples are on the subtypes.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.SERIAL - ].
+  [ SYNSEM.LOCAL.CAT.HEAD [ SERIAL -,
+                            DIR - ] ].
 
 exist-verb-lex := no-serial-transitive-verb-lex &
 """
@@ -320,9 +332,11 @@ words.
   [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT + ].
 
 no-obj-drop-verb-lex := transitive-verb-lex &
-  [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT - ].
+  [ SYNSEM.LOCAL.CAT [ HEAD.DIR -,
+                       VAL.COMPS.FIRST.OPT - ] ].
 
-obj-drop-verb-lex := transitive-verb-lex.
+obj-drop-verb-lex := transitive-verb-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 
 
 ;;; Verbal particles (marker)
@@ -1441,7 +1455,8 @@ Zhong: v_s-comp-lex (v_s_le), e.g. 说, 觉得, 知道.
                                  COMPS < > ] ] ] >,
     SYNSEM.LOCAL.CAT [ VAL.COMPS < #comp >,
                        HEAD [ INIT +,
-                              SERIAL - ] ] ].
+                              SERIAL -,
+                              DIR - ] ] ].
 
 vp-comp-verb := verb-lex &
 """
@@ -1456,7 +1471,8 @@ the higher verb.
                                  COMPS < > ] ] ] >,
     SYNSEM.LOCAL.CAT [ VAL.COMPS < #comp >,
                        HEAD [ INIT +,
-                              SERIAL - ] ] ].
+                              SERIAL -,
+                              DIR - ] ] ].
 
 aux-verb-lex := vp-comp-verb & trans-first-arg-raising-lex-item-1
 """
@@ -2116,8 +2132,10 @@ vp2-top-mk-coord-rule := vp2-top-coord-rule &
 
 vp2-bottom-coord-rule := unary-bottom-coord-rule & vp-bottom-coord-phrase &
   [ SYNSEM.LOCAL [ COORD-STRAT "2",
-                   COORD-REL.PRED "_and_coord_rel" ],
-    NONCONJ-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+                   COORD-REL.PRED "_and_coord_rel",
+                   CAT.HEAD.DIR #dir ],
+    NONCONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD.DIR #dir,
+                                   VAL.COMPS < > ] ].
 
 vp2-bottom-hc-coord-rule := vp2-bottom-coord-rule &
   [ NONCONJ-DTR head-comp-phrase ].
@@ -2137,7 +2155,7 @@ vp2-bottom-top-coord-rule := vp2-bottom-coord-rule &
 ; a transitive verb with nothing after it, as in the reporting frame 笑 住 講
 vp2-bottom-say-coord-rule := vp2-bottom-coord-rule &
   [ NONCONJ-DTR basic-head-opt-comp-phrase &
-                [ HEAD-DTR simple_transitive-verb-lex ] ].
+                [ HEAD-DTR opt-obj-verb-lex ] ].
 
 s2-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT "2" ].
@@ -2270,7 +2288,8 @@ Zhong: v_a-equi-lex types.
                                    LTOP #larg ] ] ] >,
     SYNSEM [ LOCAL [ CAT [ VAL.COMPS < #obj, #vp >,
                            HEAD [ INIT +,
-                                  SERIAL - ] ],
+                                  SERIAL -,
+                                  DIR - ] ],
                      CONT.HCONS.LIST < qeq &
                                        [ HARG #harg,
                                          LARG #larg ] > ],
@@ -2456,7 +2475,8 @@ Zhong: v_np-np_le.
                            VAL [ SPR < >,
                                  COMPS < > ] ] ] >,
     SYNSEM.LOCAL.CAT [ VAL.COMPS < #obj1, #obj2 >,
-                       HEAD.INIT + ] ].
+                       HEAD [ INIT +,
+                              DIR - ] ] ].
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -2644,6 +2664,41 @@ comma.  The result is the same modifier.
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Directional verb phrases (2026-11-20)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+dir-verb-lex := opt-obj-verb-lex &
+"""
+Directional verbs (上, 落, 入, 出, 過, 返, 到, 去, 嚟) with the place as
+object, which can be dropped.  [ DIR + ] lets them follow a bare motion
+verb (vp2-top-dir-coord-rule).  Zhong has no class of directional verbs
+yet (its general resultative rules are switched off until there is one).
+
+<ex> 佢 上 天空
+<ex> 佢 搭 車 去
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.DIR + ].
+
+vp2-top-dir-coord-rule := vp2-top-coord-rule &
+"""
+A bare intransitive verb followed by a directional verb and its place:
+飛 上 天空 'fly up into the sky'.  The other serial rules need the first
+verb to have a complement or a marker; this one is limited to
+directional verbs.  The two verbs are two events joined as in the other
+serial verb phrases; a directional complement analysis is left for later.
+
+<ex> 佢 飛 上 天空
+<ex> 佢 跑 去 餐廳
+<nex> 佢 飛 食 蘋果
+<nex> 佢 飛 有 蘋果
+<nex> 佢 飛 係 媽媽 畀
+"""
+  [ LCOORD-DTR verb-lex,
+    RCOORD-DTR vp2-bottom-hc-coord-rule &
+               [ SYNSEM.LOCAL.CAT.HEAD.DIR + ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Clefts (2026-11-20)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -2669,7 +2724,8 @@ marked as the focus of the clause in ICONS.
                        CONT.HOOK [ INDEX #clause,
                                    XARG #focus ] ] ] >,
     SYNSEM.LOCAL [ CAT [ HEAD [ INIT +,
-                                SERIAL - ],
+                                SERIAL -,
+                                DIR - ],
                          VAL [ SUBJ < >,
                                SPR < >,
                                COMPS < #np, #vp > ] ],
