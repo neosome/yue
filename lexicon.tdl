@@ -2,13 +2,11 @@
 ;;; wh-Nouns
 
 
-乜嘢 := interrogative_pronoun-noun-lex &
-  [ STEM < "乜嘢" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_乜嘢_n_rel" ].
+乜嘢 := wh-thing-noun-lex &
+  [ STEM < "乜嘢" > ].
 
-邊個 := interrogative_pronoun-noun-lex &
-  [ STEM < "邊個" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_邊個_n_rel" ].
+邊個 := wh-person-noun-lex &
+  [ STEM < "邊個" > ].
 
 
 ;;; Verbs
@@ -1330,33 +1328,26 @@ ques-hw-punct := punct-ques-lex &
 
 ;;; Question adverbs
 
-點解_wh := wh-adv-lex &
-  [ STEM < "點解" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_點解_a_rel" ].
+點解_wh := wh-reason-adv-lex &
+  [ STEM < "點解" > ].
 
-點_wh := wh-adv-lex &
-  [ STEM < "點" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_點_a_rel" ].
+點_wh := wh-manner-adv-lex &
+  [ STEM < "點" > ].
 
-點樣_wh := wh-adv-lex &
-  [ STEM < "點樣" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_點樣_a_rel" ].
+點樣_wh := wh-manner-adv-lex &
+  [ STEM < "點樣" > ].
 
-幾時_wh := wh-adv-lex &
-  [ STEM < "幾時" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_幾時_a_rel" ].
+幾時_wh := wh-time-noun-lex &
+  [ STEM < "幾時" > ].
 
-做乜_wh := wh-adv-lex &
-  [ STEM < "做乜" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_做乜_a_rel" ].
+做乜_wh := wh-reason-adv-lex &
+  [ STEM < "做乜" > ].
 
-做咩_wh := wh-adv-lex &
-  [ STEM < "做咩" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_做咩_a_rel" ].
+做咩_wh := wh-reason-adv-lex &
+  [ STEM < "做咩" > ].
 
-為乜_wh := wh-adv-lex &
-  [ STEM < "為乜" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_為乜_a_rel" ].
+為乜_wh := wh-reason-adv-lex &
+  [ STEM < "為乜" > ].
 
 ;;; More function words with existing types
 
@@ -1556,17 +1547,14 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "其他人" >,
     SYNSEM.LKEYS.KEYREL.PRED "_其他人_n_rel" ].
 
-邊度_whn := interrogative_pronoun-noun-lex &
-  [ STEM < "邊度" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_邊度_n_rel" ].
+邊度_whn := wh-place-noun-lex &
+  [ STEM < "邊度" > ].
 
-咩_whn := interrogative_pronoun-noun-lex &
-  [ STEM < "咩" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_咩_n_rel" ].
+咩_whn := wh-thing-noun-lex &
+  [ STEM < "咩" > ].
 
-乜_whn := interrogative_pronoun-noun-lex &
-  [ STEM < "乜" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_乜_n_rel" ].
+乜_whn := wh-thing-noun-lex &
+  [ STEM < "乜" > ].
 
 邊樣_whn := interrogative_pronoun-noun-lex &
   [ STEM < "邊樣" >,
@@ -3200,6 +3188,9 @@ sir_title := title-noun-lex &
   [ STEM < "幾" >,
     SYNSEM.LKEYS.KEYREL.PRED "_幾_a_rel" ].
 
+#| 2026-11-21: switched off.  點 and 點樣 'how' are question adverbs
+(點_wh, 點樣_wh, wh-manner-adv-lex); as plain adverbs they gave every
+how-question a second reading that was not a question.
 點_adv3 := int-adv-vp-pre-lex &
   [ STEM < "點" >,
     SYNSEM.LKEYS.KEYREL.PRED "_點_a_rel" ].
@@ -3207,6 +3198,7 @@ sir_title := title-noun-lex &
 點樣_adv3 := int-adv-vp-pre-lex &
   [ STEM < "點樣" >,
     SYNSEM.LKEYS.KEYREL.PRED "_點樣_a_rel" ].
+|#
 
 有啲_deg := deg-adv-lex &
   [ STEM < "有啲" >,

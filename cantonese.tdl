@@ -1680,7 +1680,7 @@ pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 proper-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 role-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
-wh-pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+interrogative_pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 
 ; A coordination of noun phrases is not a time expression (for now), and
 ; neither is the conjunct that carries the conjunction.
@@ -1712,7 +1712,7 @@ numeral and 年 (year_join_tmr).
 """
   [ SYNSEM.LKEYS.KEYREL year-relation ].
 
-np-time-adv-phrase := unary-phrase &
+basic-np-time-adv-phrase := unary-phrase &
 """
 Turns a time noun phrase into a modifier of a following predicate or
 clause, adding a relation between the event and the time.
@@ -1751,8 +1751,15 @@ Zhong: np-time-adp-phrase.
                                     VAL [ SPR < >,
                                           COMPS < > ] ],
                               CONT.HOOK.INDEX #index ],
-                      NON-LOCAL non-local-none ] ] > ].
+                      NON-LOCAL.REL.LIST < > ] ] > ].
 
+np-time-adv-phrase := basic-np-time-adv-phrase &
+"""
+The ordinary case: the time noun phrase holds no question word.
+
+<ex> 佢 今日 去 餐廳
+"""
+  [ ARGS < [ SYNSEM.NON-LOCAL non-local-none ] > ].
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Fragments (2026-11)
@@ -1937,7 +1944,6 @@ Zhong: adv_-_wh types, e.g. 为什么, 怎么.
                                SPEC < > ],
                          POSTHEAD - ],
              LKEYS.KEYREL arg1-ev-relation ] ].
-
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Coverage batch (2026-11): fragments with particles, subjectless
@@ -3428,3 +3434,122 @@ noun and verb-phrase coordination, 'or' (定, 定係) among them.
 <ex> 佢 啱 定係 錯
 """
   [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+
+
+;;; Decomposed question words (2026-11-21)
+
+;; Question words are decomposed as in the ERG: a general noun
+;; relation and which_q, in place of a predicate per word, so that 邊個
+;; and 邊位 'who' mean the same and match the ERG's who.  Question words
+;; of quantity and degree (幾多, 幾歲, 幾點) are not decomposed yet.
+;; Zhong decomposes its question nouns the same way (谁 'who' is
+;; person_n, 哪里 'where' is place_n) but keeps one predicate each for
+;; its question adverbs (为什么 'why', 怎么 'how'); the adverbs here
+;; follow the ERG.
+wh-person-noun-lex := interrogative_pronoun-noun-lex &
+"""
+Who: person and which_q.
+
+<ex> 邊個 食 蘋果
+<ex> 佢 係 邊個
+"""
+  [ SYNSEM.LKEYS.KEYREL.PRED "person_rel" ].
+
+wh-thing-noun-lex := interrogative_pronoun-noun-lex &
+"""
+What: thing and which_q.
+
+<ex> 佢 食 乜嘢
+<ex> 佢 食 咩 呀
+"""
+  [ SYNSEM.LKEYS.KEYREL.PRED "thing_rel" ].
+
+wh-place-noun-lex := interrogative_pronoun-noun-lex &
+"""
+Where: place_n and which_q.  A noun, so it is the object of a verb or of
+喺 like any place.
+
+<ex> 佢 去 邊度
+<ex> 佢 喺 邊度 食 麵
+"""
+  [ SYNSEM.LKEYS.KEYREL.PRED "place_n_rel" ].
+
+wh-time-noun-lex := wh-pronoun-noun-lex &
+"""
+When: time_n and which_q.  A time noun, so it becomes a modifier with
+the same relation (time_p) as 今日 'today' (np-time-adv-wh-phrase).
+ERG: when is loc_nonsp, time_n and which_q; here the first is time_p.
+
+<ex> 佢 幾時 去 餐廳
+"""
+  [ SYNSEM [ LOCAL.CAT.HEAD.TIME +,
+             LKEYS.KEYREL.PRED "time_n_rel" ] ].
+
+np-time-adv-wh-phrase := basic-np-time-adv-phrase &
+"""
+The time noun is a question word: 幾時 'when'.  As with the question
+adverbs (wh-decomp-adv-lex), the modifier marks what it modifies as a
+question, so no further rule is needed and 幾時 can stand before the
+predicate or before the whole clause.
+
+<ex> 佢 幾時 去 餐廳
+<ex> 幾時 佢 去 餐廳
+<nex> 佢 去 幾時 餐廳
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CONT.HOOK.INDEX.SF ques ] >,
+    ARGS < [ SYNSEM.NON-LOCAL [ QUE.LIST < ref-ind >,
+                                SLASH.LIST < > ] ] > ].
+
+wh-decomp-adv-lex := basic-intersective-mod-lex & norm-hook-lex-item &
+                     basic-icons-lex-item & non-local-none-lex-item &
+"""
+Question adverbs with a decomposed meaning (2026-11-21), as in the ERG:
+a relation between the event and something asked about, a noun relation
+for that thing, and which_q.  Syntax as wh-adv-lex: before the predicate
+or the clause, which they mark as a question.
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD adv &
+                           [ MOD < [ LOCAL [ CAT [ HEAD +vj,
+                                                   VAL.COMPS < > ],
+                                             CONT.HOOK.INDEX.SF ques ] ] > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ],
+                           POSTHEAD - ],
+                     CONT [ RELS.LIST < arg12-ev-relation &
+                                        [ ARG2 #x ],
+                                        noun-relation & #noun &
+                                        [ LBL #nlbl,
+                                          ARG0 #x ],
+                                        quant-relation &
+                                        [ PRED "which_q_rel",
+                                          ARG0 #x,
+                                          RSTR #harg ] >,
+                            HCONS.LIST < qeq &
+                                         [ HARG #harg,
+                                           LARG #nlbl ] > ] ],
+             LKEYS.ALTKEYREL #noun ] ].
+
+wh-reason-adv-lex := wh-decomp-adv-lex &
+"""
+Why: a reason asked about.  The ERG has _for_p, reason and which_q; the
+first is the English preposition, so here it is unspec_reason, named
+after the ERG's unspec_manner.
+
+<ex> 點解 佢 食 蘋果
+<ex> 佢 點解 食 蘋果
+<nex> 佢 食 點解 蘋果
+"""
+  [ SYNSEM.LKEYS [ KEYREL.PRED "unspec_reason_rel",
+                   ALTKEYREL.PRED "reason_rel" ] ].
+
+wh-manner-adv-lex := wh-decomp-adv-lex &
+"""
+How: unspec_manner, manner and which_q, as the ERG's how.
+
+<ex> 佢 點樣 去 餐廳
+<ex> 佢 點 去 餐廳
+"""
+  [ SYNSEM.LKEYS [ KEYREL.PRED "unspec_manner_rel",
+                   ALTKEYREL.PRED "manner_rel" ] ].

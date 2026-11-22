@@ -93,6 +93,7 @@ FIXME better example
 |#
 
 np-time-adv := np-time-adv-phrase.
+np-time-adv-wh := np-time-adv-wh-phrase.
 
 frag-np := frag-np-phrase.
 frag-interj := frag-interj-phrase.
