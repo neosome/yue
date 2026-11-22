@@ -47,11 +47,13 @@ vp1-mid-coord := vp1-mid-coord-rule.
 
 vp1-bottom-coord := vp1-bottom-coord-rule.
 
-in-situ-ques := insitu-int-cl.
-
 adj1-top-coord := adj1-top-coord-rule.
 adj1-mid-coord := adj1-mid-coord-rule.
 adj1-bottom-coord := adj1-bottom-coord-rule.
+
+in-situ-ques-sh := insitu-int-sh-cl.
+in-situ-ques-os := insitu-int-os-cl.
+in-situ-ques-hc := insitu-int-hc-cl.
 
 mod-head-scop := adj-head-scop-phrase.
 

@@ -1017,10 +1017,12 @@ vp1-mid-coord-rule := basic-vp-mid-coord-rule & monopoly-mid-coord-rule &
 vp1-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase &
   [ SYNSEM.LOCAL.COORD-STRAT "1" ].
 
+;;; In-situ questions (instances for each clause shape, 2026-11-21)
+
 insitu-int-cl := interrogative-clause & head-only &
   [ C-CONT [ RELS.LIST < >,
              HCONS.LIST < > ],
-    HEAD-DTR.SYNSEM [ LOCAL.CAT [ HEAD verb,
+    HEAD-DTR.SYNSEM [ LOCAL.CAT [ HEAD +vj,
                                   VAL #val &
                                       [ SUBJ < >,
                                         COMPS < > ] ],
@@ -1034,10 +1036,46 @@ insitu-int-cl := interrogative-clause & head-only &
              LOCAL.CAT [ VAL #val,
                          MC bool,
                          WH.BOOL + ] ] ].
-                         
-                         
-;; Type for negative adverbs.
 
+insitu-int-sh-cl := insitu-int-cl &
+"""
+A clause with a question word in place becomes a question.  2026-11-21:
+the question is formed once, directly on the clause just built from
+subject and predicate, before any sentence-final particle.  Before,
+insitu-int-cl could apply below or above each particle, one reading for
+each place.  Adjectival clauses are included (邊個 靚 呀 'who is
+pretty').  For a dropped subject see insitu-int-os-cl; for a dislocated
+subject, rpunct-subj-wh-phrase.  The supertype insitu-int-cl is from the
+Matrix customization; Zhong has no such rule (a grep for insitu finds
+none: it lets QUE pass up through its clauses).
+
+<ex> 佢 食 咩 呀
+<ex> 邊個 靚 呀
+<nex> 佢 食 呀 乜嘢
+"""
+  [ HEAD-DTR subj-head-phrase ].
+
+insitu-int-os-cl := insitu-int-cl &
+"""
+As insitu-int-sh-cl, on a clause whose subject has been dropped.
+
+<ex> 食 乜嘢 呀
+"""
+  [ HEAD-DTR decl-head-opt-subj-phrase ].
+
+insitu-int-hc-cl := insitu-int-cl &
+"""
+As insitu-int-sh-cl, on a clause that is complete once the verb has its
+complements, because the verb has no subject: the cleft 係 with a
+question word in focus.  A verb phrase that still wants its subject is
+not taken (insitu-int-cl requires an empty SUBJ list).
+
+<ex> 係 邊個 食 蘋果 呀
+"""
+  [ HEAD-DTR head-comp-phrase ].
+
+
+;; Type for negative adverbs.
 ;; SSH 2015-01-26: Why is [ MC + ] needed?
 ;; ZZF 2016-11-4: negation adverb also modifies adj，and it's scopal modifier, not SPR (therefore SPEC < >). Only degree adverbs are specifiers.
 ;; ZZF 2016-12-8: taking out "LIGHT +," from MOD, to allow "不 常 来", "不 太 喜欢"
