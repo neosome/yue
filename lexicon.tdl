@@ -3804,3 +3804,236 @@ unk6a_only := pred-adj-optspr-lex &
 唔_係_cleft := neg-cleft-verb-lex &
   [ STEM < "唔", "係" >,
     SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
+
+; 2026-11-21: added from 2026-11-21-function-words.tsv by add_yue_words.py
+
+; what (variant of 乜嘢)
+乜野_whn := wh-thing-noun-lex &
+  [ STEM < "乜野" > ].
+
+; what
+咩嘢_whn := wh-thing-noun-lex &
+  [ STEM < "咩嘢" > ].
+
+; who (polite)
+邊位_whn := wh-person-noun-lex &
+  [ STEM < "邊位" > ].
+
+; where
+邊處_whn := wh-place-noun-lex &
+  [ STEM < "邊處" > ].
+
+; what time
+幾點_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "幾點" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾點_n_rel" ].
+
+; what time
+幾點鐘_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "幾點鐘" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾點鐘_n_rel" ].
+
+; how old
+幾歲_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "幾歲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾歲_n_rel" ].
+
+; how much (money)
+幾錢_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "幾錢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾錢_n_rel" ].
+
+; how long
+幾耐_whn := interrogative_pronoun-noun-lex &
+  [ STEM < "幾耐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幾耐_n_rel" ].
+
+; why, what for
+做乜嘢_wh := wh-reason-adv-lex &
+  [ STEM < "做乜嘢" > ].
+
+咯_sfp2 := sfp-lex &
+  [ STEM < "咯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咯_d_rel" ].
+
+喳_sfp2 := sfp-lex &
+  [ STEM < "喳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喳_d_rel" ].
+
+嘑_sfp2 := sfp-lex &
+  [ STEM < "嘑" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘑_d_rel" ].
+
+嚹_sfp2 := sfp-lex &
+  [ STEM < "嚹" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嚹_d_rel" ].
+
+; tim1, as 添
+𠻹_sfp2 := sfp-lex &
+  [ STEM < "𠻹" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_𠻹_d_rel" ].
+
+; ge2, as 嘅 with rising tone
+𠸏_sfp2 := sfp-lex &
+  [ STEM < "𠸏" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_𠸏_d_rel" ].
+
+; gaa3, as 㗎
+𠿪_sfp2 := sfp-lex &
+  [ STEM < "𠿪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_𠿪_d_rel" ].
+
+; gaa1
+𠺢_sfp2 := sfp-lex &
+  [ STEM < "𠺢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_𠺢_d_rel" ].
+
+; gaak3
+𠺝_sfp2 := sfp-lex &
+  [ STEM < "𠺝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_𠺝_d_rel" ].
+
+; aa4
+𠵝_sfp2 := sfp-lex &
+  [ STEM < "𠵝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_𠵝_d_rel" ].
+
+嘅啦_sfp2 := sfp-lex &
+  [ STEM < "嘅啦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘅啦_d_rel" ].
+
+咋喎_sfp2 := sfp-lex &
+  [ STEM < "咋喎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咋喎_d_rel" ].
+
+啦喎_sfp2 := sfp-lex &
+  [ STEM < "啦喎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啦喎_d_rel" ].
+
+啫嘛_sfp2 := sfp-lex &
+  [ STEM < "啫嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啫嘛_d_rel" ].
+
+罷啦_sfp2 := sfp-lex &
+  [ STEM < "罷啦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_罷啦_d_rel" ].
+
+啦嘛_sfp2 := sfp-lex &
+  [ STEM < "啦嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啦嘛_d_rel" ].
+
+喇喎_sfp2 := sfp-lex &
+  [ STEM < "喇喎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喇喎_d_rel" ].
+
+嘅喎_sfp2 := sfp-lex &
+  [ STEM < "嘅喎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘅喎_d_rel" ].
+
+咋嘛_sfp2 := sfp-lex &
+  [ STEM < "咋嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咋嘛_d_rel" ].
+
+吖嗱_sfp2 := sfp-lex &
+  [ STEM < "吖嗱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_吖嗱_d_rel" ].
+
+啊嘛_sfp2 := sfp-lex &
+  [ STEM < "啊嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啊嘛_d_rel" ].
+
+囉喎_sfp2 := sfp-lex &
+  [ STEM < "囉喎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_囉喎_d_rel" ].
+
+喇啩_sfp2 := sfp-lex &
+  [ STEM < "喇啩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喇啩_d_rel" ].
+
+㗎啩_sfp2 := sfp-lex &
+  [ STEM < "㗎啩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_㗎啩_d_rel" ].
+
+之嘛_sfp2 := sfp-lex &
+  [ STEM < "之嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_之嘛_d_rel" ].
+
+㗎喎_sfp2 := sfp-lex &
+  [ STEM < "㗎喎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_㗎喎_d_rel" ].
+
+㗎咋_sfp2 := sfp-lex &
+  [ STEM < "㗎咋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_㗎咋_d_rel" ].
+
+呀嘛_sfp2 := sfp-lex &
+  [ STEM < "呀嘛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呀嘛_d_rel" ].
+
+噢_int := interj-lex &
+  [ STEM < "噢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_噢_x_rel" ].
+
+唓_int := interj-lex &
+  [ STEM < "唓" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唓_x_rel" ].
+
+哎唷_int := interj-lex &
+  [ STEM < "哎唷" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哎唷_x_rel" ].
+
+哼_int := interj-lex &
+  [ STEM < "哼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哼_x_rel" ].
+
+哈_int := interj-lex &
+  [ STEM < "哈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哈_x_rel" ].
+
+唉吔_int := interj-lex &
+  [ STEM < "唉吔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唉吔_x_rel" ].
+
+嘿_int := interj-lex &
+  [ STEM < "嘿" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘿_x_rel" ].
+
+嗄_int := interj-lex &
+  [ STEM < "嗄" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗄_x_rel" ].
+
+呸_int := interj-lex &
+  [ STEM < "呸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_呸_x_rel" ].
+
+哎喲_int := interj-lex &
+  [ STEM < "哎喲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哎喲_x_rel" ].
+
+嘻_int := interj-lex &
+  [ STEM < "嘻" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘻_x_rel" ].
+
+嗚嗚_int := interj-lex &
+  [ STEM < "嗚嗚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗚嗚_x_rel" ].
+
+哼哼_int := interj-lex &
+  [ STEM < "哼哼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哼哼_x_rel" ].
+
+嗯嗯_int := interj-lex &
+  [ STEM < "嗯嗯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗯嗯_x_rel" ].
+
+哦哦_int := interj-lex &
+  [ STEM < "哦哦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哦哦_x_rel" ].
+
+弊喇_int := interj-lex &
+  [ STEM < "弊喇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_弊喇_x_rel" ].
+
+哎呀_int := interj-lex &
+  [ STEM < "哎呀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_哎呀_x_rel" ].
