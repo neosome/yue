@@ -21,3 +21,88 @@ A year: 一九九七年, 2025年.  Zhong: generic_year_ne.
     SYNSEM.LKEYS.KEYREL.CARG #carg,
     TOKENS.+LIST generic_token_list & < [ +CLASS year_ne,
                                           +CARG #carg ] > ].
+
+generic_noun := common-noun-lex &
+"""
+An unknown word the tagger calls a noun (HKCanCor n and its relatives).
+"""
+  [ STEM < "_generic_noun_" >,
+    SYNSEM.LKEYS.KEYREL.PRED #pred,
+    TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
+                                          +PRED #pred,
+                                          +POS.+TAGS < "n" > ] > ].
+
+generic_name := proper-noun-lex &
+"""
+An unknown word the tagger calls a name of a person, place or
+organisation (HKCanCor nr, ns, nt, nz): a proper noun, so it can be a
+vocative.
+"""
+  [ STEM < "_generic_name_" >,
+    SYNSEM.LKEYS.KEYREL.PRED #pred,
+    TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
+                                          +PRED #pred,
+                                          +POS.+TAGS < "nr" > ] > ].
+
+generic_time := time-noun-lex &
+"""
+An unknown time word (HKCanCor t): 下個禮拜, 禮拜六.
+"""
+  [ STEM < "_generic_time_" >,
+    SYNSEM.LKEYS.KEYREL.PRED #pred,
+    TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
+                                          +PRED #pred,
+                                          +POS.+TAGS < "t" > ] > ].
+
+generic_classifier := classifier-lex &
+"""
+An unknown classifier (HKCanCor q).
+"""
+  [ STEM < "_generic_classifier_" >,
+    SYNSEM.LKEYS.KEYREL.PRED #pred,
+    TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
+                                          +PRED #pred,
+                                          +POS.+TAGS < "q" > ] > ].
+
+generic_verb := unknown-verb-lex &
+"""
+An unknown word the tagger calls a verb: the most restricted verb type.
+"""
+  [ STEM < "_generic_verb_" >,
+    SYNSEM.LKEYS.KEYREL.PRED #pred,
+    TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
+                                          +PRED #pred,
+                                          +POS.+TAGS < "v" > ] > ].
+
+generic_adj := pred-adj-optspr-lex &
+"""
+An unknown word the tagger calls an adjective.
+"""
+  [ STEM < "_generic_adj_" >,
+    SYNSEM.LKEYS.KEYREL.PRED #pred,
+    TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
+                                          +PRED #pred,
+                                          +POS.+TAGS < "a" > ] > ].
+
+generic_adv := int-adv-vp-pre-lex &
+"""
+An unknown adverb (HKCanCor d): the commonest adverb type, an
+intersective adverb before the verb phrase, as 已經 'already'.  Not
+right for degree, scopal or sentence-connecting adverbs.
+"""
+  [ STEM < "_generic_adv_" >,
+    SYNSEM.LKEYS.KEYREL.PRED #pred,
+    TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
+                                          +PRED #pred,
+                                          +POS.+TAGS < "d" > ] > ].
+
+; A word with no usable tag (X) is a noun only (2026-11-22).  Tried as
+; noun, verb and adjective, about 10 of 30 uses read had the right class,
+; and most of the right ones were nouns.  Noun only loses about 530
+; corpus units; the remedy is more entries and better tags.
+generic_x_noun := common-noun-lex &
+  [ STEM < "_generic_x_noun_" >,
+    SYNSEM.LKEYS.KEYREL.PRED #pred,
+    TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
+                                          +PRED #pred,
+                                          +POS.+TAGS < "X" > ] > ].

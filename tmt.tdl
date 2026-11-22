@@ -111,3 +111,14 @@ add_generic_tmt := token_mapping_rule &
                 +CARG #carg, +ID #id, +FROM #from, +TO #to,
                 +POS null_pos ] >,
     +POSITION "O1@C1" ].
+
+; a tagged token becomes a native token without the tag and a generic
+; token with it, whose predicate is built from the form
+tagged_tmt := one_two_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT native_trait, +CLASS #class & non_ne,
+               +CARG #carg, +PRED #pred ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS #class,
+                +CARG #carg, +PRED #pred, +POS null_pos ],
+              [ +FORM #form, +TRAIT generic_trait, +CLASS #class,
+                +CARG #carg,
+                +POS [ +TAGS < string >, +PRBS < "1" > ] ] > ].

@@ -43,6 +43,50 @@ card_tmr := add_generic_tmt &
   [ +CONTEXT < [ +FORM ^[零〇一二兩两三四五六七八九十廿卅百千萬万億亿0-9０-９]+$ ] >,
     +OUTPUT < [ +CLASS card_ne ] > ].
 
+;; Unknown words by part of speech.  The tags are those of the Hong Kong
+;; Cantonese Corpus (HKCanCor), as pycantonese gives them; each rule
+;; rewrites its group to one tag, which a generic entry asks for.  X means
+;; no usable class: the word is taken to be a noun.
+noun_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(n|Ng|an|vn|xn)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_n_unknown_rel",
+                     +POS.+TAGS < "n" > ] > ].
+
+name_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(nr|ns|nt|nz|nx|xnr|xns|xnt|xnz)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_n_unknown_rel",
+                     +POS.+TAGS < "nr" > ] > ].
+
+time_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(t|Tg)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_n_unknown_rel",
+                     +POS.+TAGS < "t" > ] > ].
+
+classifier_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(q|xq)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_x_unknown_rel",
+                     +POS.+TAGS < "q" > ] > ].
+
+verb_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(v|Vg|vd|xv)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_v_unknown_rel",
+                     +POS.+TAGS < "v" > ] > ].
+
+adj_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(a|Ag|xa)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_a_unknown_rel",
+                     +POS.+TAGS < "a" > ] > ].
+
+adv_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(d|Dg|xd)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_a_unknown_rel",
+                     +POS.+TAGS < "d" > ] > ].
+
+any_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^X$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_n_unknown_rel",
+                     +POS.+TAGS < "X" > ] > ].
+
 ;; other tags are not used
 drop_tag_tmr := one_one_tmt &
   [ +INPUT < [ +FORM #form, +TRAIT #trait & native_trait, +CLASS #class,
