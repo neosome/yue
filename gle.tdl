@@ -1,0 +1,23 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;;
+;;; Generic lexical entries (2026-11-21): chosen by the class or tag of a
+;;; generic token (tmr.tdl), not by its form.  After Zhong's gle.tdl.
+
+generic_num := numeral-lex &
+"""
+A numeral the lexicon does not list: 二十九, 三十五萬, 2025.  The numeral
+itself is the CARG.  Zhong: generic_num_ne.
+"""
+  [ STEM < "_generic_num_" >,
+    SYNSEM.LKEYS.KEYREL.CARG #carg,
+    TOKENS.+LIST generic_token_list & < [ +CLASS card_ne,
+                                          +CARG #carg ] > ].
+
+generic_year := year-noun-lex &
+"""
+A year: 一九九七年, 2025年.  Zhong: generic_year_ne.
+"""
+  [ STEM < "_generic_year_" >,
+    SYNSEM.LKEYS.KEYREL.CARG #carg,
+    TOKENS.+LIST generic_token_list & < [ +CLASS year_ne,
+                                          +CARG #carg ] > ].

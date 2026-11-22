@@ -1,0 +1,58 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;;
+;;; Token mapping rules (2026-11-21), applied in order.  See tmt.tdl.
+
+;; the form is the default CARG
+default_carg_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT #trait, +CLASS #class,
+               +PRED #pred, +CARG anti_string, +POS #pos ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS #class,
+                +PRED #pred, +CARG #form, +POS #pos ] > ].
+
+;; Years: a four-digit numeral and 年 become one generic token, 一九九七年,
+;; as in Zhong (year_ne_2_tmr), where the segmenter already joins them.
+;; 三 年 'three years' is not touched.
+year_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^([零〇一二三四五六七八九]{4}|[12１２][0-9０-９]{3})$ ],
+             [ +FORM ^年$ ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}年", +CARG "${I1:+FORM:1}年",
+                +TRAIT generic_trait, +CLASS year_ne, +POS null_pos ] > ].
+
+year_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form & ^([零〇一二三四五六七八九]{4}|[12１２][0-9０-９]{3})年$,
+               +TRAIT anti_trait, +CARG #carg ] >,
+    +OUTPUT < [ +FORM #form, +CARG #carg,
+                +TRAIT generic_trait, +CLASS year_ne, +POS null_pos ] > ].
+
+;; everything else is native, and not a named entity until a rule says so
+default_trait_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT anti_trait, +CLASS #class,
+               +PRED #pred, +CARG #carg, +POS #pos ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS #class,
+                +PRED #pred, +CARG #carg, +POS #pos ] > ].
+
+default_class_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT #trait, +CLASS no_class,
+               +PRED #pred, +CARG #carg, +POS #pos ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS non_ne,
+                +PRED #pred, +CARG #carg, +POS #pos ] > ].
+
+;; Numbers: any numeral gets a generic token beside the native one, for
+;; numerals the lexicon does not list (二十九, 三十五萬, 2025).
+card_tmr := add_generic_tmt &
+  [ +CONTEXT < [ +FORM ^[零〇一二兩两三四五六七八九十廿卅百千萬万億亿0-9０-９]+$ ] >,
+    +OUTPUT < [ +CLASS card_ne ] > ].
+
+;; other tags are not used
+drop_tag_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT #trait & native_trait, +CLASS #class,
+               +PRED #pred, +CARG #carg, +POS.+TAGS < string, ... > ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS #class,
+                +PRED #pred, +CARG #carg, +POS null_pos ] > ].
+
+;; two identical tokens in one cell: keep one
+uniq_tmr := token_mapping_rule &
+  [ +CONTEXT < #token >,
+    +INPUT < #token >,
+    +OUTPUT < >,
+    +POSITION "I1@C1" ].

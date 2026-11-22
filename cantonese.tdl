@@ -1657,6 +1657,23 @@ Zhong: time-noun-lex (n_-_tm_le), e.g. 今天, 现在.
 """
   [ SYNSEM.LOCAL.CAT.HEAD common & [ TIME + ] ].
 
+year-relation := noun-relation & carg-relation &
+  [ PRED "yofc_rel" ].
+
+year-noun-lex := time-noun-lex &
+"""
+A year named by its number, numeral and 年 as one word: 一九九七年.  The
+number is the CARG, as in Zhong's generic_year_ne (there the predicate is
+left unspecified; here it is the ERG's yofc).  The only entry is the
+generic one (generic_year in gle.tdl); a token mapping rule joins the
+numeral and 年 (year_join_tmr).
+
+<ex> 佢 2025 年 去 日本
+<ex> 一九九七 年 ， 佢 去 日本
+<nex> 佢 去 2025 年 日本
+"""
+  [ SYNSEM.LKEYS.KEYREL year-relation ].
+
 np-time-adv-phrase := unary-phrase &
 """
 Turns a time noun phrase into a modifier of a following predicate or
