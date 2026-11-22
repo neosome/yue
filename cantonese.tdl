@@ -1024,11 +1024,11 @@ insitu-int-cl := interrogative-clause & head-only &
                                   VAL #val &
                                       [ SUBJ < >,
                                         COMPS < > ] ],
-                      NON-LOCAL [ SLASH.LIST < >,
+                      NON-LOCAL [ SLASH #slash,
                                   REL.LIST < >,
                                   QUE.LIST.FIRST ref-ind ] ],
     SYNSEM [ MODIFIED hasmod,
-             NON-LOCAL [ SLASH.LIST < >,
+             NON-LOCAL [ SLASH #slash,
                          QUE.LIST < >,
                          REL.LIST < > ],
              LOCAL.CAT [ VAL #val,
@@ -1464,12 +1464,14 @@ vp-comp-verb := verb-lex &
 """
 Constraints shared by verbs that take a verb phrase: the complement has
 found its complements but still lacks its subject, which it shares with
-the higher verb.
+the higher verb.  That understood subject carries no gap (2026-11-20:
+an adjective passes its subject's SLASH up, and left open it let
+rdisloc-comp-phrase fill a gap that was not there).
 """
   [ ARG-ST < [ LOCAL.CAT.HEAD noun ],
              #comp &
              [ LOCAL.CAT [ HEAD +vj,
-                           VAL [ SUBJ < [ ] >,
+                           VAL [ SUBJ < [ NON-LOCAL.SLASH.LIST < > ] >,
                                  COMPS < > ] ] ] >,
     SYNSEM.LOCAL.CAT [ VAL.COMPS < #comp >,
                        HEAD [ INIT +,
@@ -2886,7 +2888,8 @@ voc-final-np-phrase := basic-binary-phrase &
 A comma and a noun phrase, as a call after the clause.  As voc-np-phrase,
 but a second-person pronoun is possible here (繼續 啦 ， 你).  A
 third-person pronoun after the clause is a right-dislocated subject
-(去 咗 邊度 呀 ， 佢), which is a different construction and not covered.
+(去 咗 邊度 呀 ， 佢), which is a different construction: see
+rdisloc-phrase.
 
 <ex> 你 食 蘋果 呀 ， 爺爺
 <ex> 你 食 蘋果 啦 ， 你
@@ -3001,6 +3004,228 @@ basic-binary-phrase :+ [ SYNSEM.RPUNCT #rpunct,
 basic-head-mod-phrase-simple :+ [ HEAD-DTR.SYNSEM.RPUNCT - ].
 basic-head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.RPUNCT - ].
 bottom-coord-phrase :+ [ NONCONJ-DTR.SYNSEM.RPUNCT - ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Right dislocation (2026-11-21)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+; 2026-11-21 (third version): right dislocation as a filler-gap
+; construction on the Matrix's nc-filler-phrase (filler last).  The comma
+; is not a daughter of the construction: as in the ERG, where a comma is
+; a non-branching rule that copies the sign and marks it
+; [ PUNCT.RPUNCT comma_punct ], a rule here copies the clause up and
+; marks it [ RPUNCT + ].  The comma is a token of its own in our input,
+; so the rule has two daughters.  Earlier versions: a comma-plus-noun
+; phrase taken by a predicate lacking its subject (subjects only), then
+; one rule with three daughters.
+
+; A wh-question can hold a gap (去 咗 邊度 呀 ， 佢): insitu-int-cl now
+; passes SLASH up; it had SLASH empty on mother and daughter.
+
+rdisloc-gap-comp-phrase := basic-extracted-comp-phrase &
+"""
+A verb whose only complement, a noun phrase, is a gap (not yet verbs
+with two complements).  The only rule that fills the gap is
+rdisloc-phrase: the grammar has no other extraction, so this does not
+license topicalisation or relative clauses.  Built on the Matrix's
+basic-extracted-comp-phrase.
+
+<ex> 我 食 咗 喇 ， 個 蘋果
+<nex> 我 食 咗 蘋果 喇 ， 個 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD verb,
+    HEAD-DTR word-or-lexrule &
+             [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD noun ] > ] ].
+
+rpunct-phrase := phrase &
+"""
+A clause and the comma that sets off a dislocated phrase.  The clause's
+head, content and non-local features are copied up and the result is
+[ RPUNCT + ], which only rdisloc-phrase asks for.  After the ERG, where
+a comma is a non-branching rule that copies the sign and marks it
+[ PUNCT.RPUNCT comma_punct ]; the comma is a token of its own in our
+input, so the rule here has two daughters.  Subtypes differ in
+what is missing from the clause.  The result is never still waiting to
+become a wh-question (QUE is empty).
+"""
+  [ INFLECTED infl-satisfied,
+    SYNSEM phr-synsem &
+           [ RPUNCT +,
+             L-PERIPH #lperiph,
+             LOCAL [ CAT [ HEAD #head,
+                           MC #mc,
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR #spr,
+                                 SPEC #spec ] ],
+                     COORD -,
+                     CONT #cont ],
+             NON-LOCAL [ QUE.LIST < >,
+                         REL #rel ] ],
+    ARGS < [ INFLECTED infl-satisfied,
+             SYNSEM [ RPUNCT -,
+                      L-PERIPH #lperiph & na-or--,
+                      LOCAL [ CAT [ HEAD #head & +vj,
+                                    MC #mc,
+                                    VAL [ COMPS < >,
+                                          SPR #spr,
+                                          SPEC #spec ] ],
+                              COORD -,
+                              CONT #cont ],
+                      NON-LOCAL.REL #rel ] ],
+           comma-mark-lex > ].
+
+rpunct-comp-phrase := rpunct-phrase &
+"""
+The clause has its subject (or has dropped it) and holds one gap, from
+rdisloc-gap-comp-phrase.  Nothing changes but the punctuation mark.
+
+<ex> 我 食 咗 喇 ， 個 蘋果
+<nex> 我 食 咗 喇 ， 個 蘋果 佢
+"""
+  [ SYNSEM.NON-LOCAL.SLASH #slash,
+    ARGS < [ SYNSEM [ LOCAL.CAT [ HEAD verb,
+                                  VAL.SUBJ < > ],
+                      NON-LOCAL [ SLASH #slash & [ LIST < [ ] > ],
+                                  QUE.LIST < > ] ] ],
+           [ ] > ].
+
+rpunct-subj-phrase := rpunct-phrase &
+"""
+The clause is a predicate that still lacks its subject: the subject
+becomes a gap here, at the comma.  Doing it here and not with a rule of
+its own gives one place for the gap, above particles, adverbs and
+serial verbs (去 餐廳 食 麵 呀 ， 佢).
+"""
+  [ SYNSEM.NON-LOCAL.SLASH.LIST < #subj >,
+    ARGS < [ SYNSEM.LOCAL.CAT.VAL.SUBJ < [ LOCAL #subj &
+                                                 [ CAT.HEAD noun ] ] > ],
+           [ ] > ].
+
+rpunct-subj-decl-phrase := rpunct-subj-phrase &
+"""
+The predicate holds no question word.
+
+<ex> 去 咗 餐廳 呀 ， 佢
+<nex> 佢 去 咗 餐廳 呀 ， 佢
+"""
+  [ ARGS < [ SYNSEM.NON-LOCAL.QUE.LIST < > ], [ ] > ].
+
+rpunct-subj-wh-phrase := rpunct-subj-phrase &
+"""
+The predicate holds a question word: 去 咗 邊度 呀 ， 佢 'where has he
+gone'.  A particle has attached to the predicate before its subject
+arrives, so insitu-int-cl, which wants a clause, has not applied; the
+question is formed here.
+
+<ex> 去 咗 邊度 呀 ， 佢
+<ex> 食 乜嘢 呀 ， 佢
+"""
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques,
+    ARGS < [ SYNSEM.NON-LOCAL.QUE.LIST.FIRST ref-ind ], [ ] > ].
+
+rdisloc-phrase := nc-filler-phrase &
+"""
+Built on the Matrix's nc-filler-phrase (filler last), which was added
+to the Matrix for right dislocation; Zhong has no analysis of it.
+
+Right dislocation: a noun phrase after the clause and its
+sentence-final particle, set off by a comma: 去 咗 邊度 呀 ， 佢 'where
+has he gone', 我 食 咗 喇 ， 個 蘋果 'I have eaten it, the apple'.  The
+noun phrase fills the gap in the clause (rpunct-subj-phrase,
+rdisloc-gap-comp-phrase), so the MRS is that of the plain order.  The
+result is [ L-PERIPH + ] (not embedded, no particle after it).
+
+The noun phrase is a pronoun of any person (-pron) or one that cannot
+be a call, with a demonstrative, classifier or possessor (-spec, -cl,
+-poss).  A name or bare noun after the clause is read as a vocative: in
+the corpus those were calls (嚟 啦 ， 阿仔; 生日快樂 ， Muriel).
+
+<ex> 去 咗 餐廳 呀 ， 佢
+<ex> 好 靚 呀 ， 隻 狗
+<ex> 食 咗 蘋果 喇 ， 我
+<ex> 好 靚 呀 ， 呢 個 人
+<ex> 去 餐廳 食 麵 呀 ， 佢
+<ex> 我 食 咗 喇 ， 個 蘋果
+<ex> 佢 食 咗 喇 ， 呢 個 蘋果
+<nex> 佢 去 咗 餐廳 呀 ， 佢
+<nex> 去 咗 呀 ， 佢 餐廳
+<nex> 我 食 咗 蘋果 喇 ， 個 蘋果
+<nex> 我 好 靚 呀 ， 隻 狗
+<nex> 我 食 咗 喇 個 蘋果
+"""
+  [ SYNSEM [ L-PERIPH +,
+             LOCAL [ CAT [ HEAD #head,
+                           MC #mc,
+                           VAL [ SUBJ < >,
+                                 SPEC #spec ] ],
+                     COORD -,
+                     CONT.HOOK #hook & [ INDEX.SF prop-or-ques ] ],
+             NON-LOCAL [ QUE.LIST < >,
+                         REL.LIST < > ] ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ RPUNCT +,
+                      LOCAL [ CAT [ HEAD #head & +vj,
+                                    MC #mc,
+                                    VAL [ SUBJ < >,
+                                          COMPS < >,
+                                          SPEC #spec ] ],
+                              COORD -,
+                              CONT.HOOK #hook ] ] ],
+           [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME - ],
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              COORD - ],
+                      NON-LOCAL non-local-none ] ] > ].
+
+rdisloc-pron-phrase := rdisloc-phrase &
+"""
+The dislocated phrase is a pronoun.
+
+<ex> 去 咗 餐廳 呀 ， 佢
+<nex> 去 咗 餐廳 呀 佢
+<nex> 我 食 咗 喇 ， 蘋果 同 麵
+"""
+  [ ARGS < [ ], [ SYNSEM.LOCAL.CAT.HEAD.PRON + ] > ].
+
+rdisloc-spec-phrase := rdisloc-phrase &
+"""
+The dislocated phrase has a demonstrative or numeral.
+
+<ex> 好 靚 呀 ， 呢 個 人
+"""
+  [ ARGS < [ ], spec-head-phrase > ].
+
+rdisloc-cl-phrase := rdisloc-phrase &
+"""
+The dislocated phrase is a classifier and noun.
+
+<ex> 好 靚 呀 ， 隻 狗
+"""
+  [ ARGS < [ ], bare-cl-np-phrase > ].
+
+rdisloc-poss-phrase := rdisloc-phrase &
+"""
+The dislocated phrase is a possessor, classifier and noun.
+
+<ex> 好 靚 呀 ， 我 隻 狗
+"""
+  [ ARGS < [ ], poss-cl-np-phrase > ].
+
+; nouns that are not pronouns say so (the dislocation rules tell them apart)
+common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+proper-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+role-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+title-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+localizer-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+clp-n-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 
 s-coord-phrase := event-coord-phrase &
 """
