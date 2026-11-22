@@ -2643,6 +2643,87 @@ comma.  The result is the same modifier.
            comma-mark-lex > ].
 
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Clefts (2026-11-20)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+cleft-verb-super := basic-verb-lex-super & one-icons-lex-item &
+                    non-mod-lex-item & basic-non-wh-word-lex &
+                    non-local-none-lex-item &
+"""
+What the cleft verbs share (see cleft-verb-lex): two complements, a
+noun phrase and a predicate whose subject it is, and the noun phrase
+marked as the focus of the clause in ICONS.
+"""
+  [ ARG-ST < #np &
+             [ OPT -,
+               LOCAL [ CAT [ HEAD noun,
+                             VAL [ SPR < >,
+                                   COMPS < > ] ],
+                       CONT.HOOK.INDEX #focus ] ],
+             #vp &
+             [ OPT -,
+               LOCAL [ CAT [ HEAD +vj,
+                             VAL [ SUBJ < [ ] >,
+                                   COMPS < > ] ],
+                       CONT.HOOK [ INDEX #clause,
+                                   XARG #focus ] ] ] >,
+    SYNSEM.LOCAL [ CAT [ HEAD [ INIT +,
+                                SERIAL - ],
+                         VAL [ SUBJ < >,
+                               SPR < >,
+                               COMPS < #np, #vp > ] ],
+                   CONT [ HOOK [ INDEX #clause,
+                                 XARG #focus ],
+                          ICONS.LIST < focus &
+                                       [ IARG1 #clause,
+                                         IARG2 #focus ] > ] ] ].
+
+cleft-verb-lex := cleft-verb-super & no-rels-hcons-lex-item &
+"""
+係 (also 係咪) before a subject and its predicate, putting the subject
+in focus: 係 媽媽 畀 'it was mother who gave it'.  係 takes the noun
+phrase and the predicate as two complements, adds no predicate of its
+own and marks the noun phrase as the focus of the clause in ICONS.  The
+MRS is that of 媽媽 畀 with the focus added.
+
+After Zhong's shi-subj-dep-lex (是 他 完成 任务 的), which requires the
+final 的; here 嘅 is not required.  Not covered: focus on an adverbial
+or an auxiliary (Zhong's other shi-...-dep-lex types).  The ERG's
+it-cleft is a different analysis.
+
+Known problem (corpus run of 2026-11-21, 25 parses read): about half
+the uses are copular sentences that the copula cannot yet parse, with a
+date or time (今日 係 2025 年 4 月 26 號 'today is 26 April 2025') or a
+noun with a relative clause after 係.  They should go once the copula
+takes those predicates.
+
+<ex> 係 媽媽 畀
+<ex> 係咪 媽媽 畀
+<ex> 係 媽媽 畀 蘋果 呀
+<nex> 媽媽 畀 係
+"""
+  [ SYNSEM.LOCAL [ CAT.VAL.COMPS < [ ], [ LOCAL.CONT.HOOK.LTOP #ltop ] >,
+                   CONT.HOOK.LTOP #ltop ] ].
+
+neg-cleft-verb-lex := cleft-verb-super & single-rel-lex-item &
+                      norm-ltop-lex-item &
+"""
+The negative cleft 唔 係 as one entry of two tokens.  The ordinary 唔
+modifies a predicate that still wants its subject, and the cleft has
+none, so the entry brings the negation itself: the predicate of 唔 over
+the clause, and the same focus as cleft-verb-lex.
+
+<ex> 唔 係 媽媽 畀
+<nex> 係 唔 媽媽 畀
+"""
+  [ SYNSEM [ LOCAL [ CAT.VAL.COMPS < [ ], [ LOCAL.CONT.HOOK.LTOP #larg ] >,
+                     CONT.HCONS.LIST < qeq &
+                                       [ HARG #harg,
+                                         LARG #larg ] > ],
+             LKEYS.KEYREL arg1-ev-relation &
+                          [ ARG1 #harg ] ] ].
+
 s-coord-phrase := event-coord-phrase &
 """
 2026-11-20: redefinition of a Matrix type (with s-bottom-coord-phrase).

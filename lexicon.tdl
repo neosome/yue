@@ -3737,3 +3737,17 @@ unk6a_only := pred-adj-optspr-lex &
   [ STEM < "有", "冇" >,
     SYNSEM.LKEYS.KEYREL.PRED "_有_v_modal_rel",
     SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].
+
+;;; Cleft 係 before a clause (2026-11-20)
+
+係_cleft := cleft-verb-lex &
+  [ STEM < "係" > ].
+
+係咪_cleft := cleft-verb-lex &
+  [ STEM < "係咪" >,
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].
+
+; negated cleft: the predicate is that of 唔
+唔_係_cleft := neg-cleft-verb-lex &
+  [ STEM < "唔", "係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
