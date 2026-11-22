@@ -140,3 +140,8 @@ vp3-bottom-coord := vp3-bottom-coord-rule.
 mod-comma := mod-comma-phrase.
 
 vp2-top-dir-coord := vp2-top-dir-coord-rule.
+
+voc-np := voc-np-phrase.
+voc-clause := voc-clause-phrase.
+voc-final-np := voc-final-np-phrase.
+voc-final-clause := voc-final-clause-phrase.

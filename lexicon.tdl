@@ -123,7 +123,7 @@ gau2 := common-noun-lex &
   [ STEM < "波" >,
     SYNSEM.LKEYS.KEYREL.PRED "_波_n_rel" ]. 
 
-細路 := common-noun-lex &
+細路 := role-noun-lex &
   [ STEM < "細路" >,
     SYNSEM.LKEYS.KEYREL.PRED "_細路_n_rel" ].  
 
@@ -206,27 +206,33 @@ gau2 := common-noun-lex &
     
 佢 := pronoun-noun-lex &
   [ STEM < "佢" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_佢_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_佢_n_rel",
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.PER 3rd ].
     
 你 := pronoun-noun-lex &
   [ STEM < "你" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_你_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_你_n_rel",
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.PER 2nd ].
     
 我 := pronoun-noun-lex &
   [ STEM < "我" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_我_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_我_n_rel",
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.PER 1st ].
     
 佢哋 := pronoun-noun-lex &
   [ STEM < "佢哋" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_佢哋_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_佢哋_n_rel",
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.PER 3rd ].
     
 你哋 := pronoun-noun-lex &
   [ STEM < "你哋" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_你哋_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_你哋_n_rel",
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.PER 2nd ].
     
 我哋 := pronoun-noun-lex &
   [ STEM < "我哋" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_我哋_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_我哋_n_rel",
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.PER 1st ].
 人哋 := pronoun-noun-lex &
   [ STEM < "人哋" >,
     SYNSEM.LKEYS.KEYREL.PRED "_人哋_n_rel" ].       
@@ -270,6 +276,61 @@ gau2 := common-noun-lex &
 老豆 := kin-noun-lex &
   [ STEM < "老豆" >,
     SYNSEM.LKEYS.KEYREL.PRED "_老豆_n_rel" ].
+
+; 2026-11-22: person nouns used as calls (see voc-np-phrase); they were
+; common nouns in the generated lexicon
+主席 := role-noun-lex &
+  [ STEM < "主席" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_主席_n_rel" ].
+
+議員 := role-noun-lex &
+  [ STEM < "議員" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_議員_n_rel" ].
+
+小朋友 := role-noun-lex &
+  [ STEM < "小朋友" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_小朋友_n_rel" ].
+
+老友 := role-noun-lex &
+  [ STEM < "老友" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_老友_n_rel" ].
+
+各位 := role-noun-lex &
+  [ STEM < "各位" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_各位_n_rel" ].
+
+𡃁仔 := role-noun-lex &
+  [ STEM < "𡃁仔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_𡃁仔_n_rel" ].
+
+阿女 := kin-noun-lex &
+  [ STEM < "阿女" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿女_n_rel" ].
+
+阿仔 := kin-noun-lex &
+  [ STEM < "阿仔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿仔_n_rel" ].
+
+媽咪 := kin-noun-lex &
+  [ STEM < "媽咪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_媽咪_n_rel" ].
+
+爹哋 := kin-noun-lex &
+  [ STEM < "爹哋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爹哋_n_rel" ].
+
+阿爺 := kin-noun-lex &
+  [ STEM < "阿爺" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿爺_n_rel" ].
+
+老婆 := kin-noun-lex &
+  [ STEM < "老婆" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_老婆_n_rel" ].
+
+; a character in the Hambaanglaang stories; also a common noun 'grass'
+小草_pn := proper-noun-lex &
+  [ STEM < "小草" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_小草_n_rel" ].
     
     
 ;;; Verbs

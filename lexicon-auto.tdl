@@ -168,10 +168,6 @@
   [ STEM < "行" >,
     SYNSEM.LKEYS.KEYREL.PRED "_行_v_rel" ].
 
-主席_n := common-noun-lex &  ; 主席 n_-_c_le used
-  [ STEM < "主席" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_主席_n_rel" ].
-
 問題_n := common-noun-lex &  ; 问题 n_-_le used; question
   [ STEM < "問題" >,
     SYNSEM.LKEYS.KEYREL.PRED "_問題_n_rel" ].
@@ -187,10 +183,6 @@
 幫_vt := simple_transitive-verb-lex &  ; 帮 v_np_le used; help
   [ STEM < "幫" >,
     SYNSEM.LKEYS.KEYREL.PRED "_幫_v_rel" ].
-
-議員_n := common-noun-lex &  ; 议员 n_-_le used
-  [ STEM < "議員" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_議員_n_rel" ].
 
 水_n := common-noun-lex &  ; 水 n_-_m_le used; water
   [ STEM < "水" >,
@@ -307,10 +299,6 @@
 開始_vt := simple_transitive-verb-lex &  ; 开始 v_np_le used; begin
   [ STEM < "開始" >,
     SYNSEM.LKEYS.KEYREL.PRED "_開始_v_rel" ].
-
-小朋友_n := common-noun-lex &  ; 小朋友 n_-_le used; children
-  [ STEM < "小朋友" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_小朋友_n_rel" ].
 
 帶_vt := simple_transitive-verb-lex &  ; 带 v_np_le used; bring
   [ STEM < "帶" >,
@@ -447,10 +435,6 @@
 動物_n := common-noun-lex &  ; 动物 n_-_le used; animal
   [ STEM < "動物" >,
     SYNSEM.LKEYS.KEYREL.PRED "_動物_n_rel" ].
-
-媽咪_n := common-noun-lex &  ; dict:n wn; mommy
-  [ STEM < "媽咪" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_媽咪_n_rel" ].
 
 聽到_vt := simple_transitive-verb-lex &  ; 听到 v_np_le used; heard
   [ STEM < "聽到" >,
@@ -1972,10 +1956,6 @@ Putti_pn := proper-noun-lex &  ; Putti n_-_pn_le name; Putti
   [ STEM < "關" >,
     SYNSEM.LKEYS.KEYREL.PRED "_關_v_rel" ].
 
-阿女_n := common-noun-lex &  ; guess:n guess-eng; daughter
-  [ STEM < "阿女" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿女_n_rel" ].
-
 阿海_pn := proper-noun-lex &  ; 阿海 n_-_pn_le name; Ah-Hoi
   [ STEM < "阿海" >,
     SYNSEM.LKEYS.KEYREL.PRED "_阿海_n_rel" ].
@@ -2347,10 +2327,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
 美琪_pn := proper-noun-lex &  ; 美琪 n_-_pn_le name; Maggie
   [ STEM < "美琪" >,
     SYNSEM.LKEYS.KEYREL.PRED "_美琪_n_rel" ].
-
-老婆_n := common-noun-lex &  ; 老婆 n_-_c_le used; wife
-  [ STEM < "老婆" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_老婆_n_rel" ].
 
 興趣_n := common-noun-lex &  ; 兴趣 n_-_le used; interest
   [ STEM < "興趣" >,
@@ -2848,10 +2824,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
   [ STEM < "進入" >,
     SYNSEM.LKEYS.KEYREL.PRED "_進入_v_rel" ].
 
-阿仔_n := common-noun-lex &  ; guess:n guess-eng; son
-  [ STEM < "阿仔" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿仔_n_rel" ].
-
 附近_pn := proper-noun-lex &  ; 附近 n_-_l_pn_le used; nearby
   [ STEM < "附近" >,
     SYNSEM.LKEYS.KEYREL.PRED "_附近_n_rel" ].
@@ -3167,10 +3139,6 @@ Eason_pn := proper-noun-lex &  ; guess:pn guess-upos
 熟_a := pred-adj-optspr-lex &  ; 熟 a_-_pred_le used; mature
   [ STEM < "熟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_熟_a_rel" ].
-
-爹哋_n := common-noun-lex &  ; dict:n wn; daddy
-  [ STEM < "爹哋" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_爹哋_n_rel" ].
 
 牙_n := common-noun-lex &  ; guess:n guess-upos; tooth
   [ STEM < "牙" >,
@@ -3939,10 +3907,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 阿思_pn := proper-noun-lex &  ; 阿思 n_-_pn_le name; Ah-Si
   [ STEM < "阿思" >,
     SYNSEM.LKEYS.KEYREL.PRED "_阿思_n_rel" ].
-
-阿爺_n := common-noun-lex &  ; dict:n wn
-  [ STEM < "阿爺" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿爺_n_rel" ].
 
 陳奕迅_pn := proper-noun-lex &  ; guess:pn guess-upos
   [ STEM < "陳奕迅" >,
@@ -5039,10 +5003,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
 可溶_a := pred-adj-optspr-lex &  ; guess:a guess-eng; soluble
   [ STEM < "可溶" >,
     SYNSEM.LKEYS.KEYREL.PRED "_可溶_a_rel" ].
-
-各位_n := common-noun-lex &  ; dict:n cccanto; everybody
-  [ STEM < "各位" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_各位_n_rel" ].
 
 同一_n := common-noun-lex &  ; guess:n guess-default; same
   [ STEM < "同一" >,
@@ -8215,10 +8175,6 @@ tei1si2_n := common-noun-lex &  ; guess:n guess-upos
 老人家_n := common-noun-lex &  ; 老人家 n_-_le used; elderly
   [ STEM < "老人家" >,
     SYNSEM.LKEYS.KEYREL.PRED "_老人家_n_rel" ].
-
-老友_n := common-noun-lex &  ; dict:n wn; buddy
-  [ STEM < "老友" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_老友_n_rel" ].
 
 耐心_n := common-noun-lex &  ; 耐心 n_-_le used; patiently
   [ STEM < "耐心" >,
@@ -16795,10 +16751,6 @@ tei1唔tei1si2_n := common-noun-lex &  ; guess:n guess-upos
 ＭＰ３_n := common-noun-lex &  ; guess:n guess-upos
   [ STEM < "ＭＰ３" >,
     SYNSEM.LKEYS.KEYREL.PRED "_ＭＰ３_n_rel" ].
-
-𡃁仔_n := common-noun-lex &  ; dict:n wn
-  [ STEM < "𡃁仔" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_𡃁仔_n_rel" ].
 
 𢯎_n := common-noun-lex &  ; guess:n guess-eng; scratch
   [ STEM < "𢯎" >,

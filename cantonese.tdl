@@ -35,13 +35,15 @@ SERIAL is - on verbs that cannot be the first verb of a serial verb
        phrase (see vp2-top-coord-rule)
 DIR is + on directional verbs, which can follow a bare motion verb
     (see vp2-top-dir-coord-rule)
+VOC is - on noun phrases that cannot be a call (see voc-np-phrase)
 """
 [ PRON bool,
   POSSESSOR poss,
   INIT bool,
   POLAR bool,
   SERIAL bool,
-  DIR bool].
+  DIR bool,
+  VOC bool].
 
 png :+ [ PER person ].
 
@@ -2779,6 +2781,198 @@ the clause, and the same focus as cleft-verb-lex.
                                          LARG #larg ] > ],
              LKEYS.KEYREL arg1-ev-relation &
                           [ ARG1 #harg ] ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Vocatives (2026-11-20)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+vocative-head := head
+"""
+The head of a noun phrase used as a call (voc-np-phrase,
+voc-final-np-phrase).  A type of its own, so that no other rule picks
+the phrase up as a noun phrase.
+""".
+
+voc-np-phrase := basic-binary-phrase &
+"""
+A noun phrase and a comma, as a call to the one spoken to: a name, a kin
+term, a role or a title (張三, 爺爺, 主席, 小朋友).  Excluded ([ VOC - ]):
+common nouns, pronouns, times, places, coordinations and noun phrases
+with a classifier, demonstrative or possessor.  It has its own head
+type, so that only voc-clause-phrase can pick it up.
+
+Common nouns are excluded on purpose (2026-11-22): with them, about two
+thirds of the 197 calls found in the corpus were topics (錢 ， ...) or
+unknown words.  A person noun that is used as a call gets the type
+role-noun-lex or kin-noun-lex in the lexicon.
+
+<ex> 爺爺 ， 我 食 蘋果
+<ex> 小朋友 ， 你 食 蘋果
+<nex> 我 ， 你 食 蘋果
+<nex> 呢 個 人 ， 你 食 蘋果
+<nex> 一 個 人 ， 你 食 蘋果
+<nex> 蘋果 ， 你 食 麵
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD vocative-head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD -,
+                     CONT.HOOK #hook ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+                                                  PRON -,
+                                                  VOC + ],
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              COORD -,
+                              CONT.HOOK #hook ],
+                      NON-LOCAL non-local-none ] ],
+           comma-mark-lex > ].
+
+voc-clause-phrase := basic-binary-phrase &
+"""
+A vocative before a clause.  In the UD Cantonese treebank all 65
+vocatives are set off by a comma, 60 belong to the main clause and 43
+come before it, so the comma is required and the result is
+[ L-PERIPH + ]: it cannot be a complement, a later conjunct or take a
+sentence-final particle (the particle attaches inside).  For the 11
+clause-final vocatives see voc-final-clause-phrase.
+ERG: np_voc-pre_c (addressee, ARG1 the person, ARG2 the clause's event).
+Zhong: np-voc-adp-phrase.
+
+<ex> 張三 ， 你 食 蘋果
+<ex> 媽媽 ， 你 食 蘋果 呀
+<ex> 但係 ， 張三 ， 你 食 蘋果
+<nex> 爺爺 我 ， 食 蘋果
+"""
+  [ SYNSEM [ L-PERIPH +,
+             LOCAL [ CAT #cat,
+                     COORD -,
+                     CONT.HOOK [ LTOP #ltop,
+                                 INDEX #index,
+                                 XARG #xarg ] ],
+             NON-LOCAL #nonloc ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #index,
+                    XARG #xarg ],
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "addressee_rel",
+                           LBL #ltop,
+                           ARG1 #person,
+                           ARG2 #index ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < voc-np-phrase &
+           [ SYNSEM.LOCAL.CONT.HOOK.INDEX #person ],
+           [ SYNSEM [ L-PERIPH na-or--,
+                      LOCAL [ CAT #cat & [ HEAD +vj,
+                                           VAL [ SUBJ < >,
+                                                 COMPS < > ] ],
+                              COORD -,
+                              CONT.HOOK [ LTOP #ltop,
+                                          INDEX #index,
+                                          XARG #xarg ] ],
+                      NON-LOCAL #nonloc ] ] > ].
+
+voc-final-np-phrase := basic-binary-phrase &
+"""
+A comma and a noun phrase, as a call after the clause.  As voc-np-phrase,
+but a second-person pronoun is possible here (繼續 啦 ， 你).  A
+third-person pronoun after the clause is a right-dislocated subject
+(去 咗 邊度 呀 ， 佢), which is a different construction and not covered.
+
+<ex> 你 食 蘋果 呀 ， 爺爺
+<ex> 你 食 蘋果 啦 ， 你
+<nex> 你 食 蘋果 呀 ， 佢
+<nex> 你 食 蘋果 ， 呢 個 人
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD vocative-head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD -,
+                     CONT.HOOK #hook ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < comma-mark-lex,
+           [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+                                                  VOC + ],
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              COORD -,
+                              CONT.HOOK #hook & [ INDEX.PNG.PER 2nd ] ],
+                      NON-LOCAL non-local-none ] ] > ].
+
+voc-final-clause-phrase := basic-binary-phrase &
+"""
+A vocative after a clause: 冇 呀 ， 爺爺.  11 of the 65 vocatives in the
+UD Cantonese treebank; the clause nearly always ends in a sentence-final
+particle, so the vocative attaches outside the particle.  The result is
+[ L-PERIPH + ] like voc-clause-phrase (not embedded, no particle after
+it).  With a vocative on both sides the first one attaches inside.
+ERG: np_voc-post_c.
+
+<ex> 冇 呀 ， 爺爺
+<ex> 張三 ， 你 食 蘋果 呀 ， 爺爺
+<nex> 你 食 ， 爺爺 蘋果
+"""
+  [ SYNSEM [ L-PERIPH +,
+             LOCAL [ CAT #cat,
+                     COORD -,
+                     CONT.HOOK [ LTOP #ltop,
+                                 INDEX #index,
+                                 XARG #xarg ] ],
+             NON-LOCAL #nonloc ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #index,
+                    XARG #xarg ],
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "addressee_rel",
+                           LBL #ltop,
+                           ARG1 #person,
+                           ARG2 #index ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT #cat & [ HEAD +vj,
+                                           VAL [ SUBJ < >,
+                                                 COMPS < > ] ],
+                              COORD -,
+                              CONT.HOOK [ LTOP #ltop,
+                                          INDEX #index,
+                                          XARG #xarg ] ],
+                      NON-LOCAL #nonloc ] ],
+           voc-final-np-phrase &
+           [ SYNSEM.LOCAL.CONT.HOOK.INDEX #person ] > ].
+
+; a clause that starts with a vocative is not embedded
+basic-head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.L-PERIPH na-or-- ].
+head-marker-phrase :+ [ ARGS.FIRST.SYNSEM.L-PERIPH na-or-- ].
+bottom-coord-phrase :+ [ NONCONJ-DTR.SYNSEM.L-PERIPH na-or-- ].
+
+; noun phrases that are not calls: coordinations, places, times, and
+; phrases with a classifier, demonstrative or possessor
+spec-head-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+cl-head-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+bare-cl-np-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+poss-cl-np-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+loc-np-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+clp-n-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+
+common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+localizer-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 
 s-coord-phrase := event-coord-phrase &
 """
