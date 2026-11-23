@@ -115,6 +115,10 @@ possessum-2 := possessum & possessive-2.
 common := noun. 
 proper := noun.
 kin-or-role := noun. 
+; 2026-11-23: pronouns have a head type of their own, so that a rule asking
+; for a relationship noun or a name does not also take a pronoun (an
+; underspecified noun head unifies with every subtype).
+pron-noun := noun.
 cls-or-det := head.
 cls := cls-or-det.
 det := cls-or-det & +do & +dm & +cd & +pd & +rd & +jd & +vd & +nd. 
@@ -185,7 +189,7 @@ common-noun-lex := noun-lex &
 [ SYNSEM.LOCAL.CAT.HEAD common ].
 
 pronoun-noun-lex := no-spr-noun-lex &
-  [ SYNSEM.LOCAL.CAT.HEAD.PRON + ].
+  [ SYNSEM.LOCAL.CAT.HEAD pron-noun & [ PRON + ] ].
 
 proper-noun-lex := noun-lex &
 [ SYNSEM.LOCAL.CAT.HEAD proper].
@@ -860,12 +864,10 @@ poss-phrase-2 := head-final & binary-nonloc-phrase &
 The rule takes two nouns, both are not 'specified'. The left-hand daughter
 must be a word; the right-hand daughter must be a kin, both will be made definite.
 
-<ex> 明恩 細妹 笑
-<ex> 我 細佬 鍾意 大笨象
-<ex> 我 老師 笑      
-
-<nex> 明恩 我 笑
-<nex> 我 嘅 朋友 細妹 笑
+2026-11-23: the rule is switched off in rules.tdl.  Its examples (明恩
+細妹 笑, 我 細佬 鍾意 大笨象, 我 老師 笑) did not parse: the possessor
+must be a word that still wants a specifier, which pronouns and names do
+not.  poss-juxt-phrase covers them.
 
 to-do: currently, the righ-head daughter must be kin, but we should allow role nouns, like 老師.
 """
@@ -2082,22 +2084,31 @@ noun it modifies.
            [ SYNSEM.LOCAL [ CAT.VAL.SUBJ < [ LOCAL.CONT.HOOK.INDEX #index ] >,
                             CONT.HOOK #hook ] ] > ].
 
-poss-cl-np-phrase := head-final & binary-nonloc-phrase &
+poss-juxt-phrase := head-final & binary-nonloc-phrase &
 """
-A possessor before a classifier and noun, without 嘅.
+A possessor directly before the noun phrase it possesses, without 嘅
+(2026-11-23; before that only poss-cl-np-phrase).  One analysis for the
+three shapes the possessed phrase can have: classifier and noun, a
+demonstrative phrase, or a bare relationship noun (subtypes below).
+Zhong: pronoun-noun-compound-phrase, which takes pronouns only and adds
+_de_p_assoc; here the predicate is poss, as with 嘅.
+Tang's Guide to Cantonese Grammar, section 4.1.3 (examples 4.21 to 4.24).
+This replaces poss-phrase-2, whose own examples did not parse.
 
-<ex> 佢 個 朋友 食 蘋果
-<ex> 我 摸 佢 個 頭
-<nex> 個 朋友 佢 食 蘋果
+The possessed phrase is headed by a noun (not a bare numeral and
+classifier) and the possessor is not a time word, so 而家 三 個 蘋果 has
+only the reading with 而家 as a time adverb.
+
+Not covered: a numeral without a demonstrative; that phrase is built by
+the bare noun phrase rule and cannot be told from a plain noun here.
 """
-  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head & noun,
                          VAL #val ],
                    COORD - ],
-    HEAD-DTR bare-cl-np-phrase &
-             [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+    HEAD-DTR [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                                     VAL #val ],
                               CONT.HOOK #hook & [ INDEX #possessum ] ] ],
-    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun,
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME - ],
                                       VAL [ SPR < >,
                                             SUBJ < >,
                                             COMPS < > ] ],
@@ -2110,6 +2121,57 @@ A possessor before a classifier and noun, without 嘅.
                            ARG2 #possessor ] >,
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
+
+poss-cl-np-phrase := poss-juxt-phrase &
+"""
+Possessor before a classifier and noun (Tang 4.21a).
+
+<ex> 佢 個 朋友 食 蘋果
+<ex> 我 摸 佢 個 頭
+<ex> 你 部 電話
+<nex> 個 朋友 佢 食 蘋果
+"""
+  [ HEAD-DTR bare-cl-np-phrase ].
+
+poss-dem-np-phrase := poss-juxt-phrase &
+"""
+Possessor before a phrase with a demonstrative (Tang 4.22).
+
+<ex> 我 呢 兩 本 書
+<ex> 佢 嗰 本 書
+<ex> 我 呢 個 細佬 嘅 女朋友 部 電腦
+<nex> 呢 兩 本 我 書
+"""
+  [ HEAD-DTR spec-head-phrase ].
+
+poss-kin-np-phrase := poss-juxt-phrase &
+"""
+A pronoun possessor before a bare relationship noun: kin (細佬, 老公) or
+role (老師, 老細) (Tang 4.23).  Other nouns need 嘅 or a classifier.
+
+<ex> 我 細佬 鍾意 大笨象
+<ex> 我 老師 笑
+<ex> 你 老公
+<ex> 佢 老細
+<nex> 我 蘋果 好 靚
+<nex> 我 嘅 朋友 細妹 笑
+"""
+  [ HEAD-DTR bare-np-phrase &
+             [ SYNSEM.LOCAL.CAT.HEAD kin-or-role ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD pron-noun ].
+
+poss-kin-name-np-phrase := poss-juxt-phrase &
+"""
+A name as possessor of a bare kin noun.  Not a role noun: a name before
+a role noun is a name and title (毛孟靜 議員 "Councillor Mo"), as 11
+corpus uses showed.
+
+<ex> 明恩 細妹 笑
+<nex> 蘋果 細妹 笑
+"""
+  [ HEAD-DTR bare-np-phrase &
+             [ SYNSEM.LOCAL.CAT.HEAD kin ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD proper ].
 
 title-noun-lex := noun-lex &
 """
@@ -3029,7 +3091,7 @@ bottom-coord-phrase :+ [ NONCONJ-DTR.SYNSEM.L-PERIPH na-or-- ].
 spec-head-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 cl-head-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 bare-cl-np-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
-poss-cl-np-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+poss-juxt-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 loc-np-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 clp-n-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
@@ -3553,3 +3615,4 @@ How: unspec_manner, manner and which_q, as the ERG's how.
 """
   [ SYNSEM.LKEYS [ KEYREL.PRED "unspec_manner_rel",
                    ALTKEYREL.PRED "manner_rel" ] ].
+

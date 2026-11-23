@@ -21,7 +21,10 @@ This is used for sentence final particles and outer aspect particles.
 
 adj-head-int := adj-head-int-phrase.
 
+#| 2026-11-23: switched off; never applied (see poss-phrase-2).  The
+   poss-kin rules below cover its examples.
 poss-2 := poss-phrase-2.
+|#
 
 spec-head := spec-head-phrase.
 
@@ -105,6 +108,9 @@ frag-adv-scop := frag-adv-scop-phrase.
 adj-opt-subj := adj-opt-subj-phrase.
 attr-adj := attr-adj-phrase.
 poss-cl-np := poss-cl-np-phrase.
+poss-dem-np := poss-dem-np-phrase.
+poss-kin-np := poss-kin-np-phrase.
+poss-kin-name-np := poss-kin-name-np-phrase.
 title-np := title-np-phrase.
 vp2-top-hc-coord := vp2-top-hc-coord-rule.
 vp2-top-mk-coord := vp2-top-mk-coord-rule.

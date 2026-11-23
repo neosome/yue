@@ -5004,7 +5004,7 @@ unk6a_only := pred-adj-optspr-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_城市_n_rel" ].
 
 ; 21 units; HKCanCor: n 16; CC-Canto: (noun) husband
-老公_n := common-noun-lex &
+老公_n := kin-noun-lex &
 """ /lou5 gung1/ """
   [ STEM < "老公" >,
     SYNSEM.LKEYS.KEYREL.PRED "_老公_n_rel" ].
@@ -5268,7 +5268,7 @@ unk6a_only := pred-adj-optspr-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_睇戲_v_rel" ].
 
 ; 6 units; HKCanCor: n 25; CC-Canto: (n. ;  appellation) generally refers to the boss or senior colleagues, such as manager or department head; owner of a shop; refers to your client
-老細_n := common-noun-lex &
+老細_n := role-noun-lex &
 """ /lou5 sai3/ """
   [ STEM < "老細" >,
     SYNSEM.LKEYS.KEYREL.PRED "_老細_n_rel" ].
@@ -6182,3 +6182,17 @@ unk6a_only := pred-adj-optspr-lex &
 """ /bou3 gou3/ """
   [ STEM < "報告" >,
     SYNSEM.LKEYS.KEYREL.PRED "_報告_n_rel" ].
+
+; 2026-11-23: added from 2026-11-23-tang-ch4.tsv by add_yue_words.py
+
+; classifier for machines and devices; bou6 (Tang 4.21a 你部電話)
+部_cl := classifier-lex &
+""" /bou6/ """
+  [ STEM < "部" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_部_x_rel" ].
+
+; every; mui5 (Tang 4.14 每隻貓)
+每_det := demonstrative-determiner-lex &
+""" /mui5/ """
+  [ STEM < "每" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_每_q_rel" ].
