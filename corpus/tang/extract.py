@@ -34,6 +34,8 @@ CJK = r"\u3400-\u9fff\uf900-\ufaff\u3007"
 CJK_RE = re.compile(f"[{CJK}]")
 SYL = r"[a-z]+[1-6]"
 SYL_RE = re.compile(rf"\b{SYL}\b")
+# One syllable, possibly with alternative pronunciations: aa6/a6
+SYL_ALT_RE = re.compile(rf"\b{SYL}(?:/{SYL})*\b")
 WORD_RE = re.compile(r"[A-Za-z]+[0-9]?")
 FINAL_PUNCT = "。！？"
 STRIP_PUNCT = "。，！？、「」"
@@ -665,10 +667,20 @@ def show(word: list[Unit], punctuation: bool = True) -> str:
     return "".join(u.char for u in word)
 
 
+def syllables_for(jp: str, count: int) -> list[str]:
+    """Split Jyutping into syllables, to match *count* characters if possible.
+
+    A slash joins alternative pronunciations of one syllable (aa6/a6)
+    unless that leaves too few syllables, as in cam4 jat6/kam4 jat6.
+    """
+    grouped = SYL_ALT_RE.findall(jp)
+    return grouped if len(grouped) == count else SYL_RE.findall(jp)
+
+
 def align(words: list[list[Unit]], jp: str) -> list[str] | None:
     """Return the Jyutping of each word, or None if the counts differ."""
-    syllables = SYL_RE.findall(jp)
     chars = [u for w in words for u in w]
+    syllables = syllables_for(jp, len(chars))
     if len(syllables) != len(chars) or not all(CJK_RE.match(u.char) for u in chars):
         return None
     result, i = [], 0
@@ -902,6 +914,40 @@ def gloss_line(cells: list[str]) -> str:
     return " ".join(words) + r"\\"
 
 
+PUNCT_TAIL_RE = re.compile(rf"^(.*?)([{STRIP_PUNCT}]+)$")
+
+
+def thin_spaces(jyutping: str) -> str:
+    """Join the syllables of one word with thin spaces."""
+    return re.sub(r"\s+", r"\\,", jyutping.strip())
+
+
+def split_punctuation(
+    rows: list[list[str]], zh: int, en: int | None = None
+) -> list[list[str]]:
+    """Give sentence punctuation a column of its own.
+
+    *zh* is the index of the row with the Chinese text and *en* that of
+    the English one, whose punctuation moves to the same column.
+    """
+    result: list[list[str]] = [[] for _ in rows]
+    for col in range(len(rows[zh])):
+        cells = [row[col].strip() if col < len(row) else "" for row in rows]
+        match = PUNCT_TAIL_RE.match(cells[zh])
+        split = match is not None and bool(match.group(1))
+        marks = ["" for _ in rows]
+        if split:
+            cells[zh], marks[zh] = match.groups()
+            if en is not None and cells[en][-1:] in (".", ",", "!", "?"):
+                cells[en], marks[en] = cells[en][:-1], cells[en][-1]
+        for line, cell in zip(result, cells):
+            line.append(cell)
+        if split:
+            for line, mark in zip(result, marks):
+                line.append(mark)
+    return result
+
+
 def item_tex(item: Item, layout: str, seg: Segmenter) -> tuple[str, list[str]]:
     """Return the judgement and the lines of one example in gb4e markup."""
     star = "*" if item.starred else ""
@@ -909,21 +955,30 @@ def item_tex(item: Item, layout: str, seg: Segmenter) -> tuple[str, list[str]]:
     lines = []
     if layout == "igt" and len(zh) > 1:
         rows = item.headers + [zh]
-        rows += [r for r in (item.jp, item.en) if any(c.strip() for c in r)]
+        if any(c.strip() for c in item.jp):
+            rows.append([thin_spaces(c) for c in item.jp])
+        has_en = any(c.strip() for c in item.en)
+        if has_en:
+            rows.append(item.en)
+        rows = split_punctuation(
+            rows, len(item.headers), len(rows) - 1 if has_en else None
+        )
         if item.headers:
             lines.append(rf"\glosshead{{{len(item.headers)}}}")
         if len(rows) > 1:
             lines.append("\\g" + "l" * len(rows) + " " + gloss_line(rows[0]))
             lines += ["    " + gloss_line(r) for r in rows[1:]]
         else:
-            lines.append(" ".join(zh))
+            lines.append(" ".join(rows[0]))
         tail = item.free + item.notes
     else:
         words = seg.segment(clean(zh[0]))
         readings = align(words, item.jyutping)
         if readings:
-            lines.append(r"\gll " + gloss_line([show(w) for w in words]))
-            lines.append("    " + gloss_line(readings))
+            rows = [[show(w) for w in words], [thin_spaces(r) for r in readings]]
+            rows = split_punctuation(rows, 0)
+            lines.append(r"\gll " + gloss_line(rows[0]))
+            lines.append("    " + gloss_line(rows[1]))
         else:
             lines.append(zh[0] + (r"\\" if item.jyutping else ""))
             if item.jyutping:
@@ -989,7 +1044,7 @@ def write_report(
 
     def record(text: str, jp: str, label: str) -> None:
         chars = CJK_RE.findall(text)
-        syllables = SYL_RE.findall(jp)
+        syllables = syllables_for(jp, len(chars))
         bare = [w for w in re.findall(r"[a-z]+[0-9]?", jp) if not re.fullmatch(SYL, w)]
         if bare:
             toneless.append(f"- ({label}) {text} — {jp} — `{' '.join(bare)}`")
@@ -1002,8 +1057,9 @@ def write_report(
             )
             return
         for char, syllable in zip(chars, syllables):
-            readings[char][syllable] += 1
-            where[char, syllable].append(label)
+            for reading in syllable.split("/"):
+                readings[char][reading] += 1
+                where[char, reading].append(label)
 
     for block in blocks:
         for item in block.items:
