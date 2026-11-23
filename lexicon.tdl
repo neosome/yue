@@ -4970,3 +4970,1215 @@ unk6a_only := pred-adj-optspr-lex &
 卅 := numeral-lex &
   [ STEM < "卅" >,
     SYNSEM.LKEYS.KEYREL.CARG "30" ].
+
+; 2026-11-23: added from 2026-11-23-open-class.tsv by add_yue_words.py
+
+; 33 units; HKCanCor: n 6
+家庭_n := common-noun-lex &
+""" /gaa1 ting4/ """
+  [ STEM < "家庭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_家庭_n_rel" ].
+
+; 33 units; HKCanCor: n 5
+生物_n := common-noun-lex &
+""" /sang1 mat6/ """
+  [ STEM < "生物" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_生物_n_rel" ].
+
+; 27 units; HKCanCor: v 5; object after 2 of 5
+受到_vo := simple_transitive-verb-lex &
+""" /sau6 dou3/ """
+  [ STEM < "受到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_受到_v_rel" ].
+
+; 23 units; HKCanCor: n 7
+日文_n := common-noun-lex &
+""" /jat6 man2/ """
+  [ STEM < "日文" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_日文_n_rel" ].
+
+; 22 units; HKCanCor: n 13
+城市_n := common-noun-lex &
+""" /sing4 si5/ """
+  [ STEM < "城市" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_城市_n_rel" ].
+
+; 21 units; HKCanCor: n 16; CC-Canto: (noun) husband
+老公_n := common-noun-lex &
+""" /lou5 gung1/ """
+  [ STEM < "老公" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_老公_n_rel" ].
+
+; 20 units; HKCanCor: a 27, v 1, d 1; CC-Canto: poor; bad; sub-standard; slightly; comparatively
+差_adj := pred-adj-optspr-lex &
+""" /caa1/ """
+  [ STEM < "差" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_差_a_rel" ].
+
+; 20 units; HKCanCor: n 7; CC-Canto: (noun) Kind
+類型_n := common-noun-lex &
+""" /leoi6 jing4/ """
+  [ STEM < "類型" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_類型_n_rel" ].
+
+; 19 units; HKCanCor: n 6; CC-Canto: format; type
+形式_n := common-noun-lex &
+""" /jing4 sik1/ """
+  [ STEM < "形式" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_形式_n_rel" ].
+
+; 19 units; HKCanCor: n 10; CC-Canto: (noun) 1. The short form of France; (adjective) legislative; law
+法_n := common-noun-lex &
+""" /faat3/ """
+  [ STEM < "法" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_法_n_rel" ].
+
+; 18 units; HKCanCor: n 6; CC-Canto: (noun) 1. mall; 2. plaza
+中心_n := common-noun-lex &
+""" /zung1 sam1/ """
+  [ STEM < "中心" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_中心_n_rel" ].
+
+; 18 units; HKCanCor: n 16; by hand: was n, place name
+澳洲_pn := proper-noun-lex &
+""" /ou3 zau1/ """
+  [ STEM < "澳洲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_澳洲_n_rel" ].
+
+; 17 units; HKCanCor: n 5
+行為_n := common-noun-lex &
+""" /hang4 wai4/ """
+  [ STEM < "行為" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_行為_n_rel" ].
+
+; 16 units; HKCanCor: n 8; CC-Canto: (noun) (A formal word of) folks
+人士_n := common-noun-lex &
+""" /jan4 si6/ """
+  [ STEM < "人士" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_人士_n_rel" ].
+
+; 16 units; HKCanCor: n 13; by hand: was n, place name
+歐洲_pn := proper-noun-lex &
+""" /au1 zau1/ """
+  [ STEM < "歐洲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_歐洲_n_rel" ].
+
+; 15 units; HKCanCor: n 5; CC-Canto: systematic
+系統_n := common-noun-lex &
+""" /hai6 tung2/ """
+  [ STEM < "系統" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_系統_n_rel" ].
+
+; 15 units; HKCanCor: a 5; CC-Canto: hot (spicy); pungent
+辣_adj := pred-adj-optspr-lex &
+""" /laat6/ """
+  [ STEM < "辣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_辣_a_rel" ].
+
+; 15 units; HKCanCor: v 8; CC-Canto: to choose; object after 2 of 8
+選擇_vo := simple_transitive-verb-lex &
+""" /syun2 zaak6/ """
+  [ STEM < "選擇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_選擇_v_rel" ].
+
+; 14 units; HKCanCor: v 5; object after 3 of 5
+教育_vo := simple_transitive-verb-lex &
+""" /gaau3 juk6/ """
+  [ STEM < "教育" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_教育_v_rel" ].
+
+; 13 units; HKCanCor: v 9; object after 2 of 9
+控制_vo := simple_transitive-verb-lex &
+""" /hung3 zai3/ """
+  [ STEM < "控制" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_控制_v_rel" ].
+
+; 13 units; HKCanCor: v 11; object after 2 of 11
+翻譯_vo := simple_transitive-verb-lex &
+""" /faan1 jik6/ """
+  [ STEM < "翻譯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_翻譯_v_rel" ].
+
+; 12 units; HKCanCor: n 9; CC-Canto: Mars; by hand: was n, place name
+火星_pn := proper-noun-lex &
+""" /fo2 sing1/ """
+  [ STEM < "火星" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_火星_n_rel" ].
+
+; 12 units; HKCanCor: n 5; CC-Canto: technology
+科技_n := common-noun-lex &
+""" /fo1 gei6/ """
+  [ STEM < "科技" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_科技_n_rel" ].
+
+; 12 units; CC-Canto: to show
+表達_vo := simple_transitive-verb-lex &
+""" /biu2 daat6/ """
+  [ STEM < "表達" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_表達_v_rel" ].
+
+; 12 units; HKCanCor: v 2; CC-Canto: to evolve; by hand: was vo, verb-object compound or intransitive
+進化_vi := simple_intransitive-verb-lex &
+""" /zeon3 faa3/ """
+  [ STEM < "進化" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_進化_v_rel" ].
+
+; 11 units; HKCanCor: v 10; CC-Canto: (verb) to pretend; to disguise oneself as; object after 4 of 10
+扮_vo := simple_transitive-verb-lex &
+""" /baan6/ """
+  [ STEM < "扮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_扮_v_rel" ].
+
+; 11 units; HKCanCor: n 7
+數字_n := common-noun-lex &
+""" /sou3 zi6/ """
+  [ STEM < "數字" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_數字_n_rel" ].
+
+; 11 units; HKCanCor: n 8; CC-Canto: blood; colloquial pr. [xiě] M: 滴dī [滴]
+血_n := common-noun-lex &
+""" /hyut3/ """
+  [ STEM < "血" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_血_n_rel" ].
+
+; 11 units; HKCanCor: n 10
+飛碟_n := common-noun-lex &
+""" /fei1 dip2/ """
+  [ STEM < "飛碟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_飛碟_n_rel" ].
+
+; 10 units; HKCanCor: n 8; by hand: was n, place name
+巴西_pn := proper-noun-lex &
+""" /baa1 sai1/ """
+  [ STEM < "巴西" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_巴西_n_rel" ].
+
+; 10 units; HKCanCor: n 9; by hand: was n, place name
+德國_pn := proper-noun-lex &
+""" /dak1 gwok3/ """
+  [ STEM < "德國" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_德國_n_rel" ].
+
+; 10 units; HKCanCor: a 8
+普遍_adj := pred-adj-optspr-lex &
+""" /pou2 pin3/ """
+  [ STEM < "普遍" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_普遍_a_rel" ].
+
+; 10 units; HKCanCor: v 39; CC-Canto: to earn; to make a profit; object after 13 of 39
+賺_vo := simple_transitive-verb-lex &
+""" /zaan6/ """
+  [ STEM < "賺" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_賺_v_rel" ].
+
+; 9 units; HKCanCor: v 24; object after 8 of 24
+寄_vo := simple_transitive-verb-lex &
+""" /gei3/ """
+  [ STEM < "寄" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_寄_v_rel" ].
+
+; 9 units; HKCanCor: n 8
+廣東話_n := common-noun-lex &
+""" /gwong2 dung1 waa2/ """
+  [ STEM < "廣東話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廣東話_n_rel" ].
+
+; 9 units; HKCanCor: n 5
+數據_n := common-noun-lex &
+""" /sou3 geoi3/ """
+  [ STEM < "數據" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_數據_n_rel" ].
+
+; 9 units; HKCanCor: n 5; CC-Canto: situation
+氣氛_n := common-noun-lex &
+""" /hei3 fan1/ """
+  [ STEM < "氣氛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_氣氛_n_rel" ].
+
+; 9 units; HKCanCor: v 5; CC-Canto: (noun) 1. trend; (adjective) trendy; object after 2 of 5; by hand: was vo, verb-object compound or intransitive
+流行_vi := simple_intransitive-verb-lex &
+""" /lau4 hang4/ """
+  [ STEM < "流行" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_流行_v_rel" ].
+
+; 8 units; HKCanCor: n 10; CC-Canto: (noun) supermarket
+市場_n := common-noun-lex &
+""" /si5 coeng4/ """
+  [ STEM < "市場" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_市場_n_rel" ].
+
+; 8 units; HKCanCor: v 25; CC-Canto: to change; to alter; object after 14 of 25
+改_vo := simple_transitive-verb-lex &
+""" /goi2/ """
+  [ STEM < "改" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_改_v_rel" ].
+
+; 8 units; CC-Canto: to bless
+祝福_vo := simple_transitive-verb-lex &
+""" /zuk1 fuk1/ """
+  [ STEM < "祝福" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_祝福_v_rel" ].
+
+; 7 units; HKCanCor: n 7
+商業_n := common-noun-lex &
+""" /soeng1 jip6/ """
+  [ STEM < "商業" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_商業_n_rel" ].
+
+; 7 units; HKCanCor: v 7; CC-Canto: like; object after 4 of 7
+鐘意_vo := simple_transitive-verb-lex &
+""" /zung1 ji3/ """
+  [ STEM < "鐘意" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鐘意_v_rel" ].
+
+; 6 units; HKCanCor: n 9; CC-Canto: (noun) secondary school
+中學_n := common-noun-lex &
+""" /zung1 hok6/ """
+  [ STEM < "中學" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_中學_n_rel" ].
+
+; 6 units; HKCanCor: n 9
+制度_n := common-noun-lex &
+""" /zai3 dou6/ """
+  [ STEM < "制度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_制度_n_rel" ].
+
+; 6 units; HKCanCor: n 8
+廣告_n := common-noun-lex &
+""" /gwong2 gou3/ """
+  [ STEM < "廣告" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廣告_n_rel" ].
+
+; 6 units; HKCanCor: v 5; CC-Canto: to nominate or suggest; object after 1 of 5
+推薦_vo := simple_transitive-verb-lex &
+""" /teoi1 zin3/ """
+  [ STEM < "推薦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_推薦_v_rel" ].
+
+; 6 units; HKCanCor: n 7
+牛油_n := common-noun-lex &
+""" /ngau4 jau4/ """
+  [ STEM < "牛油" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_牛油_n_rel" ].
+
+; 6 units; HKCanCor: v 6; CC-Canto: watching movies; object after 1 of 6; by hand: was vo, verb-object compound or intransitive
+睇戲_vi := simple_intransitive-verb-lex &
+""" /tai2 hei3/ """
+  [ STEM < "睇戲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_睇戲_v_rel" ].
+
+; 6 units; HKCanCor: n 25; CC-Canto: (n. ;  appellation) generally refers to the boss or senior colleagues, such as manager or department head; owner of a shop; refers to your client
+老細_n := common-noun-lex &
+""" /lou5 sai3/ """
+  [ STEM < "老細" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_老細_n_rel" ].
+
+; 6 units; HKCanCor: n 20; CC-Canto: (noun) employer
+老闆_n := common-noun-lex &
+""" /lou5 baan2/ """
+  [ STEM < "老闆" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_老闆_n_rel" ].
+
+; 6 units; HKCanCor: v 23; CC-Canto: deposit; downpayment (Cantonese); to subscribe to (a newspaper etc); object after 9 of 23
+訂_vo := simple_transitive-verb-lex &
+""" /deng6/ """
+  [ STEM < "訂" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_訂_v_rel" ].
+
+; 6 units; HKCanCor: n 8
+遊客_n := common-noun-lex &
+""" /jau4 haak3/ """
+  [ STEM < "遊客" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_遊客_n_rel" ].
+
+; 5 units; HKCanCor: n 10; CC-Canto: to talk; chat
+偈_n := common-noun-lex &
+""" /gai2/ """
+  [ STEM < "偈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_偈_n_rel" ].
+
+; 5 units; HKCanCor: a 6
+可憐_adj := pred-adj-optspr-lex &
+""" /ho2 lin4/ """
+  [ STEM < "可憐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_可憐_a_rel" ].
+
+; 5 units; HKCanCor: n 11
+好處_n := common-noun-lex &
+""" /hou2 cyu3/ """
+  [ STEM < "好處" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好處_n_rel" ].
+
+; 5 units; HKCanCor: n 7
+姊妹_n := common-noun-lex &
+""" /zi2 mui6/ """
+  [ STEM < "姊妹" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_姊妹_n_rel" ].
+
+; 5 units; HKCanCor: v 1, a 1; CC-Canto: to balance
+平衡_vo := simple_transitive-verb-lex &
+""" /ping4 hang4/ """
+  [ STEM < "平衡" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_平衡_v_rel" ].
+
+; 5 units; HKCanCor: v 6; CC-Canto: to apply (ointment, powder); to smear; object after 4 of 6
+搽_vo := simple_transitive-verb-lex &
+""" /caa4/ """
+  [ STEM < "搽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_搽_v_rel" ].
+
+; 5 units; HKCanCor: v 10; CC-Canto: to switch off; object after 3 of 10
+熄_vo := simple_transitive-verb-lex &
+""" /sik1/ """
+  [ STEM < "熄" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_熄_v_rel" ].
+
+; 5 units; HKCanCor: n 16, q 1; CC-Canto: (noun) 1. clue; 2. lane (on road); 3. boundary line; thread
+線_n := common-noun-lex &
+""" /sin3/ """
+  [ STEM < "線" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_線_n_rel" ].
+
+; 5 units; HKCanCor: v 9; CC-Canto: (verb) escort; to divide; object after 0 of 9; by hand: was vi, transitive by meaning, no object seen
+解_vo := simple_transitive-verb-lex &
+""" /gaai2/ """
+  [ STEM < "解" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_解_v_rel" ].
+
+; 5 units; HKCanCor: n 22; CC-Canto: (slang) 1. penis; (noun) freckles; freckles
+雀_n := common-noun-lex &
+  [ STEM < "雀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_雀_n_rel" ].
+
+; 5 units; HKCanCor: n 19, b 1
+電子_n := common-noun-lex &
+""" /din6 zi2/ """
+  [ STEM < "電子" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_電子_n_rel" ].
+
+; 5 units; HKCanCor: n 7; by hand: was n, place name
+韓國_pn := proper-noun-lex &
+""" /hon4 gwok3/ """
+  [ STEM < "韓國" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_韓國_n_rel" ].
+
+; 5 units; HKCanCor: n 5
+風景_n := common-noun-lex &
+""" /fung1 ging2/ """
+  [ STEM < "風景" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_風景_n_rel" ].
+
+; 4 units; HKCanCor: v 5; object after 0 of 5; by hand: was vi, transitive by meaning, no object seen
+修_vo := simple_transitive-verb-lex &
+""" /sau1/ """
+  [ STEM < "修" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_修_v_rel" ].
+
+; 4 units; HKCanCor: n 7
+停車場_n := common-noun-lex &
+""" /ting4 ce1 coeng4/ """
+  [ STEM < "停車場" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_停車場_n_rel" ].
+
+; 4 units; HKCanCor: n 9
+價值_n := common-noun-lex &
+""" /gaa3 zik6/ """
+  [ STEM < "價值" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_價值_n_rel" ].
+
+; 4 units; HKCanCor: v 10; object after 5 of 10
+創作_vo := simple_transitive-verb-lex &
+""" /cong3 zok3/ """
+  [ STEM < "創作" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_創作_v_rel" ].
+
+; 4 units; HKCanCor: n 8
+創意_n := common-noun-lex &
+""" /cong3 ji3/ """
+  [ STEM < "創意" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_創意_n_rel" ].
+
+; 4 units; HKCanCor: v 24; CC-Canto: (verb) to level up; to ascend; object after 3 of 24
+升_vo := simple_transitive-verb-lex &
+""" /sing1/ """
+  [ STEM < "升" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_升_v_rel" ].
+
+; 4 units; CC-Canto: to order or command
+命令_vo := simple_transitive-verb-lex &
+""" /ming6 ling6/ """
+  [ STEM < "命令" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_命令_v_rel" ].
+
+; 4 units; CC-Canto: to greet
+問候_vo := simple_transitive-verb-lex &
+""" /man6 hau6/ """
+  [ STEM < "問候" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_問候_v_rel" ].
+
+; 4 units; HKCanCor: v 11; CC-Canto: (verb) 1. Say; 2. Prattle on;; to gossip; object after 5 of 11
+噏_vo := simple_transitive-verb-lex &
+""" /ngap1/ """
+  [ STEM < "噏" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_噏_v_rel" ].
+
+; 4 units; HKCanCor: n 5
+因素_n := common-noun-lex &
+""" /jan1 sou3/ """
+  [ STEM < "因素" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_因素_n_rel" ].
+
+; 4 units; HKCanCor: v 5; object after 0 of 5; by hand: was vi, transitive by meaning, no object seen
+報告_vo := simple_transitive-verb-lex &
+""" /bou3 gou3/ """
+  [ STEM < "報告" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_報告_v_rel" ].
+
+; 4 units; HKCanCor: n 5
+奧運會_n := common-noun-lex &
+""" /ou3 wan6 wui2/ """
+  [ STEM < "奧運會" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_奧運會_n_rel" ].
+
+; 4 units; HKCanCor: n 18; CC-Canto: factory; yard
+廠_n := common-noun-lex &
+""" /cong2/ """
+  [ STEM < "廠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廠_n_rel" ].
+
+; 4 units; HKCanCor: v 15; object after 12 of 15
+得罪_vo := simple_transitive-verb-lex &
+""" /dak1 zeoi6/ """
+  [ STEM < "得罪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_得罪_v_rel" ].
+
+; 4 units; HKCanCor: n 10; CC-Canto: (noun) movie theater
+戲院_n := common-noun-lex &
+""" /hei3 jyun2/ """
+  [ STEM < "戲院" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_戲院_n_rel" ].
+
+; 4 units; HKCanCor: v 6; CC-Canto: (slang) 1. to work (for a living); (verb) to mix well (food such as needles); to fish up; object after 1 of 6
+撈_vo := simple_transitive-verb-lex &
+""" /lou1/ """
+  [ STEM < "撈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_撈_v_rel" ].
+
+; 4 units; HKCanCor: n 5
+沙律_n := common-noun-lex &
+""" /saa1 leot2/ """
+  [ STEM < "沙律" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_沙律_n_rel" ].
+
+; 4 units; HKCanCor: v 16, n 1; CC-Canto: (adjective) (of personality) 1. Gentle; (noun) Chinese surname; warm; object after 3 of 16
+溫_vo := simple_transitive-verb-lex &
+""" /wan1/ """
+  [ STEM < "溫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_溫_v_rel" ].
+
+; 4 units; HKCanCor: n 11
+牛肉_n := common-noun-lex &
+""" /ngau4 juk6/ """
+  [ STEM < "牛肉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_牛肉_n_rel" ].
+
+; 4 units; HKCanCor: v 12; object after 2 of 12; by hand: was vo, verb-object compound or intransitive
+畢業_vi := simple_intransitive-verb-lex &
+""" /bat1 jip6/ """
+  [ STEM < "畢業" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_畢業_v_rel" ].
+
+; 4 units; HKCanCor: n 8
+粗口_n := common-noun-lex &
+""" /cou1 hau2/ """
+  [ STEM < "粗口" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_粗口_n_rel" ].
+
+; 4 units; HKCanCor: n 6; CC-Canto: overcoat; topcoat
+褸_n := common-noun-lex &
+""" /lau1/ """
+  [ STEM < "褸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_褸_n_rel" ].
+
+; 4 units; HKCanCor: v 21; CC-Canto: coverage; to cover; object after 10 of 21
+覆_vo := simple_transitive-verb-lex &
+""" /fuk1/ """
+  [ STEM < "覆" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_覆_v_rel" ].
+
+; 4 units; HKCanCor: n 8
+阿妹_n := common-noun-lex &
+""" /aa3 mui2/ """
+  [ STEM < "阿妹" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿妹_n_rel" ].
+
+; 4 units; HKCanCor: n 11; CC-Canto: sound; noise
+音_n := common-noun-lex &
+""" /jam1/ """
+  [ STEM < "音" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_音_n_rel" ].
+
+; 3 units; HKCanCor: v 5; CC-Canto: all; whole; object after 3 of 5
+冚_vo := simple_transitive-verb-lex &
+""" /kam2/ """
+  [ STEM < "冚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_冚_v_rel" ].
+
+; 3 units; HKCanCor: v 7; CC-Canto: (noun) 1. (of pencil) sharpener; 2. (of fruit) peeler; 3. (of hair) shaver; (verb) 1. (of fruit) to peel off (skin); 2. (of student) read; study hard; object after 2 of 7
+刨_vo := simple_transitive-verb-lex &
+""" /paau4/ """
+  [ STEM < "刨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_刨_v_rel" ].
+
+; 3 units; HKCanCor: n 9; by hand: was n, place name
+台灣_pn := proper-noun-lex &
+""" /toi4 waan1/ """
+  [ STEM < "台灣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_台灣_n_rel" ].
+
+; 3 units; HKCanCor: n 8; CC-Canto: (noun) card (e.g. credit card, name card, etc.); card
+咭_n := common-noun-lex &
+""" /kaat1/ """
+  [ STEM < "咭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咭_n_rel" ].
+
+; 3 units; HKCanCor: a 5; CC-Canto: smart; power
+威_adj := pred-adj-optspr-lex &
+""" /wai1/ """
+  [ STEM < "威" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_威_a_rel" ].
+
+; 3 units; HKCanCor: v 1; CC-Canto: to attract
+引誘_vo := simple_transitive-verb-lex &
+""" /jan5 jau5/ """
+  [ STEM < "引誘" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_引誘_v_rel" ].
+
+; 3 units; CC-Canto: to highlight
+強調_vo := simple_transitive-verb-lex &
+""" /koeng4 diu6/ """
+  [ STEM < "強調" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_強調_v_rel" ].
+
+; 3 units; HKCanCor: n 7
+心理_n := common-noun-lex &
+""" /sam1 lei5/ """
+  [ STEM < "心理" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_心理_n_rel" ].
+
+; 3 units; HKCanCor: n 14
+成績_n := common-noun-lex &
+""" /sing4 zik1/ """
+  [ STEM < "成績" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_成績_n_rel" ].
+
+; 3 units; HKCanCor: v 4; CC-Canto: to play video games
+打機_vi := simple_intransitive-verb-lex &
+""" /daa2 gei1/ """
+  [ STEM < "打機" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打機_v_rel" ].
+
+; 3 units; HKCanCor: v 2; CC-Canto: to rest; to tremble
+抖_vo := simple_transitive-verb-lex &
+  [ STEM < "抖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_抖_v_rel" ].
+
+; 3 units; CC-Canto: to promote; to market
+推廣_vo := simple_transitive-verb-lex &
+""" /teoi1 gwong2/ """
+  [ STEM < "推廣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_推廣_v_rel" ].
+
+; 3 units; CC-Canto: to project; projection
+推測_vo := simple_transitive-verb-lex &
+""" /teoi1 cak1/ """
+  [ STEM < "推測" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_推測_v_rel" ].
+
+; 3 units; CC-Canto: to extend
+擴大_vo := simple_transitive-verb-lex &
+""" /kwong3 daai6/ """
+  [ STEM < "擴大" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_擴大_v_rel" ].
+
+; 3 units; HKCanCor: v 23; CC-Canto: (adjective; noun) Teaching; object after 2 of 23; by hand: was vo, verb-object compound or intransitive
+教書_vi := simple_intransitive-verb-lex &
+""" /gaau3 syu1/ """
+  [ STEM < "教書" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_教書_v_rel" ].
+
+; 3 units; HKCanCor: v 8; object after 3 of 8; by hand: was vo, verb-object compound or intransitive
+旅遊_vi := simple_intransitive-verb-lex &
+""" /leoi5 jau4/ """
+  [ STEM < "旅遊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_旅遊_v_rel" ].
+
+; 3 units; HKCanCor: n 7; by hand: was n, place name
+澳門_pn := proper-noun-lex &
+""" /ou3 mun2/ """
+  [ STEM < "澳門" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_澳門_n_rel" ].
+
+; 3 units; HKCanCor: v 8; object after 3 of 8
+等於_vo := simple_transitive-verb-lex &
+""" /dang2 jyu1/ """
+  [ STEM < "等於" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_等於_v_rel" ].
+
+; 3 units; HKCanCor: n 9; by hand: was n, place name
+紐西蘭_pn := proper-noun-lex &
+""" /nau5 sai1 laan4/ """
+  [ STEM < "紐西蘭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_紐西蘭_n_rel" ].
+
+; 3 units; HKCanCor: n 5
+葡萄_n := common-noun-lex &
+""" /pou4 tou4/ """
+  [ STEM < "葡萄" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_葡萄_n_rel" ].
+
+; 3 units; CC-Canto: to frabicate
+虛構_vo := simple_transitive-verb-lex &
+""" /heoi1 kau3/ """
+  [ STEM < "虛構" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_虛構_v_rel" ].
+
+; 3 units; HKCanCor: v 5; CC-Canto: to produce; object after 1 of 5
+製作_vo := simple_transitive-verb-lex &
+""" /zai3 zok3/ """
+  [ STEM < "製作" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_製作_v_rel" ].
+
+; 3 units; HKCanCor: n 9
+質素_n := common-noun-lex &
+""" /zat1 sou3/ """
+  [ STEM < "質素" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_質素_n_rel" ].
+
+; 3 units; HKCanCor: v 5; CC-Canto: years; contain; object after 5 of 5
+載_vt := strict_transitive-verb-lex &
+""" /zoi3/ """
+  [ STEM < "載" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_載_v_rel" ].
+
+; 3 units; HKCanCor: n 28
+郵票_n := common-noun-lex &
+""" /jau4 piu3/ """
+  [ STEM < "郵票" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_郵票_n_rel" ].
+
+; 3 units; CC-Canto: to be a vegetarian; by hand: was vo, verb-object compound or intransitive
+食齋_vi := simple_intransitive-verb-lex &
+  [ STEM < "食齋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_食齋_v_rel" ].
+
+; 3 units; HKCanCor: a 5
+高級_adj := pred-adj-optspr-lex &
+""" /gou1 kap1/ """
+  [ STEM < "高級" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_高級_a_rel" ].
+
+; 2 units; CC-Canto: to stretch or extend
+伸展_vo := simple_transitive-verb-lex &
+""" /san1 zin2/ """
+  [ STEM < "伸展" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_伸展_v_rel" ].
+
+; 2 units; HKCanCor: v 6; CC-Canto: to recite; to recite; object after 4 of 6
+佔_vo := simple_transitive-verb-lex &
+""" /zim3/ """
+  [ STEM < "佔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_佔_v_rel" ].
+
+; 2 units; CC-Canto: to terminate; to suspend
+停止_vo := simple_transitive-verb-lex &
+""" /ting4 zi2/ """
+  [ STEM < "停止" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_停止_v_rel" ].
+
+; 2 units; HKCanCor: n 13
+價錢_n := common-noun-lex &
+""" /gaa3 cin4/ """
+  [ STEM < "價錢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_價錢_n_rel" ].
+
+; 2 units; HKCanCor: v 37; CC-Canto: to store; to save; object after 16 of 37
+儲_vo := simple_transitive-verb-lex &
+""" /cou5/ """
+  [ STEM < "儲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_儲_v_rel" ].
+
+; 2 units; CC-Canto: to split
+分離_vo := simple_transitive-verb-lex &
+""" /fan1 lei4/ """
+  [ STEM < "分離" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_分離_v_rel" ].
+
+; 2 units; CC-Canto: to learn; to pick up
+吸收_vo := simple_transitive-verb-lex &
+""" /kap1 sau1/ """
+  [ STEM < "吸收" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_吸收_v_rel" ].
+
+; 2 units; HKCanCor: n 6; CC-Canto: (noun) apartment
+單位_n := common-noun-lex &
+""" /daan1 wai2/ """
+  [ STEM < "單位" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_單位_n_rel" ].
+
+; 2 units; HKCanCor: n 10
+年份_n := common-noun-lex &
+""" /nin4 fan6/ """
+  [ STEM < "年份" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_年份_n_rel" ].
+
+; 2 units; HKCanCor: v 1; CC-Canto: to seduce or tempt
+引_vo := simple_transitive-verb-lex &
+  [ STEM < "引" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_引_v_rel" ].
+
+; 2 units; HKCanCor: a 5; CC-Canto: synonym for China; stubborn
+強_adj := pred-adj-optspr-lex &
+""" /koeng4/ """
+  [ STEM < "強" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_強_a_rel" ].
+
+; 2 units; HKCanCor: v 1; CC-Canto: to concern
+憂慮_vo := simple_transitive-verb-lex &
+""" /jau1 leoi6/ """
+  [ STEM < "憂慮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_憂慮_v_rel" ].
+
+; 2 units; CC-Canto: to tie a tie; by hand: was vo, verb-object compound or intransitive
+打呔_vi := simple_intransitive-verb-lex &
+""" /daa2 taai1/ """
+  [ STEM < "打呔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打呔_v_rel" ].
+
+; 2 units; HKCanCor: v 5; object after 0 of 5; by hand: was vi, transitive by meaning, no object seen
+損失_vo := simple_transitive-verb-lex &
+""" /syun2 sat1/ """
+  [ STEM < "損失" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_損失_v_rel" ].
+
+; 2 units; HKCanCor: v 2; CC-Canto: to peel; to pull out
+搣_vo := simple_transitive-verb-lex &
+  [ STEM < "搣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_搣_v_rel" ].
+
+; 2 units; CC-Canto: to be awarded a prize
+攞獎_vi := simple_intransitive-verb-lex &
+""" /lo2 zoeng3/ """
+  [ STEM < "攞獎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_攞獎_v_rel" ].
+
+; 2 units; CC-Canto: to assist
+支援_vo := simple_transitive-verb-lex &
+""" /zi1 wun4/ """
+  [ STEM < "支援" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_支援_v_rel" ].
+
+; 2 units; HKCanCor: n 9; CC-Canto: fun
+樂趣_n := common-noun-lex &
+""" /lok6 ceoi3/ """
+  [ STEM < "樂趣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_樂趣_n_rel" ].
+
+; 2 units; HKCanCor: n 9
+機票_n := common-noun-lex &
+""" /gei1 piu3/ """
+  [ STEM < "機票" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_機票_n_rel" ].
+
+; 2 units; CC-Canto: to die of; to die from
+死於_vo := simple_transitive-verb-lex &
+""" /sei2 jyu1/ """
+  [ STEM < "死於" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_死於_v_rel" ].
+
+; 2 units; CC-Canto: to spend a lot of money; by hand: was vo, verb-object compound or intransitive
+流血_vi := simple_intransitive-verb-lex &
+""" /lau4 hyut3/ """
+  [ STEM < "流血" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_流血_v_rel" ].
+
+; 2 units; HKCanCor: v 9, a 1; CC-Canto: (adjective) 1. stuffy; (verb) be coerced; (dialect) to cook in salt or sand, inside a sealed pot; object after 0 of 9; by hand: was vi, transitive by meaning, no object seen
+焗_vo := simple_transitive-verb-lex &
+""" /guk6/ """
+  [ STEM < "焗" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_焗_v_rel" ].
+
+; 2 units; HKCanCor: n 14
+牌子_n := common-noun-lex &
+""" /paai4 zi2/ """
+  [ STEM < "牌子" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_牌子_n_rel" ].
+
+; 2 units; HKCanCor: v 5; CC-Canto: to endure; to bear; object after 1 of 5
+禁_vo := simple_transitive-verb-lex &
+""" /gam3/ """
+  [ STEM < "禁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_禁_v_rel" ].
+
+; 2 units; HKCanCor: n 6
+缺點_n := common-noun-lex &
+""" /kyut3 dim2/ """
+  [ STEM < "缺點" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_缺點_n_rel" ].
+
+; 2 units; CC-Canto: to salute
+致敬_vo := simple_transitive-verb-lex &
+""" /zi3 ging3/ """
+  [ STEM < "致敬" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_致敬_v_rel" ].
+
+; 2 units; CC-Canto: to amend; to fix; to rescue
+補救_vo := simple_transitive-verb-lex &
+""" /bou2 gau3/ """
+  [ STEM < "補救" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_補救_v_rel" ].
+
+; 2 units; CC-Canto: to buy a property [written and colloquial]; by hand: was vo, verb-object compound or intransitive
+買樓_vi := simple_intransitive-verb-lex &
+""" /maai5 lau2/ """
+  [ STEM < "買樓" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_買樓_v_rel" ].
+
+; 2 units; HKCanCor: v 6; CC-Canto: to compensate for loss; to indemnify; object after 4 of 6
+賠_vo := simple_transitive-verb-lex &
+""" /pui4/ """
+  [ STEM < "賠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_賠_v_rel" ].
+
+; 2 units; CC-Canto: to manage to escape or flee from someone
+走甩_vo := simple_transitive-verb-lex &
+""" /zau2 lat1/ """
+  [ STEM < "走甩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_走甩_v_rel" ].
+
+; 2 units; CC-Canto: to speed or race off in a taxi; by hand: was vo, verb-object compound or intransitive
+飛的_vi := simple_intransitive-verb-lex &
+""" /fei1 dik1/ """
+  [ STEM < "飛的" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_飛的_v_rel" ].
+
+; 2 units; CC-Canto: to smoke weed [colloquial]
+食草_vi := simple_intransitive-verb-lex &
+""" /sik6 cou2/ """
+  [ STEM < "食草" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_食草_v_rel" ].
+
+; 2 units; CC-Canto: to speak back; by hand: was vo, verb-object compound or intransitive
+駁嘴_vi := simple_intransitive-verb-lex &
+""" /bok3 zeoi2/ """
+  [ STEM < "駁嘴" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_駁嘴_v_rel" ].
+
+; 2 units; HKCanCor: n 5
+鯨魚_n := common-noun-lex &
+""" /king4 jyu4/ """
+  [ STEM < "鯨魚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鯨魚_n_rel" ].
+
+; 1 units; HKCanCor: v 5; CC-Canto: Borrow a book; object after 0 of 5
+借書_vi := simple_intransitive-verb-lex &
+""" /ze3 syu1/ """
+  [ STEM < "借書" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_借書_v_rel" ].
+
+; 1 units; HKCanCor: v 11; CC-Canto: to strip or remove; to exploit; object after 2 of 11
+剝_vo := simple_transitive-verb-lex &
+""" /mok1/ """
+  [ STEM < "剝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_剝_v_rel" ].
+
+; 1 units; HKCanCor: n 8
+劇情_n := common-noun-lex &
+""" /kek6 cing4/ """
+  [ STEM < "劇情" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_劇情_n_rel" ].
+
+; 1 units; HKCanCor: n 8; by hand: was n, place name
+北京_pn := proper-noun-lex &
+""" /bak1 ging1/ """
+  [ STEM < "北京" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_北京_n_rel" ].
+
+; 1 units; HKCanCor: n 5
+唱片_n := common-noun-lex &
+""" /coeng3 pin2/ """
+  [ STEM < "唱片" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唱片_n_rel" ].
+
+; 1 units; HKCanCor: v 9; object after 2 of 9
+啄_vo := simple_transitive-verb-lex &
+""" /doek1/ """
+  [ STEM < "啄" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_啄_v_rel" ].
+
+; 1 units; HKCanCor: v 7; object after 4 of 7
+喪失_vo := simple_transitive-verb-lex &
+""" /song3 sat1/ """
+  [ STEM < "喪失" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喪失_v_rel" ].
+
+; 1 units; HKCanCor: v 12; CC-Canto: (adjective) disgusting; sing; object after 5 of 12
+嘔_vo := simple_transitive-verb-lex &
+""" /au2/ """
+  [ STEM < "嘔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘔_v_rel" ].
+
+; 1 units; HKCanCor: v 5; object after 0 of 5
+失控_vi := simple_intransitive-verb-lex &
+""" /sat1 hung3/ """
+  [ STEM < "失控" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_失控_v_rel" ].
+
+; 1 units; HKCanCor: n 6; by hand: was n, place name
+廣州_pn := proper-noun-lex &
+""" /gwong2 zau1/ """
+  [ STEM < "廣州" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廣州_n_rel" ].
+
+; 1 units; HKCanCor: v 7; CC-Canto: to clasp; to cup the hands; object after 7 of 7
+捧_vt := strict_transitive-verb-lex &
+""" /pung2/ """
+  [ STEM < "捧" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_捧_v_rel" ].
+
+; 1 units; HKCanCor: v 5; object after 0 of 5; by hand: was vi, transitive by meaning, no object seen
+攜帶_vo := simple_transitive-verb-lex &
+""" /kwai4 daai3/ """
+  [ STEM < "攜帶" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_攜帶_v_rel" ].
+
+; 1 units; HKCanCor: a 10; CC-Canto: disgusting
+核突_adj := pred-adj-optspr-lex &
+""" /wat6 dat6/ """
+  [ STEM < "核突" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_核突_a_rel" ].
+
+; 1 units; HKCanCor: n 9; CC-Canto: landlord
+業主_n := common-noun-lex &
+""" /jip6 zyu2/ """
+  [ STEM < "業主" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_業主_n_rel" ].
+
+; 1 units; HKCanCor: n 11; CC-Canto: (slang) (of women) rich guy
+碼頭_n := common-noun-lex &
+""" /maa5 tau4/ """
+  [ STEM < "碼頭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_碼頭_n_rel" ].
+
+; 1 units; HKCanCor: v 5; CC-Canto: to rub; to grind; object after 3 of 5
+磨_vo := simple_transitive-verb-lex &
+""" /mo4/ """
+  [ STEM < "磨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_磨_v_rel" ].
+
+; 1 units; HKCanCor: n 8
+福利_n := common-noun-lex &
+""" /fuk1 lei6/ """
+  [ STEM < "福利" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_福利_n_rel" ].
+
+; 1 units; HKCanCor: a 6
+穩定_adj := pred-adj-optspr-lex &
+""" /wan2 ding6/ """
+  [ STEM < "穩定" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_穩定_a_rel" ].
+
+; 1 units; HKCanCor: v 5; CC-Canto: learnt or heard from a secondary source; object after 0 of 5; by hand: was vi, transitive by meaning, no object seen
+聽聞_vo := simple_transitive-verb-lex &
+""" /teng1 man4/ """
+  [ STEM < "聽聞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聽聞_v_rel" ].
+
+; 1 units; HKCanCor: n 5; CC-Canto: waist; lower back
+腰_n := common-noun-lex &
+""" /jiu1/ """
+  [ STEM < "腰" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_腰_n_rel" ].
+
+; 1 units; HKCanCor: v 7; CC-Canto: (verb) 1. eclipse; 2. termite; to nibble away at sth; object after 2 of 7
+蝕_vo := simple_transitive-verb-lex &
+""" /sit6/ """
+  [ STEM < "蝕" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_蝕_v_rel" ].
+
+; 1 units; HKCanCor: v 10, n 1; CC-Canto: (verb) 1. Tutor; (noun); Tutor; 2. Tutorial or Tutorial class; object after 4 of 10
+補習_vo := simple_transitive-verb-lex &
+""" /bou2 zaap6/ """
+  [ STEM < "補習" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_補習_v_rel" ].
+
+; 1 units; HKCanCor: v 5; CC-Canto: to retreat; to move backward ; object after 1 of 5
+褪_vo := simple_transitive-verb-lex &
+""" /tan3/ """
+  [ STEM < "褪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_褪_v_rel" ].
+
+; 1 units; HKCanCor: v 7; object after 2 of 7
+錄音_vo := simple_transitive-verb-lex &
+""" /luk6 jam1/ """
+  [ STEM < "錄音" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_錄音_v_rel" ].
+
+; 1 units; HKCanCor: n 6; CC-Canto: (noun) (of examination) Question
+題目_n := common-noun-lex &
+""" /tai4 muk6/ """
+  [ STEM < "題目" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_題目_n_rel" ].
+
+; 1 units; HKCanCor: v 13; object after 0 of 13
+骨折_vi := simple_intransitive-verb-lex &
+""" /gwat1 zit3/ """
+  [ STEM < "骨折" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_骨折_v_rel" ].
+
+; 1 units; HKCanCor: n 7; CC-Canto: (slang) male prostitute ;  gigolo
+鴨_n := common-noun-lex &
+  [ STEM < "鴨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鴨_n_rel" ].
+
+; 2026-11-23: added from 2026-11-23-tang.tsv by add_yue_words.py
+
+; toilet (variant of 廁所); ci3 so2
+厠所_n := common-noun-lex &
+""" /ci3 so2/ """
+  [ STEM < "厠所" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_厠所_n_rel" ].
+
+; before dawn; ling4 san4
+凌晨_tm := time-noun-lex &
+""" /ling4 san4/ """
+  [ STEM < "凌晨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_凌晨_n_rel" ].
+
+; late night; sam1 je6
+深夜_tm := time-noun-lex &
+""" /sam1 je6/ """
+  [ STEM < "深夜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_深夜_n_rel" ].
+
+; noon; zung1 ng5
+中午_tm := time-noun-lex &
+""" /zung1 ng5/ """
+  [ STEM < "中午" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_中午_n_rel" ].
+
+; rubbish; laap6 saap3
+垃圾_n := common-noun-lex &
+""" /laap6 saap3/ """
+  [ STEM < "垃圾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_垃圾_n_rel" ].
+
+; fruit juice; gwo2 zap1
+果汁_n := common-noun-lex &
+""" /gwo2 zap1/ """
+  [ STEM < "果汁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_果汁_n_rel" ].
+
+; Cantonese song; gwong2 dung1 go1
+廣東歌_n := common-noun-lex &
+  [ STEM < "廣東歌" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廣東歌_n_rel" ].
+
+; athlete; wan6 dung6 jyun4
+運動員_n := common-noun-lex &
+""" /wan6 dung6 jyun4/ """
+  [ STEM < "運動員" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_運動員_n_rel" ].
+
+; long-distance running; coeng4 paau2
+長跑_n := common-noun-lex &
+""" /coeng4 paau2/ """
+  [ STEM < "長跑" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_長跑_n_rel" ].
+
+; shopping mall; soeng1 coeng4
+商場_n := common-noun-lex &
+""" /soeng1 coeng4/ """
+  [ STEM < "商場" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_商場_n_rel" ].
+
+; French; faat3 man2
+法文_n := common-noun-lex &
+""" /faat3 man2/ """
+  [ STEM < "法文" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_法文_n_rel" ].
+
+; Korean; hon4 man2
+韓文_n := common-noun-lex &
+""" /hon4 man2/ """
+  [ STEM < "韓文" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_韓文_n_rel" ].
+
+; fist; kyun4
+拳_n := common-noun-lex &
+  [ STEM < "拳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_拳_n_rel" ].
+
+; piano, keyboard instrument; kam4 (gloss mine)
+琴_n := common-noun-lex &
+  [ STEM < "琴" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_琴_n_rel" ].
+
+; Eiffel Tower; baa1 lai4 tit3 taap3 (gloss mine)
+巴黎鐵塔_pn := proper-noun-lex &
+  [ STEM < "巴黎鐵塔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_巴黎鐵塔_n_rel" ].
+
+; a given name (gloss mine)
+家明_pn := proper-noun-lex &
+""" /gaa1 ming4/ """
+  [ STEM < "家明" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_家明_n_rel" ].
+
+; below; ji5 haa6
+以下_loc := localizer-noun-lex &
+""" /ji5 haa6/ """
+  [ STEM < "以下" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_以下_n_rel" ].
+
+; within; ji5 noi6 (gloss mine)
+以內_loc := localizer-noun-lex &
+""" /ji5 noi6/ """
+  [ STEM < "以內" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_以內_n_rel" ].
+
+; within; noi6 (gloss mine)
+內_loc := localizer-noun-lex &
+  [ STEM < "內" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_內_n_rel" ].
+
+; kilogram; gung1 gan1 (gloss mine)
+公斤_cl := classifier-lex &
+""" /gung1 gan1/ """
+  [ STEM < "公斤" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_公斤_x_rel" ].
+
+; to boil; gwan2
+滾_vi := simple_intransitive-verb-lex &
+  [ STEM < "滾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_滾_v_rel" ].
+
+; to have a meeting; hoi1 wui2
+開會_vi := simple_intransitive-verb-lex &
+""" /hoi1 wui2/ """
+  [ STEM < "開會" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_開會_v_rel" ].
+
+; 2026-11-23: added from 2026-11-23-open-class.tsv by add_yue_words.py
+
+; spicy food; by hand: also a noun in the corpus (食 辣 "eat spicy food")
+辣_n := common-noun-lex &
+""" /laat6/ """
+  [ STEM < "辣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_辣_n_rel" ].
+
+; report; by hand: also a noun in the corpus (我 份 報告 "my report")
+報告_n := common-noun-lex &
+""" /bou3 gou3/ """
+  [ STEM < "報告" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_報告_n_rel" ].
