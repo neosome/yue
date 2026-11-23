@@ -6196,3 +6196,37 @@ unk6a_only := pred-adj-optspr-lex &
 """ /mui5/ """
   [ STEM < "每" >,
     SYNSEM.LKEYS.KEYREL.PRED "_每_q_rel" ].
+
+; 2026-11-23: added from 2026-11-23-after-filter.tsv by add_yue_words.py
+
+; to add (gloss mine); generated 加_vt dropped by the filter
+加_vo := simple_transitive-verb-lex &
+""" /gaa1/ """
+  [ STEM < "加" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_加_v_rel" ].
+
+; result (gloss mine); generated 結果_n dropped by the filter
+結果_n := common-noun-lex &
+""" /git3 gwo2/ """
+  [ STEM < "結果" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_結果_n_rel" ].
+
+; 2026-11-23: added from 2026-11-23-after-filter.tsv by add_yue_words.py
+
+; to thank (gloss mine); generated 多謝_vt dropped by the filter (多謝 你 "thank you")
+多謝_vo := simple_transitive-verb-lex &
+""" /do1 ze6/ """
+  [ STEM < "多謝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_多謝_v_rel" ].
+
+; to resemble, seem like (gloss mine); generated 好似_vt dropped by the filter
+好似_vo := simple_transitive-verb-lex &
+""" /hou2 ci5/ """
+  [ STEM < "好似" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好似_v_rel" ].
+
+; possibility (gloss mine); generated 可能_n dropped by the filter (有 可能 "there is a possibility")
+可能_n := common-noun-lex &
+""" /ho2 nang4/ """
+  [ STEM < "可能" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_可能_n_rel" ].
