@@ -6230,3 +6230,224 @@ unk6a_only := pred-adj-optspr-lex &
 """ /ho2 nang4/ """
   [ STEM < "可能" >,
     SYNSEM.LKEYS.KEYREL.PRED "_可能_n_rel" ].
+
+; 2026-11-23: added from 2026-11-23-after-noun-check.tsv by add_yue_words.py
+
+; baby; HKCanCor x 8 (foreign-word tag, so the noun check dropped it)
+BB_n := common-noun-lex &
+  [ STEM < "BB" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_BB_n_rel" ].
+
+; CD; HKCanCor x 58
+CD_n := common-noun-lex &
+  [ STEM < "CD" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_CD_n_rel" ].
+
+; to check; HKCanCor x 7
+check_vo := simple_transitive-verb-lex &
+  [ STEM < "check" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_check_v_rel" ].
+
+; composition; HKCanCor v 6
+作文_n := common-noun-lex &
+""" /zok3 man2/ """
+  [ STEM < "作文" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_作文_n_rel" ].
+
+; to write a composition; HKCanCor v 6, object after 0
+作文_vi := simple_intransitive-verb-lex &
+""" /zok3 man2/ """
+  [ STEM < "作文" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_作文_v_rel" ].
+
+; cake, biscuit; HKCanCor q 6
+餅_n := common-noun-lex &
+""" /beng2/ """
+  [ STEM < "餅" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_餅_n_rel" ].
+
+; dollar; HKCanCor q 200
+蚊_cl := classifier-lex &
+""" /man1/ """
+  [ STEM < "蚊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_蚊_x_rel" ].
+
+; year of age; HKCanCor q 43
+歲_cl := classifier-lex &
+""" /seoi3/ """
+  [ STEM < "歲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_歲_x_rel" ].
+
+; section, stretch; HKCanCor q 20
+段_cl := classifier-lex &
+""" /dyun6/ """
+  [ STEM < "段" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_段_x_rel" ].
+
+; class period, section; HKCanCor q 12
+節_cl := classifier-lex &
+""" /zit3/ """
+  [ STEM < "節" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_節_x_rel" ].
+
+; number, day of the month; HKCanCor q 23
+號_cl := classifier-lex &
+""" /hou6/ """
+  [ STEM < "號" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_號_x_rel" ].
+
+; every year; HKCanCor q 6
+年年_adv := int-adv-vp-pre-lex &
+""" /nin4 nin4/ """
+  [ STEM < "年年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_年年_a_rel" ].
+
+; any which way; HKCanCor d 8
+是但_adv := int-adv-vp-pre-lex &
+""" /si6 daan6/ """
+  [ STEM < "是但" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_是但_a_rel" ].
+
+; in itself; HKCanCor d 15, r 9
+本身_adv := int-adv-vp-pre-lex &
+""" /bun2 san1/ """
+  [ STEM < "本身" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_本身_a_rel" ].
+
+; nearly; HKCanCor d 5
+爭啲_adv := int-adv-vp-pre-lex &
+""" /zaang1 di1/ """
+  [ STEM < "爭啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爭啲_a_rel" ].
+
+; as long as; HKCanCor d 7, c 4
+只要_sub := subord-conj-lex &
+""" /zi2 jiu3/ """
+  [ STEM < "只要" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_只要_x_rel" ].
+
+; to injure; HKCanCor v 5, object after 2
+傷_vo := simple_transitive-verb-lex &
+""" /soeng1/ """
+  [ STEM < "傷" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_傷_v_rel" ].
+
+; to waste; HKCanCor v 14, object after 12
+嘥_vo := simple_transitive-verb-lex &
+""" /saai1/ """
+  [ STEM < "嘥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘥_v_rel" ].
+
+; to play (an instrument), bounce; HKCanCor v 5, object after 3
+彈_vo := simple_transitive-verb-lex &
+""" /daan6/ """
+  [ STEM < "彈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_彈_v_rel" ].
+
+; to take photos; HKCanCor v 6, object after 1
+影相_vi := simple_intransitive-verb-lex &
+""" /jing2 soeng2/ """
+  [ STEM < "影相" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_影相_v_rel" ].
+
+; to telephone; HKCanCor v 16, object after 0
+打電話_vi := simple_intransitive-verb-lex &
+""" /daa2 din6 waa2/ """
+  [ STEM < "打電話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打電話_v_rel" ].
+
+; to get it wrong; HKCanCor v 14, object after 0
+搞錯_vi := simple_intransitive-verb-lex &
+""" /gaau2 co3/ """
+  [ STEM < "搞錯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_搞錯_v_rel" ].
+
+; to study, research; HKCanCor v 10, object after 4
+研究_vo := simple_transitive-verb-lex &
+""" /jin4 gau3/ """
+  [ STEM < "研究" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_研究_v_rel" ].
+
+; to compete; HKCanCor v 5, object after 0
+競爭_vi := simple_intransitive-verb-lex &
+""" /ging3 zang1/ """
+  [ STEM < "競爭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_競爭_v_rel" ].
+
+; to demand; HKCanCor v 22, object after 4
+要求_vo := simple_transitive-verb-lex &
+""" /jiu1 kau4/ """
+  [ STEM < "要求" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_要求_v_rel" ].
+
+; to rush, drive away; HKCanCor v 9, object after 3
+趕_vo := simple_transitive-verb-lex &
+""" /gon2/ """
+  [ STEM < "趕" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_趕_v_rel" ].
+
+; to transport; HKCanCor v 5, object after 4
+運_vo := simple_transitive-verb-lex &
+""" /wan6/ """
+  [ STEM < "運" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_運_v_rel" ].
+
+; to dote on, kiss; HKCanCor v 7, object after 7
+錫_vt := strict_transitive-verb-lex &
+""" /sek3/ """
+  [ STEM < "錫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_錫_v_rel" ].
+
+; to show; HKCanCor v 6, object after 0; optional object by hand
+顯示_vo := simple_transitive-verb-lex &
+""" /hin2 si6/ """
+  [ STEM < "顯示" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_顯示_v_rel" ].
+
+; to do dictation; HKCanCor v 6, object after 0
+默書_vi := simple_intransitive-verb-lex &
+""" /mak6 syu1/ """
+  [ STEM < "默書" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_默書_v_rel" ].
+
+; to remember, note; HKCanCor v 8, object after 1
+記_vo := simple_transitive-verb-lex &
+""" /gei3/ """
+  [ STEM < "記" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_記_v_rel" ].
+
+; good to drink; HKCanCor a 7
+好飲_adj := pred-adj-optspr-lex &
+""" /hou2 jam2/ """
+  [ STEM < "好飲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好飲_a_rel" ].
+
+; pointless; HKCanCor a 8
+無謂_adj := pred-adj-optspr-lex &
+""" /mou4 wai6/ """
+  [ STEM < "無謂" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_無謂_a_rel" ].
+
+; broken, in pieces; HKCanCor a 11
+碎_adj := pred-adj-optspr-lex &
+""" /seoi3/ """
+  [ STEM < "碎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_碎_a_rel" ].
+
+; classic; HKCanCor a 6
+經典_adj := pred-adj-optspr-lex &
+""" /ging1 din2/ """
+  [ STEM < "經典" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_經典_a_rel" ].
+
+; complete, tidy; HKCanCor a 17
+齊_adj := pred-adj-optspr-lex &
+""" /cai4/ """
+  [ STEM < "齊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_齊_a_rel" ].
+
+; beautiful; HKCanCor a 1, j 4
+美_adj := pred-adj-optspr-lex &
+""" /mei5/ """
+  [ STEM < "美" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_美_a_rel" ].
