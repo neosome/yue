@@ -6451,3 +6451,13 @@ check_vo := simple_transitive-verb-lex &
 """ /mei5/ """
   [ STEM < "美" >,
     SYNSEM.LKEYS.KEYREL.PRED "_美_a_rel" ].
+
+; 2026-11-23: added from 2026-11-23-redup.tsv by add_yue_words.py
+
+; 2026-11-23: added from 2026-11-23-redup.tsv by add_yue_words.py
+
+; every time; (次次 都 "every time")
+次次_adv := int-adv-vp-pre-lex &
+""" /ci3 ci3/ """
+  [ STEM < "次次" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_次次_a_rel" ].

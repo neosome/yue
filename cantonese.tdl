@@ -121,6 +121,11 @@ kin-or-role := noun.
 pron-noun := noun.
 cls-or-det := head.
 cls := cls-or-det.
+; 2026-11-23: an ordinary classifier, and a reduplicated one, which can be
+; the specifier in spec-head-phrase (see redup-cl-lex-rule); that rule
+; keeps every other classifier out by asking for +vjrpcdmo
+plain-cls := cls.
+quant-cls := cls & +vjrpcdmo.
 det := cls-or-det & +do & +dm & +cd & +pd & +rd & +jd & +vd & +nd. 
 
 
@@ -2553,8 +2558,6 @@ a noun phrase by itself, like a classifier and noun.
                            POSSESSUM nonpossessive,
                            VAL [ SUBJ < >,
                                  COMPS < >,
-                                 SPR < [ LOCAL.CAT [ HEAD det & [ PRON - ],
-                                                     VAL.SPR < > ] ] >,
                                  SPEC < > ] ],
                      COORD - ],
              NON-LOCAL non-local-none ],
@@ -2573,13 +2576,21 @@ a noun phrase by itself, like a classifier and noun.
                                           XARG #index ] ],
                       NON-LOCAL non-local-none ] ] > ].
 
+; 2026-11-23: the specifier the result still wants is stated on the two
+; subtypes, not on clp-n-phrase, so that a reduplicated classifier
+; (clp-n-quant-phrase, with the reduplication rules) can be a noun phrase
+; with nothing missing.
 ; number + classifier: may be a noun phrase by itself
 clp-n-num-phrase := clp-n-phrase &
-  [ ARGS < spec-head-phrase > ].
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT [ HEAD det & [ PRON - ],
+                                             VAL.SPR < > ] ] >,
+    ARGS < spec-head-phrase > ].
 
 ; bare classifier: needs a demonstrative
 clp-n-bare-phrase := clp-n-phrase &
-  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT - ] >,
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT -,
+                                 LOCAL.CAT [ HEAD det & [ PRON - ],
+                                             VAL.SPR < > ] ] >,
     ARGS < bare-clp-phrase > ].
 
 ditrans-verb-lex := verb-lex & ditransitive-lex-item &
@@ -3616,3 +3627,143 @@ How: unspec_manner, manner and which_q, as the ERG's how.
   [ SYNSEM.LKEYS [ KEYREL.PRED "unspec_manner_rel",
                    ALTKEYREL.PRED "manner_rel" ] ].
 
+
+;;; Reduplication (2026-11-23)
+;;;
+;;; Imported from Zhong: token mapping adds a token for a reduplicated
+;;; form beside the plain tokens (tmr.tdl), an inflection rule takes it
+;;; back to its base (irules.tdl), and a lexical rule gives the meaning.
+;;; Zhong has rules for verbs and adjectives, which add a reduplication
+;;; predicate; the classifier rule is new and adds a universal quantifier.
+
+redup-lex-rule := same-modified-lex-rule &
+                  same-light-lex-rule &
+                  same-ctxt-lex-rule &
+                  same-cont-lex-rule &
+                  same-agr-lex-rule &
+                  same-non-local-lex-rule &
+                  infl-lex-rule &
+"""
+A reduplicated word: the same head, with one more predicate, redup_x, on
+the word's own label.  Follows Zhong's redup-lex-rule, without the
+features this grammar lacks (ASPECTED, BOUND, character length).  The
+valence is fixed in the subtypes.  The meaning is left as redup_x, as in
+Zhong: tentative for verbs, vivid for adjectives.
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD #head,
+                       MKG #mkg,
+                       HC-LIGHT #light,
+                       POSTHEAD #posthead ],
+    DTR.SYNSEM.LOCAL [ CAT [ HEAD #head,
+                             MKG #mkg,
+                             HC-LIGHT #light,
+                             POSTHEAD #posthead ],
+                       CONT.HOOK.LTOP #ltop ],
+    C-CONT [ RELS.LIST < arg1-ev-relation &
+                         [ LBL #ltop,
+                           PRED "redup_x_rel" ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+redup-verb-lex-rule := redup-lex-rule &
+"""
+A reduplicated verb keeps its valence.  Zhong: redup-verb-lex-rule.
+
+<ex> 你 試 試
+<ex> 你 睇 睇 呢 本 書
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                       VAL #val ],
+    DTR.SYNSEM.LOCAL [ CAT.VAL #val,
+                       CONT.HOOK.INDEX #index ],
+    C-CONT.RELS.LIST < [ ARG1 #index ] > ].
+
+redup-adj-lex-rule := redup-lex-rule &
+"""
+A reduplicated adjective takes no degree word.  Zhong: redup-adj-lex-rule.
+
+<ex> 佢 高 高
+<nex> 佢 好 高 高
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD adj,
+                       VAL [ SUBJ #subj,
+                             COMPS #comps,
+                             SPR < >,
+                             SPEC #spec ] ],
+    DTR.SYNSEM.LOCAL [ CAT.VAL [ SUBJ #subj,
+                                 COMPS #comps,
+                                 SPR < [ ] >,
+                                 SPEC #spec ],
+                       CONT.HOOK.INDEX #index ],
+    C-CONT.RELS.LIST < [ ARG1 #index ] > ].
+
+redup-cl-lex-rule := same-modified-lex-rule &
+                     same-light-lex-rule &
+                     same-ctxt-lex-rule &
+                     same-agr-lex-rule &
+                     same-non-local-lex-rule &
+                     infl-lex-rule &
+"""
+A reduplicated classifier means "every": 隻 隻 貓 "every cat".  The rule
+makes the classifier a quantifying specifier of the noun: it keeps the
+classifier's own predicate and adds every_q over the thing counted.  Its
+head (quant-cls) is a classifier that the ordinary specifier rule
+accepts, so it fills the noun's specifier there and the result is
+a complete noun phrase: no numeral, demonstrative or 每 can be added.
+It has no specifier of its own, and the classifier-plus-noun rule takes
+plain classifiers only.  Not in Zhong, which has 一个个 as a word.
+Only one-character classifiers (the token rules make no other forms).
+Tang's Guide to Cantonese Grammar, example 4.14.
+
+(呢 隻 隻 貓 and 三 隻 隻 貓 still parse, as a possessor 呢 隻 "this
+one" before 隻 貓, so they cannot serve as counterexamples.)
+
+<ex> 隻 隻 貓 都 好 可愛
+<ex> 個 個 學生 都 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD quant-cls & [ INIT +,
+                                          MOD < > ],
+                       MKG #mkg,
+                       HC-LIGHT #light,
+                       POSTHEAD #posthead,
+                       VAL [ SUBJ < >,
+                             COMPS < >,
+                             SPR < >,
+                             SPEC < [ LOCAL [ CAT.HEAD noun,
+                                              CONT.HOOK [ INDEX #thing,
+                                                          LTOP #ltop ] ] ] > ] ],
+    DTR.SYNSEM.LOCAL [ CAT [ HEAD plain-cls,
+                             MKG #mkg,
+                             HC-LIGHT #light,
+                             POSTHEAD #posthead,
+                             VAL.SPR < [ ] > ],
+                       CONT.HOOK [ LTOP #ltop,
+                                   XARG #thing ] ],
+    C-CONT [ HOOK [ INDEX #thing,
+                    LTOP #ltop,
+                    XARG #thing ],
+             RELS.LIST < quant-relation &
+                         [ PRED "every_q_rel",
+                           ARG0 #thing,
+                           RSTR #harg ] >,
+             HCONS.LIST < qeq & [ HARG #harg,
+                                  LARG #ltop ] >,
+             ICONS.LIST < > ] ].
+
+clp-n-quant-phrase := clp-n-phrase &
+"""
+A reduplicated classifier with no noun after it: 個 個 "every one,
+everyone", 樣 樣 "every kind, everything".  As clp-n-phrase, the rule
+supplies the underspecified noun; the classifier has brought every_q,
+so the result is a complete noun phrase.
+
+<ex> 個 個 都 食 蘋果
+<ex> 我 鍾意 個 個
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < >,
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD quant-cls ] > ].
+
+; classifiers are plain classifiers, and only those take a noun by the
+; classifier rule (a reduplicated one is a specifier, above)
+classifier-lex :+ [ SYNSEM.LOCAL.CAT.HEAD plain-cls ].
+cl-head-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD plain-cls ].

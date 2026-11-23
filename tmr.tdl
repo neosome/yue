@@ -94,6 +94,66 @@ drop_tag_tmr := one_one_tmt &
     +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS #class,
                 +PRED #pred, +CARG #carg, +POS null_pos ] > ].
 
+;; Reduplication (2026-11-23), from Zhong's tmr/redup.tdl (Francis Bond 2012,
+;; Luis Morgado da Costa).  A reduplicated form gets one more token, the
+;; base followed by 々AA; the tokens it was made from stay in the chart
+;; (+CONTEXT, not +INPUT), so the other analyses of the string remain.
+;; The inflection rules in irules.tdl take the 々AA forms: verbs,
+;; adjectives and classifiers.  Only single characters, as in Zhong.
+;;
+;; The rule for a pair of tokens is given twice, with the two tokens in
+;; either order.  ACE 0.9.31 (lattice-mapping.c) builds a table of which
+;; token can fill which place in a rule, and leaves the last test (the
+;; last token in the last place) unified into the rule.  The first token
+;; then tried in the first place fails if it is not the same word, because
+;; the two places share +FORM, and the failure is remembered.  So Zhong's
+;; rule alone applied in 佢 隻 隻 貓 (佢 took the failure) but not in
+;; 隻 隻 貓 or 佢哋 隻 隻 貓.  With both orders, the token that takes the
+;; failure in one rule is found by the other, and each pair is added once.
+
+redup_aa := token_mapping_rule &
+"""
+AA written as one token: 次次 gets 次々AA beside it.
+"""
+  [ +CONTEXT < [ +FORM ^(.)\1$, +TRAIT native_trait, +CLASS non_ne,
+                 +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM "${C1:+FORM:1}々AA",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +POS null_pos,
+                +FROM #from, +TO #to ] >,
+    +POSITION "O1@C1" ].
+
+redup_aa_sp := token_mapping_rule &
+"""
+AA written as two tokens: 隻 隻 gets 隻々AA beside it.  Zhong: redup_aa_sp.
+"""
+  [ +CONTEXT < [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS non_ne,
+                 +FROM #from ],
+               [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS non_ne,
+                 +TO #to ] >,
+    +OUTPUT < [ +FORM "${C1:+FORM:1}々AA",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +POS null_pos,
+                +FROM #from, +TO #to ] >,
+    +POSITION "C1<C2, O1@C1, O1@C2" ].
+
+redup_aa_sp_2 := token_mapping_rule &
+"""
+The same with the second token first (see above).
+"""
+  [ +CONTEXT < [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS non_ne,
+                 +TO #to ],
+               [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS non_ne,
+                 +FROM #from ] >,
+    +OUTPUT < [ +FORM "${C1:+FORM:1}々AA",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +POS null_pos,
+                +FROM #from, +TO #to ] >,
+    +POSITION "C2<C1, O1@C1, O1@C2" ].
+
 ;; two identical tokens in one cell: keep one
 uniq_tmr := token_mapping_rule &
   [ +CONTEXT < #token >,

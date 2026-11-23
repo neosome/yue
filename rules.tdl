@@ -162,3 +162,4 @@ rdisloc-pron := rdisloc-pron-phrase.
 rdisloc-spec := rdisloc-spec-phrase.
 rdisloc-cl := rdisloc-cl-phrase.
 rdisloc-poss := rdisloc-poss-phrase.
+clp-n-quant := clp-n-quant-phrase.

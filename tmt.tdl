@@ -69,6 +69,8 @@ anti_string := string.
 token_class := sort.
 no_class := token_class.
 non_ne := token_class.
+; a reduplicated form made by the token mapping rules (2026-11-23), as in Zhong
+redup_le := token_class.
 named_entity := token_class.
 card_ne := named_entity.
 year_ne := named_entity.
