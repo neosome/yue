@@ -4735,3 +4735,238 @@ unk6a_only := pred-adj-optspr-lex &
 哎呀_int := interj-lex &
   [ STEM < "哎呀" >,
     SYNSEM.LKEYS.KEYREL.PRED "_哎呀_x_rel" ].
+
+; 2026-11-23: added from 2026-11-23-function-words.tsv by add_yue_words.py
+
+; surely; HKCanCor: d 28, a 6
+實_adv := int-adv-vp-pre-lex &
+""" /sat6/ """
+  [ STEM < "實" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_實_a_rel" ].
+
+; at least; HKCanCor: d 2
+至少_adv := int-adv-vp-pre-lex &
+""" /zi3 siu2/ """
+  [ STEM < "至少" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_至少_a_rel" ].
+
+; at any time; HKCanCor: d 5
+隨時_adv := int-adv-vp-pre-lex &
+""" /ceoi4 si4/ """
+  [ STEM < "隨時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_隨時_a_rel" ].
+
+; often; HKCanCor: d 1
+經常_adv := int-adv-vp-pre-lex &
+""" /ging1 soeng4/ """
+  [ STEM < "經常" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_經常_a_rel" ].
+
+; purely; HKCanCor: d 8
+純粹_adv := int-adv-vp-pre-lex &
+""" /seon4 seoi5/ """
+  [ STEM < "純粹" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_純粹_a_rel" ].
+
+; probably; HKCanCor: d 3
+大概_adv := int-adv-vp-pre-lex &
+""" /daai6 koi3/ """
+  [ STEM < "大概" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大概_a_rel" ].
+
+; especially; HKCanCor: d 2
+尤其_adv := int-adv-vp-pre-lex &
+""" /jau4 kei4/ """
+  [ STEM < "尤其" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_尤其_a_rel" ].
+
+; in the end; HKCanCor: c 2, d 1
+卒之_adv := int-adv-vp-pre-lex &
+""" /zeot1 zi1/ """
+  [ STEM < "卒之" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_卒之_a_rel" ].
+
+; only; HKCanCor: d 1
+淨_adv := int-adv-vp-pre-lex &
+  [ STEM < "淨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_淨_a_rel" ].
+
+; all one's life; HKCanCor: d 3
+成世_adv := int-adv-vp-pre-lex &
+""" /seng4 sai3/ """
+  [ STEM < "成世" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_成世_a_rel" ].
+
+; roughly; HKCanCor: m 4
+大約_adv := int-adv-vp-pre-lex &
+""" /daai6 joek3/ """
+  [ STEM < "大約" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大約_a_rel" ].
+
+; too; HKCanCor: d 9
+太過_deg := deg-adv-lex &
+""" /taai3 gwo3/ """
+  [ STEM < "太過" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_太過_x_deg_rel" ].
+
+; too; HKCanCor: d 9
+太過_degv := deg-adv-vp-lex &
+""" /taai3 gwo3/ """
+  [ STEM < "太過" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_太過_x_deg_rel" ].
+
+; damn (very); HKCanCor: d 1
+好鬼_deg := deg-adv-lex &
+""" /hou2 gwai2/ """
+  [ STEM < "好鬼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好鬼_x_deg_rel" ].
+
+; damn (very); HKCanCor: d 1
+好鬼_degv := deg-adv-vp-lex &
+""" /hou2 gwai2/ """
+  [ STEM < "好鬼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好鬼_x_deg_rel" ].
+
+; extremely; HKCanCor: d 1
+極度_deg := deg-adv-lex &
+""" /gik6 dou6/ """
+  [ STEM < "極度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_極度_x_deg_rel" ].
+
+; extremely; HKCanCor: d 1
+極度_degv := deg-adv-vp-lex &
+""" /gik6 dou6/ """
+  [ STEM < "極度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_極度_x_deg_rel" ].
+
+; pair, set; HKCanCor: b 5, q 1
+副_cl := classifier-lex &
+""" /fu3/ """
+  [ STEM < "副" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_副_x_rel" ].
+
+; bottle; HKCanCor: q 1
+樽_cl := classifier-lex &
+  [ STEM < "樽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_樽_x_rel" ].
+
+; bottle; also a noun in the corpus (個 樽)
+樽_n := common-noun-lex &
+  [ STEM < "樽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_樽_n_rel" ].
+
+; page; HKCanCor: q 3
+頁_cl := classifier-lex &
+  [ STEM < "頁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_頁_x_rel" ].
+
+; batch; HKCanCor: q 5
+批_cl := classifier-lex &
+""" /pai1/ """
+  [ STEM < "批" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_批_x_rel" ].
+
+; pie; also a noun in the corpus (個 批)
+批_n := common-noun-lex &
+""" /pai1/ """
+  [ STEM < "批" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_批_n_rel" ].
+
+; question (in a test); HKCanCor: q 6, n 1
+題_cl := classifier-lex &
+""" /tai4/ """
+  [ STEM < "題" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_題_x_rel" ].
+
+; not only; HKCanCor: d 2, c 1; before the verb phrase in all 3 corpus uses
+唔單止_adv := int-adv-vp-pre-lex &
+""" /m4 daan1 zi2/ """
+  [ STEM < "唔單止" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔單止_a_rel" ].
+
+; if; HKCanCor: c 2
+假如_sub := subord-conj-lex &
+""" /gaa2 jyu4/ """
+  [ STEM < "假如" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_假如_x_rel" ].
+
+; if; HKCanCor: c 1
+若果_sub := subord-conj-lex &
+""" /joek6 gwo2/ """
+  [ STEM < "若果" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_若果_x_rel" ].
+
+; in case; HKCanCor: d 1
+萬一_sub := subord-conj-lex &
+""" /maan6 jat1/ """
+  [ STEM < "萬一" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_萬一_x_rel" ].
+
+; even though; HKCanCor: c 1
+儘管_sub := subord-conj-lex &
+""" /zeon2 gun2/ """
+  [ STEM < "儘管" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_儘管_x_rel" ].
+
+; right; HKCanCor: f 3
+右_loc := localizer-noun-lex &
+  [ STEM < "右" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_右_n_rel" ].
+
+; left; HKCanCor: f 7
+左_loc := localizer-noun-lex &
+""" /zo2/ """
+  [ STEM < "左" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_左_n_rel" ].
+
+; among; HKCanCor: f 5
+之中_loc := localizer-noun-lex &
+""" /zi1 zung1/ """
+  [ STEM < "之中" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_之中_n_rel" ].
+
+; above; HKCanCor: f 2
+以上_loc := localizer-noun-lex &
+""" /ji5 soeng6/ """
+  [ STEM < "以上" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_以上_n_rel" ].
+
+; apart from; HKCanCor: not in HKCanCor
+以外_loc := localizer-noun-lex &
+""" /ji5 ngoi6/ """
+  [ STEM < "以外" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_以外_n_rel" ].
+
+; everything; HKCanCor: m 1
+一切_pron := pronoun-noun-lex &
+""" /jat1 cai3/ """
+  [ STEM < "一切" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一切_n_rel" ].
+
+; each other; HKCanCor: r 4
+彼此_pron := pronoun-noun-lex &
+""" /bei2 ci2/ """
+  [ STEM < "彼此" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_彼此_n_rel" ].
+
+; a certain; HKCanCor: r 11
+某_det := demonstrative-determiner-lex &
+""" /mau5/ """
+  [ STEM < "某" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_某_q_rel" ].
+
+; every year; HKCanCor: r 3
+每年_tm := time-noun-lex &
+""" /mui5 nin4/ """
+  [ STEM < "每年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_每年_n_rel" ].
+
+; twenty, thirty (contracted forms); HKCanCor: 廿 m, 卅 m
+廿 := numeral-lex &
+""" /jaa6/ """
+  [ STEM < "廿" >,
+    SYNSEM.LKEYS.KEYREL.CARG "20" ].
+
+卅 := numeral-lex &
+  [ STEM < "卅" >,
+    SYNSEM.LKEYS.KEYREL.CARG "30" ].
