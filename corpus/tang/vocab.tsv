@@ -1,0 +1,480 @@
+orth	jyutping	gloss	pos_guess	source	sections	in_grammar
+粵拼	jyut6 ping3			text	1	
+日	jat6	sun; day		list,text	2,4,5	
+晴	cing4	clear sky		text	2	
+青	cing1			text	2	
+朱古力	zyu1 gu1 lik1	chocolate		list,text	2,6	
+唔	m4	not		list,text	2,3,6	yes
+五	ng5	5		table,text	2,5.1	yes
+蝴蝶	wu4 dip6	→ wu4 dip2		text	2	
+呢	ne1			text	2	yes
+漢語	hon3 jyu5			text	2	
+方言	fong1 jin4			text	2	
+官話	gun1 waa2			text	2	
+現代標準漢語	jin6 doi6 biu1 zeon2 hon3 jyu5			text	2	
+廣東話	gwong2 dung1 waa2	Cantonese		list,text	2,6	
+粵語	jyut6 jyu5			text	2	
+廣東	gwong2 dung1	Canton		list,text	2,6	
+書面語	syu1 min2 jyu5			text	2	
+文言	man4 jin4			text	2	
+白話文	baak6 waa2 man4			text	2	
+口語	hau2 jyu5			text	2	
+粵文	jyut6 man4			text	2	
+字	zi6			text	2	
+筆順	bat1 seon6			text	2	
+繁體字	faan4 tai2 zi6			text	2	
+簡體字	gaan2 tai2 zi6			text	2	
+象形文字	zoeng6 jing4 man4 zi6			text	2	
+形聲字	jing4 sing1 zi6			text	2	
+詞	ci4			text	2	
+聲母	sing1 mou5			text	2	
+韻母	wan5 mou5			text	2	
+聲調	sing1 diu6			text	2	
+入聲	jap6 sing1			text	2	
+文白異讀	man4 baak6 ji6 duk6			text	2	
+變調	bin3 diu6			text	2	
+語調	jyu5 diu6			text	2	
+語氣助詞	jyu5 hei3 zo6 ci4			text	2	
+我	ngo5	I, me		list	3,4	yes
+係	hai6	to be; Cantonese has a unit of time called 一個字 (jat1 go3 zi6) 'one digit'	verb	list,text	3,4,5,6	yes
+佢	keoi5	he/she/it		list,text	3,4	yes
+老師	lou5 si1	teacher		list	3,4,6	yes
+你	nei5	you		list,text	3,4	yes
+學生	hok6 saang1	student		list	3	
+薯仔	syu5 zai2	potato		list	3	yes
+生果	saang1 gwo2	fruit		list	3	
+喺	hai2	to be at	verb	list,text	3,6	
+厠所	ci3 so2	toilet		list	3	
+老細	lou5 sai3	boss		list,table	3,4,4.1	
+位	wai2	position, seat		list,text	3,4	
+家姐	gaa1 ze1	older sister		list	3	yes
+高	gou1	tall; to be tall		list,text	3,6	yes
+肚餓	tou5 ngo6	hungry		list	3,6	
+細佬	sai3 lou2	younger brother		list	3,6	yes
+好	hou2	very; properly		list,text	3,4,6	
+矮	ngai2	short		list	3	yes
+唔係	m4 hai6	not		list,text	3,6	
+電話	din6 waa2	phone		list	3,4	
+幾	gei2	quite; a few		list,text	3,5	
+貴	gwai3	expensive		list	3	
+爹哋	de1 di4	daddy		list	3,6	
+但係	daan6 hai6	but		list	3	
+啲	di1	more/a bit		list,text	3,4,5	
+黃色	wong4 sik1	yellow		list	3,4	
+香蕉	hoeng1 ziu1	banana		list,table	3,4,4.1	
+雪	syut3	snow		list	3	
+黑色	hak1 sik1	black		list	3	
+有	jau5	to have	verb	list,text	3	yes
+車	ce1	car		list,text	3,4,6	
+細妹	sai3 mui2	younger sister		list	3,6	yes
+人	jan4	person, people		list	3,4	yes
+銀包	ngan4 baau1	wallet/purse		list	3	
+錢	cin2	money		list	3	
+冇	mou4	to not have	verb	list	3	
+無	mou4	to not have	verb	list	3	
+媽咪	maa1 mi4	mommy		list	3,6	
+阿哥	aa3 go1	brother		list	3	
+响	hoeng2			text	3	
+度	dou6	place/location; place		text	3,4	
+嘅	ge3			text	3,4	yes
+冇	mou5	to not have	verb	text	3,6	
+無	mou5	to not have	verb	text	3	
+主語	zyu2 jyu5			text	3	
+謂語	wai6 jyu5			text	3	
+動詞	dung6 ci4			text	3	
+賓語	ban1 jyu5			text	3	
+科學	fo1 hok6	science		list,table	4,4.1	
+貓	maau1	cat		list,table	4,4.1	yes
+香港	hoeng1 gong2	Hong Kong		list	4	
+飛機	fei1 gei1	aeroplane		list	4	
+巴士	baa1 si2	bus		list	4	
+蘋果	ping4 gwo2	apple		list	4	yes
+籃球	laam4 kau4	basketball		list	4	
+客人	haak3 jan4	customer		list	4	
+蚊	man1	dollar		list	4,6	
+年	nin4	year		list,text	4,5	
+對	deoi3	pair		list,text	4,6	
+手	sau2	hand		list	4	yes
+杯	bui1	cup		list	4	
+熱	jit6	hot		list	4	
+水	seoi2	water		list	4,6	
+血	hyut3	blood		list	4	
+廚房	cyu4 fong2	kitchen		list	4	
+橙	caang2	orange		list	4	
+碗	wun2	bowl		list	4	
+飯	faan6	rice; rice, meal		list,text	4,6	
+雪櫃	syut3 gwai6	fridge		list	4	
+甜	tim4	sweet		list	4	
+叻	lek1	smart, skillful; to be smart		list,text	4,6	
+果汁	gwo2 zap1	fruit juice		list	4	
+每	mui5	every		list,text	4	
+都	dou1	also		list,text	4,6	
+可愛	ho2 oi3	cute		list	4	
+本	bun2	counter for books	classifier	list	4	
+書	syu1	book		list	4	
+舊	gau6	old		list	4	
+架	gaa3	counter for vehicles	classifier	list,text	4	
+靚	leng3	pretty		list	4	yes
+老婆	lou5 po4	wife		list	4	
+老公	lou5 gung1	husband		list	4	
+老細	lou5 sai5	boss		list	4	
+細佬	ssai3 lou2	younger brother		list	4	yes
+女朋友	neoi5 pang4 jau5	girlfriend		list	4,6	
+電腦	din6 nou5	computer		list	4	
+個	go3			text	4	yes
+一	jat1	one; 1		table,text	4,5.1	yes
+呢	ni1/nei1			text	4	yes
+依	ji1	this/these		text	4	
+嗰	go2	that/those		text	4	yes
+哋	dei6			text	4	
+們	mun4			text	4	
+佢哋	keoi5 dei6			text	4	yes
+人哋	jan4 dei6	an indefinite pronoun whose meaning depends on the context		text	4	yes
+大家	daai6 gaa1	everyone		list,text	4,6	
+各位	gok3 wai2	everyone (formal)		text	4	
+自己	zi6 gei2	self		text	4	
+名詞	ming4 ci4			text	4	
+分類詞	fan1 leoi6 ci4			text	4	
+量詞	loeng6 ci4			text	4	
+兩	loeng5			text	5	yes
+二	ji6	2		table,text	5,5.1	
+十	sap6	10		table,text	5,5.1	
+三百二十	saam1 baak3 ji6 sap6			text	5	
+三百二	saam1 baak3 ji6			text	5	
+一千五百	jat1 cin1 ng5 baak3			text	5	
+千五	cin1 ng5			text	5	
+第	dai6			text	5	
+負	fu6	negative		text	5	
+點	dim2	point		text	5	
+分之	fan6 zi1			text	5	
+成	sing4			text	5	
+半	bun3			text	5	
+大過	daai6 gwo3	larger than		text	5	
+細過	sai3 gwo3	smaller than		text	5	
+等如	dang2 jyu4	equal to		text	5	
+等於	dang2 jyu1	equal to		text	5	
+多過	do1 gwo3	more than		text	5	
+少過	siu2 gwo3	fewer than		text	5	
+大啲	daai6 di1	larger		text	5	
+多啲	do1 di1	more		text	5	
+以上	ji5 soeng6	above		text	5	
+以下	ji5 haa6	below		text	5	
+以內	ji5 noi6			text	5	
+內	noi6			text	5	
+大約	daai6 joek3			text	5	
+差唔多	caa1 m4 do1			text	5	
+咁上下	gam3 soeng6 haa2			text	5	
+左右	zo2 jau6/jau2			text	5	
+西曆	sai1 lik6	western calendar		text	5	
+陽曆	joeng4 lik6	solar calendar		text	5	
+農曆	nung4 lik6	agricultural calendar		text	5	
+陰曆	jam1 lik6	lunar calendar		text	5	
+月	jyut6			text	5	
+號	hou6			text	5	
+今日	gam1 jat6	today		list,table,text	5,6,5.5.1	
+前	cin4	before		text	5	
+後	hau6	after		text	5	
+時	si4			text	5	
+分	fan1			text	5	
+秒	miu5			text	5	
+點鐘	dim2 zung1			text	5	
+上午	soeng6 ng5			text	5	
+下午	haa6 ng5			text	5	
+而家	ji4 gaa1	now		text	5	
+依家	ji1 gaa1	now		text	5	
+八個字	baat3 go3 zi6			text	5	
+搭三	daap6 saam1			text	5	
+搭半	daap6 bun3			text	5	
+搭正	daap6 zeng3			text	5	
+一(個)小時	jat1 (go3) siu2 si4			text	5	
+一年(嘅)時間	jat1 nin4 (ge3) si4 gaan3			text	5	
+(之)前	zi1 cin4	before		text	5	
+(之)後	zi1 hau6	after		text	5	
+零	ling4	0		table,text	5,5.1	
+二十	ji6 sap6	20		table,text	5,5.1	
+廿	jaa6			text	5	
+三十	saam1 sap6			text	5	
+卅	saa1 aa6			text	5	
+打	daa2	to hit	verb	list	6	
+食	sik6	to eat; eat	verb	list,text	6	yes
+甜品	tim4 ban2	dessert		list	6	
+寄	gei3	to send	verb	list	6	
+封	fung1	counter for letters	classifier	list	6	
+信	seon3	letter/mail		list	6	
+滾	gwan2	to boil	verb	list	6	
+小朋友	siu2 pang4 jau5	child		list	6	
+飲	jam2	to drink	verb	list	6	
+咖啡	gaa3 fe1	coffee		list	6	
+煮	zyu2	to cook	verb	list	6	
+着	zoek3	to wear	verb	list	6	
+衫	saam1	clothes		list	6	yes
+等	dang2	to wait	verb	list	6	
+歌	go1	song		list	6	
+廣東歌	gwong2 dung1 go1	Cantonese song		list	6	
+運動員	wan6 dung6 jyun4	sportsperson, athlete		list	6	
+跑	paau2	to run	verb	list	6	yes
+長跑	coeng4 paau2	long distance running		list	6	
+去	heoi3	to go	verb	list	6	yes
+日本	jat6 bun2	Japan		list	6	yes
+學	hok6	to learn, study; to learn	verb	list,text	6	
+跳舞	tiu3 mou5	to dance	verb	list	6	
+台灣	toi4 waan1	Taiwan		list	6	
+走	zau2	to leave	verb	list,text	6	
+試	si3	to try	verb	list	6	yes
+休息	jau1 sik1	to rest	verb	list	6	
+買	maai5	to buy	verb	list	6	yes
+垃圾	laap6 saap3	rubbish		list	6	
+食物	sik6 mat6	food		list	6	
+聽	teng1	to listen	verb	list	6	
+聲	seng1	sound, voice; literally means 'sound'		list,text	6	
+掂	dim3	to touch	verb	list	6	
+俾	bei2	to let, allow	verb	list	6	
+講	gong2	to speak; to talk	verb	list	6	
+再	zoi3	again, furthermore		list	6	
+病	beng6	to be sick, sickness	verb	list	6	
+肥	fei4	fat		list	6	yes
+明	ming4	to understand	verb	list	6	
+喊	haam3	to cry	verb	list	6	yes
+約	joek3	to make appointment	verb	list	6	
+得閒	dak1 haan4	available/free		list	6	
+突然間	dak6 jin4 gaan1	suddenly		list	6	
+嬲	nau1	angry		list	6	
+恐怖	hung2 bou3	scary		list	6	
+阻	zo2	to block, to be in the way	verb	list	6	
+搵	wan2	to find; to look for	verb	list,text	6	
+商場	soeng1 coeng4	shopping mall		list	6	
+行街	haang4 gaai1	to stroll around	verb	list,text	6	
+開會	hoi1 wui2	to have a meeting	verb	list	6	
+屋企	uk1 kei2	home		list	6	
+朋友	pang4 jau5	friend		list	6	yes
+講嘢	gong2 je5	to talk stuff (intransitive)	verb	list	6	
+企	kei5	to stand	verb	list	6	
+笑話	siu3 waa2	joke, lit. 'laugh-speech'		list	6	
+出發	ceot1 faat3	to set off	verb	list	6	
+全部	cyun4 bou6	all		list	6	
+法文	faat3 man2	French		list	6	
+英文	jing1 man2	English		list	6	
+韓文	hon4 man2	Korean		list	6	
+未	mei6	not yet		list,text	6	
+瞓覺	fan3 gaau3	to sleep	verb	list,text	6	yes
+學校	hok6 haau6	school		list	6	
+對面	deoi3 min6	opposite		list	6	
+聽日	ting1 jat6	tomorrow		list,table	6,5.5.1	
+賺	zaan6	to earn	verb	list	6	
+一定	jat1 ding6	definitely		list	6	
+醒	seng2	to wake up	verb	list	6	
+快	faai3	fast		list	6	
+慢	maan6	slow		list,text	6	
+行	haang4	to walk	verb	list,text	6	yes
+彈	taan4	to play (an instrument)	verb	list	6	
+不停	bat1 ting4	non-stop		list	6	
+嘔	au2	vomit		list	6	
+悶	mun6	bored		list	6	
+死	sei2	die		list	6	yes
+成功	sing4 gung1	success, to succeed		list	6	
+數	sou2	to count	verb	list	6	
+望	mong6	look		list	6	yes
+踢	tek3	to kick	verb	list	6	yes
+旅行	leoi5 hang4	trip, travel		list	6	
+決定	kyut3 ding6	to decide	verb	list	6	
+減肥	gaam2 fei4	to lose weight	verb	list	6	
+表演	biu2 jin2	to perform	verb	list	6	
+睇	tai2	to watch; to look at/watch/read	verb	list,text	6	
+送	sung3	to gift	verb	text	6	
+畀	bei2	to give	verb	text	6	
+交	gaau1	to hand over	verb	text	6	
+停	ting4	to stop	verb	text	6	
+跳	tiu3	to jump	verb	text	6	
+舞	mou5	dance (noun)		text	6	
+跳緊舞	tiu3 gan2 mou5			text	6	
+食飯	sik6 faan6			text	6	
+街	gaai1	street		text	6	
+瞓	fan3	to lie down	verb	text	6	yes
+覺	gaau3			text	6	
+揸	zaa1	to hold/grab	verb	text	6	
+揸車	zaa1 ce1			text	6	
+我食飯	ngo5 sik6 faan6	I have a meal		text	6	
+舊年	gau6 nin2	last year		table,text	6,5.5.1	
+三日前	saam1 jat6 cin4	three days ago		text	6	
+最近	zeoi3 gan6	recently		text	6	
+啱啱	aam1 aam1	just now		text	6	
+頭先	tau4 sin1	just now		text	6	
+緊	gan2	emphasises an ongoing activity which may involve some kind of change		text	6	yes
+喺度	hai2 dou6			text	6	
+住	zyu6	emphasises an activity or state that continues for some time		text	6	yes
+開	hoi1	emphasises doing something habitually		text	6	yes
+過	gwo3	emphasises something has been completed in the past, the result of which might not be relevant now		text	6	yes
+咗	zo2	emphasises a completed activity, the result of which is still relevant now		text	6	yes
+完	jyun4	emphasises an activity just being completed		text	6	yes
+晒	saai3	emphasises doing something completely, exclusively, or to a large extent		text	6	
+吓	haa5	emphasises doing something briefly, or trying something out		text	6	yes
+埋	maai4	expresses a sense of addition or inclusion		text	6	
+到	dou2	sometimes also written as 倒		text	6	
+落去	lok6 heoi3	emphasises the continuation of an activity		text	6	
+極	gik6	emphasises the action being done to the extreme		text	6	
+親	can1	emphasises every time the activity is done		text	6	
+起上嚟	hei2 soeng5 lei4/lai4	emphasise the beginning of an event		text	6	
+同	tung4			text	6	yes
+向	hoeng3			text	6	
+由	jau4			text	6	
+又	jau6			text	6	
+淨係	zing6 hai6			text	6	
+仲	zung6			text	6	
+就	zau6			text	6	
+先	sin1			text	6	
+咁	gam2			text	6	
+得	dak1	the adverb is now placed after 得		text	6	
+慢慢	maan6 maan2	slowly		text	6	
+係咁	hai6 gam2			text	6	
+到	dou3			text	6	
+次	ci3	times, regardless of the action being completed or not		text	6	
+下	haa5	brief action		text	6	
+餐	caan1	originally the counter for 'meals'		text	6	
+眼	ngaan5	eye		text	6	
+腳	goek3	foot		text	6	
+拳	kyun4	fist		text	6	
+倒	dou2			text	6	
+〇	ling4	0		table	5.1	
+六	luk6	6		table	5.1	
+七	cat1	7		table	5.1	
+三	saam1	3		table	5.1	yes
+八	baat3	8		table	5.1	
+四	sei3	4		table	5.1	yes
+九	gau2	9		table	5.1	
+十一	sap6 jat1	11		table	5.1	
+十六	sap6 luk6	16		table	5.1	
+十二	sap6 ji6	12		table	5.1	
+十七	sap6 cat1	17		table	5.1	
+十三	sap6 saam1	13		table	5.1	
+十八	sap6 baat3	18		table	5.1	
+十四	sap6 sei3	14		table	5.1	
+十九	sap6 gau2	19		table	5.1	
+十五	sap6 ng5	15		table	5.1	
+五十	ng5 sap6	50		table	5.1	
+二十一	ji6 sap6 jat1	21		table	5.1	
+六十五	luk6 sap6 ng5	65		table	5.1	
+三十七	saam1 sap6 cat1	37		table	5.1	
+七十三	cat1 sap6 saam1	73		table	5.1	
+四十二	sei3 sap6 ji6	42		table	5.1	
+九十九	gau2 sap6 gau2	99		table	5.1	
+兩個人	loeng5 go3 jan4	two people		table	5.1	
+十二歲	sap6 ji6 seoi3	twelve years (of age)		table	5.1	
+二十蚊	ji6 sap6 man1	twenty dollars		table	5.1	
+二個人	ji6 go3 jan4			table	5.1	
+十兩歲	sap6 loeng5 seoi3			table	5.1	
+兩十蚊	loeng5 sap6 man1			table	5.1	
+廿蚊	jaa6 man1			table	5.1	
+三十二	saam1 sap6 ji6			table	5.1	
+三十二	saa1 saa1 aa6			table	5.1	
+卅二	a6 ji6			table	5.1	
+四十四	sei3 sap6 sei3			table	5.1	
+四十四	sei3 aa6/a6 sei3			table	5.1	
+六十歲	luk6 sap6 seoi3			table	5.1	
+六十歲	luk6 aa6/a6 seoi3			table	5.1	
+兩萬蚊	loeng5 maan6 man1	twenty thousand dollars		table	5.2	
+二萬蚊	ji6 maan6 man1	twenty thousand dollars		table	5.2	
+第一	dai6 jat1	first		table	5.2	
+第二	dai6 ji2	second		table	5.2	
+第一日	dai6 jat1 jat6	first day		table	5.2	
+第三名	dai6 saam1 ming4	third place (ranking)		table	5.2	
+負二點五	fu6 ji6 dim2 ng5	-2.5		table	5.3	
+零點三零六	ling4 dim2 saam1 ling4 luk6	0.306		table	5.3	
+八分之三	baat3 fan6 zi1 saam1	3/8		table	5.3	
+百分之八十	baak3 fan6 zi1 baat3 sap6	80%		table	5.3	
+八成	baat3 sing4	80%		table	5.3	
+一半	jat1 bun3	a half		table	5.3	
+半碗飯	bun3 wun2 faan6	half a bowl of rice		table	5.3	
+一碗半飯	jat1 wun2 bun3 faan6	one and half bowls of rice		table	5.3	
+幾隻杯	gei2 zek3 bui1	a few cups		table	5.4	
+幾日	gei2 jat6	a few days		table	5.4	
+零點幾	ling4 dim2 gei2	zero point something (a decimal)		table	5.4	
+星期日	sing1 kei4 jat6	Sunday		table	5.5.1	
+禮拜日	lai5 baai3 jat6	Sunday		table	5.5.1	
+星期一	sing1 kei4 jat1	Monday		table	5.5.1	
+禮拜一	lai5 baai3 jat1	Monday		table	5.5.1	
+星期二	sing1 kei4 ji6	Tuesday		table	5.5.1	
+禮拜二	lai5 baai3 ji6	Tuesday		table	5.5.1	
+星期三	sing1 kei4 saam1	Wednesday		table	5.5.1	
+禮拜三	lai5 baai3 saam1	Wednesday		table	5.5.1	
+星期四	sing1 kei4 sei3	Thursday		table	5.5.1	
+禮拜四	lai5 baai3 sei3	Thursday		table	5.5.1	
+星期五	sing1 kei4 ng5	Friday		table	5.5.1	
+禮拜五	lai5 baai3 ng5	Friday		table	5.5.1	
+星期六	sing1 kei4 luk6	Saturday		table	5.5.1	
+禮拜六	lai5 baai3 luk6	Saturday		table	5.5.1	
+大前日	daai6 cin4 jat6	three days ago		table	5.5.1	
+前日	cin4 jat6	the day before yesterday		table	5.5.1	
+尋日	cam4 jat6	yesterday		table	5.5.1	
+琴日	kam4 jat6	yesterday		table	5.5.1	
+後日	hau6 jat6	the day after tomorrow		table	5.5.1	
+大後日	daai6 hau6 jat6	three days after		table	5.5.1	
+上個禮拜	soeng6 go3 lai5 baai3	last week		table	5.5.1	
+上個星期	soeng6 go3 sing1 kei4	last week		table	5.5.1	
+今個禮拜	gam1 go3 lai5 baai3	this week		table	5.5.1	
+今個星期	gam1 go3 sing1 kei4	this week		table	5.5.1	
+下個禮拜	haa6 go3 lai5 baai3	next week		table	5.5.1	
+下個星期	haa6 go3 sing1 kei4	next week		table	5.5.1	
+上個月	soeng6 go3 jyut6	last month		table	5.5.1	
+今個月	gam1 go3 jyut6	this month		table	5.5.1	
+下個月	haa6 go3 jyut6	next month		table	5.5.1	
+前年	cin4 nin2	the year before last		table	5.5.1	
+上年	soeng6 nin2	last year		table	5.5.1	
+今年	gam1 nin2	this year		table	5.5.1	
+下年	haa6 nin2	next year		table	5.5.1	
+出年	ceot1 nin2	next year		table	5.5.1	
+後年	hau6 nin2	the year after next		table	5.5.1	
+朝早	ziu1 zou2	morning: after sunrise		table	5.5.2	
+上晝	seung6 zau3	morning: after sunrise		table	5.5.2	
+中午	zung1 ng5	noon		table	5.5.2	
+晏晝	aan3 zau3	afternoon: before sunset		table	5.5.2	
+下晝	haa6 zau3	afternoon: before sunset		table	5.5.2	
+夜晚	je6 maan5	night: after sunset		table	5.5.2	
+深夜	sam1 je6	late night: after midnight		table	5.5.2	
+凌晨	ling4 san4	before dawn		table	5.5.2	
+一秒(鐘)	jat1 miu5 (zung1)	a second		table	5.5.3	
+一分鐘	jat1 fan1 zung1	a minute		table	5.5.3	
+一個字	jat1 go3 zi6	five minutes		table	5.5.3	
+一個鐘(頭)	jat1 go3 zung1 (tau4)	an hour		table	5.5.3	
+一日	jat1 jat6	a day		table	5.5.3	
+一個禮拜	jat1 go3 lai5 baai3	a week		table	5.5.3	
+一個星期	jat1 go3 sing1 kei4	a week		table	5.5.3	
+一個月	jat1 go3 jyut6	a month		table	5.5.3	
+一年	jat1 nin4	a year		table	5.5.3	
+要	jiu3	want		example	4.1.1	
+中國	zung1 gwok3			example	4.2	
+巴黎鐵塔	baa1 lai4 tit3 taap3			example	4.2	
+㗎	gaa3			example	4.3	
+歲	seoi3			example	5.1,5.4	
+歲				example	5.1	
+兆	siu6			example	5.2	
+名	ming4			example	5.2	
+加	gaa1			example	5.4	
+畢業	bat1 jip6			example	5.4	
+鐘	zung1			example	5.4,5.5.3	
+箱	soeng1			example	5.4	
+公斤	gung1 gan1			example	5.4	
+星期	sing1 kei4			example	5.5.1,5.5.3,6.5	
+禮拜	lai5 baai3			example	5.5.1,5.5.3	
+大	daai6			example	5.5.1	
+尋	cam4			example	5.5.1	
+琴	kam4			example	5.5.1	
+上	soeng6			example	5.5.1	
+今	gam1			example	5.5.1	
+出	ceot1			example	5.5.1	
+晝	zau3			example	5.5.2	
+搭	daap6			example	5.5.2	
+搭				example	5.5.2	
+正	zing3			example	5.5.2	
+頭	tau4			example	5.5.3	
+之	zi1			example	5.5.3	
+鐘頭	zung1 tau4			example	5.5.3	
+唱	coeng3			example	6.3	
+份	fan6			example	6.3	
+把	baa2			example	6.3	
+會				example	6.3	
+阿怡	aa3 ji4			example	6.3	
+會	wui3			example	6.3	
+阿爸	aa3 baa4	Dad		example	6.4	
+識				example	6.5	
+返	faan1			example	6.5	
+鐘頭				example	6.8	
