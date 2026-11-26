@@ -144,13 +144,18 @@ num-ple4 := num-le4 & num-ple8.
 num-ple3 := num-le3 & num-ple4.
 num-ple2 := num-le2 & num-ple3.
 num-ple1 := num-le1 & num-ple2.
-loeng-num := num-le1.
-num-d2 := num-ple2.
-num-d3 := num-ple3.
-num-d4 := num-ple4.
-num-d8 := num-ple8.
-num-d12 := num-ple12.
-num-d16 := num.
+; cl-num is a number that a classifier can take: anything but bare 二
+; (ji-num).  With a classifier "two" is 兩 (Tang 5.5: 兩 個 人, not 二 個
+; 人); a number that only ends in 二 is headed by its base (十 二 歲).
+cl-num := num.
+ji-num := num-ple1.
+loeng-num := num-le1 & cl-num.
+num-d2 := num-ple2 & cl-num.
+num-d3 := num-ple3 & cl-num.
+num-d4 := num-ple4 & cl-num.
+num-d8 := num-ple8 & cl-num.
+num-d12 := num-ple12 & cl-num.
+num-d16 := cl-num.
 ; 2026-11-26: classifiers that count things and classifiers that count
 ; events (次 "time"); each lexical type picks one
 noun-cls := plain-cls.
@@ -728,8 +733,13 @@ basic-classifier-lex := norm-sem-lex-item & non-local-none-lex-item & non-mod-le
 <ex> 明恩 食 個 蘋果
 <ex> 明恩 食 呢 個 蘋果
 <ex> 明恩 食 蘋果
+
+2026-11-26: the numeral is not bare 二 (cl-num; Tang 5.5).
+<ex> 我 食 兩 個 蘋果
+<ex> 我 食 十 二 個 蘋果
+<nex> 我 食 二 個 蘋果
 """ 
-  [ SYNSEM [ LOCAL  [ CAT [ VAL [ SPR < [ LOCAL.CAT [ HEAD num,
+  [ SYNSEM [ LOCAL  [ CAT [ VAL [ SPR < [ LOCAL.CAT [ HEAD cl-num,
 						      VAL [ SPR < >,
 							    COMPS < > ] ],
 					  OPT + ] >,

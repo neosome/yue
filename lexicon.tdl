@@ -2105,7 +2105,8 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
 二_num := numeral-lex &
 """ /ji6/ """
   [ STEM < "二" >,
-    SYNSEM.LKEYS.KEYREL.CARG "2" ].
+    SYNSEM [ LOCAL.CAT.HEAD ji-num,
+             LKEYS.KEYREL.CARG "2" ] ].
 
 六_num := numeral-lex &
 """ /luk6/ """
