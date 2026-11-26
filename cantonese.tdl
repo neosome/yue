@@ -154,6 +154,12 @@ num-z3 := num-zc8.
 num-z4 := num-zc12.
 num-z8 := num-zc12.
 num-z12 := num-zc16.
+; 2026-11-26: what follows the hour in a clock time (see "Clock time"):
+; clk-min counts minutes (十 六 分, 半, 正), clk-step five-minute steps
+; (a digit, or 搭 and a digit).  Neither is a number for a classifier.
+clk-min := num.
+clk-step := num.
+clk-daap-step := clk-step.
 num-le12 := num.
 num-le8 := num-le12.
 num-le4 := num-le8.
@@ -170,10 +176,10 @@ num-ple1 := num-le1 & num-ple2.
 ; (ji-num).  With a classifier "two" is 兩 (Tang 5.5: 兩 個 人, not 二 個
 ; 人); a number that only ends in 二 is headed by its base (十 二 歲).
 cl-num := num.
-ji-num := num-ple1.
+ji-num := num-ple1 & clk-step.
 loeng-num := num-le1 & cl-num.
 nosize-num := cl-num.
-num-d1 := num-ple1 & cl-num.
+num-d1 := num-ple1 & cl-num & clk-step.
 num-d2 := num-ple2 & cl-num & num-c3.
 num-d3 := num-ple3 & cl-num & num-c4.
 num-d4 := num-ple4 & cl-num & num-c8.
@@ -182,8 +188,13 @@ num-d12 := num-ple12 & cl-num & num-c16.
 num-d16 := cl-num.
 ; 2026-11-26: classifiers that count things and classifiers that count
 ; events (次 "time"); each lexical type picks one
-noun-cls := plain-cls.
-event-cls := plain-cls.
+; 2026-11-26: both are count-cls, which can stand without a numeral for
+; "one" (bare-clp-phrase); the hour of the clock (點; see "Clock time")
+; cannot: 又 點 呀 has the question word 點, not an hour.
+count-cls := plain-cls.
+noun-cls := count-cls.
+event-cls := count-cls.
+hour-cls := plain-cls.
 quant-cls := cls & +vjrpcdmo.
 det := cls-or-det & +do & +dm & +cd & +pd & +rd & +jd & +vd & +nd. 
 
@@ -1056,7 +1067,21 @@ spec-head-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
 
 ;;; 零 inside a number, and the shortened forms (2026-11-26; Tang 5.8)
 
-zero-link-lex := no-rels-hcons-icons-lex-item & non-local-none-lex-item &
+num-link-lex := no-rels-hcons-icons-lex-item & non-local-none-lex-item &
+"""
+A word with no meaning of its own before a number, which marks what the
+two together are: 零 inside a number, 搭 before the minute hand.
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD num & [ MOD < > ],
+                       VAL [ SUBJ < >,
+                             SPR < >,
+                             SPEC < >,
+                             COMPS < [ LOCAL.CAT [ HEAD num,
+                                                   VAL [ SPR < >,
+                                                         COMPS < > ] ],
+                                       OPT - ] > ] ] ].
+
+zero-link-lex := num-link-lex &
 """
 零 for skipped places inside a number: 四 百 零 六 "406", 七 千 零 二
 "7,002" (said once for any run of zeros).  It means nothing itself: it
@@ -1075,14 +1100,7 @@ with three.
 <nex> 我 食 零 六 百 個 蘋果
 <nex> 我 食 四 十 零 六 個 蘋果
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD num & [ MOD < > ],
-                       VAL [ SUBJ < >,
-                             SPR < >,
-                             SPEC < >,
-                             COMPS < [ LOCAL.CAT [ HEAD num,
-                                                   VAL [ SPR < >,
-                                                         COMPS < > ] ],
-                                       OPT - ] > ] ] ].
+  [ ].
 
 zero-link-1-lex := zero-link-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD num-z1,
@@ -1105,8 +1123,9 @@ zero-link-12-lex := zero-link-lex &
 
 num-zero-phrase := head-initial & binary-nonloc-phrase &
 """
-零 and the number after it.  Adds nothing; what the number is about
-(SPEC) is passed up, so the base adds it as it would the bare number.
+零 and the number after it (also 搭 and the minute hand, see "Clock
+time").  Adds nothing; what the number is about (SPEC) is passed up, so
+the base adds it as it would the bare number.
 """
   [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                          VAL [ SUBJ < >,
@@ -1114,7 +1133,7 @@ num-zero-phrase := head-initial & binary-nonloc-phrase &
                                COMPS < >,
                                SPEC #spec ] ],
                    COORD - ],
-    HEAD-DTR zero-link-lex &
+    HEAD-DTR num-link-lex &
              [ SYNSEM.LOCAL.CAT [ HEAD #head,
                                   VAL.COMPS < #comp > ] ],
     NON-HEAD-DTR.SYNSEM #comp & [ LOCAL.CAT.VAL.SPEC #spec ],
@@ -1183,6 +1202,222 @@ num-short-thousand-phrase := num-short-phrase &
 num-short-myriad-phrase := num-short-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD num-d8,
     C-CONT.RELS.LIST < [ ], [ ], [ CARG "1000" ] > ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Clock time (2026-11-26; Tang 5.30 to 5.32)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+clock-classifier-lex := no-rels-hcons-icons-lex-item & non-local-none-lex-item &
+                        non-mod-lex-item &
+"""
+An hour of the clock.  In the syntax a classifier, since "two" is 兩
+here (兩 點鐘, Tang 5.31), as in Zhong (tm_cl_le).  In the semantics it
+is not one: 三 點 is not three of something.  The word has no relation;
+its numeral is about the time itself, and clp-n-hour-phrase says that
+the time is an hour (numbered_hour, as in the ERG, where the number is
+the CARG of that relation).
+
+The numeral has at most two digits and is not an ordinal or a quantity
+word: 第二 點 is "the second point", with another 點.
+
+<nex> 佢 第二 點 食 蘋果
+<nex> 呢 點 佢 食 蘋果
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD hour-cls & [ INIT + ],
+                         VAL [ SPR < [ LOCAL.CAT [ HEAD cl-num & num-le2,
+                                                   VAL [ SPR < >,
+                                                         COMPS < > ] ],
+                                       OPT + ] >,
+                               COMPS < >,
+                               SUBJ < > ] ],
+                   CONT.HOOK [ INDEX #hour & ref-ind,
+                               XARG #hour ] ] ].
+
+oclock-classifier-lex := clock-classifier-lex &
+"""
+The hour with nothing after it: 點鐘 "o'clock".
+
+<ex> 佢 兩 點鐘 食 蘋果
+<nex> 佢 二 點鐘 食 蘋果
+<nex> 佢 兩 點鐘 半 食 蘋果
+"""
+  [ ].
+
+hour-classifier-lex := clock-classifier-lex &
+"""
+點: the hour, which can have the minutes after it (hour-min-phrase).
+
+<ex> 佢 八 點 食 蘋果
+<ex> 八 點 佢 食 蘋果
+<nex> 佢 點 八 食 蘋果
+"""
+  [ ].
+
+clp-n-hour-phrase := unary-phrase &
+"""
+A numeral and the hour: 八 點, 兩 點鐘, 八 點 半.  A time noun, as
+clp-n-event-num-phrase, so that it can be a time adverbial or the
+complement of 喺 or 係.  Shaped as clp-n-phrase, but the noun it
+supplies is numbered_hour, not an understood thing.
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD common & [ MOD < >,
+                                           POSSESSOR nonpossessive,
+                                           TIME +,
+                                           VOC -,
+                                           PRON - ],
+                           POSSESSUM nonpossessive,
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPEC < >,
+                                 SPR < [ LOCAL.CAT [ HEAD det & [ PRON - ],
+                                                     VAL.SPR < > ] ] > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #index ],
+             RELS.LIST < noun-relation &
+                         [ PRED "numbered_hour_rel",
+                           LBL #ltop,
+                           ARG0 #index ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < spec-head-phrase &
+           [ SYNSEM [ LOCAL [ CAT [ HEAD hour-cls,
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              CONT.HOOK [ LTOP #ltop,
+                                          XARG #index ] ],
+                      NON-LOCAL non-local-none ] ] > ].
+
+clock-minute-lex := numeral-super-lex & non-local-none-lex-item &
+"""
+半 "half past" and 正 "on the hour" after the hour: minutes with the
+values 30 and 0 (ERG: "half" and "o'clock" with CARG "30" and "00").
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD clk-min ].
+
+minute-mark-lex := no-rels-hcons-icons-lex-item & non-local-none-lex-item &
+"""
+分 after the number of minutes (八 點 十 六 分).  It adds nothing: the
+rule that joins the minutes to the hour says that they are minutes.
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD clk-min & [ MOD < > ],
+                       VAL [ SUBJ < >,
+                             SPR < >,
+                             SPEC < >,
+                             COMPS < > ] ] ].
+
+daap-link-lex := num-link-lex &
+"""
+搭 before the minute hand (八 點 搭 七, 四 點 搭 半; Tang 5.32); it can
+be left out.  Two entries: before a digit (five-minute steps) and before
+半 or 正 (minutes).
+"""
+  [ ].
+
+daap-link-step-lex := daap-link-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD clk-daap-step,
+                       VAL.COMPS < [ LOCAL.CAT.HEAD num-ple1 ] > ] ].
+
+daap-link-min-lex := daap-link-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD clk-min,
+                       VAL.COMPS < [ LOCAL.CAT.HEAD clk-min ] > ] ].
+
+num-min-phrase := head-final & binary-nonloc-phrase &
+"""
+A number of minutes with 分: 十 六 分.  At most two digits.
+
+<ex> 佢 八 點 十 六 分 食 蘋果
+<nex> 佢 八 點 三 百 分 食 蘋果
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL [ SUBJ < >,
+                               SPR < >,
+                               COMPS < >,
+                               SPEC #spec ] ],
+                   COORD - ],
+    HEAD-DTR minute-mark-lex & [ SYNSEM.LOCAL.CAT.HEAD #head ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD num-le2,
+                                    VAL [ SPR < >,
+                                          COMPS < >,
+                                          SPEC #spec ] ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+hour-min-phrase := head-initial & binary-nonloc-phrase &
+"""
+The hour with what follows it: 點 十 六 分, 點 半, 點 搭 七.  The numeral
+of the hour comes after this (八 [點 半]), as with any classifier.  The
+rule adds the unit that is counted, its quantifier, and plus between the
+hour and it.  After the ERG's rule for "ten sixteen" (n_n-hour_dlr, with
+plus_c, minute_n and def_implicit_q); there plus_c has an index of its
+own, here it is a relation on the hour, which is what the classifier
+phrase is about.
+
+The rule takes the word 點, not a valence of 點: the general rule for
+complements does not take a classifier as its head.
+
+INTERIM: the time is not computed.  Not done: seconds (秒); a time noun
+before the hour (上晝 八 點); 點 as the decimal point (三 點 五).
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL #val ],
+                   COORD - ],
+    HEAD-DTR hour-classifier-lex &
+             [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                                    VAL #val ],
+                              CONT.HOOK #hook & [ LTOP #ltop,
+                                                  XARG #hour ] ] ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SPR < >,
+                                        COMPS < >,
+                                        SPEC < [ LOCAL.CONT.HOOK [ LTOP #mlbl,
+                                                                   INDEX #min ] ] > ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "plus_p_rel",
+                           LBL #ltop,
+                           ARG1 #hour,
+                           ARG2 #min ],
+                         noun-relation &
+                         [ LBL #mlbl,
+                           ARG0 #min & ref-ind ],
+                         quant-relation &
+                         [ PRED "def_implicit_q_rel",
+                           ARG0 #min,
+                           RSTR #harg ] >,
+             HCONS.LIST < qeq & [ HARG #harg,
+                                  LARG #mlbl ] >,
+             ICONS.LIST < > ] ].
+
+hour-minute-phrase := hour-min-phrase &
+"""
+Minutes after the hour: a number with 分, 半 or 正, with or without 搭.
+
+<ex> 佢 八 點 十 六 分 食 蘋果
+<ex> 佢 四 點 半 食 蘋果
+<ex> 佢 四 點 搭 半 食 蘋果
+<ex> 佢 七 點 正 食 蘋果
+<nex> 佢 四 點 半 半 食 蘋果
+<nex> 佢 四 半 點 食 蘋果
+"""
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD clk-min,
+    C-CONT.RELS.LIST < [ ], [ PRED "minute_n_rel" ], [ ] > ].
+
+hour-step-phrase := hour-min-phrase &
+"""
+The minute hand: a digit after the hour, with or without 搭, counts
+steps of five minutes (八 點 七 "8:35"; Tang 5.32a).  The unit is 字, as
+in 一 個 字 "five minutes".  So 八 點 七 is not 八 點 七 分 "8:07".  The
+digit is not 兩; 十 and 十 一 are not done.
+
+<ex> 佢 八 點 七 食 蘋果
+<ex> 佢 八 點 搭 七 食 蘋果
+<nex> 佢 八 點 搭 食 蘋果
+<nex> 佢 八 點 兩 食 蘋果
+"""
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD clk-step,
+    C-CONT.RELS.LIST < [ ], [ PRED "_字_n_rel" ], [ ] > ].
 
 frag-num-phrase := unary-phrase &
 """
@@ -1468,7 +1703,8 @@ bare-clp-phrase := head-only & unary-nonloc-phrase &
                                  LTOP #lbl, 
                                  XARG #xarg ] ] ],
     HEAD-DTR.SYNSEM.LOCAL [ CAT [ WH #wh,
-                                  HEAD cls & [ PRON - ],
+                                  ; 2026-11-26: not the hour of the clock (was cls)
+                                  HEAD count-cls & [ PRON - ],
                                   VAL [ SPR < unexpressed &
                                               [ LOCAL.CAT.HEAD num,
                                                 OPT bool ] >,
@@ -2942,7 +3178,8 @@ A number and classifier used as an utterance: 兩 個.
                            ARG1 #index ] >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD cls,
+    ; 2026-11-26: not the hour of the clock, which is a noun phrase (was cls)
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD count-cls,
                                     VAL [ SPR < >,
                                           COMPS < > ] ],
                               CONT.HOOK.XARG #index ],

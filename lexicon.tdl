@@ -6661,3 +6661,35 @@ check_vo := simple_transitive-verb-lex &
 零_z12 := zero-link-12-lex &
 """ /ling4/ """
   [ STEM < "零" > ].
+
+;;; Clock time (2026-11-26; Tang 5.30 to 5.32)
+
+點_cl := hour-classifier-lex &
+""" /dim2/ """
+  [ STEM < "點" > ].
+
+點鐘_cl := oclock-classifier-lex &
+""" /dim2 zung1/ """
+  [ STEM < "點鐘" > ].
+
+分_min := minute-mark-lex &
+""" /fan1/ """
+  [ STEM < "分" > ].
+
+半_min := clock-minute-lex &
+""" /bun3/ """
+  [ STEM < "半" >,
+    SYNSEM.LKEYS.KEYREL.CARG "30" ].
+
+正_min := clock-minute-lex &
+""" /zing3/ """
+  [ STEM < "正" >,
+    SYNSEM.LKEYS.KEYREL.CARG "0" ].
+
+搭_step := daap-link-step-lex &
+""" /daap3/ """
+  [ STEM < "搭" > ].
+
+搭_min := daap-link-min-lex &
+""" /daap3/ """
+  [ STEM < "搭" > ].
