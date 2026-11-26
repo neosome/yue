@@ -810,7 +810,7 @@ def write_skeleton(
                 "",
                 1,
                 item.type,
-                ("" if wf else "*") + tokens,
+                tokens,
                 "",
                 "",
                 "",

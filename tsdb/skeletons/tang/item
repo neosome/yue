@@ -8,13 +8,13 @@
 8@Tang:3.5b@@@1@s@老細 唔 喺 位 度 。@@@@1@6@Boss is not at (his/her) seat.@Jason Tang@2026-11-23
 9@Tang:3.5b@@@1@s@老細 唔 喺 位 。@@@@1@5@Boss is not at (his/her) seat.@Jason Tang@2026-11-23
 10@Tang:3.6a@@@1@s@家姐 高 。@@@@1@3@Older sister is tall.@Jason Tang@2026-11-23
-11@Tang:3.6b@@@1@s@*家姐 係 高 。@@@@0@4@@Jason Tang@2026-11-23
+11@Tang:3.6b@@@1@s@家姐 係 高 。@@@@0@4@@Jason Tang@2026-11-23
 12@Tang:3.6c@@@1@s@我 肚餓 。@@@@1@3@I am hungry.@Jason Tang@2026-11-23
-13@Tang:3.6d@@@1@s@*我 係 肚餓 。@@@@0@4@@Jason Tang@2026-11-23
+13@Tang:3.6d@@@1@s@我 係 肚餓 。@@@@0@4@@Jason Tang@2026-11-23
 14@Tang:3.7a@@@1@s@細佬 好 矮 。@@@@1@4@Younger brother very is short.@Jason Tang@2026-11-23
-15@Tang:3.7b@@@1@s@*細佬 係 好 矮 。@@@@0@5@@Jason Tang@2026-11-23
+15@Tang:3.7b@@@1@s@細佬 係 好 矮 。@@@@0@5@@Jason Tang@2026-11-23
 16@Tang:3.7c@@@1@s@電話 幾 貴 。@@@@1@4@Phone quite is expensive.@Jason Tang@2026-11-23
-17@Tang:3.7d@@@1@s@*電話 係 幾 貴 。@@@@0@5@@Jason Tang@2026-11-23
+17@Tang:3.7d@@@1@s@電話 係 幾 貴 。@@@@0@5@@Jason Tang@2026-11-23
 18@Tang:3.8a@@@1@s@家姐 唔 高 。@@@@1@4@Older sister is not tall.@Jason Tang@2026-11-23
 19@Tang:3.8b@@@1@s@我 唔 肚餓 。@@@@1@4@I am not hungry.@Jason Tang@2026-11-23
 20@Tang:3.9a@@@1@s@細佬 唔 係 好 矮 。@@@@1@6@Younger brother not very is short.@Jason Tang@2026-11-23
@@ -45,7 +45,7 @@
 45@Tang:4.4c@@@1@frag@六 個 籃球@@@@1@3@six basketballs@Jason Tang@2026-11-23
 46@Tang:4.5a@@@1@frag@七 位 客人@@@@1@3@seven customers@Jason Tang@2026-11-23
 47@Tang:4.5b@@@1@frag@八 位@@@@1@2@eight people@Jason Tang@2026-11-23
-48@Tang:4.5c@@@1@frag@*九 位 人@@@@0@3@@Jason Tang@2026-11-23
+48@Tang:4.5c@@@1@frag@九 位 人@@@@0@3@@Jason Tang@2026-11-23
 49@Tang:4.6a@@@1@frag@一 蚊@@@@1@2@one dollar@Jason Tang@2026-11-23
 50@Tang:4.6b@@@1@frag@兩 日@@@@1@2@two days@Jason Tang@2026-11-23
 51@Tang:4.6c@@@1@frag@三 年@@@@1@2@three years@Jason Tang@2026-11-23
@@ -128,9 +128,9 @@
 128@Tang:5.5-1@@@1@frag@兩 個 人@@@@1@3@two people@Jason Tang@2026-11-23
 129@Tang:5.5-2@@@1@frag@十 二 歲@@@@1@3@twelve years (of age)@Jason Tang@2026-11-23
 130@Tang:5.5-3@@@1@frag@二 十 蚊@@@@1@3@twenty dollars@Jason Tang@2026-11-23
-131@Tang:5.5-4@@@1@frag@*二 個 人@@@@0@3@@Jason Tang@2026-11-23
-132@Tang:5.5-5@@@1@frag@*十 兩 歲@@@@0@3@@Jason Tang@2026-11-23
-133@Tang:5.5-6@@@1@frag@*兩 十 蚊@@@@0@3@@Jason Tang@2026-11-23
+131@Tang:5.5-4@@@1@frag@二 個 人@@@@0@3@@Jason Tang@2026-11-23
+132@Tang:5.5-5@@@1@frag@十 兩 歲@@@@0@3@@Jason Tang@2026-11-23
+133@Tang:5.5-6@@@1@frag@兩 十 蚊@@@@0@3@@Jason Tang@2026-11-23
 134@Tang:5.6-2@@@1@frag@廿 蚊@@@@1@2@@Jason Tang@2026-11-23
 135@Tang:5.6-3@@@1@frag@三 十 二@@@@1@3@@Jason Tang@2026-11-23
 136@Tang:5.6-4@@@1@frag@卅 二@@@@1@2@@Jason Tang@2026-11-23

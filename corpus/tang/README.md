@@ -19,6 +19,7 @@ unfinished chapter and have no Jyutping.
 In the skeleton, optional material in parentheses and alternatives
 separated by a slash are expanded into separate items, and duplicates are
 dropped.  Punctuation is kept, each mark as a token of its own.
+Starred examples have `i-wf` 0 and no star in `i-input`.
 
 ## Things to know
 
