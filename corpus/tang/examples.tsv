@@ -64,9 +64,9 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 4.16	4.1.2	igt	s	1	嗰(一)架車好靚。	嗰 一 架 車 好 靚 。	go2 (jat1) gaa3 ce1 hou2 leng3	That (one) car is very pretty.	That (one) car is very pretty.	
 4.17a	4.1.2	side	frag	1	呢個	呢 個	ni1 go3		this one	
 4.17b	4.1.2	side	frag	1	嗰個	嗰 個	go2 go3		that one	
-4.17c	4.1.2	side	frag	1	呢度	呢 度	ni1 dou6		this place = here	
-4.17d	4.1.2	side	frag	1	嗰度	嗰 度	go2 dou6		that place = there	
-4.18	4.1.2	side	s	1	廚房嗰度有兩個橙。	廚房 嗰 度 有 兩 個 橙 。	cyu4 fong2 go2 dou6 jau5 loeng5 go3 caang2		Kitchen-there has two oranges.	'There are two oranges over there in the kitchen.'
+4.17c	4.1.2	side	frag	1	呢度	呢度	ni1 dou6		this place = here	
+4.17d	4.1.2	side	frag	1	嗰度	嗰度	go2 dou6		that place = there	
+4.18	4.1.2	side	s	1	廚房嗰度有兩個橙。	廚房 嗰度 有 兩 個 橙 。	cyu4 fong2 go2 dou6 jau5 loeng5 go3 caang2		Kitchen-there has two oranges.	'There are two oranges over there in the kitchen.'
 4.19a	4.1.3	side	frag	1	你嘅電話	你 嘅 電話	nei5 ge3 din6 waa2		your phone(s)	
 4.19b	4.1.3	side	frag	1	我嘅老師	我 嘅 老師	ngo5 ge3 lou5 si1		my teacher(s)	
 4.20a	4.1.3	side	frag	1	你嘅	你 嘅	nei5 ge3		yours	
@@ -143,10 +143,10 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.10	5.2	table	frag	1	七億零六百二十四萬九千二百二十二	七 億 零 六 百 二 十 四 萬 九 千 二 百 二 十 二	cat1 jik1 ling4 luk6 baak3 ji6 sap6 sei3 maan6 gau2 cin1 ji6 baak3 ji6 sap6 ji6	7 0624 9222	706,249,222	
 5.11-1	5.2	list	frag	1	兩萬蚊	兩 萬 蚊	loeng5 maan6 man1		twenty thousand dollars	
 5.11-2	5.2	list	frag	1	二萬蚊	二 萬 蚊	ji6 maan6 man1		twenty thousand dollars	
-5.12-1	5.2	list	frag	1	第一	第 一	dai6 jat1		first	
-5.12-2	5.2	list	frag	1	第二	第 二	dai6 ji6		second	
-5.12-3	5.2	list	frag	1	第一日	第 一 日	dai6 jat1 jat6		first day	
-5.12-4	5.2	list	frag	1	第三名	第 三 名	dai6 saam1 ming4		third place (ranking)	
+5.12-1	5.2	list	frag	1	第一	第一	dai6 jat1		first	
+5.12-2	5.2	list	frag	1	第二	第二	dai6 ji6		second	
+5.12-3	5.2	list	frag	1	第一日	第一 日	dai6 jat1 jat6		first day	
+5.12-4	5.2	list	frag	1	第三名	第三 名	dai6 saam1 ming4		third place (ranking)	
 5.13-1	5.3	list	frag	1	負二點五	負 二 點 五	fu6 ji6 dim2 ng5		-2.5	
 5.13-2	5.3	list	frag	1	零點三零六	零 點 三 零 六	ling4 dim2 saam1 ling4 luk6		0.306	
 5.13-3	5.3	list	frag	1	八分之三	八 分之 三	baat3 fan6 zi1 saam1		3/8	
@@ -155,17 +155,17 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.14-1	5.3	list	frag	1	一半	一 半	jat1 bun3		a half	
 5.14-2	5.3	list	frag	1	半碗飯	半 碗 飯	bun3 wun2 faan6		half a bowl of rice	
 5.14-3	5.3	list	frag	1	一碗半飯	一 碗 半 飯	jat1 wun2 bun3 faan6		one and half bowls of rice	
-5.15a	5.4	side	s	1	七大過四。	七 大過 四 。	cat1 daai6 gwo3 sei3		Seven is larger than four.	
-5.15b	5.4	side	s	1	負二細過二。	負 二 細過 二 。	fu6 ji6 sai3 gwo3 ji6		Minus two is smaller than two.	
+5.15a	5.4	side	s	1	七大過四。	七 大 過 四 。	cat1 daai6 gwo3 sei3		Seven is larger than four.	
+5.15b	5.4	side	s	1	負二細過二。	負 二 細 過 二 。	fu6 ji6 sai3 gwo3 ji6		Minus two is smaller than two.	
 5.15c	5.4	side	s	1	一加一等如二。	一 加 一 等如 二 。	jat1 gaa1 jat1 dang2 jyu4 ji6		One plus one equals two.	
-5.16	5.4	side	s	1	七個蘋果多過四個蘋果。	七 個 蘋果 多過 四 個 蘋果 。	cat1 go3 ping4 gwo2 do1 gwo3 sei3 go3 ping4 gwo2		Seven apples are more than four apples.	
+5.16	5.4	side	s	1	七個蘋果多過四個蘋果。	七 個 蘋果 多 過 四 個 蘋果 。	cat1 go3 ping4 gwo2 do1 gwo3 sei3 go3 ping4 gwo2		Seven apples are more than four apples.	
 5.17	5.4	side	s	1	七個蘋果多啲。	七 個 蘋果 多啲 。	cat1 go3 ping4 gwo2 do1 di1		Seven apples are more.	
 5.18a	5.4	side	frag	1	十八歲以上嘅學生	十 八 歲 以上 嘅 學生	sap6 baat3 seoi3 ji5 soeng6 ge3 hok6 saang1		students over 18 years old	
 5.18b	5.4	side	frag	1	五歲以下嘅小朋友	五 歲 以下 嘅 小朋友	ng5 seoi3 ji5 haa6 ge3 siu2 pang4 jau5		child(ren) under 5 years old	
 5.19a	5.4	side	frag	1	五年以內畢業	五 年 以內 畢業	ng5 nin4 ji5 noi6 bat1 jip6		graduate within five years	
 5.19b	5.4	side	frag	1	兩個鐘內完成	兩 個 鐘 內 完成	loeng5 go3 zung1 noi6 jyun4 sing4		finish within two hours	
-5.20a	5.4	side	s	1	呢度有大約六個人。	呢 度 有 大約 六 個 人 。	ni1 dou6 jau5 daai6 joek3 luk6 go3 jan4		There are roughly six people here.	
-5.20b	5.4	side	s	1	呢度差唔多有五十箱文件。	呢 度 差唔多 有 五 十 箱 文件 。	ni1 dou6 caa1 m4 do1 jau5 ng5 sap6 soeng1 man4 gin2		There are roughly fifty boxes of documents here.	
+5.20a	5.4	side	s	1	呢度有大約六個人。	呢度 有 大約 六 個 人 。	ni1 dou6 jau5 daai6 joek3 luk6 go3 jan4		There are roughly six people here.	
+5.20b	5.4	side	s	1	呢度差唔多有五十箱文件。	呢度 差唔多 有 五 十 箱 文件 。	ni1 dou6 caa1 m4 do1 jau5 ng5 sap6 soeng1 man4 gin2		There are roughly fifty boxes of documents here.	
 5.21a	5.4	side	frag	1	一公斤咁上下	一 公斤 咁上下	jat1 gung1 gan1 gam3 soeng6 haa2		more or less one kilogram	
 5.21b	5.4	side	frag	1	三日左右	三 日 左右	saam1 jat6 zo2 jau6		about three days	
 5.22a	5.4	side	frag	1	三四分鐘	三 四 分鐘	saam1 sei3 fan1 zung1		three or four minutes	
@@ -175,23 +175,23 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.23-3	5.4	list	frag	1	零點幾	零 點 幾	ling4 dim2 gei2		zero point something (a decimal)	
 5.24	5.5.1	side	frag	1	一九九六年三月二十五號	一 九 九 六 年 三 月 二 十 五 號	jat1 gau2 gau2 luk6 nin4 saam1 jyut6 ji6 sap6 ng5 hou6		March 25, 1996	also written 1996年3月25號
 5.25	5.5.1	side	s	1	今日係二零二四年一月七號。	今日 係 二 零 二 四 年 一 月 七 號 。	gam1 jat6 hai6 ji6 ling4 ji6 sei3 nin4 jat1 jyut6 cat1 hou6		Today is January 7, 2024.	also written 今日係2024年1月7號。
-5.26-1	5.5.1	list	frag	1	星期日	星期 日	sing1 kei4 jat6		Sunday	
+5.26-1	5.5.1	list	frag	1	星期日	星期日	sing1 kei4 jat6		Sunday	
 5.26-2	5.5.1	list	frag	1	禮拜日	禮拜 日	lai5 baai3 jat6		Sunday	
-5.26-3	5.5.1	list	frag	1	星期一	星期 一	sing1 kei4 jat1		Monday	
+5.26-3	5.5.1	list	frag	1	星期一	星期一	sing1 kei4 jat1		Monday	
 5.26-4	5.5.1	list	frag	1	禮拜一	禮拜 一	lai5 baai3 jat1		Monday	
-5.26-5	5.5.1	list	frag	1	星期二	星期 二	sing1 kei4 ji6		Tuesday	
+5.26-5	5.5.1	list	frag	1	星期二	星期二	sing1 kei4 ji6		Tuesday	
 5.26-6	5.5.1	list	frag	1	禮拜二	禮拜 二	lai5 baai3 ji6		Tuesday	
-5.26-7	5.5.1	list	frag	1	星期三	星期 三	sing1 kei4 saam1		Wednesday	
+5.26-7	5.5.1	list	frag	1	星期三	星期三	sing1 kei4 saam1		Wednesday	
 5.26-8	5.5.1	list	frag	1	禮拜三	禮拜 三	lai5 baai3 saam1		Wednesday	
-5.26-9	5.5.1	list	frag	1	星期四	星期 四	sing1 kei4 sei3		Thursday	
+5.26-9	5.5.1	list	frag	1	星期四	星期四	sing1 kei4 sei3		Thursday	
 5.26-10	5.5.1	list	frag	1	禮拜四	禮拜 四	lai5 baai3 sei3		Thursday	
-5.26-11	5.5.1	list	frag	1	星期五	星期 五	sing1 kei4 ng5		Friday	
+5.26-11	5.5.1	list	frag	1	星期五	星期五	sing1 kei4 ng5		Friday	
 5.26-12	5.5.1	list	frag	1	禮拜五	禮拜 五	lai5 baai3 ng5		Friday	
-5.26-13	5.5.1	list	frag	1	星期六	星期 六	sing1 kei4 luk6		Saturday	
+5.26-13	5.5.1	list	frag	1	星期六	星期六	sing1 kei4 luk6		Saturday	
 5.26-14	5.5.1	list	frag	1	禮拜六	禮拜 六	lai5 baai3 luk6		Saturday	
-5.27-1	5.5.1	list	frag	1	大前日	大 前 日	daai6 cin4 jat6		three days ago	
-5.27-2	5.5.1	list	frag	1	前日	前 日	cin4 jat6		the day before yesterday	
-5.27-3	5.5.1	list	frag	1	尋日/琴日	尋 日	cam4 jat6/kam4 jat6		yesterday	
+5.27-1	5.5.1	list	frag	1	大前日	大 前日	daai6 cin4 jat6		three days ago	
+5.27-2	5.5.1	list	frag	1	前日	前日	cin4 jat6		the day before yesterday	
+5.27-3	5.5.1	list	frag	1	尋日/琴日	尋日	cam4 jat6/kam4 jat6		yesterday	
 5.27-4	5.5.1	list	frag	1	今日	今日	gam1 jat6		today	
 5.27-5	5.5.1	list	frag	1	聽日	聽日	ting1 jat6		tomorrow	
 5.27-6	5.5.1	list	frag	1	後日	後 日	hau6 jat6		the day after tomorrow	
@@ -204,8 +204,8 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.27-13	5.5.1	list	frag	1	下個月	下 個 月	haa6 go3 jyut6		next month	
 5.28-1	5.5.1	list	frag	1	前年	前 年	cin4 nin2		the year before last	
 5.28-2	5.5.1	list	frag	1	上年/舊年	上 年	soeng6 nin2/gau6 nin2		last year	
-5.28-3	5.5.1	list	frag	1	今年	今 年	gam1 nin2		this year	
-5.28-4	5.5.1	list	frag	1	下年/出年	下 年	haa6 nin2/ceot1 nin2		next year	
+5.28-3	5.5.1	list	frag	1	今年	今年	gam1 nin2		this year	
+5.28-4	5.5.1	list	frag	1	下年/出年	下年	haa6 nin2/ceot1 nin2		next year	
 5.28-5	5.5.1	list	frag	1	後年	後 年	hau6 nin2		the year after next	
 5.29-1	5.5.2	list	frag	1	朝早/上晝	朝早	ziu1 zou2/soeng6 zau3		morning: after sunrise	
 5.29-2	5.5.2	list	frag	1	中午	中午	zung1 ng5		noon	
@@ -217,8 +217,8 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.30b	5.5.2	side	frag	1	聽日晏晝四點	聽日 晏晝 四 點	ting1 jat6 aan3 zau3 sei3 dim2		tomorrow afternoon 4 o'clock (4:00 pm)	
 5.31	5.5.2	side	s	1	而家係深夜兩點鐘。	而家 係 深夜 兩 點鐘 。	ji4 gaa1 hai6 sam1 je6 loeng5 dim2 zung1		It's now late night 2 o'clock (2:00 am).	
 5.32a	5.5.2	side	frag	1	八點(搭)七	八 點 搭 七	baat3 dim2 (daap6) cat1		8:35	
-5.32b	5.5.2	side	frag	1	凌晨四點(搭)半	凌晨 四 點 搭半	ling4 san4 sei3 dim2 (daap6) bun3		4:30 in the morning	
-5.32c	5.5.2	side	frag	1	七點搭正/七點正	七 點 搭正	cat1 dim2 daap6 zeng3 / cat1 dim2 zing3		7:00 sharp	
+5.32b	5.5.2	side	frag	1	凌晨四點(搭)半	凌晨 四 點 搭 半	ling4 san4 sei3 dim2 (daap6) bun3		4:30 in the morning	
+5.32c	5.5.2	side	frag	1	七點搭正/七點正	七 點 搭 正	cat1 dim2 daap6 zeng3 / cat1 dim2 zing3		7:00 sharp	
 5.33-1	5.5.3	list	frag	1	一秒(鐘)	一 秒 鐘	jat1 miu5 (zung1)		a second	
 5.33-2	5.5.3	list	frag	1	一分鐘	一 分鐘	jat1 fan1 zung1		a minute	
 5.33-3	5.5.3	list	frag	1	一個字	一 個 字	jat1 go3 zi6		five minutes	
@@ -228,7 +228,7 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.33-7	5.5.3	list	frag	1	一個星期	一 個 星期	jat1 go3 sing1 kei4		a week	
 5.33-8	5.5.3	list	frag	1	一個月	一 個 月	jat1 go3 jyut6		a month	
 5.33-9	5.5.3	list	frag	1	一年	一 年	jat1 nin4		a year	
-5.34a	5.5.3	side	frag	1	一年零四個月之後	一 年 零 四 個 月 之 後	jat1 nin4 ling4 sei3 go3 jyut6 zi1 hau6		1 year and 4 months later	
+5.34a	5.5.3	side	frag	1	一年零四個月之後	一 年 零 四 個 月 之後	jat1 nin4 ling4 sei3 go3 jyut6 zi1 hau6		1 year and 4 months later	
 5.34b	5.5.3	side	frag	1	兩個鐘頭三十六分鐘零五秒	兩 個 鐘頭 三 十 六 分鐘 零 五 秒	loeng5 go3 zung1 tau4 saam1 sap6 luk6 fan1 zung1 ling4 ng5 miu5		2 hours 36 minutes 5 seconds	
 6.1a	6.1	igt	s	1	佢打我。	佢 打 我 。	keoi5 daa2 ngo5	He/she hits me.	He/she hits me.	
 6.1b	6.1	igt	s	1	細佬食甜品。	細佬 食 甜品 。	sai3 lou2 sik6 tim4 ban2	Younger brother eats dessert.	Younger brother eats dessert.	
@@ -240,8 +240,8 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 6.4b	6.1	igt	s	1	家姐跳舞。	家姐 跳舞 。	gaa1 ze1 tiu3 mou5	Older sister dances.	Older sister dances.	
 6.5a	6.3	igt	s	1	我今日飲咖啡。	我 今日 飲 咖啡 。	ngo5 gam1 jat6 jam2 gaa3 fe1	I today drink coffee.	I today drink coffee.	
 6.5b	6.3	igt	s	1	今日我飲咖啡。	今日 我 飲 咖啡 。	gam1 jat6 ngo5 jam2 gaa3 fe1	Today I drink coffee.	Today I drink coffee.	
-6.6a	6.3	side	s	1	我而家(喺度)煮緊飯。	我 而家 喺 度 煮 緊 飯 。	ngo5 ji4 gaa1 (hai2 dou6) zyu2 gan2 faan6		I right now am cooking.	(Implies the action of cooking will end some time soon.)
-6.6b	6.3	side	s	1	我(喺度)着緊衫。	我 喺 度 着 緊 衫 。	ngo5 (hai2 dou6) zoek3 gan2 saam1		I am putting on clothes.	(Doing the action of putting on clothes.)
+6.6a	6.3	side	s	1	我而家(喺度)煮緊飯。	我 而家 喺度 煮 緊 飯 。	ngo5 ji4 gaa1 (hai2 dou6) zyu2 gan2 faan6		I right now am cooking.	(Implies the action of cooking will end some time soon.)
+6.6b	6.3	side	s	1	我(喺度)着緊衫。	我 喺度 着 緊 衫 。	ngo5 (hai2 dou6) zoek3 gan2 saam1		I am putting on clothes.	(Doing the action of putting on clothes.)
 6.7a	6.3	side	s	1	我着住衫。	我 着 住 衫 。	ngo5 zoek3 zyu6 saam1		I am wearing clothes. (The clothes have already been put on.)	
 6.7b	6.3	side	s	1	我哋食住等你。	我哋 食 住 等 你 。	ngo5 dei6 sik6 zyu6 dang2 nei5		We eat while waiting for you.	
 6.8a	6.3	side	s	1	佢唱開廣東歌。	佢 唱 開 廣東歌 。	keoi5 coeng3 hoi1 gwong2 dung1 go1		He/she usually sings Cantonese songs.	
@@ -273,23 +273,23 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 6.24a	6.4	igt	s	1	我(喺)三點搵你。	我 喺 三 點 搵 你 。	ngo5 hai2 saam1 dim2 wan2 nei5	I at 3 o'clock look for you.	I look for you at 3.	
 6.24b	6.4	igt	s	1	我喺商場行街。	我 喺 商場 行街 。	ngo5 hai2 soeng1 coeng4 haang4 gaai1	I at the mall stroll around.	I stroll around in the mall.	
 6.24c	6.4	igt	s	1	你唔喺八點開會。	你 唔 喺 八 點 開會 。	nei5 m4 hai2 baat3 dim2 hoi1 wui2	You not at 8 o'clock are in a meeting.	Your meeting is not at 8.	
-6.24d	6.4	igt	s	1	阿爸唔喺屋企食飯。	阿爸 唔 喺 屋企 食 飯 。	aa3 baa4 m4 hai2 uk1 kei2 sik6 faan6	Dad not at home has meal.	Dad is not at home for this meal.	
+6.24d	6.4	igt	s	1	阿爸唔喺屋企食飯。	阿爸 唔 喺 屋企 食飯 。	aa3 baa4 m4 hai2 uk1 kei2 sik6 faan6	Dad not at home has meal.	Dad is not at home for this meal.	
 6.25	6.4	igt	s	1	我同朋友行街。	我 同 朋友 行街 。	ngo5 tung4 pang4 jau5 haang4 gaai1	I with friend(s) stroll around.	I stroll around with friend(s).	
 6.26	6.4	igt	s	1	佢唔同我講嘢。	佢 唔 同 我 講嘢 。	keoi5 m4 tung4 ngo5 gong2 je5	He/she not to me talk.	He/she doesn't talk to me.	
 6.27	6.4	igt	s	1	你同我企好。	你 同 我 企 好 。	nei5 tung4 ngo5 kei5 hou2	You (for my sake) stand properly.	I'm telling you to stand properly.	
 6.28a	6.4	side	frag	1	對你講笑話	對 你 講 笑話	deoi3 nei5 gong2 siu3 waa2		tell jokes to you	
-6.28b	6.4	side	frag	1	由呢度出發	由 呢 度 出發	jau4 ni1 dou6 ceot1 faat3		set off from here	
+6.28b	6.4	side	frag	1	由呢度出發	由 呢度 出發	jau4 ni1 dou6 ceot1 faat3		set off from here	
 6.29a	6.5	side	s	1	我識廣東話，你都識(廣東話)。	我 識 廣東話 ， 你 都 識 廣東話 。	ngo5 sik1 gwong2 dung1 waa2, nei5 dou1 sik1 (gwong2 dung1 waa2)		I know Cantonese, you also know (Cantonese).	
 6.29b	6.5	side	s	1	爹哋高，媽咪都高。	爹哋 高 ， 媽咪 都 高 。	de1 di4 gou1, maa1 mi4 dou1 gou1.		Dad is tall, mom is also tall.	
 6.29c	6.5	side	s	1	爹哋高，媽咪都係。	爹哋 高 ， 媽咪 都 係 。	de1 di4 gou1, maa1 mi4 dou1 hai6.		Dad is tall, mom is too.	
-6.30	6.5	side	s	1	呢度全部都係垃圾。	呢 度 全部 都 係 垃圾 。	ni1 dou6 cyun4 bou6 dou1 hai6 laap6 saap3		Here everything is rubbish.	
+6.30	6.5	side	s	1	呢度全部都係垃圾。	呢度 全部 都 係 垃圾 。	ni1 dou6 cyun4 bou6 dou1 hai6 laap6 saap3		Here everything is rubbish.	
 6.31	6.5	side	s	1	我學緊法文，又學緊英文。	我 學 緊 法文 ， 又 學 緊 英文 。	ngo5 hok6 gan2 faat3 man2, jau6 hok6 gan2 jing1 man2		I am learning French, and learning English.	
 6.32	6.5	side	s	1	細佬淨係聽韓文歌。	細佬 淨係 聽 韓文 歌 。	sai3 lou2 zing6 hai6 teng1 hon4 man2 go1		Younger brother only listens to Korean songs.	
 6.33a	6.5	side	s	1	佢仲未走。	佢 仲 未 走 。	keoi5 zung6 mei6 zau2		He/she still hasn't left.	
 6.33b	6.5	side	s	1	佢哋食咗飯，仲食埋甜品。	佢哋 食 咗 飯 ， 仲 食 埋 甜品 。	keoi5 dei6 sik6 zo2 faan6, zung6 sik6 maai4 tim4 ban2		They had a meal, and had desserts as well.	
 6.34a	6.5	side	s	1	我返屋企就瞓覺。	我 返 屋企 就 瞓覺 。	ngo5 faan1 uk1 kei2 zau6 fan3 gaau3		I come back home and subsequently go to bed.	
 6.34b	6.5	side	s	1	學校就喺對面。	學校 就 喺 對面 。	hok6 haau6 zau6 hai2 deoi3 min6		School is precisely on the other side.	
-6.35a	6.5	side	s	1	聽日先係星期三。	聽日 先 係 星期 三 。	ting1 jat6 sin1 hai6 sing1 kei4 saam1		Tomorrow is only Wednesday (not any closer to the weekend).	
+6.35a	6.5	side	s	1	聽日先係星期三。	聽日 先 係 星期三 。	ting1 jat6 sin1 hai6 sing1 kei4 saam1		Tomorrow is only Wednesday (not any closer to the weekend).	
 6.35b	6.5	side	s	1	今日先淨係賺得五百蚊。	今日 先 淨係 賺 得 五 百 蚊 。	gam1 jat6 sin1 zing6 hai6 zaan6 dak1 ng5 baak3 man1		Today (one) only earned 500 dollars.	
 6.36a	6.6	side	frag	1	一定去	一定 去	jat1 ding6 heoi3		definitely go	
 6.36b	6.6	side	frag	1	突然間醒	突然間 醒	dat6 jin4 gaan1 seng2		suddenly wake up	
@@ -298,7 +298,7 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 6.38a	6.6	side	frag	1	跑得好快	跑 得 好 快	paau2 dak1 hou2 faai3		run quickly	
 6.38b	6.6	side	frag	1	彈得好叻	彈 得 好 叻	taan4 dak1 hou2 lek1		play (an instrument) skilfully	
 6.39a	6.6	side	frag	1	不停(咁)食	不停 咁 食	bat1 ting4 (gam2) sik6		non-stop eat	
-6.39b	6.6	side	frag	1	慢慢(咁)行	慢 慢 咁 行	maan6 maan2 (gam2) haang4		slowly walk	
+6.39b	6.6	side	frag	1	慢慢(咁)行	慢慢 咁 行	maan6 maan2 (gam2) haang4		slowly walk	
 6.40	6.6	side	frag	1	係咁講	係 咁 講	hai6 gam2 gong2		talk non-stop	
 6.41a	6.7	side	frag	1	食到嘔	食 到 嘔	sik6 dou3 au2		'ate too much that one feels unwell'	(lit. ate so much that one vomits)
 6.41b	6.7	side	frag	1	悶到死	悶 到 死	mun6 dou3 sei2		'extremely bored'	(lit. bored to one's death)
@@ -315,10 +315,10 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 6.48a	6.9	side	frag	1	決定減肥	決定 減肥	kyut3 ding6 gaam2 fei4		decide to lose weight	
 6.48b	6.9	side	frag	1	表演畀大家睇	表演 畀 大家 睇	biu2 jin2 bei2 daai6 gaa1 tai2		perform for everyone to watch	
 6.48c	6.9	side	frag	1	講畀你聽	講 畀 你 聽	gong2 bei2 nei5 teng1		speak for you to listen (i.e. tell you)	
-d1	draft	side	s	1	你塊面度有啲嘢。	你 塊面 度 有 啲 嘢 。			There's something on your face.	(lit. Your face has something.)
+d1	draft	side	s	1	你塊面度有啲嘢。	你 塊 面 度 有 啲 嘢 。			There's something on your face.	(lit. Your face has something.)
 d2	draft	side	s	1	你聽緊乜嘢啊？	你 聽 緊 乜嘢 啊 ？			What are you listening to?	(lit. You listening to what thing?)
 d3	draft	side	s	1	冇嘢。	冇 嘢 。			Nothing.	
-d4	draft	side	s	1	雪櫃第二格有碟嘢喎。	雪櫃 第 二 格 有 碟 嘢 喎 。			There's a plate of something on the second shelf in the fridge.	(lit. The fridge, the second shelf has a plate of things.)
-d5	draft	side	s	1	你兩隻嘢快啲坐低食飯！	你 兩 隻 嘢 快 啲 坐低 食 飯 ！			Sit down and eat, the two of you!	(lit. You two 'things' quickly sit down to eat!)
+d4	draft	side	s	1	雪櫃第二格有碟嘢喎。	雪櫃 第二 格 有 碟 嘢 喎 。			There's a plate of something on the second shelf in the fridge.	(lit. The fridge, the second shelf has a plate of things.)
+d5	draft	side	s	1	你兩隻嘢快啲坐低食飯！	你 兩 隻 嘢 快啲 坐 低 食飯 ！			Sit down and eat, the two of you!	(lit. You two 'things' quickly sit down to eat!)
 d6	draft	side	s	1	我最近見到啲搞笑嘢。	我 最近 見 到 啲 搞笑 嘢 。			I recently saw some funny things.	
 d7	draft	side	s	1	不如開Netflix搵啲嘢睇？	不如 開 Netflix 搵 啲 嘢 睇 ？			Why don't we find something to watch on Netflix?	(lit. What about opening Netflix to find something to watch?)

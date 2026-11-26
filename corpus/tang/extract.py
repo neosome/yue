@@ -55,11 +55,15 @@ HEADING_RE = re.compile(r"\\(chapter|section|subsection)\*?\{")
 # Words the segmenter keeps apart even though the guide lists them as units:
 # aspect markers, classifiers and numerals are separate tokens in the grammar.
 SINGLETONS = "緊住開過咗完晒哂吓埋到極親嘅啲個隻架位本部杯碗對封件間零一二兩三四五六七八九十百千萬億"
-# Vocabulary entries that are phrases for the grammar, so not used to segment.
-NOT_WORDS = {"唔係"}
+# Forms not used to segment.  唔係 is a vocabulary entry that is a phrase
+# for the grammar.  The others are words in the grammar's lexicon (都係
+# "still", 唔同 "different", 講畀 "tell", 有啲 "somewhat", 一啲 and 一下
+# as adverbs), but in every example of the guide they are two words (都 係
+# "also is", 唔 同 "not with", 有 啲 "has some", 一 啲 人 "some people").
+NOT_WORDS = {"唔係", "都係", "唔同", "講畀", "有啲", "一啲", "一下"}
 # Words in the examples that no vocabulary list has, found by reading the
 # segmenter's output; without them their characters are split or misjoined.
-EXTRA_WORDS = {"文件", "完成", "分鐘", "阿明", "家明", "搞笑", "嘢"}
+EXTRA_WORDS = {"文件", "完成", "分鐘", "阿明", "家明", "搞笑", "嘢", "中國", "鐘頭"}
 NUMERALS = "零〇一二兩三四五六七八九十百千萬億廿卅"
 CONTRACTIONS = {"卅": 2}  # characters that stand for more than one syllable
 
@@ -499,17 +503,21 @@ class Vocabulary:
             if section not in entry.sections:
                 entry.sections.append(section)
 
-    def compounds(self, stems: set[str]) -> set[str]:
+    def compounds(self, stems: set[str], words: set[str]) -> set[str]:
         """Return words mentioned in the text that are not phrases.
 
-        A form counts as a phrase when it can be split into shorter known words.
+        A form counts as a phrase when it can be split into shorter known
+        words, unless the grammar has it as a word itself.
+
+        Args:
+            stems: Forms used for segmentation (the hand-built lexicon).
+            words: Every form in the grammar's lexicons.
         """
         known = stems | self.words({"list"}) | set(SINGLETONS)
         kept = set()
         for word in sorted(self.words({"text"}), key=len):
-            if len(word) > 4 or splits(word, known | kept):
-                continue
-            kept.add(word)
+            if word in words or (len(word) <= 4 and not splits(word, known | kept)):
+                kept.add(word)
         return kept
 
     def words(self, sources: set[str]) -> set[str]:
@@ -596,10 +604,17 @@ def read_vocabulary(source: Path, blocks: list[Block]) -> Vocabulary:
     return vocab
 
 
-def grammar_stems() -> set[str]:
-    """Return the orthographic forms already in the grammar's lexicon."""
-    lexicon = (GRAMMAR / "lexicon.tdl").read_text(encoding="utf-8")
-    stems = re.findall(r'STEM < "([^"]+)" >', lexicon)
+def grammar_stems(pattern: str = "lexicon*.tdl") -> set[str]:
+    """Return the orthographic forms in the grammar's lexicons.
+
+    Args:
+        pattern: Which lexicon files to read; ``lexicon.tdl`` alone is the
+            hand-built lexicon, without the generated ``lexicon-auto.tdl``.
+    """
+    stems: list[str] = []
+    for path in sorted(GRAMMAR.glob(pattern)):
+        lexicon = path.read_text(encoding="utf-8")
+        stems += re.findall(r'STEM < "([^"]+)" >', lexicon)
     return {s.strip() for s in stems if CJK_RE.search(s)}
 
 
@@ -1156,7 +1171,10 @@ def main() -> None:
     draft = read_draft(args.source)
     vocab = read_vocabulary(args.source, blocks)
     stems = grammar_stems()
-    segmenter = Segmenter(stems | vocab.words({"list"}) | vocab.compounds(stems))
+    hand = grammar_stems("lexicon.tdl")
+    parts = stems | EXTRA_WORDS | set(SINGLETONS)
+    hand |= {w for w in stems - hand if not splits(w, parts)}
+    segmenter = Segmenter(hand | vocab.words({"list"}) | vocab.compounds(hand, stems))
 
     write_examples(args.out / "examples.tsv", blocks, draft, segmenter)
     count = write_skeleton(args.skeleton, blocks, draft, segmenter)

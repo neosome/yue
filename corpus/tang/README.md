@@ -7,7 +7,7 @@ The source itself is not in this repository.
 | File | Contents |
 |------|----------|
 | `examples.tsv` | every example: id, section, layout, type (`s` sentence, `frag` phrase or word), well-formedness, text, segmented text, Jyutping, word gloss, translation, notes |
-| `vocab.tsv` | vocabulary: form, Jyutping, gloss, guessed part of speech, source, sections, whether the form is already in `lexicon.tdl` |
+| `vocab.tsv` | vocabulary: form, Jyutping, gloss, guessed part of speech, source, sections, whether the form is already in the grammar's lexicons (`lexicon*.tdl`) |
 | `vocab-to-check.tsv` | the vocabulary not yet in the grammar (2026-11-26), grouped by the question that has to be answered first, with an empty `decision` column; written by hand, not by the script |
 | `../../tsdb/skeletons/tang/` | the examples as an [incr tsdb()] skeleton |
 | `extract.py` | the script that produced all of the above |
@@ -23,10 +23,13 @@ Starred examples have `i-wf` 0 and no star in `i-input`.
 
 ## Things to know
 
-* **Segmentation is automatic**: longest match against `lexicon.tdl` and
-  the guide's vocabulary lists, with aspect markers, classifiers and
-  numerals always split off.  It needs checking against the grammar's
-  tokenisation.
+* **Segmentation is automatic** and follows the grammar's words: longest
+  match against the hand-built `lexicon.tdl`, the words of
+  `lexicon-auto.tdl` that cannot be built from other words, and the
+  guide's vocabulary lists.  Aspect markers, classifiers and numerals are
+  always split off.  A few lexicon words are never joined because in the
+  guide's examples they are two words (都 係, 唔 同, 一 啲; `NOT_WORDS` in
+  `extract.py`).  Rerun `extract.py` when the lexicon changes.
 * `source` in `vocab.tsv` says where an entry comes from: `list` (a
   vocabulary list), `text` (mentioned in the prose), `table` (a table of
   forms) or `example` (found only inside an example, so without a gloss
