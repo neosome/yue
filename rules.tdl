@@ -163,3 +163,5 @@ rdisloc-spec := rdisloc-spec-phrase.
 rdisloc-cl := rdisloc-cl-phrase.
 rdisloc-poss := rdisloc-poss-phrase.
 clp-n-quant := clp-n-quant-phrase.
+n-n-compound := n-n-compound-common-phrase.
+n-pn-compound := n-n-compound-name-phrase.

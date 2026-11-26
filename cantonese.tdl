@@ -3767,3 +3767,101 @@ so the result is a complete noun phrase.
 ; classifier rule (a reduplicated one is a specifier, above)
 classifier-lex :+ [ SYNSEM.LOCAL.CAT.HEAD plain-cls ].
 cl-head-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD plain-cls ].
+
+;;; Noun compounds (2026-11-23)
+;;;
+;;; A noun directly before a noun: 香港 人, 法文 書.  Before this the
+;;; grammar had no way to put two nouns together without 嘅.
+
+n-n-compound-phrase := head-final & binary-nonloc-phrase &
+"""
+A noun modifying the noun after it, with no 嘅 between them.  The result
+is still a noun that wants its classifier or becomes a bare noun phrase.
+Follows Zhong's noun-noun-compound-phrase (existential quantifier on the
+modifying noun, and a two-place compound predicate, as in the ERG), with
+these differences: both nouns are single words, and the modifier is a
+common noun or a name (subtypes below).  The daughters are given by
+lexical type, not by head type: titles, localizers and classifiers used
+as nouns have a plain noun head, which unifies with common.  So there
+are no compounds of three nouns, and none with a pronoun, relationship
+noun, time word, localizer or unknown word.
+
+Neither noun is half of a doubled word: 貓 貓 "kitty" is not a compound
+of 貓 with 貓.  The token mapping rules mark the two halves of a pair
+(+CLASS redup_part, tmr.tdl) and the rule takes plain tokens only.
+
+<nex> 佢 鍾意 貓 貓
+Tang's guide has 香港 人 (4.2b) and 廣東 歌 (6.5).
+
+Over-generates where two nouns meet by chance, as after a verb with two
+objects (畀 學生 蘋果): the compound reading is extra there.
+
+<nex> 我 蘋果 好 靚
+<nex> 媽媽 蘋果 好 靚
+<nex> 佢 喺 入面 餐廳
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL #val,
+                         POSSESSUM #possessum ],
+                   COORD - ],
+    HEAD-DTR common-noun-lex &
+             [ TOKENS.+LIST.FIRST.+CLASS plain_non_ne,
+               SYNSEM.LOCAL [ CAT [ HEAD #head,
+                                    VAL #val & [ SPR < [ ] > ],
+                                    POSSESSUM #possessum ],
+                              CONT.HOOK #hook & [ LTOP #ltop,
+                                                  INDEX #thing ] ] ],
+    NON-HEAD-DTR [ TOKENS.+LIST.FIRST.+CLASS plain_non_ne,
+                   SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME - ],
+                                      VAL [ SPR < [ ] >,
+                                            SUBJ < >,
+                                            COMPS < > ] ],
+                                  COORD -,
+                                  CONT.HOOK [ LTOP #larg,
+                                              INDEX #kind ] ] ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < quant-relation &
+                         [ PRED "exist_q_rel",
+                           ARG0 #kind,
+                           RSTR #harg ],
+                         arg12-ev-relation &
+                         [ PRED "compound_rel",
+                           LBL #ltop,
+                           ARG1 #thing,
+                           ARG2 #kind ] >,
+             HCONS.LIST < qeq & [ HARG #harg,
+                                  LARG #larg ] >,
+             ICONS.LIST < > ] ].
+
+n-n-compound-common-phrase := n-n-compound-phrase &
+"""
+<ex> 佢 鍾意 蘋果 汁
+<ex> 圖書館 有 好多 法文 書
+"""
+  [ NON-HEAD-DTR common-noun-lex ].
+
+n-n-compound-name-phrase := n-n-compound-phrase &
+"""
+<ex> 老細 唔 係 香港 人
+<ex> 香港 人 食 麵
+"""
+  [ NON-HEAD-DTR proper-noun-lex ].
+
+unknown-noun-lex := noun-lex &
+"""
+An unknown word taken to be a common noun (generic_noun, generic_x_noun
+in gle.tdl), or a word in the generated lexicon whose class was guessed
+(about 950 entries; evidence "guess:" in lexicon-auto.tdl).  Not a
+common-noun-lex, so that a guessed noun cannot be a
+member of a compound: of 851 compounds in a corpus run, 238 had an
+unknown word in them, nearly all wrong (嗰個 公仔 with 嗰個 as a noun).
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD common & [ TIME -, VOC -, PRON - ] ].
+
+unknown-name-lex := noun-lex &
+"""
+An unknown word taken to be a name (generic_name) or a generated entry
+guessed to be a name; as above for proper-noun-lex.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD proper & [ TIME -, PRON - ] ].
+

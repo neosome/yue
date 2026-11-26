@@ -34,7 +34,7 @@ default_trait_tmr := one_one_tmt &
 default_class_tmr := one_one_tmt &
   [ +INPUT < [ +FORM #form, +TRAIT #trait, +CLASS no_class,
                +PRED #pred, +CARG #carg, +POS #pos ] >,
-    +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS non_ne,
+    +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS plain_non_ne,
                 +PRED #pred, +CARG #carg, +POS #pos ] > ].
 
 ;; Numbers: any numeral gets a generic token beside the native one, for
@@ -126,33 +126,54 @@ AA written as one token: 次次 gets 次々AA beside it.
 
 redup_aa_sp := token_mapping_rule &
 """
-AA written as two tokens: 隻 隻 gets 隻々AA beside it.  Zhong: redup_aa_sp.
+AA written as two tokens: 隻 隻 gets 隻々AA beside it.  Zhong: redup_aa_sp,
+which has the two tokens as context.  Here they are input and are put
+back marked as the halves of a doubled word (redup_part), so that the
+grammar can tell them from other words: 貓 貓 is not a noun compound.
 """
-  [ +CONTEXT < [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS non_ne,
-                 +FROM #from ],
-               [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS non_ne,
-                 +TO #to ] >,
-    +OUTPUT < [ +FORM "${C1:+FORM:1}々AA",
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS plain_non_ne,
+               +PRED #pred1, +CARG #carg1, +POS #pos1, +ID #id1,
+               +FROM #from1, +TO #to1 ],
+             [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS plain_non_ne,
+               +PRED #pred2, +CARG #carg2, +POS #pos2, +ID #id2,
+               +FROM #from2, +TO #to2 ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS redup_part,
+                +PRED #pred1, +CARG #carg1, +POS #pos1, +ID #id1,
+                +FROM #from1, +TO #to1 ],
+              [ +FORM #form, +TRAIT native_trait, +CLASS redup_part,
+                +PRED #pred2, +CARG #carg2, +POS #pos2, +ID #id2,
+                +FROM #from2, +TO #to2 ],
+              [ +FORM "${I1:+FORM:1}々AA",
                 +TRAIT native_trait,
                 +CLASS redup_le,
                 +POS null_pos,
-                +FROM #from, +TO #to ] >,
-    +POSITION "C1<C2, O1@C1, O1@C2" ].
+                +FROM #from1, +TO #to2 ] >,
+    +POSITION "I1<I2, O1@I1, O2@I2, O3@I1, O3@I2" ].
 
 redup_aa_sp_2 := token_mapping_rule &
 """
 The same with the second token first (see above).
 """
-  [ +CONTEXT < [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS non_ne,
-                 +TO #to ],
-               [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS non_ne,
-                 +FROM #from ] >,
-    +OUTPUT < [ +FORM "${C1:+FORM:1}々AA",
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS plain_non_ne,
+               +PRED #pred1, +CARG #carg1, +POS #pos1, +ID #id1,
+               +FROM #from1, +TO #to1 ],
+             [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS plain_non_ne,
+               +PRED #pred2, +CARG #carg2, +POS #pos2, +ID #id2,
+               +FROM #from2, +TO #to2 ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS redup_part,
+                +PRED #pred1, +CARG #carg1, +POS #pos1, +ID #id1,
+                +FROM #from1, +TO #to1 ],
+              [ +FORM #form, +TRAIT native_trait, +CLASS redup_part,
+                +PRED #pred2, +CARG #carg2, +POS #pos2, +ID #id2,
+                +FROM #from2, +TO #to2 ],
+              [ +FORM "${I1:+FORM:1}々AA",
                 +TRAIT native_trait,
                 +CLASS redup_le,
                 +POS null_pos,
-                +FROM #from, +TO #to ] >,
-    +POSITION "C2<C1, O1@C1, O1@C2" ].
+                +FROM #from2, +TO #to1 ] >,
+    +POSITION "I2<I1, O1@I1, O2@I2, O3@I1, O3@I2" ].
 
 ;; two identical tokens in one cell: keep one
 uniq_tmr := token_mapping_rule &

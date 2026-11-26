@@ -22,7 +22,7 @@ A year: 一九九七年, 2025年.  Zhong: generic_year_ne.
     TOKENS.+LIST generic_token_list & < [ +CLASS year_ne,
                                           +CARG #carg ] > ].
 
-generic_noun := common-noun-lex &
+generic_noun := unknown-noun-lex &
 """
 An unknown word the tagger calls a noun (HKCanCor n and its relatives).
 """
@@ -32,7 +32,7 @@ An unknown word the tagger calls a noun (HKCanCor n and its relatives).
                                           +PRED #pred,
                                           +POS.+TAGS < "n" > ] > ].
 
-generic_name := proper-noun-lex &
+generic_name := unknown-name-lex &
 """
 An unknown word the tagger calls a name of a person, place or
 organisation (HKCanCor nr, ns, nt, nz): a proper noun, so it can be a
@@ -100,7 +100,7 @@ right for degree, scopal or sentence-connecting adverbs.
 ; noun, verb and adjective, about 10 of 30 uses read had the right class,
 ; and most of the right ones were nouns.  Noun only loses about 530
 ; corpus units; the remedy is more entries and better tags.
-generic_x_noun := common-noun-lex &
+generic_x_noun := unknown-noun-lex &
   [ STEM < "_generic_x_noun_" >,
     SYNSEM.LKEYS.KEYREL.PRED #pred,
     TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
