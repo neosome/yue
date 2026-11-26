@@ -64,6 +64,8 @@ NOT_WORDS = {"唔係", "都係", "唔同", "講畀", "有啲", "一啲", "一下
 # Words in the examples that no vocabulary list has, found by reading the
 # segmenter's output; without them their characters are split or misjoined.
 EXTRA_WORDS = {"文件", "完成", "分鐘", "阿明", "家明", "搞笑", "嘢", "中國", "鐘頭"}
+# A calendar year is spelt digit by digit and is one token for the grammar.
+YEAR_RE = re.compile(r"[零〇一二三四五六七八九]{4}年")
 NUMERALS = "零〇一二兩三四五六七八九十百千萬億廿卅"
 CONTRACTIONS = {"卅": 2}  # characters that stand for more than one syllable
 
@@ -636,7 +638,7 @@ class Segmenter:
     def __init__(self, words: set[str]) -> None:
         self.words = (words - NOT_WORDS) | EXTRA_WORDS | set(SINGLETONS)
         self.words = {w for w in self.words if len(w) == 1 or set(w) - set(NUMERALS)}
-        self.longest = max(len(w) for w in self.words)
+        self.longest = max(5, *(len(w) for w in self.words))
         self.unknown: Counter[str] = Counter()
 
     @staticmethod
@@ -661,7 +663,8 @@ class Segmenter:
             for size in range(min(self.longest, len(units) - i), 0, -1):
                 span = units[i : i + size]
                 broken = any(u.post for u in span[:-1]) or any(u.pre for u in span[1:])
-                if not broken and "".join(u.char for u in span) in self.words:
+                form = "".join(u.char for u in span)
+                if not broken and (form in self.words or YEAR_RE.fullmatch(form)):
                     words.append(span)
                     unknown = False
                     break
@@ -676,7 +679,8 @@ class Segmenter:
             i += size
         for word in words:
             form = "".join(u.char for u in word)
-            if form not in self.words and CJK_RE.search(form):
+            known = form in self.words or YEAR_RE.fullmatch(form)
+            if not known and CJK_RE.search(form):
                 self.unknown[form] += 1
         return words
 

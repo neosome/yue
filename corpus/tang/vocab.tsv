@@ -369,8 +369,8 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 六十歲	luk6 aa6/a6 seoi3			table	5.1	
 兩萬蚊	loeng5 maan6 man1	twenty thousand dollars		table	5.2	
 二萬蚊	ji6 maan6 man1	twenty thousand dollars		table	5.2	
-第一	dai6 jat1	first		table	5.2	yes
-第二	dai6 ji6	second		table	5.2	yes
+第一	dai6 jat1	first		table	5.2	
+第二	dai6 ji6	second		table	5.2	
 第一日	dai6 jat1 jat6	first day		table	5.2	
 第三名	dai6 saam1 ming4	third place (ranking)		table	5.2	
 負二點五	fu6 ji6 dim2 ng5	-2.5		table	5.3	
@@ -385,25 +385,25 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 幾日	gei2 jat6	a few days		table	5.4	
 零點幾	ling4 dim2 gei2	zero point something (a decimal)		table	5.4	
 星期日	sing1 kei4 jat6	Sunday		table	5.5.1	yes
-禮拜日	lai5 baai3 jat6	Sunday		table	5.5.1	
+禮拜日	lai5 baai3 jat6	Sunday		table	5.5.1	yes
 星期一	sing1 kei4 jat1	Monday		table	5.5.1	yes
-禮拜一	lai5 baai3 jat1	Monday		table	5.5.1	
+禮拜一	lai5 baai3 jat1	Monday		table	5.5.1	yes
 星期二	sing1 kei4 ji6	Tuesday		table	5.5.1	yes
-禮拜二	lai5 baai3 ji6	Tuesday		table	5.5.1	
+禮拜二	lai5 baai3 ji6	Tuesday		table	5.5.1	yes
 星期三	sing1 kei4 saam1	Wednesday		table	5.5.1	yes
-禮拜三	lai5 baai3 saam1	Wednesday		table	5.5.1	
+禮拜三	lai5 baai3 saam1	Wednesday		table	5.5.1	yes
 星期四	sing1 kei4 sei3	Thursday		table	5.5.1	yes
 禮拜四	lai5 baai3 sei3	Thursday		table	5.5.1	yes
 星期五	sing1 kei4 ng5	Friday		table	5.5.1	yes
-禮拜五	lai5 baai3 ng5	Friday		table	5.5.1	
+禮拜五	lai5 baai3 ng5	Friday		table	5.5.1	yes
 星期六	sing1 kei4 luk6	Saturday		table	5.5.1	yes
-禮拜六	lai5 baai3 luk6	Saturday		table	5.5.1	
-大前日	daai6 cin4 jat6	three days ago		table	5.5.1	
+禮拜六	lai5 baai3 luk6	Saturday		table	5.5.1	yes
+大前日	daai6 cin4 jat6	three days ago		table	5.5.1	yes
 前日	cin4 jat6	the day before yesterday		table	5.5.1	yes
 尋日	cam4 jat6	yesterday		table	5.5.1	yes
 琴日	kam4 jat6	yesterday		table	5.5.1	yes
 後日	hau6 jat6	the day after tomorrow		table	5.5.1	yes
-大後日	daai6 hau6 jat6	three days after		table	5.5.1	
+大後日	daai6 hau6 jat6	three days after		table	5.5.1	yes
 上個禮拜	soeng6 go3 lai5 baai3	last week		table	5.5.1	
 上個星期	soeng6 go3 sing1 kei4	last week		table	5.5.1	
 今個禮拜	gam1 go3 lai5 baai3	this week		table	5.5.1	
@@ -413,12 +413,12 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 上個月	soeng6 go3 jyut6	last month		table	5.5.1	yes
 今個月	gam1 go3 jyut6	this month		table	5.5.1	
 下個月	haa6 go3 jyut6	next month		table	5.5.1	
-前年	cin4 nin2	the year before last		table	5.5.1	
+前年	cin4 nin2	the year before last		table	5.5.1	yes
 上年	soeng6 nin2	last year		table	5.5.1	yes
 今年	gam1 nin2	this year		table	5.5.1	yes
 下年	haa6 nin2	next year		table	5.5.1	yes
 出年	ceot1 nin2	next year		table	5.5.1	yes
-後年	hau6 nin2	the year after next		table	5.5.1	
+後年	hau6 nin2	the year after next		table	5.5.1	yes
 朝早	ziu1 zou2	morning: after sunrise		table	5.5.2	yes
 上晝	soeng6 zau3	morning: after sunrise		table	5.5.2	yes
 中午	zung1 ng5	noon		table	5.5.2	yes
@@ -453,9 +453,8 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 萬	maan6			example	5.2	yes
 億	jik1			example	5.2	yes
 兆	siu6			example	5.2	yes
-第三	dai6 saam1			example	5.2	yes
 名	ming4			example	5.2	yes
-大	daai6			example	5.4,5.5.1	yes
+大	daai6			example	5.4	yes
 細	sai3			example	5.4	yes
 加	gaa1			example	5.4	yes
 多	do1			example	5.4	yes
@@ -466,8 +465,10 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 文件	man4 gin2			example	5.4	yes
 公斤	gung1 gan1			example	5.4	yes
 分鐘	fan1 zung1			example	5.4,5.5.3	yes
-禮拜	lai5 baai3			example	5.5.1,5.5.3	yes
+三月	saam1 jyut6			example	5.5.1	yes
+一月	jat1 jyut6			example	5.5.1	yes
 上	soeng6			example	5.5.1	yes
+禮拜	lai5 baai3			example	5.5.1,5.5.3	yes
 星期	sing1 kei4			example	5.5.1,5.5.3	yes
 今	gam1			example	5.5.1	yes
 搭	daap6			example	5.5.2	yes

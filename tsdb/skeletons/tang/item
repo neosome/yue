@@ -123,8 +123,8 @@
 123@Tang:5.3-6@@@1@frag@七 十 三@@@@1@3@73@Jason Tang@2026-11-23
 124@Tang:5.3-7@@@1@frag@四 十 二@@@@1@3@42@Jason Tang@2026-11-23
 125@Tang:5.3-8@@@1@frag@九 十 九@@@@1@3@99@Jason Tang@2026-11-23
-126@Tang:5.4@@@1@frag@二 零 二 四 年@@@@1@5@the year 2024@Jason Tang@2026-11-23
-127@Tang:5.4@@@1@frag@二 〇 二 四 年@@@@1@5@the year 2024@Jason Tang@2026-11-23
+126@Tang:5.4@@@1@frag@二零二四年@@@@1@1@the year 2024@Jason Tang@2026-11-23
+127@Tang:5.4@@@1@frag@二〇二四年@@@@1@1@the year 2024@Jason Tang@2026-11-23
 128@Tang:5.5-1@@@1@frag@兩 個 人@@@@1@3@two people@Jason Tang@2026-11-23
 129@Tang:5.5-2@@@1@frag@十 二 歲@@@@1@3@twelve years (of age)@Jason Tang@2026-11-23
 130@Tang:5.5-3@@@1@frag@二 十 蚊@@@@1@3@twenty dollars@Jason Tang@2026-11-23
@@ -149,10 +149,10 @@
 149@Tang:5.10@@@1@frag@七 億 零 六 百 二 十 四 萬 九 千 二 百 二 十 二@@@@1@16@706,249,222@Jason Tang@2026-11-23
 150@Tang:5.11-1@@@1@frag@兩 萬 蚊@@@@1@3@twenty thousand dollars@Jason Tang@2026-11-23
 151@Tang:5.11-2@@@1@frag@二 萬 蚊@@@@1@3@twenty thousand dollars@Jason Tang@2026-11-23
-152@Tang:5.12-1@@@1@frag@第一@@@@1@1@first@Jason Tang@2026-11-23
-153@Tang:5.12-2@@@1@frag@第二@@@@1@1@second@Jason Tang@2026-11-23
-154@Tang:5.12-3@@@1@frag@第一 日@@@@1@2@first day@Jason Tang@2026-11-23
-155@Tang:5.12-4@@@1@frag@第三 名@@@@1@2@third place (ranking)@Jason Tang@2026-11-23
+152@Tang:5.12-1@@@1@frag@第 一@@@@1@2@first@Jason Tang@2026-11-23
+153@Tang:5.12-2@@@1@frag@第 二@@@@1@2@second@Jason Tang@2026-11-23
+154@Tang:5.12-3@@@1@frag@第 一 日@@@@1@3@first day@Jason Tang@2026-11-23
+155@Tang:5.12-4@@@1@frag@第 三 名@@@@1@3@third place (ranking)@Jason Tang@2026-11-23
 156@Tang:5.13-1@@@1@frag@負 二 點 五@@@@1@4@-2.5@Jason Tang@2026-11-23
 157@Tang:5.13-2@@@1@frag@零 點 三 零 六@@@@1@5@0.306@Jason Tang@2026-11-23
 158@Tang:5.13-3@@@1@frag@八 分之 三@@@@1@3@3/8@Jason Tang@2026-11-23
@@ -179,32 +179,32 @@
 179@Tang:5.23-1@@@1@frag@幾 隻 杯@@@@1@3@a few cups@Jason Tang@2026-11-23
 180@Tang:5.23-2@@@1@frag@幾 日@@@@1@2@a few days@Jason Tang@2026-11-23
 181@Tang:5.23-3@@@1@frag@零 點 幾@@@@1@3@zero point something (a decimal)@Jason Tang@2026-11-23
-182@Tang:5.24@@@1@frag@一 九 九 六 年 三 月 二 十 五 號@@@@1@11@March 25, 1996@Jason Tang@2026-11-23
+182@Tang:5.24@@@1@frag@一九九六年 三月 二 十 五 號@@@@1@6@March 25, 1996@Jason Tang@2026-11-23
 183@Tang:5.24@@@1@frag@1996 年 3 月 25 號@@@@1@6@March 25, 1996@Jason Tang@2026-11-23
-184@Tang:5.25@@@1@s@今日 係 二 零 二 四 年 一 月 七 號 。@@@@1@12@Today is January 7, 2024.@Jason Tang@2026-11-23
+184@Tang:5.25@@@1@s@今日 係 二零二四年 一月 七 號 。@@@@1@7@Today is January 7, 2024.@Jason Tang@2026-11-23
 185@Tang:5.25@@@1@s@今日 係 2024 年 1 月 7 號 。@@@@1@9@Today is January 7, 2024.@Jason Tang@2026-11-23
 186@Tang:5.26-1@@@1@frag@星期日@@@@1@1@Sunday@Jason Tang@2026-11-23
-187@Tang:5.26-2@@@1@frag@禮拜 日@@@@1@2@Sunday@Jason Tang@2026-11-23
+187@Tang:5.26-2@@@1@frag@禮拜日@@@@1@1@Sunday@Jason Tang@2026-11-23
 188@Tang:5.26-3@@@1@frag@星期一@@@@1@1@Monday@Jason Tang@2026-11-23
-189@Tang:5.26-4@@@1@frag@禮拜 一@@@@1@2@Monday@Jason Tang@2026-11-23
+189@Tang:5.26-4@@@1@frag@禮拜一@@@@1@1@Monday@Jason Tang@2026-11-23
 190@Tang:5.26-5@@@1@frag@星期二@@@@1@1@Tuesday@Jason Tang@2026-11-23
-191@Tang:5.26-6@@@1@frag@禮拜 二@@@@1@2@Tuesday@Jason Tang@2026-11-23
+191@Tang:5.26-6@@@1@frag@禮拜二@@@@1@1@Tuesday@Jason Tang@2026-11-23
 192@Tang:5.26-7@@@1@frag@星期三@@@@1@1@Wednesday@Jason Tang@2026-11-23
-193@Tang:5.26-8@@@1@frag@禮拜 三@@@@1@2@Wednesday@Jason Tang@2026-11-23
+193@Tang:5.26-8@@@1@frag@禮拜三@@@@1@1@Wednesday@Jason Tang@2026-11-23
 194@Tang:5.26-9@@@1@frag@星期四@@@@1@1@Thursday@Jason Tang@2026-11-23
-195@Tang:5.26-10@@@1@frag@禮拜 四@@@@1@2@Thursday@Jason Tang@2026-11-23
+195@Tang:5.26-10@@@1@frag@禮拜四@@@@1@1@Thursday@Jason Tang@2026-11-23
 196@Tang:5.26-11@@@1@frag@星期五@@@@1@1@Friday@Jason Tang@2026-11-23
-197@Tang:5.26-12@@@1@frag@禮拜 五@@@@1@2@Friday@Jason Tang@2026-11-23
+197@Tang:5.26-12@@@1@frag@禮拜五@@@@1@1@Friday@Jason Tang@2026-11-23
 198@Tang:5.26-13@@@1@frag@星期六@@@@1@1@Saturday@Jason Tang@2026-11-23
-199@Tang:5.26-14@@@1@frag@禮拜 六@@@@1@2@Saturday@Jason Tang@2026-11-23
-200@Tang:5.27-1@@@1@frag@大 前日@@@@1@2@three days ago@Jason Tang@2026-11-23
+199@Tang:5.26-14@@@1@frag@禮拜六@@@@1@1@Saturday@Jason Tang@2026-11-23
+200@Tang:5.27-1@@@1@frag@大前日@@@@1@1@three days ago@Jason Tang@2026-11-23
 201@Tang:5.27-2@@@1@frag@前日@@@@1@1@the day before yesterday@Jason Tang@2026-11-23
 202@Tang:5.27-3@@@1@frag@尋日@@@@1@1@yesterday@Jason Tang@2026-11-23
 203@Tang:5.27-3@@@1@frag@琴日@@@@1@1@yesterday@Jason Tang@2026-11-23
 204@Tang:5.27-4@@@1@frag@今日@@@@1@1@today@Jason Tang@2026-11-23
 205@Tang:5.27-5@@@1@frag@聽日@@@@1@1@tomorrow@Jason Tang@2026-11-23
-206@Tang:5.27-6@@@1@frag@後 日@@@@1@2@the day after tomorrow@Jason Tang@2026-11-23
-207@Tang:5.27-7@@@1@frag@大 後 日@@@@1@3@three days after@Jason Tang@2026-11-23
+206@Tang:5.27-6@@@1@frag@後日@@@@1@1@the day after tomorrow@Jason Tang@2026-11-23
+207@Tang:5.27-7@@@1@frag@大後日@@@@1@1@three days after@Jason Tang@2026-11-23
 208@Tang:5.27-8@@@1@frag@上 個 禮拜@@@@1@3@last week@Jason Tang@2026-11-23
 209@Tang:5.27-8@@@1@frag@上 個 星期@@@@1@3@last week@Jason Tang@2026-11-23
 210@Tang:5.27-9@@@1@frag@今 個 禮拜@@@@1@3@this week@Jason Tang@2026-11-23
@@ -214,13 +214,13 @@
 214@Tang:5.27-11@@@1@frag@上 個 月@@@@1@3@last month@Jason Tang@2026-11-23
 215@Tang:5.27-12@@@1@frag@今 個 月@@@@1@3@this month@Jason Tang@2026-11-23
 216@Tang:5.27-13@@@1@frag@下 個 月@@@@1@3@next month@Jason Tang@2026-11-23
-217@Tang:5.28-1@@@1@frag@前 年@@@@1@2@the year before last@Jason Tang@2026-11-23
-218@Tang:5.28-2@@@1@frag@上 年@@@@1@2@last year@Jason Tang@2026-11-23
+217@Tang:5.28-1@@@1@frag@前年@@@@1@1@the year before last@Jason Tang@2026-11-23
+218@Tang:5.28-2@@@1@frag@上年@@@@1@1@last year@Jason Tang@2026-11-23
 219@Tang:5.28-2@@@1@frag@舊年@@@@1@1@last year@Jason Tang@2026-11-23
 220@Tang:5.28-3@@@1@frag@今年@@@@1@1@this year@Jason Tang@2026-11-23
 221@Tang:5.28-4@@@1@frag@下年@@@@1@1@next year@Jason Tang@2026-11-23
 222@Tang:5.28-4@@@1@frag@出年@@@@1@1@next year@Jason Tang@2026-11-23
-223@Tang:5.28-5@@@1@frag@後 年@@@@1@2@the year after next@Jason Tang@2026-11-23
+223@Tang:5.28-5@@@1@frag@後年@@@@1@1@the year after next@Jason Tang@2026-11-23
 224@Tang:5.29-1@@@1@frag@朝早@@@@1@1@morning: after sunrise@Jason Tang@2026-11-23
 225@Tang:5.29-1@@@1@frag@上晝@@@@1@1@morning: after sunrise@Jason Tang@2026-11-23
 226@Tang:5.29-2@@@1@frag@中午@@@@1@1@noon@Jason Tang@2026-11-23
@@ -346,7 +346,7 @@
 346@Tang:d1@@@1@s@你 塊 面 度 有 啲 嘢 。@@@@1@8@There's something on your face.@Jason Tang@2026-11-23
 347@Tang:d2@@@1@s@你 聽 緊 乜嘢 啊 ？@@@@1@6@What are you listening to?@Jason Tang@2026-11-23
 348@Tang:d3@@@1@s@冇 嘢 。@@@@1@3@Nothing.@Jason Tang@2026-11-23
-349@Tang:d4@@@1@s@雪櫃 第二 格 有 碟 嘢 喎 。@@@@1@8@There's a plate of something on the second shelf in the fridge.@Jason Tang@2026-11-23
+349@Tang:d4@@@1@s@雪櫃 第 二 格 有 碟 嘢 喎 。@@@@1@9@There's a plate of something on the second shelf in the fridge.@Jason Tang@2026-11-23
 350@Tang:d5@@@1@s@你 兩 隻 嘢 快啲 坐 低 食飯 ！@@@@1@9@Sit down and eat, the two of you!@Jason Tang@2026-11-23
 351@Tang:d6@@@1@s@我 最近 見 到 啲 搞笑 嘢 。@@@@1@8@I recently saw some funny things.@Jason Tang@2026-11-23
 352@Tang:d7@@@1@s@不如 開 Netflix 搵 啲 嘢 睇 ？@@@@1@8@Why don't we find something to watch on Netflix?@Jason Tang@2026-11-23

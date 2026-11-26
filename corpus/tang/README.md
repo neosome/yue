@@ -27,7 +27,8 @@ Starred examples have `i-wf` 0 and no star in `i-input`.
   match against the hand-built `lexicon.tdl`, the words of
   `lexicon-auto.tdl` that cannot be built from other words, and the
   guide's vocabulary lists.  Aspect markers, classifiers and numerals are
-  always split off.  A few lexicon words are never joined because in the
+  always split off, except that a calendar year spelt digit by digit is
+  one token with its 年 (二零二四年).  A few lexicon words are never joined because in the
   guide's examples they are two words (都 係, 唔 同, 一 啲; `NOT_WORDS` in
   `extract.py`).  Rerun `extract.py` when the lexicon changes.
 * `source` in `vocab.tsv` says where an entry comes from: `list` (a

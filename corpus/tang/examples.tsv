@@ -115,7 +115,7 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.3-6	5.1	list	frag	1	七十三	七 十 三	cat1 sap6 saam1		73	
 5.3-7	5.1	list	frag	1	四十二	四 十 二	sei3 sap6 ji6		42	
 5.3-8	5.1	list	frag	1	九十九	九 十 九	gau2 sap6 gau2		99	
-5.4	5.1	side	frag	1	二零二四年/二〇二四年	二 零 二 四 年	ji6 ling4 ji6 sei3 nin4		the year 2024	
+5.4	5.1	side	frag	1	二零二四年/二〇二四年	二零二四年	ji6 ling4 ji6 sei3 nin4		the year 2024	
 5.5-1	5.1	list	frag	1	兩個人	兩 個 人	loeng5 go3 jan4		two people	
 5.5-2	5.1	list	frag	1	十二歲	十 二 歲	sap6 ji6 seoi3		twelve years (of age)	
 5.5-3	5.1	list	frag	1	二十蚊	二 十 蚊	ji6 sap6 man1		twenty dollars	
@@ -143,10 +143,10 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.10	5.2	table	frag	1	七億零六百二十四萬九千二百二十二	七 億 零 六 百 二 十 四 萬 九 千 二 百 二 十 二	cat1 jik1 ling4 luk6 baak3 ji6 sap6 sei3 maan6 gau2 cin1 ji6 baak3 ji6 sap6 ji6	7 0624 9222	706,249,222	
 5.11-1	5.2	list	frag	1	兩萬蚊	兩 萬 蚊	loeng5 maan6 man1		twenty thousand dollars	
 5.11-2	5.2	list	frag	1	二萬蚊	二 萬 蚊	ji6 maan6 man1		twenty thousand dollars	
-5.12-1	5.2	list	frag	1	第一	第一	dai6 jat1		first	
-5.12-2	5.2	list	frag	1	第二	第二	dai6 ji6		second	
-5.12-3	5.2	list	frag	1	第一日	第一 日	dai6 jat1 jat6		first day	
-5.12-4	5.2	list	frag	1	第三名	第三 名	dai6 saam1 ming4		third place (ranking)	
+5.12-1	5.2	list	frag	1	第一	第 一	dai6 jat1		first	
+5.12-2	5.2	list	frag	1	第二	第 二	dai6 ji6		second	
+5.12-3	5.2	list	frag	1	第一日	第 一 日	dai6 jat1 jat6		first day	
+5.12-4	5.2	list	frag	1	第三名	第 三 名	dai6 saam1 ming4		third place (ranking)	
 5.13-1	5.3	list	frag	1	負二點五	負 二 點 五	fu6 ji6 dim2 ng5		-2.5	
 5.13-2	5.3	list	frag	1	零點三零六	零 點 三 零 六	ling4 dim2 saam1 ling4 luk6		0.306	
 5.13-3	5.3	list	frag	1	八分之三	八 分之 三	baat3 fan6 zi1 saam1		3/8	
@@ -173,40 +173,40 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 5.23-1	5.4	list	frag	1	幾隻杯	幾 隻 杯	gei2 zek3 bui1		a few cups	
 5.23-2	5.4	list	frag	1	幾日	幾 日	gei2 jat6		a few days	
 5.23-3	5.4	list	frag	1	零點幾	零 點 幾	ling4 dim2 gei2		zero point something (a decimal)	
-5.24	5.5.1	side	frag	1	一九九六年三月二十五號	一 九 九 六 年 三 月 二 十 五 號	jat1 gau2 gau2 luk6 nin4 saam1 jyut6 ji6 sap6 ng5 hou6		March 25, 1996	also written 1996年3月25號
-5.25	5.5.1	side	s	1	今日係二零二四年一月七號。	今日 係 二 零 二 四 年 一 月 七 號 。	gam1 jat6 hai6 ji6 ling4 ji6 sei3 nin4 jat1 jyut6 cat1 hou6		Today is January 7, 2024.	also written 今日係2024年1月7號。
+5.24	5.5.1	side	frag	1	一九九六年三月二十五號	一九九六年 三月 二 十 五 號	jat1 gau2 gau2 luk6 nin4 saam1 jyut6 ji6 sap6 ng5 hou6		March 25, 1996	also written 1996年3月25號
+5.25	5.5.1	side	s	1	今日係二零二四年一月七號。	今日 係 二零二四年 一月 七 號 。	gam1 jat6 hai6 ji6 ling4 ji6 sei3 nin4 jat1 jyut6 cat1 hou6		Today is January 7, 2024.	also written 今日係2024年1月7號。
 5.26-1	5.5.1	list	frag	1	星期日	星期日	sing1 kei4 jat6		Sunday	
-5.26-2	5.5.1	list	frag	1	禮拜日	禮拜 日	lai5 baai3 jat6		Sunday	
+5.26-2	5.5.1	list	frag	1	禮拜日	禮拜日	lai5 baai3 jat6		Sunday	
 5.26-3	5.5.1	list	frag	1	星期一	星期一	sing1 kei4 jat1		Monday	
-5.26-4	5.5.1	list	frag	1	禮拜一	禮拜 一	lai5 baai3 jat1		Monday	
+5.26-4	5.5.1	list	frag	1	禮拜一	禮拜一	lai5 baai3 jat1		Monday	
 5.26-5	5.5.1	list	frag	1	星期二	星期二	sing1 kei4 ji6		Tuesday	
-5.26-6	5.5.1	list	frag	1	禮拜二	禮拜 二	lai5 baai3 ji6		Tuesday	
+5.26-6	5.5.1	list	frag	1	禮拜二	禮拜二	lai5 baai3 ji6		Tuesday	
 5.26-7	5.5.1	list	frag	1	星期三	星期三	sing1 kei4 saam1		Wednesday	
-5.26-8	5.5.1	list	frag	1	禮拜三	禮拜 三	lai5 baai3 saam1		Wednesday	
+5.26-8	5.5.1	list	frag	1	禮拜三	禮拜三	lai5 baai3 saam1		Wednesday	
 5.26-9	5.5.1	list	frag	1	星期四	星期四	sing1 kei4 sei3		Thursday	
-5.26-10	5.5.1	list	frag	1	禮拜四	禮拜 四	lai5 baai3 sei3		Thursday	
+5.26-10	5.5.1	list	frag	1	禮拜四	禮拜四	lai5 baai3 sei3		Thursday	
 5.26-11	5.5.1	list	frag	1	星期五	星期五	sing1 kei4 ng5		Friday	
-5.26-12	5.5.1	list	frag	1	禮拜五	禮拜 五	lai5 baai3 ng5		Friday	
+5.26-12	5.5.1	list	frag	1	禮拜五	禮拜五	lai5 baai3 ng5		Friday	
 5.26-13	5.5.1	list	frag	1	星期六	星期六	sing1 kei4 luk6		Saturday	
-5.26-14	5.5.1	list	frag	1	禮拜六	禮拜 六	lai5 baai3 luk6		Saturday	
-5.27-1	5.5.1	list	frag	1	大前日	大 前日	daai6 cin4 jat6		three days ago	
+5.26-14	5.5.1	list	frag	1	禮拜六	禮拜六	lai5 baai3 luk6		Saturday	
+5.27-1	5.5.1	list	frag	1	大前日	大前日	daai6 cin4 jat6		three days ago	
 5.27-2	5.5.1	list	frag	1	前日	前日	cin4 jat6		the day before yesterday	
 5.27-3	5.5.1	list	frag	1	尋日/琴日	尋日	cam4 jat6/kam4 jat6		yesterday	
 5.27-4	5.5.1	list	frag	1	今日	今日	gam1 jat6		today	
 5.27-5	5.5.1	list	frag	1	聽日	聽日	ting1 jat6		tomorrow	
-5.27-6	5.5.1	list	frag	1	後日	後 日	hau6 jat6		the day after tomorrow	
-5.27-7	5.5.1	list	frag	1	大後日	大 後 日	daai6 hau6 jat6		three days after	
+5.27-6	5.5.1	list	frag	1	後日	後日	hau6 jat6		the day after tomorrow	
+5.27-7	5.5.1	list	frag	1	大後日	大後日	daai6 hau6 jat6		three days after	
 5.27-8	5.5.1	list	frag	1	上個禮拜/星期	上 個 禮拜	soeng6 go3 lai5 baai3/sing1 kei4		last week	
 5.27-9	5.5.1	list	frag	1	今個禮拜/星期	今 個 禮拜	gam1 go3 lai5 baai3/sing1 kei4		this week	
 5.27-10	5.5.1	list	frag	1	下個禮拜/星期	下 個 禮拜	haa6 go3 lai5 baai3/sing1 kei4		next week	
 5.27-11	5.5.1	list	frag	1	上個月	上 個 月	soeng6 go3 jyut6		last month	
 5.27-12	5.5.1	list	frag	1	今個月	今 個 月	gam1 go3 jyut6		this month	
 5.27-13	5.5.1	list	frag	1	下個月	下 個 月	haa6 go3 jyut6		next month	
-5.28-1	5.5.1	list	frag	1	前年	前 年	cin4 nin2		the year before last	
-5.28-2	5.5.1	list	frag	1	上年/舊年	上 年	soeng6 nin2/gau6 nin2		last year	
+5.28-1	5.5.1	list	frag	1	前年	前年	cin4 nin2		the year before last	
+5.28-2	5.5.1	list	frag	1	上年/舊年	上年	soeng6 nin2/gau6 nin2		last year	
 5.28-3	5.5.1	list	frag	1	今年	今年	gam1 nin2		this year	
 5.28-4	5.5.1	list	frag	1	下年/出年	下年	haa6 nin2/ceot1 nin2		next year	
-5.28-5	5.5.1	list	frag	1	後年	後 年	hau6 nin2		the year after next	
+5.28-5	5.5.1	list	frag	1	後年	後年	hau6 nin2		the year after next	
 5.29-1	5.5.2	list	frag	1	朝早/上晝	朝早	ziu1 zou2/soeng6 zau3		morning: after sunrise	
 5.29-2	5.5.2	list	frag	1	中午	中午	zung1 ng5		noon	
 5.29-3	5.5.2	list	frag	1	晏晝/下晝	晏晝	aan3 zau3/haa6 zau3		afternoon: before sunset	
@@ -318,7 +318,7 @@ id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
 d1	draft	side	s	1	你塊面度有啲嘢。	你 塊 面 度 有 啲 嘢 。			There's something on your face.	(lit. Your face has something.)
 d2	draft	side	s	1	你聽緊乜嘢啊？	你 聽 緊 乜嘢 啊 ？			What are you listening to?	(lit. You listening to what thing?)
 d3	draft	side	s	1	冇嘢。	冇 嘢 。			Nothing.	
-d4	draft	side	s	1	雪櫃第二格有碟嘢喎。	雪櫃 第二 格 有 碟 嘢 喎 。			There's a plate of something on the second shelf in the fridge.	(lit. The fridge, the second shelf has a plate of things.)
+d4	draft	side	s	1	雪櫃第二格有碟嘢喎。	雪櫃 第 二 格 有 碟 嘢 喎 。			There's a plate of something on the second shelf in the fridge.	(lit. The fridge, the second shelf has a plate of things.)
 d5	draft	side	s	1	你兩隻嘢快啲坐低食飯！	你 兩 隻 嘢 快啲 坐 低 食飯 ！			Sit down and eat, the two of you!	(lit. You two 'things' quickly sit down to eat!)
 d6	draft	side	s	1	我最近見到啲搞笑嘢。	我 最近 見 到 啲 搞笑 嘢 。			I recently saw some funny things.	
 d7	draft	side	s	1	不如開Netflix搵啲嘢睇？	不如 開 Netflix 搵 啲 嘢 睇 ？			Why don't we find something to watch on Netflix?	(lit. What about opening Netflix to find something to watch?)
