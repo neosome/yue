@@ -1007,6 +1007,57 @@ which is for the arguments of verbs, leaves numerals alone.
 ; (head-comp-phrase does not take a numeral head, see there)
 spec-head-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
 
+frag-num-phrase := unary-phrase &
+"""
+A number on its own as an utterance: the number names of Tang 5.1 to
+5.3 and 5.7 to 5.10, a number given as an answer.  As frag-np-phrase,
+with the quantifier number_q on what is counted (ERG: hdn_np-num_c and
+hdn_bnp-num_c, which make any bare number a noun phrase).
+
+Only as an utterance.  A general rule making a bare number a noun phrase
+was tried the same day and not kept: it was the first reading of 89
+corpus units, about two thirds of a sample wrong (三 in 三 隻 貓, 好多 in
+好多 錢, 一 in 一 開始 as "the number").  A number as subject or object
+is to come from the words that ask for one (等如, 加, 大過).
+
+INTERIM: to be made general later (any bare number a noun phrase, as in
+the ERG), once there is a treebank and a ranking model to choose among
+the readings (Francis Bond, 2026-11-26).
+
+<ex> 三 百 五 十 七
+<ex> 十 二
+<nex> 十 兩
+<nex> 佢 食 三
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD nom-fragment-head & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #event ],
+             RELS.LIST < arg1-ev-relation &
+                         [ PRED "unknown_v_rel",
+                           LBL #ltop,
+                           ARG0 #event,
+                           ARG1 #index ],
+                         quant-relation &
+                         [ PRED "number_q_rel",
+                           ARG0 #index,
+                           RSTR #harg ] >,
+             HCONS.LIST < qeq & [ HARG #harg,
+                                  LARG #larg ] >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL.CAT [ HEAD num,
+                                  VAL [ SPR < >,
+                                        SUBJ < >,
+                                        COMPS < >,
+                                        SPEC < [ LOCAL.CONT.HOOK [ LTOP #larg,
+                                                                   INDEX #index & ref-ind ] ] > ] ],
+                      NON-LOCAL non-local-none ] ] > ].
+
 ;numeral-que-lex = numeral-super-lex & ...   
 ; for 幾多
 
