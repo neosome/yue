@@ -493,6 +493,15 @@ Sentence final particle for polar questions
 五:= numeral-lex &
   [ STEM < "五" >,
     SYNSEM.LKEYS.KEYREL.CARG "5"].
+
+; 2026-11-26: contracted tens (Tang 5.1): 廿 jaa6 = 二十, 卅 saa1 aa6 = 三十
+廿 := numeral-lex &
+  [ STEM < "廿" >,
+    SYNSEM.LKEYS.KEYREL.CARG "20"].
+
+卅 := numeral-lex &
+  [ STEM < "卅" >,
+    SYNSEM.LKEYS.KEYREL.CARG "30"].
     
 ;;; Classifiers
 
