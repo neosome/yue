@@ -189,7 +189,12 @@ nosize-num := cl-num.
 gen-num := num-le1 & cl-num & num-c3 & num-c4 & num-c8 & num-c12 & num-c16 &
            ord-base.
 ; an ordinal: 第 and a number
-ord-num := nosize-num.
+; 2026-11-26: link-num: 第, 負 and 分之, the words num-ord-phrase takes
+link-num := num.
+ord-num := nosize-num & link-num.
+neg-num := nosize-num & link-num.
+frac-num := link-num.
+cl-add := head.
 num-d1 := num-ple1 & cl-num & clk-step.
 num-d2 := num-ple2 & cl-num & num-c3 & base-num.
 num-d3 := num-ple3 & cl-num & num-c4 & base-num.
@@ -1266,6 +1271,118 @@ The result is a number a classifier can take (第 一 個 人, 第 三 名, 第 
 num-ord-phrase := head-initial & binary-nonloc-phrase &
 """
 第 and its number.  Adds nothing.
+
+2026-11-26: also 負 and 分之 with the number after them; what the word
+still wants before it (分之) is passed up.
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL [ SUBJ < >,
+                               SPR #spr,
+                               COMPS < >,
+                               SPEC #spec ] ],
+                   COORD - ],
+    HEAD-DTR [ SYNSEM.LOCAL.CAT [ HEAD #head & link-num,
+                                  VAL [ SPR #spr,
+                                        COMPS < #comp >,
+                                        SPEC #spec ] ] ],
+    NON-HEAD-DTR.SYNSEM #comp,
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Negative numbers and fractions (2026-11-26; Tang 5.13)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+neg-link-lex := single-rel-lex-item & basic-icons-lex-item &
+                no-hcons-lex-item & non-local-none-lex-item &
+"""
+負 before a number: 負 二 "minus two".  The same shape as 第
+(ord-link-lex): a word that takes a complete number.  It adds minus:
+ARG1 is what is counted and ARG2 the label of the number.  The ERG has
+"minus" as a word before a number (aj_-_i-num-plus_le); the predicate
+name here is mine.
+
+The result is a number a classifier can take (負 二 度) but no part of a
+larger number, no hour, and not what 第 takes.
+
+<ex> 負 二
+<ex> 負 一 百 二 十
+<nex> 負 兩
+<nex> 第 負 二
+<nex> 負 負 二
+<nex> 三 百 負 二
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD neg-num & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 COMPS < [ LOCAL.CAT [ HEAD ord-base,
+                                                       VAL [ SPR < >,
+                                                             COMPS < >,
+                                                             SPEC < [ LOCAL.CONT.HOOK.LTOP #nh ] > ] ],
+                                           OPT - ] >,
+                                 SPEC < [ LOCAL [ CAT.HEAD [ PRON + ],
+                                                  CONT.HOOK [ LTOP #lbl,
+                                                              INDEX #arg1 ] ] ] > ] ],
+                     CONT [ HOOK.LTOP #lbl,
+                            RELS.LIST < #rel > ] ],
+             LKEYS.KEYREL arg12-ev-relation & #rel & [ PRED "minus_rel",
+                                                       LBL #lbl,
+                                                       ARG1 #arg1,
+                                                       ARG2 #nh ] ] ].
+
+frac-link-lex := single-rel-lex-item & basic-icons-lex-item &
+                 no-hcons-lex-item & non-local-none-lex-item &
+"""
+分之 between two numbers: 八 分之 三 "three eighths", 百 分之 八 十
+"eighty per cent".  The number after it (how many parts) is its
+complement, the number before it (parts in the whole) its specifier,
+taken by num-frac-phrase.  It adds fraction: ARG1 is what is measured,
+ARG2 the label of the number of parts, ARG3 the label of the whole.  The
+ERG's fraction has only a CARG ("1/2"); the version with two numbers is
+mine, in the shape of times and plus.
+
+The result is a number, but not one a classifier takes, no part of a
+larger number, and not what 第 or 負 takes.
+
+<ex> 八 分之 三
+<ex> 百 分之 八 十
+<ex> 一 百 分之 八 十
+<nex> 分之 三
+<nex> 八 分之
+<nex> 兩 分之 一
+<nex> 我 食 八 分之 三 個 蘋果
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD frac-num & [ MOD < >,
+                                             PRON - ],
+                           VAL [ SUBJ < >,
+                                 SPR < [ LOCAL.CAT [ HEAD ord-base,
+                                                     VAL [ SPR < >,
+                                                           COMPS < >,
+                                                           SPEC < [ LOCAL.CONT.HOOK.LTOP #dh ] > ] ],
+                                         OPT - ] >,
+                                 COMPS < [ LOCAL.CAT [ HEAD ord-base,
+                                                       VAL [ SPR < >,
+                                                             COMPS < >,
+                                                             SPEC < [ LOCAL.CONT.HOOK.LTOP #nh ] > ] ],
+                                           OPT - ] >,
+                                 SPEC < [ LOCAL [ CAT.HEAD [ PRON + ],
+                                                  CONT.HOOK [ LTOP #lbl,
+                                                              INDEX #arg1 ] ] ] > ] ],
+                     CONT [ HOOK.LTOP #lbl,
+                            RELS.LIST < #rel > ] ],
+             LKEYS.KEYREL arg123-ev-relation & #rel & [ PRED "fraction_rel",
+                                                        LBL #lbl,
+                                                        ARG1 #arg1,
+                                                        ARG2 #nh,
+                                                        ARG3 #dh ] ] ].
+
+num-frac-phrase := head-final & binary-nonloc-phrase &
+"""
+分之 with its number of parts, and before them the whole: 八 [分之 三].
+Not the general specifier rule (kept off by PRON - on 分之): there the
+number would count the fraction; here it is an argument of it.  Adds
+nothing.
 """
   [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                          VAL [ SUBJ < >,
@@ -1273,12 +1390,83 @@ num-ord-phrase := head-initial & binary-nonloc-phrase &
                                COMPS < >,
                                SPEC #spec ] ],
                    COORD - ],
-    HEAD-DTR ord-link-lex &
-             [ SYNSEM.LOCAL.CAT [ HEAD #head,
-                                  VAL [ COMPS < #comp >,
+    HEAD-DTR num-ord-phrase &
+             [ SYNSEM.LOCAL.CAT [ HEAD #head & frac-num,
+                                  VAL [ SPR < #spr >,
+                                        COMPS < >,
                                         SPEC #spec ] ] ],
-    NON-HEAD-DTR.SYNSEM #comp,
+    NON-HEAD-DTR.SYNSEM #spr,
     C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; A half after the classifier (2026-11-26; Tang 5.14)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+cl-add-lex := single-rel-lex-item & basic-icons-lex-item &
+              no-hcons-lex-item & non-local-none-lex-item &
+"""
+半 "and a half" after a classifier: 一 碗 半 飯 "a bowl and a half of
+rice", 一 年 半 "a year and a half".  A word of its own, which only
+clp-add-phrase takes.
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD cl-add & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 COMPS < >,
+                                 SPEC < > ] ],
+                     CONT [ HOOK [ LTOP #lbl,
+                                   INDEX #ind ],
+                            RELS.LIST < #rel > ] ],
+             LKEYS.KEYREL card-relation & #rel & [ LBL #lbl,
+                                                   ARG0 #ind ] ] ].
+
+clp-add-phrase := head-initial & binary-nonloc-phrase &
+"""
+A classifier with 半 after it: 碗 半.  The number comes after this (一
+[碗 半]), as for the hour and its minutes (hour-min-phrase), and for the
+same reason: the rule adds plus between what the classifier counts and
+the half, and the classifier's own index is only there to be had before
+the number is joined.  The result is the classifier again, so a number
+goes before it and a noun can follow (一 碗 半 飯), or it stands for the
+noun phrase (一 年 半).  The ERG has "two and a half" and "a day and a
+half" as plus of the number and a fraction, with the fraction a
+complement of the number discharged after the measure phrase.
+
+With no number the classifier means one, as elsewhere: 個 半 鐘頭 "an
+hour and a half".  The number is a plain number, not 半 or 好多
+(num-le12); there is no starred example for this, because 半 and 好多
+before a bare classifier still parse as possessors (a known leak).  Not the hour (兩 點 半 has its own rule).
+
+Not done: 幾 "and a bit" in the same place (三 個 幾 月 "three months and
+a bit").
+
+<ex> 一 碗 半 飯
+<ex> 我 食 一 碗 半 飯
+<ex> 我 食 兩 碗 半
+<ex> 我 食 碗 半 飯
+<nex> 我 食 一 碗 半 半 飯
+<nex> 我 食 一 半 碗 半 飯
+<nex> 我 食 一 碗 飯 半
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL #val & [ SPR < [ LOCAL.CAT.HEAD num-le12 ] > ] ],
+                   COORD - ],
+    HEAD-DTR basic-classifier-lex &
+             [ SYNSEM.LOCAL [ CAT [ HEAD #head & count-cls,
+                                    VAL #val ],
+                              CONT.HOOK #hook & [ LTOP #ltop,
+                                                  INDEX #count ] ] ],
+    NON-HEAD-DTR cl-add-lex &
+                 [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+                                            INDEX #half ] ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "plus_p_rel",
+                           LBL #ltop,
+                           ARG1 #count,
+                           ARG2 #half ] >,
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
 

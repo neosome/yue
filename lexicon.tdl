@@ -6836,6 +6836,24 @@ check_vo := simple_transitive-verb-lex &
 """ /dai6/ """
   [ STEM < "第" > ].
 
+負_neg := neg-link-lex &
+""" /fu6/ minus (Tang 5.13) """
+  [ STEM < "負" > ].
+
+分之_frac := frac-link-lex &
+""" /fan6 zi1/ parts of (Tang 5.13) """
+  [ STEM < "分之" > ].
+
+成_cl := classifier-lex &
+""" /sing4/ a tenth: 八 成 "eighty per cent" (Tang 5.13) """
+  [ STEM < "成" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_成_x_rel" ].
+
+半_add := cl-add-lex &
+""" /bun3/ and a half, after the classifier (Tang 5.14) """
+  [ STEM < "半" >,
+    SYNSEM.LKEYS.KEYREL.CARG "半" ].
+
 名_cl := classifier-lex &
 """ /ming4/ a place in a ranking, a person (formal) """
   [ STEM < "名" >,
