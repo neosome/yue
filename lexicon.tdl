@@ -494,14 +494,93 @@ Sentence final particle for polar questions
   [ STEM < "五" >,
     SYNSEM.LKEYS.KEYREL.CARG "5"].
 
+; 2026-11-26: the other digits (Tang 5.1)
+二 := numeral-lex &
+  [ STEM < "二" >,
+    SYNSEM.LKEYS.KEYREL.CARG "2"].
+
+六 := numeral-lex &
+  [ STEM < "六" >,
+    SYNSEM.LKEYS.KEYREL.CARG "6"].
+
+七 := numeral-lex &
+  [ STEM < "七" >,
+    SYNSEM.LKEYS.KEYREL.CARG "7"].
+
+八 := numeral-lex &
+  [ STEM < "八" >,
+    SYNSEM.LKEYS.KEYREL.CARG "8"].
+
+九 := numeral-lex &
+  [ STEM < "九" >,
+    SYNSEM.LKEYS.KEYREL.CARG "9"].
+
+零 := numeral-lex &
+  [ STEM < "零" >,
+    SYNSEM.LKEYS.KEYREL.CARG "0"].
+
+〇 := numeral-lex &
+  [ STEM < "〇" >,
+    SYNSEM.LKEYS.KEYREL.CARG "0"].
+
 ; 2026-11-26: contracted tens (Tang 5.1): 廿 jaa6 = 二十, 卅 saa1 aa6 = 三十
-廿 := numeral-lex &
+廿 := tens-numeral-lex &
   [ STEM < "廿" >,
     SYNSEM.LKEYS.KEYREL.CARG "20"].
 
-卅 := numeral-lex &
+卅 := tens-numeral-lex &
   [ STEM < "卅" >,
     SYNSEM.LKEYS.KEYREL.CARG "30"].
+
+; 2026-11-26: bases, on their own (十 二) and with a multiplier (二 十);
+; an interim analysis, see base-numeral-super-lex
+十 := tens-numeral-lex &
+  [ STEM < "十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10"].
+
+十_m := base-numeral-lex &
+  [ STEM < "十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10"].
+
+百 := tens-numeral-lex &
+  [ STEM < "百" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100"].
+
+百_m := base-numeral-lex &
+  [ STEM < "百" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100"].
+
+千 := tens-numeral-lex &
+  [ STEM < "千" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000"].
+
+千_m := base-numeral-lex &
+  [ STEM < "千" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000"].
+
+萬 := tens-numeral-lex &
+  [ STEM < "萬" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10000"].
+
+萬_m := base-numeral-lex &
+  [ STEM < "萬" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10000"].
+
+億 := tens-numeral-lex &
+  [ STEM < "億" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100000000"].
+
+億_m := base-numeral-lex &
+  [ STEM < "億" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100000000"].
+
+兆 := tens-numeral-lex &
+  [ STEM < "兆" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000000000000"].
+
+兆_m := base-numeral-lex &
+  [ STEM < "兆" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000000000000"].
     
 ;;; Classifiers
 

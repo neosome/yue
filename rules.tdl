@@ -26,6 +26,7 @@ poss-2 := poss-phrase-2.
 spec-head := spec-head-phrase.
 
 cl-head := cl-head-phrase.
+num-no-comp := num-no-comp-phrase.
 
 bare-np := bare-np-phrase.
 
