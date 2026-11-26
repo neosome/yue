@@ -7810,3 +7810,71 @@ check_vo := simple_transitive-verb-lex &
 """ /ging3 lai5/ """
   [ STEM < "敬禮" >,
     SYNSEM.LKEYS.KEYREL.PRED "_敬禮_n_rel" ].
+
+; 2026-11-26: words from Tang chapter 6 (verbs), proposed by the guide session
+
+掂_vo := simple_transitive-verb-lex &
+""" /dim3/ touch (Tang 6.17b, 6.43) """
+  [ STEM < "掂" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_掂_v_rel" ].
+
+識_vo := simple_transitive-verb-lex &
+""" /sik1/ know a language or a person (Tang 6.29a) """
+  [ STEM < "識" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_識_v_rel" ].
+
+約_vt := strict_transitive-verb-lex &
+""" /joek3/ make an appointment with (Tang 6.21b) """
+  [ STEM < "約" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_約_v_rel" ].
+
+表演_vo := simple_transitive-verb-lex &
+""" /biu2 jin2/ perform (Tang 6.48b) """
+  [ STEM < "表演" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_表演_v_rel" ].
+
+旅行_n := common-noun-lex &
+""" /leoi5 hang4/ trip (Tang 6.47b) """
+  [ STEM < "旅行" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_旅行_n_rel" ].
+
+極_vpart := vpart-lex &
+""" /gik6/ to the extreme, and with 都 no matter how much (Tang 6.20) """
+  [ STEM < "極" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_極_x_rel" ].
+
+起上嚟_vpart := vpart-lex &
+""" /hei2 soeng5 lei4/ beginning of an event (Tang 6.22) """
+  [ STEM < "起上嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_起上嚟_x_rel" ].
+
+起嚟_vpart := vpart-lex &
+""" /hei2 lei4/ beginning of an event, short for 起上嚟 """
+  [ STEM < "起嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_起上嚟_x_rel" ].
+
+係咁_adv := int-adv-vp-pre-lex &
+""" /hai6 gam2/ non-stop, written as two tokens (Tang 6.40) """
+  [ STEM < "係", "咁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_係咁_a_rel" ].
+
+餐_ecl := event-classifier-lex &
+""" /caan1/ a bout: 喊 一 餐 (Tang 6.44b) """
+  [ STEM < "餐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_餐_x_rel" ].
+
+眼_ecl := event-classifier-lex &
+""" /ngaan5/ a look: 望 一 眼 (Tang 6.46a) """
+  [ STEM < "眼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_眼_x_rel" ].
+
+腳_ecl := event-classifier-lex &
+""" /goek3/ a kick: 踢 一 腳 (Tang 6.46b) """
+  [ STEM < "腳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_腳_x_rel" ].
+
+拳_ecl := event-classifier-lex &
+""" /kyun4/ a punch: 打 一 拳 (Tang 6.46c) """
+  [ STEM < "拳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_拳_x_rel" ].
+
