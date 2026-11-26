@@ -36,8 +36,11 @@ SERIAL is - on verbs that cannot be the first verb of a serial verb
 DIR is + on directional verbs, which can follow a bare motion verb
     (see vp2-top-dir-coord-rule)
 VOC is - on noun phrases that cannot be a call (see voc-np-phrase)
+LOENG is + on 兩 (loeng5), the "two" that cannot be added after a base
+  or multiply ten (2026-11-26; see base-numeral-super-lex)
 """
 [ PRON bool,
+  LOENG bool,
   POSSESSOR poss,
   INIT bool,
   POLAR bool,
@@ -775,6 +778,12 @@ base, ARG2 the multiplier (三 in 三 百) and ARG3 the number added (二 in
 十 二).  The multiplier and the added number are predicated of the
 variables in ARG2 and ARG3.  The value of the whole number is not computed.
 
+The added number cannot be 兩 (Tang 5.5: 十 二, not 十 兩); it can be a
+number that 兩 multiplies (一 千 兩 百).
+
+<ex> 我 食 一 千 兩 百 個 蘋果
+<nex> 我 食 十 兩 個 蘋果
+
 Not done: nothing checks that the added number is smaller than the base
 (十 百 parses), 零 cannot be used inside a number (四 百 零 六), and
 一 百 二 十 has a second, wrong bracketing with 一 百 二 as the multiplier
@@ -783,7 +792,7 @@ of 十.
   [ SYNSEM [ LOCAL [ CAT [ HEAD num & [ MOD < >,
                                         INIT + ],
                            VAL [ SUBJ < >,
-                                 COMPS < [ LOCAL [ CAT [ HEAD num,
+                                 COMPS < [ LOCAL [ CAT [ HEAD num & [ LOENG - ],
                                                          VAL [ SPR < >,
                                                                COMPS < >,
                                                                SPEC < [ LOCAL.CONT.HOOK [ LTOP #lbl,
@@ -858,6 +867,17 @@ the base on its own is a tens-numeral-lex.
                                    OPT - ] >,
                    CONT [ HOOK.INDEX #mult,
                           RELS.LIST < relation, [ ARG2 #mult ] > ] ] ].
+
+ten-base-numeral-lex := base-numeral-lex &
+"""
+十 with its multiplier, which cannot be 兩 (Tang 5.5: 二 十, not 兩 十);
+before 百 千 萬 either form of "two" is used.
+
+<ex> 我 食 二 十 個 蘋果
+<ex> 我 食 兩 百 個 蘋果
+<nex> 我 食 兩 十 個 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT.HEAD.LOENG - ] > ].
 
 ;numeral-que-lex = numeral-super-lex & ...   
 ; for 幾多
