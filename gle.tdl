@@ -44,6 +44,9 @@ vocative.
                                           +PRED #pred,
                                           +POS.+TAGS < "nr" > ] > ].
 
+#| 2026-11-26: switched off.  Unknown words are not time nouns (Francis
+   Bond): an unknown word after a classifier was read as a time
+   expression (個 帳號).  Time words go in the lexicon.
 generic_time := time-noun-lex &
 """
 An unknown time word (HKCanCor t): 下個禮拜, 禮拜六.
@@ -53,6 +56,7 @@ An unknown time word (HKCanCor t): 下個禮拜, 禮拜六.
     TOKENS.+LIST generic_token_list & < [ +CLASS non_ne,
                                           +PRED #pred,
                                           +POS.+TAGS < "t" > ] > ].
+|#
 
 generic_classifier := classifier-lex &
 """

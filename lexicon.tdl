@@ -658,6 +658,7 @@ Sentence final particle for polar questions
 
 ; 2026-11-26: contracted tens (Tang 5.1): 廿 jaa6 = 二十, 卅 saa1 aa6 = 三十
 廿 := tens-numeral-lex &
+""" /jaa6/ """
   [ STEM < "廿" >,
     SYNSEM.LKEYS.KEYREL.CARG "20"].
 
@@ -668,34 +669,42 @@ Sentence final particle for polar questions
 ; 2026-11-26: bases, on their own (十 二) and with a multiplier (二 十);
 ; an interim analysis, see base-numeral-super-lex
 十 := tens-numeral-lex &
+""" /sap6/ """
   [ STEM < "十" >,
     SYNSEM.LKEYS.KEYREL.CARG "10"].
 
 十_m := ten-base-numeral-lex &
+""" /sap6/ """
   [ STEM < "十" >,
     SYNSEM.LKEYS.KEYREL.CARG "10"].
 
 百 := tens-numeral-lex &
+""" /baak3/ """
   [ STEM < "百" >,
     SYNSEM.LKEYS.KEYREL.CARG "100"].
 
 百_m := base-numeral-lex &
+""" /baak3/ """
   [ STEM < "百" >,
     SYNSEM.LKEYS.KEYREL.CARG "100"].
 
 千 := tens-numeral-lex &
+""" /cin1/ """
   [ STEM < "千" >,
     SYNSEM.LKEYS.KEYREL.CARG "1000"].
 
 千_m := base-numeral-lex &
+""" /cin1/ """
   [ STEM < "千" >,
     SYNSEM.LKEYS.KEYREL.CARG "1000"].
 
 萬 := tens-numeral-lex &
+""" /maan6/ """
   [ STEM < "萬" >,
     SYNSEM.LKEYS.KEYREL.CARG "10000"].
 
 萬_m := base-numeral-lex &
+""" /maan6/ """
   [ STEM < "萬" >,
     SYNSEM.LKEYS.KEYREL.CARG "10000"].
 
@@ -6485,16 +6494,19 @@ check_vo := simple_transitive-verb-lex &
 
 ; Kobe; was a guessed classifier (from 户)
 神戶_pn := proper-noun-lex &
+""" /san4 wu6/ """
   [ STEM < "神戶" >,
     SYNSEM.LKEYS.KEYREL.PRED "_神戶_n_rel" ].
 
 ; pencil case; was a guessed classifier (from 袋)
 筆袋_n := common-noun-lex &
+""" /bat1 doi2/ """
   [ STEM < "筆袋" >,
     SYNSEM.LKEYS.KEYREL.PRED "_筆袋_n_rel" ].
 
 ; dark circles under the eyes; was a guessed classifier (from 圈)
 黑眼圈_n := common-noun-lex &
+""" /hak1 ngaan5 hyun1/ """
   [ STEM < "黑眼圈" >,
     SYNSEM.LKEYS.KEYREL.PRED "_黑眼圈_n_rel" ].
 
@@ -6510,11 +6522,13 @@ check_vo := simple_transitive-verb-lex &
 
 ; cyu4 fong2 'kitchen'
 廚房_n := common-noun-lex &
+""" /cyu4 fong2/ """
   [ STEM < "廚房" >,
     SYNSEM.LKEYS.KEYREL.PRED "_廚房_n_rel" ].
 
 ; tim4 ban2 'dessert'
 甜品_n := common-noun-lex &
+""" /tim4 ban2/ """
   [ STEM < "甜品" >,
     SYNSEM.LKEYS.KEYREL.PRED "_甜品_n_rel" ].
 
@@ -6523,6 +6537,7 @@ check_vo := simple_transitive-verb-lex &
 
 ; gwong2 dung1 'Canton'
 廣東_pn := proper-noun-lex &
+""" /gwong2 dung1/ """
   [ STEM < "廣東" >,
     SYNSEM.LKEYS.KEYREL.PRED "_廣東_n_rel" ].
 
@@ -6531,11 +6546,13 @@ check_vo := simple_transitive-verb-lex &
 
 ; aa3 go1 'brother'
 阿哥_n := kin-noun-lex &
+""" /aa3 go1/ """
   [ STEM < "阿哥" >,
     SYNSEM.LKEYS.KEYREL.PRED "_阿哥_n_rel" ].
 
 ; aa3 baa4 'Dad'
 阿爸_n := kin-noun-lex &
+""" /aa3 baa4/ """
   [ STEM < "阿爸" >,
     SYNSEM.LKEYS.KEYREL.PRED "_阿爸_n_rel" ].
 
@@ -6544,6 +6561,7 @@ check_vo := simple_transitive-verb-lex &
 
 ; neoi5 pang4 jau5 'girlfriend'
 女朋友_n := role-noun-lex &
+""" /neoi5 pang4 jau5/ """
   [ STEM < "女朋友" >,
     SYNSEM.LKEYS.KEYREL.PRED "_女朋友_n_rel" ].
 
@@ -6554,6 +6572,7 @@ check_vo := simple_transitive-verb-lex &
 
 ; haang4 gaai1 'to stroll around'
 行街_vi := simple_intransitive-verb-lex &
+""" /haang4 gaai1/ """
   [ STEM < "行街" >,
     SYNSEM.LKEYS.KEYREL.PRED "_行街_v_rel" ].
 
@@ -6564,6 +6583,7 @@ check_vo := simple_transitive-verb-lex &
 
 ; gaam2 fei4 'to lose weight'
 減肥_vi := simple_intransitive-verb-lex &
+""" /gaam2 fei4/ """
   [ STEM < "減肥" >,
     SYNSEM.LKEYS.KEYREL.PRED "_減肥_v_rel" ].
 
@@ -6575,3 +6595,53 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "搵" >,
     SYNSEM.LKEYS.KEYREL.PRED "_搵_v_rel" ].
 
+
+; 2026-11-26: added from 2026-11-26-time-words.tsv by add_yue_words.py
+
+; in the future; HKCanCor: t 10
+第時_tm := time-noun-lex &
+""" /dai6 si4/ """
+  [ STEM < "第時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_第時_n_rel" ].
+
+; next year; HKCanCor: t 9, f 1
+下年_tm := time-noun-lex &
+""" /haa6 nin2/ """
+  [ STEM < "下年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_下年_n_rel" ].
+
+; later; HKCanCor: t 14
+遲啲_tm := time-noun-lex &
+""" /ci4 di1/ """
+  [ STEM < "遲啲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_遲啲_n_rel" ].
+
+; the day before yesterday; HKCanCor: t 1
+前日_tm := time-noun-lex &
+""" /cin4 jat6/ """
+  [ STEM < "前日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_前日_n_rel" ].
+
+; at first, originally
+當初_tm := time-noun-lex &
+""" /dong1 co1/ """
+  [ STEM < "當初" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_當初_n_rel" ].
+
+; summer, summer days
+夏日_tm := time-noun-lex &
+""" /haa6 jat6/ """
+  [ STEM < "夏日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_夏日_n_rel" ].
+
+; the whole year; HKCanCor: n 1
+全年_tm := time-noun-lex &
+""" /cyun4 nin4/ """
+  [ STEM < "全年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_全年_n_rel" ].
+
+; many years
+多年_tm := time-noun-lex &
+""" /do1 nin4/ """
+  [ STEM < "多年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_多年_n_rel" ].
