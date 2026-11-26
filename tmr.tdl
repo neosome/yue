@@ -24,6 +24,22 @@ year_tmr := one_one_tmt &
     +OUTPUT < [ +FORM #form, +CARG #carg,
                 +TRAIT generic_trait, +CLASS year_ne, +POS null_pos ] > ].
 
+;; Ordinals (2026-11-26): 第一, 第四十二 written as one token become 第
+;; and the number, which the grammar joins again (ord-link-lex), so that
+;; the number is analysed like any other.
+ord_split_tmr := token_mapping_rule &
+  [ +CONTEXT < >,
+    +POSITION "O1<O2, I1@O1, I1@O2",
+    +INPUT < [ +FORM ^第([零〇一二三四五六七八九十廿卅百千萬万億亿幾0-9０-９]+)$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+               +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM "第", +CARG "第", +TRAIT anti_trait,
+                +CLASS #class, +PRED #pred, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ],
+              [ +FORM "${I1:+FORM:1}", +CARG "${I1:+FORM:1}", +TRAIT anti_trait,
+                +CLASS #class, +PRED #pred, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] > ].
+
 ;; everything else is native, and not a named entity until a rule says so
 default_trait_tmr := one_one_tmt &
   [ +INPUT < [ +FORM #form, +TRAIT anti_trait, +CLASS #class,

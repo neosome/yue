@@ -166,7 +166,9 @@ num-le4 := num-le8.
 num-le3 := num-le4.
 num-le2 := num-le3.
 num-le1 := num-le2.
-num-ple12 := num-le12.
+; ord-base: what 第 can make an ordinal of (not bare 兩)
+ord-base := num.
+num-ple12 := num-le12 & ord-base.
 num-ple8 := num-le8 & num-ple12.
 num-ple4 := num-le4 & num-ple8.
 num-ple3 := num-le3 & num-ple4.
@@ -178,17 +180,23 @@ num-ple1 := num-le1 & num-ple2.
 cl-num := num.
 ji-num := num-ple1 & clk-step.
 loeng-num := num-le1 & cl-num.
+; base-num: a base (十 ... 兆) or a phrase headed by one; the rules that
+; deal with what a base takes ask for it, so that they leave 第 alone
+base-num := num.
 nosize-num := cl-num.
 ; an unknown number written as one token (generic_num): it can multiply
 ; a base and be added after one, whatever its size, but it is not a digit
-gen-num := num-le1 & cl-num & num-c3 & num-c4 & num-c8 & num-c12 & num-c16.
+gen-num := num-le1 & cl-num & num-c3 & num-c4 & num-c8 & num-c12 & num-c16 &
+           ord-base.
+; an ordinal: 第 and a number
+ord-num := nosize-num.
 num-d1 := num-ple1 & cl-num & clk-step.
-num-d2 := num-ple2 & cl-num & num-c3.
-num-d3 := num-ple3 & cl-num & num-c4.
-num-d4 := num-ple4 & cl-num & num-c8.
-num-d8 := num-ple8 & cl-num & num-c12.
-num-d12 := num-ple12 & cl-num & num-c16.
-num-d16 := cl-num.
+num-d2 := num-ple2 & cl-num & num-c3 & base-num.
+num-d3 := num-ple3 & cl-num & num-c4 & base-num.
+num-d4 := num-ple4 & cl-num & num-c8 & base-num.
+num-d8 := num-ple8 & cl-num & num-c12 & base-num.
+num-d12 := num-ple12 & cl-num & num-c16 & base-num.
+num-d16 := cl-num & ord-base & base-num.
 ; 2026-11-26: classifiers that count things and classifiers that count
 ; events (次 "time"); each lexical type picks one
 ; 2026-11-26: both are count-cls, which can stand without a numeral for
@@ -839,7 +847,7 @@ which stands where a digit does (十 幾, 幾 百).
 nosize-numeral-lex := numeral-lex &
 """
 A quantity word a classifier can take but which is no part of a larger
-number: 好多, 幾多, 少少, 一啲, 半, 零, and the listed ordinals.
+number: 好多, 幾多, 少少, 一啲, 半, 零.
 
 <ex> 我 食 好多 個 蘋果
 <nex> 我 食 三 百 好多 個 蘋果
@@ -975,7 +983,7 @@ as in the ERG).  The base still has its complement to deal with.
                                                 CONT.HOOK [ LTOP #top,
                                                             INDEX #thing ] ] ] > ] ],
                    COORD - ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & num,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & base-num,
                                 VAL [ SUBJ < >,
                                       SPR < #spr >,
                                       COMPS #comps & < [ ] >,
@@ -1001,7 +1009,7 @@ A base with no multiplier: 十 in 十 二, 萬 in 萬 二.
                            SPR < >,
                            COMPS #comps,
                            SPEC #spec ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD num,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD base-num,
                                 VAL [ SUBJ < >,
                                       SPR < [ ] >,
                                       COMPS #comps & < [ ] >,
@@ -1024,7 +1032,7 @@ base part and ARG3 the label of the number added.
                                                 CONT.HOOK [ LTOP #top,
                                                             INDEX #thing ] ] ] > ] ],
                    COORD - ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & num,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & base-num,
                                 VAL [ SUBJ < >,
                                       SPR < >,
                                       COMPS < #comp >,
@@ -1055,7 +1063,7 @@ which is for the arguments of verbs, leaves numerals alone.
                            SPR < >,
                            COMPS < >,
                            SPEC #spec ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD num,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD base-num,
                                 VAL [ SUBJ < >,
                                       SPR < >,
                                       COMPS < [ ] >,
@@ -1173,7 +1181,7 @@ one token (25, 二十五; gen-num), which fits any size but is no digit
                                                 CONT.HOOK [ LTOP #top,
                                                             INDEX #thing ] ] ] > ] ],
                    COORD - ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & num,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & base-num,
                                 VAL [ SUBJ < >,
                                       SPR < >,
                                       COMPS < [ ] >,
@@ -1209,6 +1217,70 @@ num-short-thousand-phrase := num-short-phrase &
 num-short-myriad-phrase := num-short-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD num-d8,
     C-CONT.RELS.LIST < [ ], [ ], [ CARG "1000" ] > ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Ordinals (2026-11-26; Tang 5.12)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+ord-link-lex := single-rel-lex-item & basic-icons-lex-item &
+                no-hcons-lex-item & non-local-none-lex-item &
+"""
+第 before a number makes an ordinal: 第 一 "first", 第 一 百 二 十 三
+"123rd".  第 is a word that takes a complete number, so the number is
+built and checked by the number rules.  It adds ord: ARG1 is what is
+ordered and ARG2 the label of the number (a handle, as for times and
+plus).  The ERG has ordinals as words with ord and a CARG.
+
+The result is a number a classifier can take (第 一 個 人, 第 三 名, 第 一
+次) but no part of a larger number and no hour.  "Second" is 第 二, not
+第 兩.  A token written 第一 or 第四十二 is split by a token mapping rule
+(ord_split_tmr).
+
+<ex> 我 食 第 一 個 蘋果
+<ex> 我 食 第 二 個 蘋果
+<ex> 我 食 第 一 百 二 十 三 個 蘋果
+<ex> 佢 第 一 次 食 蘋果
+<nex> 我 食 第 兩 個 蘋果
+<nex> 我 食 第 十 百 個 蘋果
+<nex> 我 食 一 第 個 蘋果
+<nex> 我 食 第 個 蘋果
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD ord-num & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 COMPS < [ LOCAL.CAT [ HEAD ord-base,
+                                                       VAL [ SPR < >,
+                                                             COMPS < >,
+                                                             SPEC < [ LOCAL.CONT.HOOK.LTOP #nh ] > ] ],
+                                           OPT - ] >,
+                                 SPEC < [ LOCAL [ CAT.HEAD [ PRON + ],
+                                                  CONT.HOOK [ LTOP #lbl,
+                                                              INDEX #arg1 ] ] ] > ] ],
+                     CONT [ HOOK.LTOP #lbl,
+                            RELS.LIST < #rel > ] ],
+             LKEYS.KEYREL arg12-ev-relation & #rel & [ PRED "ord_rel",
+                                                       LBL #lbl,
+                                                       ARG1 #arg1,
+                                                       ARG2 #nh ] ] ].
+
+num-ord-phrase := head-initial & binary-nonloc-phrase &
+"""
+第 and its number.  Adds nothing.
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL [ SUBJ < >,
+                               SPR < >,
+                               COMPS < >,
+                               SPEC #spec ] ],
+                   COORD - ],
+    HEAD-DTR ord-link-lex &
+             [ SYNSEM.LOCAL.CAT [ HEAD #head,
+                                  VAL [ COMPS < #comp >,
+                                        SPEC #spec ] ] ],
+    NON-HEAD-DTR.SYNSEM #comp,
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Clock time (2026-11-26; Tang 5.30 to 5.32)

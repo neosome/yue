@@ -3212,31 +3212,6 @@ sir_title := title-noun-lex &
   [ STEM < "好少" >,
     SYNSEM.LKEYS.KEYREL.PRED "_好少_n_rel" ].
 
-第一_num := nosize-numeral-lex &
-""" /dai6 jat1/ """
-  [ STEM < "第一" >,
-    SYNSEM.LKEYS.KEYREL.CARG "第一" ].
-
-第二_num := nosize-numeral-lex &
-""" /dai6 ji6/ """
-  [ STEM < "第二" >,
-    SYNSEM.LKEYS.KEYREL.CARG "第二" ].
-
-第三_num := nosize-numeral-lex &
-""" /dai6 saam1/ """
-  [ STEM < "第三" >,
-    SYNSEM.LKEYS.KEYREL.CARG "第三" ].
-
-第四_num := nosize-numeral-lex &
-""" /dai6 sei3/ """
-  [ STEM < "第四" >,
-    SYNSEM.LKEYS.KEYREL.CARG "第四" ].
-
-第五_num := nosize-numeral-lex &
-""" /dai6 ng5/ """
-  [ STEM < "第五" >,
-    SYNSEM.LKEYS.KEYREL.CARG "第五" ].
-
 早晨_int := interj-lex &
   [ STEM < "早晨" >,
     SYNSEM.LKEYS.KEYREL.PRED "_早晨_x_rel" ].
@@ -6854,3 +6829,19 @@ check_vo := simple_transitive-verb-lex &
 """ /sap6 ji6 jyut6/ """
   [ STEM < "十二月" >,
     SYNSEM.LKEYS.KEYREL.CARG "Dec" ].
+
+;;; Ordinals (2026-11-26; Tang 5.12)
+
+第_ord := ord-link-lex &
+""" /dai6/ """
+  [ STEM < "第" > ].
+
+名_cl := classifier-lex &
+""" /ming4/ a place in a ranking, a person (formal) """
+  [ STEM < "名" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_名_x_rel" ].
+
+格_cl := classifier-lex &
+""" /gaak3/ a compartment, a shelf """
+  [ STEM < "格" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_格_x_rel" ].

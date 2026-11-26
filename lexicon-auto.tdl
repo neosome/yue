@@ -532,10 +532,6 @@
   [ STEM < "艾迦" >,
     SYNSEM.LKEYS.KEYREL.PRED "_艾迦_n_rel" ].
 
-阿哥_n := common-noun-lex &  ; 哥哥 n_-_h_le aligned-used; elder brother
-  [ STEM < "阿哥" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿哥_n_rel" ].
-
 阿細_pn := proper-noun-lex &  ; 阿细 n_-_pn_le name; Aa Small
   [ STEM < "阿細" >,
     SYNSEM.LKEYS.KEYREL.PRED "_阿細_n_rel" ].
@@ -2236,10 +2232,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
   [ STEM < "好食" >,
     SYNSEM.LKEYS.KEYREL.PRED "_好食_a_rel" ].
 
-尋日_n := common-noun-lex &  ; dict:n wn; yesterday
-  [ STEM < "尋日" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_尋日_n_rel" ].
-
 幾多歲_n := unknown-noun-lex &  ; guess:n guess-eng; how old
   [ STEM < "幾多歲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_幾多歲_n_rel" ].
@@ -3096,10 +3088,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
   [ STEM < "中等" >,
     SYNSEM.LKEYS.KEYREL.PRED "_中等_a_rel" ].
 
-今朝_n := common-noun-lex &  ; dict:n cccanto; this morning
-  [ STEM < "今朝" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_今朝_n_rel" ].
-
 介紹_vt := simple_transitive-verb-lex &  ; 介绍 v_np_le used; introduce
   [ STEM < "介紹" >,
     SYNSEM.LKEYS.KEYREL.PRED "_介紹_v_rel" ].
@@ -3240,10 +3228,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
   [ STEM < "奇怪" >,
     SYNSEM.LKEYS.KEYREL.PRED "_奇怪_v_rel" ].
 
-女朋友_n := common-noun-lex &  ; 女朋友 n_-_h_le used
-  [ STEM < "女朋友" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_女朋友_n_rel" ].
-
 如_vt := simple_transitive-verb-lex &  ; 如 v_np_le used
   [ STEM < "如" >,
     SYNSEM.LKEYS.KEYREL.PRED "_如_v_rel" ].
@@ -3371,10 +3355,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 斷_vt := simple_transitive-verb-lex &  ; 断 v_np_le used; break
   [ STEM < "斷" >,
     SYNSEM.LKEYS.KEYREL.PRED "_斷_v_rel" ].
-
-星期日_pn := proper-noun-lex &  ; 星期天 n_-_pn_le name; Sunday
-  [ STEM < "星期日" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期日_n_rel" ].
 
 曳_a := pred-adj-optspr-lex &  ; 顽皮 a_-_pred_le aligned-single; naughty
   [ STEM < "曳" >,
@@ -4116,14 +4096,6 @@ An鴨_pn := proper-noun-lex &  ; An鸭 n_-_pn_le name; An Duck
   [ STEM < "明明" >,
     SYNSEM.LKEYS.KEYREL.PRED "_明明_n_rel" ].
 
-星期一_pn := proper-noun-lex &  ; 星期一 n_-_pn_le name; Monday
-  [ STEM < "星期一" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期一_n_rel" ].
-
-星期六_pn := proper-noun-lex &  ; 星期六 n_-_pn_le name; Saturday
-  [ STEM < "星期六" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期六_n_rel" ].
-
 暑假_n := unknown-noun-lex &  ; guess:n guess-upos; summer vacation
   [ STEM < "暑假" >,
     SYNSEM.LKEYS.KEYREL.PRED "_暑假_n_rel" ].
@@ -4587,10 +4559,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
 一來_adv := int-adv-vp-pre-lex &  ; guess:r guess-upos; on the one hand
   [ STEM < "一來" >,
     SYNSEM.LKEYS.KEYREL.PRED "_一來_a_rel" ].
-
-上晝_n := common-noun-lex &  ; dict:n cccanto; morning
-  [ STEM < "上晝" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_上晝_n_rel" ].
 
 不斷_adv := int-adv-vp-pre-lex &  ; guess:r guess-eng; continuously
   [ STEM < "不斷" >,
@@ -5172,10 +5140,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
   [ STEM < "星期" >,
     SYNSEM.LKEYS.KEYREL.PRED "_星期_n_rel" ].
 
-星期二_pn := proper-noun-lex &  ; 星期二 n_-_pn_le name; Tuesday
-  [ STEM < "星期二" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期二_n_rel" ].
-
 是_vt := simple_transitive-verb-lex &  ; guess:v guess-eng; is
   [ STEM < "是" >,
     SYNSEM.LKEYS.KEYREL.PRED "_是_v_rel" ].
@@ -5467,10 +5431,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
 笑得_n := unknown-noun-lex &  ; guess:n guess-default; laughes
   [ STEM < "笑得" >,
     SYNSEM.LKEYS.KEYREL.PRED "_笑得_n_rel" ].
-
-第_vt := simple_transitive-verb-lex &  ; 排 guess:v guess-cmn; -th
-  [ STEM < "第" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_第_v_rel" ].
 
 等我哋_n := unknown-noun-lex &  ; guess:n guess-eng; wait us
   [ STEM < "等我哋" >,
@@ -5987,10 +5947,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 上堂_vt := simple_transitive-verb-lex &  ; dict:v cccanto; attend class
   [ STEM < "上堂" >,
     SYNSEM.LKEYS.KEYREL.PRED "_上堂_v_rel" ].
-
-上年_n := unknown-noun-lex &  ; guess:n guess-eng; last year
-  [ STEM < "上年" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_上年_n_rel" ].
 
 下游_pn := proper-noun-lex &  ; 下游 n_-_l_pn_le single; downstream
   [ STEM < "下游" >,
@@ -7148,18 +7104,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "明顯" >,
     SYNSEM.LKEYS.KEYREL.PRED "_明顯_a_rel" ].
 
-星期三_pn := proper-noun-lex &  ; 星期三 n_-_pn_le name; Wednesday
-  [ STEM < "星期三" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期三_n_rel" ].
-
-星期五_pn := proper-noun-lex &  ; 星期五 n_-_pn_le name; Friday
-  [ STEM < "星期五" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期五_n_rel" ].
-
-星期四_pn := proper-noun-lex &  ; 星期四 n_-_pn_le name; Thursday
-  [ STEM < "星期四" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期四_n_rel" ].
-
 春天_n := common-noun-lex &  ; dict:n wn; spring
   [ STEM < "春天" >,
     SYNSEM.LKEYS.KEYREL.PRED "_春天_n_rel" ].
@@ -7543,10 +7487,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 環遊世界_vt := simple_transitive-verb-lex &  ; 环 guess:v guess-cmn
   [ STEM < "環遊世界" >,
     SYNSEM.LKEYS.KEYREL.PRED "_環遊世界_v_rel" ].
-
-甜品_n := unknown-noun-lex &  ; guess:n guess-eng; dessert
-  [ STEM < "甜品" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_甜品_n_rel" ].
 
 生存_a := pred-adj-optspr-lex &  ; 生存 a_-_pred_le used
   [ STEM < "生存" >,
@@ -8712,10 +8652,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "一時" >,
     SYNSEM.LKEYS.KEYREL.PRED "_一時_a_rel" ].
 
-一月_pn := proper-noun-lex &  ; 一月 n_-_pn_le name; January
-  [ STEM < "一月" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一月_n_rel" ].
-
 一望_vt := simple_transitive-verb-lex &  ; guess:v guess-gloss; to take a look
   [ STEM < "一望" >,
     SYNSEM.LKEYS.KEYREL.PRED "_一望_v_rel" ].
@@ -9023,10 +8959,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 五官_n := unknown-noun-lex &  ; guess:n guess-default; facial features
   [ STEM < "五官" >,
     SYNSEM.LKEYS.KEYREL.PRED "_五官_n_rel" ].
-
-五月_n := common-noun-lex &  ; dict:n wn
-  [ STEM < "五月" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_五月_n_rel" ].
 
 井_n := common-noun-lex &  ; 井 n_-_le single; well
   [ STEM < "井" >,
@@ -9767,10 +9699,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 區域_n := common-noun-lex &  ; dict:n wn; area
   [ STEM < "區域" >,
     SYNSEM.LKEYS.KEYREL.PRED "_區域_n_rel" ].
-
-十二月_n := common-noun-lex &  ; dict:n wn
-  [ STEM < "十二月" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_十二月_n_rel" ].
 
 十五_pr := pronoun-noun-lex &  ; 十五 n_-_indef-pr_le single; fifteen
   [ STEM < "十五" >,
@@ -11095,10 +11023,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 後悔_vc := control-verb-lex &  ; 后悔 v_vp_sequi_le used
   [ STEM < "後悔" >,
     SYNSEM.LKEYS.KEYREL.PRED "_後悔_v_rel" ].
-
-後日_n := common-noun-lex &  ; dict:n cccanto
-  [ STEM < "後日" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_後日_n_rel" ].
 
 後果_n := common-noun-lex &  ; 后果 n_-_le pos
   [ STEM < "後果" >,
@@ -13731,10 +13655,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 神秘_a := pred-adj-optspr-lex &  ; dict:a wn; mysterious
   [ STEM < "神秘" >,
     SYNSEM.LKEYS.KEYREL.PRED "_神秘_a_rel" ].
-
-禮拜四_n := common-noun-lex &  ; dict:n wn
-  [ STEM < "禮拜四" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_禮拜四_n_rel" ].
 
 禮盒_n := common-noun-lex &  ; 礼盒 n_-_le single; gift box
   [ STEM < "禮盒" >,

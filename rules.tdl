@@ -36,6 +36,7 @@ num-no-mult := num-no-mult-phrase.
 num-mult := num-mult-phrase.
 num-add := num-add-phrase.
 num-zero := num-zero-phrase.
+num-ord := num-ord-phrase.
 num-min := num-min-phrase.
 hour-minute := hour-minute-phrase.
 hour-step := hour-step-phrase.
