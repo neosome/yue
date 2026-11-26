@@ -130,8 +130,30 @@ plain-cls := cls.
 ; of at most N digits; num-pleN is the same but not bare 兩 (loeng5), the
 ; "two" that cannot be added after a base or multiply ten.  A base has an
 ; exact size (num-d2 for 十 ... num-d16 for 兆) and states an upper bound
-; for its multiplier and for the number added to it.  Digits and listed
-; numbers have the head num, which fits any bound.
+; for its multiplier.  A digit is num-d1.  Unknown numerals (generic_num)
+; have the head num, which fits any bound.
+;
+; The number added after a base fills the places below it exactly: after
+; 百 a two-digit number (num-d2) or 零 and a digit (num-z1).  num-cN is
+; what can be added after the base of size N; num-zN is 零 with a number
+; of size N.  nosize-num is a word a classifier can take that is no part
+; of a larger number (好多, 半, 零).
+num-c3 := num.
+num-c4 := num.
+num-c8 := num.
+num-c12 := num.
+num-c16 := num.
+num-zc16 := num-c16.
+num-zc12 := num-zc16 & num-c12.
+num-zc8 := num-zc12 & num-c8.
+num-zc4 := num-zc8 & num-c4.
+num-zc3 := num-zc4 & num-c3.
+num-z1 := num-zc3.
+num-z2 := num-zc4.
+num-z3 := num-zc8.
+num-z4 := num-zc12.
+num-z8 := num-zc12.
+num-z12 := num-zc16.
 num-le12 := num.
 num-le8 := num-le12.
 num-le4 := num-le8.
@@ -150,11 +172,13 @@ num-ple1 := num-le1 & num-ple2.
 cl-num := num.
 ji-num := num-ple1.
 loeng-num := num-le1 & cl-num.
-num-d2 := num-ple2 & cl-num.
-num-d3 := num-ple3 & cl-num.
-num-d4 := num-ple4 & cl-num.
-num-d8 := num-ple8 & cl-num.
-num-d12 := num-ple12 & cl-num.
+nosize-num := cl-num.
+num-d1 := num-ple1 & cl-num.
+num-d2 := num-ple2 & cl-num & num-c3.
+num-d3 := num-ple3 & cl-num & num-c4.
+num-d4 := num-ple4 & cl-num & num-c8.
+num-d8 := num-ple8 & cl-num & num-c12.
+num-d12 := num-ple12 & cl-num & num-c16.
 num-d16 := cl-num.
 ; 2026-11-26: classifiers that count things and classifiers that count
 ; events (次 "time"); each lexical type picks one
@@ -791,6 +815,23 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 numeral-lex :=  numeral-super-lex & non-local-none-lex-item &
 [ SYNSEM.LOCAL.CAT.VAL.SPEC <  [ LOCAL.CAT.HEAD [PRON + ] ] > ].
 
+digit-numeral-lex := numeral-lex &
+"""
+一 to 九 (bare 二 and 兩 have their own heads, see cl-num) and 幾 "a few",
+which stands where a digit does (十 幾, 幾 百).
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD num-ple1 ].
+
+nosize-numeral-lex := numeral-lex &
+"""
+A quantity word a classifier can take but which is no part of a larger
+number: 好多, 幾多, 少少, 一啲, 半, 零, and the listed ordinals.
+
+<ex> 我 食 好多 個 蘋果
+<nex> 我 食 三 百 好多 個 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD nosize-num ].
+
 basic-base-numeral-lex := single-rel-lex-item & basic-icons-lex-item &
                           no-hcons-lex-item & non-local-none-lex-item &
 """
@@ -809,8 +850,14 @@ below), so 十 百 does not parse and 一 百 二 十 has one bracketing.  The
 dependents exclude bare 兩 where Tang 5.5 does (十 二, not 十 兩; 二 十,
 not 兩 十).
 
-Not done: 零 inside a number (四 百 零 六); the shortened forms (三 百 二
-is read as 302, not 320); listed numbers such as 十一 fit any bound.
+The number added fills the places below the base (Tang 5.8): after 百 a
+two-digit number, after 千 a three-digit one, or 零 and something smaller
+(zero-link-lex).  A bare digit after 百, 千 or 萬 is the shortened form
+(num-short-phrase).  For 億 and 兆 the size of the number added is that
+of its base only; its multiplier is not looked at.
+
+Not done: 十 added after a larger base needs its 一 (一 百 一 十 一, not
+一 百 十 一; Tang 5.8), and 一 百 十 一 still parses.
 
 <ex> 我 食 三 百 二 十 五 個 蘋果
 <ex> 我 食 一 千 兩 百 個 蘋果
@@ -875,12 +922,12 @@ hundred-numeral-lex := base-numeral-lex &
 """
   [ SYNSEM.LOCAL.CAT [ HEAD num-d3,
                        VAL [ SPR < [ LOCAL.CAT.HEAD num-le1 ] >,
-                             COMPS < [ LOCAL.CAT.HEAD num-ple2 ] > ] ] ].
+                             COMPS < [ LOCAL.CAT.HEAD num-c3 ] > ] ] ].
 
 thousand-numeral-lex := base-numeral-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD num-d4,
                        VAL [ SPR < [ LOCAL.CAT.HEAD num-le1 ] >,
-                             COMPS < [ LOCAL.CAT.HEAD num-ple3 ] > ] ] ].
+                             COMPS < [ LOCAL.CAT.HEAD num-c4 ] > ] ] ].
 
 myriad-numeral-lex := base-numeral-lex &
 """
@@ -888,17 +935,17 @@ myriad-numeral-lex := base-numeral-lex &
 """
   [ SYNSEM.LOCAL.CAT [ HEAD num-d8,
                        VAL [ SPR < [ LOCAL.CAT.HEAD num-le4 ] >,
-                             COMPS < [ LOCAL.CAT.HEAD num-ple4 ] > ] ] ].
+                             COMPS < [ LOCAL.CAT.HEAD num-c8 ] > ] ] ].
 
 hundred-million-numeral-lex := base-numeral-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD num-d12,
                        VAL [ SPR < [ LOCAL.CAT.HEAD num-le4 ] >,
-                             COMPS < [ LOCAL.CAT.HEAD num-ple8 ] > ] ] ].
+                             COMPS < [ LOCAL.CAT.HEAD num-c12 ] > ] ] ].
 
 trillion-numeral-lex := base-numeral-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD num-d16,
                        VAL [ SPR < [ LOCAL.CAT.HEAD num-le4 ] >,
-                             COMPS < [ LOCAL.CAT.HEAD num-ple12 ] > ] ] ].
+                             COMPS < [ LOCAL.CAT.HEAD num-c16 ] > ] ] ].
 
 num-mult-phrase := head-final & binary-nonloc-phrase &
 """
@@ -998,7 +1045,7 @@ which is for the arguments of verbs, leaves numerals alone.
                                 VAL [ SUBJ < >,
                                       SPR < >,
                                       COMPS < [ ] >,
-                                      SPEC #spec ] ],
+                                      SPEC #spec & < [ ] > ] ],
     C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
@@ -1006,6 +1053,136 @@ which is for the arguments of verbs, leaves numerals alone.
 ; the general rules leave the dependents of a base to the rules above
 ; (head-comp-phrase does not take a numeral head, see there)
 spec-head-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+;;; 零 inside a number, and the shortened forms (2026-11-26; Tang 5.8)
+
+zero-link-lex := no-rels-hcons-icons-lex-item & non-local-none-lex-item &
+"""
+零 for skipped places inside a number: 四 百 零 六 "406", 七 千 零 二
+"7,002" (said once for any run of zeros).  It means nothing itself: it
+takes the smaller number and the two are what is added after the base.
+After the ERG's "and" inside numbers (c_xp_and-num_le), which is also
+empty and marks its phrase.
+
+One entry for each size of the number that follows (subtypes), since the
+base has to know what it was: 千 takes 零 with one or two digits, not
+with three.
+
+<ex> 我 食 四 百 零 六 個 蘋果
+<ex> 我 食 七 千 零 二 個 蘋果
+<ex> 我 食 四 萬 三 千 零 七 十 六 個 蘋果
+<nex> 我 食 四 百 零 二 十 個 蘋果
+<nex> 我 食 零 六 百 個 蘋果
+<nex> 我 食 四 十 零 六 個 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD num & [ MOD < > ],
+                       VAL [ SUBJ < >,
+                             SPR < >,
+                             SPEC < >,
+                             COMPS < [ LOCAL.CAT [ HEAD num,
+                                                   VAL [ SPR < >,
+                                                         COMPS < > ] ],
+                                       OPT - ] > ] ] ].
+
+zero-link-1-lex := zero-link-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-z1,
+                       VAL.COMPS < [ LOCAL.CAT.HEAD num-ple1 ] > ] ].
+zero-link-2-lex := zero-link-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-z2,
+                       VAL.COMPS < [ LOCAL.CAT.HEAD num-d2 ] > ] ].
+zero-link-3-lex := zero-link-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-z3,
+                       VAL.COMPS < [ LOCAL.CAT.HEAD num-d3 ] > ] ].
+zero-link-4-lex := zero-link-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-z4,
+                       VAL.COMPS < [ LOCAL.CAT.HEAD num-d4 ] > ] ].
+zero-link-8-lex := zero-link-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-z8,
+                       VAL.COMPS < [ LOCAL.CAT.HEAD num-d8 ] > ] ].
+zero-link-12-lex := zero-link-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-z12,
+                       VAL.COMPS < [ LOCAL.CAT.HEAD num-d12 ] > ] ].
+
+num-zero-phrase := head-initial & binary-nonloc-phrase &
+"""
+零 and the number after it.  Adds nothing; what the number is about
+(SPEC) is passed up, so the base adds it as it would the bare number.
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL [ SUBJ < >,
+                               SPR < >,
+                               COMPS < >,
+                               SPEC #spec ] ],
+                   COORD - ],
+    HEAD-DTR zero-link-lex &
+             [ SYNSEM.LOCAL.CAT [ HEAD #head,
+                                  VAL.COMPS < #comp > ] ],
+    NON-HEAD-DTR.SYNSEM #comp & [ LOCAL.CAT.VAL.SPEC #spec ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+num-short-phrase := head-initial & binary-nonloc-phrase &
+"""
+The shortened form: a bare digit straight after 百, 千 or 萬 counts the
+next place down (三 百 二 "320", 千 五 "1,500", 三 萬 五 "35,000"; Tang,
+before 5.12).  The rule adds plus, as num-add-phrase does, but what is
+added is the digit times the next base down, which the rule supplies
+(subtypes, one for each base).  Not in the ERG or Zhong.
+
+The digit is not what the base asks for as its complement (that is a
+full number or 零 and a number), so there is one reading.  Not for 十
+(十 二 is 12) and not done for 億 and 兆.
+
+<ex> 我 有 三 百 二 蚊
+<ex> 我 有 千 五 蚊
+<ex> 我 有 三 萬 五 蚊
+<nex> 我 有 三 百 兩 蚊
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL [ SUBJ < >,
+                               SPR < >,
+                               COMPS < >,
+                               SPEC < [ LOCAL [ CAT #scat,
+                                                CONT.HOOK [ LTOP #top,
+                                                            INDEX #thing ] ] ] > ] ],
+                   COORD - ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & num,
+                                VAL [ SUBJ < >,
+                                      SPR < >,
+                                      COMPS < [ ] >,
+                                      SPEC < [ LOCAL [ CAT #scat,
+                                                       CONT.HOOK.LTOP #bh ] ] > ] ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD num-ple1,
+                                    VAL [ SPR < >,
+                                          COMPS < >,
+                                          SPEC < [ LOCAL.CONT.HOOK.LTOP #dh ] > ] ],
+    C-CONT [ HOOK.LTOP #top,
+             RELS.LIST < arg123-ev-relation &
+                         [ PRED "plus_rel",
+                           LBL #top,
+                           ARG1 #thing,
+                           ARG2 #bh,
+                           ARG3 #th ],
+                         arg123-ev-relation &
+                         [ PRED "times_rel",
+                           LBL #th,
+                           ARG2 #dh,
+                           ARG3 #nh ],
+                         card-relation &
+                         [ LBL #nh ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+num-short-hundred-phrase := num-short-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD num-d3,
+    C-CONT.RELS.LIST < [ ], [ ], [ CARG "10" ] > ].
+num-short-thousand-phrase := num-short-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD num-d4,
+    C-CONT.RELS.LIST < [ ], [ ], [ CARG "100" ] > ].
+num-short-myriad-phrase := num-short-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD num-d8,
+    C-CONT.RELS.LIST < [ ], [ ], [ CARG "1000" ] > ].
 
 frag-num-phrase := unary-phrase &
 """
@@ -1028,8 +1205,11 @@ the readings (Francis Bond, 2026-11-26).
 <ex> 十 二
 <nex> 十 兩
 <nex> 佢 食 三
+
+2026-11-26: the utterance takes no modifier (other-fragment-head), so
+一 in 一 百 is not also an adverb before 百.
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD nom-fragment-head & [ MOD < > ],
+  [ SYNSEM [ LOCAL [ CAT [ HEAD other-fragment-head & [ MOD < > ],
                            VAL [ SUBJ < >,
                                  COMPS < >,
                                  SPR < >,

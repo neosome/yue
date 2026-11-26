@@ -625,7 +625,7 @@ Sentence final particle for polar questions
     
 ;;; Numerals 
 
-一 := numeral-lex &
+一 := digit-numeral-lex &
 """ /jat1/ """
   [ STEM < "一" >,
     SYNSEM.LKEYS.KEYREL.CARG "1"].
@@ -636,23 +636,23 @@ Sentence final particle for polar questions
     SYNSEM [ LOCAL.CAT.HEAD loeng-num,
              LKEYS.KEYREL.CARG "2" ] ].
     
-三 := numeral-lex &
+三 := digit-numeral-lex &
 """ /saam1/ """
   [ STEM < "三" >,
     SYNSEM.LKEYS.KEYREL.CARG "3"].
  
-四:= numeral-lex &
+四 := digit-numeral-lex &
 """ /sei3/ """
   [ STEM < "四" >,
     SYNSEM.LKEYS.KEYREL.CARG "4"].   
 
-五:= numeral-lex &
+五 := digit-numeral-lex &
 """ /ng5/ """
   [ STEM < "五" >,
     SYNSEM.LKEYS.KEYREL.CARG "5"].
 
 ; 2026-11-26: the other digits (Tang 5.1)
-〇 := numeral-lex &
+〇 := nosize-numeral-lex &
   [ STEM < "〇" >,
     SYNSEM.LKEYS.KEYREL.CARG "0"].
 
@@ -2098,7 +2098,7 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
 
 ;;; Numerals (2026-11)
 
-零_num := numeral-lex &
+零_num := nosize-numeral-lex &
   [ STEM < "零" >,
     SYNSEM.LKEYS.KEYREL.CARG "0" ].
 
@@ -2108,22 +2108,22 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
     SYNSEM [ LOCAL.CAT.HEAD ji-num,
              LKEYS.KEYREL.CARG "2" ] ].
 
-六_num := numeral-lex &
+六_num := digit-numeral-lex &
 """ /luk6/ """
   [ STEM < "六" >,
     SYNSEM.LKEYS.KEYREL.CARG "6" ].
 
-七_num := numeral-lex &
+七_num := digit-numeral-lex &
 """ /cat1/ """
   [ STEM < "七" >,
     SYNSEM.LKEYS.KEYREL.CARG "7" ].
 
-八_num := numeral-lex &
+八_num := digit-numeral-lex &
 """ /baat3/ """
   [ STEM < "八" >,
     SYNSEM.LKEYS.KEYREL.CARG "8" ].
 
-九_num := numeral-lex &
+九_num := digit-numeral-lex &
 """ /gau2/ """
   [ STEM < "九" >,
     SYNSEM.LKEYS.KEYREL.CARG "9" ].
@@ -2131,29 +2131,34 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
 十一_num := numeral-lex &
 """ /sap6 jat1/ """
   [ STEM < "十一" >,
-    SYNSEM.LKEYS.KEYREL.CARG "11" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "11" ] ].
 
 十二_num := numeral-lex &
 """ /sap6 ji6/ """
   [ STEM < "十二" >,
-    SYNSEM.LKEYS.KEYREL.CARG "12" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "12" ] ].
 
 二十_num := numeral-lex &
 """ /ji6 sap6/ """
   [ STEM < "二十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "20" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "20" ] ].
 
 三十_num := numeral-lex &
 """ /saam1 sap6/ """
   [ STEM < "三十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "30" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "30" ] ].
 
 一百_num := numeral-lex &
 """ /jat1 baak3/ """
   [ STEM < "一百" >,
-    SYNSEM.LKEYS.KEYREL.CARG "100" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d3,
+             LKEYS.KEYREL.CARG "100" ] ].
 
-幾_num := numeral-lex &
+幾_num := digit-numeral-lex &
 """ /gei2/ """
   [ STEM < "幾" >,
     SYNSEM.LKEYS.KEYREL.CARG "several" ].
@@ -3207,27 +3212,27 @@ sir_title := title-noun-lex &
   [ STEM < "好少" >,
     SYNSEM.LKEYS.KEYREL.PRED "_好少_n_rel" ].
 
-第一_num := numeral-lex &
+第一_num := nosize-numeral-lex &
 """ /dai6 jat1/ """
   [ STEM < "第一" >,
     SYNSEM.LKEYS.KEYREL.CARG "第一" ].
 
-第二_num := numeral-lex &
+第二_num := nosize-numeral-lex &
 """ /dai6 ji6/ """
   [ STEM < "第二" >,
     SYNSEM.LKEYS.KEYREL.CARG "第二" ].
 
-第三_num := numeral-lex &
+第三_num := nosize-numeral-lex &
 """ /dai6 saam1/ """
   [ STEM < "第三" >,
     SYNSEM.LKEYS.KEYREL.CARG "第三" ].
 
-第四_num := numeral-lex &
+第四_num := nosize-numeral-lex &
 """ /dai6 sei3/ """
   [ STEM < "第四" >,
     SYNSEM.LKEYS.KEYREL.CARG "第四" ].
 
-第五_num := numeral-lex &
+第五_num := nosize-numeral-lex &
 """ /dai6 ng5/ """
   [ STEM < "第五" >,
     SYNSEM.LKEYS.KEYREL.CARG "第五" ].
@@ -4174,89 +4179,102 @@ how-question a second reading that was not a question.
 一百_num2 := numeral-lex &
 """ /jat1 baak3/ """
   [ STEM < "一百" >,
-    SYNSEM.LKEYS.KEYREL.CARG "一百" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d3,
+             LKEYS.KEYREL.CARG "一百" ] ].
 
 三十_num2 := numeral-lex &
 """ /saam1 sap6/ """
   [ STEM < "三十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "三十" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "三十" ] ].
 
 四十_num2 := numeral-lex &
 """ /sei3 sap6/ """
   [ STEM < "四十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "四十" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "四十" ] ].
 
 五十_num2 := numeral-lex &
 """ /ng5 sap6/ """
   [ STEM < "五十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "五十" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "五十" ] ].
 
 十六_num2 := numeral-lex &
 """ /sap6 luk6/ """
   [ STEM < "十六" >,
-    SYNSEM.LKEYS.KEYREL.CARG "十六" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "十六" ] ].
 
 十五_num2 := numeral-lex &
 """ /sap6 ng5/ """
   [ STEM < "十五" >,
-    SYNSEM.LKEYS.KEYREL.CARG "十五" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "十五" ] ].
 
 十四_num2 := numeral-lex &
 """ /sap6 sei3/ """
   [ STEM < "十四" >,
-    SYNSEM.LKEYS.KEYREL.CARG "十四" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "十四" ] ].
 
 十三_num2 := numeral-lex &
 """ /sap6 saam1/ """
   [ STEM < "十三" >,
-    SYNSEM.LKEYS.KEYREL.CARG "十三" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "十三" ] ].
 
 十八_num2 := numeral-lex &
 """ /sap6 baat3/ """
   [ STEM < "十八" >,
-    SYNSEM.LKEYS.KEYREL.CARG "十八" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "十八" ] ].
 
 二十_num2 := numeral-lex &
 """ /ji6 sap6/ """
   [ STEM < "二十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "二十" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "二十" ] ].
 
 九十_num2 := numeral-lex &
 """ /gau2 sap6/ """
   [ STEM < "九十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "九十" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d2,
+             LKEYS.KEYREL.CARG "九十" ] ].
 
 一千_num2 := numeral-lex &
 """ /jat1 cin1/ """
   [ STEM < "一千" >,
-    SYNSEM.LKEYS.KEYREL.CARG "一千" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d4,
+             LKEYS.KEYREL.CARG "一千" ] ].
 
 一萬_num2 := numeral-lex &
 """ /jat1 maan6/ """
   [ STEM < "一萬" >,
-    SYNSEM.LKEYS.KEYREL.CARG "一萬" ].
+    SYNSEM [ LOCAL.CAT.HEAD num-d8,
+             LKEYS.KEYREL.CARG "一萬" ] ].
 
-半_num2 := numeral-lex &
+半_num2 := nosize-numeral-lex &
 """ /bun3/ """
   [ STEM < "半" >,
     SYNSEM.LKEYS.KEYREL.CARG "半" ].
 
-幾多_num2 := numeral-lex &
+幾多_num2 := nosize-numeral-lex &
 """ /gei2 do1/ """
   [ STEM < "幾多" >,
     SYNSEM.LKEYS.KEYREL.CARG "幾多" ].
 
-好多_num2 := numeral-lex &
+好多_num2 := nosize-numeral-lex &
 """ /hou2 do1/ """
   [ STEM < "好多" >,
     SYNSEM.LKEYS.KEYREL.CARG "好多" ].
 
-少少_num2 := numeral-lex &
+少少_num2 := nosize-numeral-lex &
 """ /siu2 siu2/ """
   [ STEM < "少少" >,
     SYNSEM.LKEYS.KEYREL.CARG "少少" ].
 
-一啲_num2 := numeral-lex &
+一啲_num2 := nosize-numeral-lex &
 """ /jat1 di1/ """
   [ STEM < "一啲" >,
     SYNSEM.LKEYS.KEYREL.CARG "一啲" ].
@@ -6617,3 +6635,29 @@ check_vo := simple_transitive-verb-lex &
 """ /do1 nin4/ """
   [ STEM < "多年" >,
     SYNSEM.LKEYS.KEYREL.PRED "_多年_n_rel" ].
+
+;;; 零 inside a number (2026-11-26; Tang 5.8)
+
+零_z1 := zero-link-1-lex &
+""" /ling4/ """
+  [ STEM < "零" > ].
+
+零_z2 := zero-link-2-lex &
+""" /ling4/ """
+  [ STEM < "零" > ].
+
+零_z3 := zero-link-3-lex &
+""" /ling4/ """
+  [ STEM < "零" > ].
+
+零_z4 := zero-link-4-lex &
+""" /ling4/ """
+  [ STEM < "零" > ].
+
+零_z8 := zero-link-8-lex &
+""" /ling4/ """
+  [ STEM < "零" > ].
+
+零_z12 := zero-link-12-lex &
+""" /ling4/ """
+  [ STEM < "零" > ].

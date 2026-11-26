@@ -35,6 +35,10 @@ num-no-comp := num-no-comp-phrase.
 num-no-mult := num-no-mult-phrase.
 num-mult := num-mult-phrase.
 num-add := num-add-phrase.
+num-zero := num-zero-phrase.
+num-short-hundred := num-short-hundred-phrase.
+num-short-thousand := num-short-thousand-phrase.
+num-short-myriad := num-short-myriad-phrase.
 frag-num := frag-num-phrase.
 
 bare-np := bare-np-phrase.
