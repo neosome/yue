@@ -837,7 +837,7 @@ def write_vocabulary(
                 readings = align(words, clean(item.jp[n]) if n < len(item.jp) else "")
                 for i, word in enumerate(words):
                     form = show(word, punctuation=False)
-                    if form in known or form in stems or form not in seg.unknown:
+                    if form in known or not (form in stems or form in seg.unknown):
                         continue
                     whole = (
                         len(words) == 1 and block.layout == "igt" and n < len(item.en)
@@ -862,7 +862,10 @@ def write_vocabulary(
                 "in_grammar",
             ]
         )
+        read = {e.orth for e in vocab.entries.values() if e.jyutping}
         for entry in vocab.entries.values():
+            if not entry.jyutping and entry.orth in read:
+                continue  # the same word has an entry with its reading
             gloss = "; ".join(entry.glosses)
             out.writerow(
                 [

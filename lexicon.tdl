@@ -643,3 +643,541 @@ Sentence final particle for polar questions
 
 
     
+
+;;; Vocabulary from Jason Tang's Guide to Cantonese Grammar
+;;; 2026-11-26: the entries whose class is clear; the Jyutping and the
+;;; glosses are the guide's (corpus/tang/vocab.tsv).  The words left out
+;;; are in corpus/tang/vocab-to-check.tsv.
+
+;; Nouns
+
+; zyu1 gu1 lik1 'chocolate'
+朱古力 := common-noun-lex &
+  [ STEM < "朱古力" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_朱古力_n_rel" ].
+
+; hok6 saang1 'student'
+學生 := common-noun-lex &
+  [ STEM < "學生" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_學生_n_rel" ].
+
+; saang1 gwo2 'fruit'
+生果 := common-noun-lex &
+  [ STEM < "生果" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_生果_n_rel" ].
+
+; ci3 so2 'toilet'
+厠所 := common-noun-lex &
+  [ STEM < "厠所" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_厠所_n_rel" ].
+
+; din6 waa2 'phone'
+電話 := common-noun-lex &
+  [ STEM < "電話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_電話_n_rel" ].
+
+; hoeng1 ziu1 'banana'
+香蕉 := common-noun-lex &
+  [ STEM < "香蕉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_香蕉_n_rel" ].
+
+; syut3 'snow'
+雪 := common-noun-lex &
+  [ STEM < "雪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_雪_n_rel" ].
+
+; ce1 'car'
+車 := common-noun-lex &
+  [ STEM < "車" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_車_n_rel" ].
+
+; ngan4 baau1 'wallet/purse'
+銀包 := common-noun-lex &
+  [ STEM < "銀包" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_銀包_n_rel" ].
+
+; cin2 'money'
+錢 := common-noun-lex &
+  [ STEM < "錢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_錢_n_rel" ].
+
+; fo1 hok6 'science'
+科學 := common-noun-lex &
+  [ STEM < "科學" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_科學_n_rel" ].
+
+; fei1 gei1 'aeroplane'
+飛機 := common-noun-lex &
+  [ STEM < "飛機" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_飛機_n_rel" ].
+
+; baa1 si2 'bus'
+巴士 := common-noun-lex &
+  [ STEM < "巴士" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_巴士_n_rel" ].
+
+; laam4 kau4 'basketball'
+籃球 := common-noun-lex &
+  [ STEM < "籃球" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_籃球_n_rel" ].
+
+; haak3 jan4 'customer'
+客人 := common-noun-lex &
+  [ STEM < "客人" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_客人_n_rel" ].
+
+; seoi2 'water'
+水 := common-noun-lex &
+  [ STEM < "水" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_水_n_rel" ].
+
+; hyut3 'blood'
+血 := common-noun-lex &
+  [ STEM < "血" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_血_n_rel" ].
+
+; cyu4 fong2 'kitchen'
+廚房 := common-noun-lex &
+  [ STEM < "廚房" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廚房_n_rel" ].
+
+; caang2 'orange'
+橙 := common-noun-lex &
+  [ STEM < "橙" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_橙_n_rel" ].
+
+; faan6 'rice; rice, meal'
+飯 := common-noun-lex &
+  [ STEM < "飯" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_飯_n_rel" ].
+
+; syut3 gwai6 'fridge'
+雪櫃 := common-noun-lex &
+  [ STEM < "雪櫃" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_雪櫃_n_rel" ].
+
+; gwo2 zap1 'fruit juice'
+果汁 := common-noun-lex &
+  [ STEM < "果汁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_果汁_n_rel" ].
+
+; syu1 'book'
+書 := common-noun-lex &
+  [ STEM < "書" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_書_n_rel" ].
+
+; din6 nou5 'computer'
+電腦 := common-noun-lex &
+  [ STEM < "電腦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_電腦_n_rel" ].
+
+; tim4 ban2 'dessert'
+甜品 := common-noun-lex &
+  [ STEM < "甜品" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_甜品_n_rel" ].
+
+; seon3 'letter/mail'
+信 := common-noun-lex &
+  [ STEM < "信" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_信_n_rel" ].
+
+; siu2 pang4 jau5 'child'
+小朋友 := common-noun-lex &
+  [ STEM < "小朋友" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_小朋友_n_rel" ].
+
+; gaa3 fe1 'coffee'
+咖啡 := common-noun-lex &
+  [ STEM < "咖啡" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咖啡_n_rel" ].
+
+; go1 'song'
+歌 := common-noun-lex &
+  [ STEM < "歌" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_歌_n_rel" ].
+
+; gwong2 dung1 go1 'Cantonese song'
+廣東歌 := common-noun-lex &
+  [ STEM < "廣東歌" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廣東歌_n_rel" ].
+
+; wan6 dung6 jyun4 'sportsperson, athlete'
+運動員 := common-noun-lex &
+  [ STEM < "運動員" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_運動員_n_rel" ].
+
+; laap6 saap3 'rubbish'
+垃圾 := common-noun-lex &
+  [ STEM < "垃圾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_垃圾_n_rel" ].
+
+; sik6 mat6 'food'
+食物 := common-noun-lex &
+  [ STEM < "食物" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_食物_n_rel" ].
+
+; soeng1 coeng4 'shopping mall'
+商場 := common-noun-lex &
+  [ STEM < "商場" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_商場_n_rel" ].
+
+; siu3 waa2 'joke, lit. 'laugh-speech''
+笑話 := common-noun-lex &
+  [ STEM < "笑話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_笑話_n_rel" ].
+
+; hok6 haau6 'school'
+學校 := common-noun-lex &
+  [ STEM < "學校" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_學校_n_rel" ].
+
+; gaai1 'street'
+街 := common-noun-lex &
+  [ STEM < "街" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_街_n_rel" ].
+
+; mou5 'dance (noun)'
+舞 := common-noun-lex &
+  [ STEM < "舞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_舞_n_rel" ].
+
+; gwong2 dung1 waa2 'Cantonese'
+廣東話 := common-noun-lex &
+  [ STEM < "廣東話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廣東話_n_rel" ].
+
+; faat3 man2 'French'
+法文 := common-noun-lex &
+  [ STEM < "法文" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_法文_n_rel" ].
+
+; jing1 man2 'English'
+英文 := common-noun-lex &
+  [ STEM < "英文" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_英文_n_rel" ].
+
+; hon4 man2 'Korean'
+韓文 := common-noun-lex &
+  [ STEM < "韓文" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_韓文_n_rel" ].
+
+; ngaan5 'eye'
+眼 := common-noun-lex &
+  [ STEM < "眼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_眼_n_rel" ].
+
+; goek3 'foot'
+腳 := common-noun-lex &
+  [ STEM < "腳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_腳_n_rel" ].
+
+; uk1 kei2 'home'
+屋企 := common-noun-lex &
+  [ STEM < "屋企" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_屋企_n_rel" ].
+
+
+;; Names
+
+; hoeng1 gong2 'Hong Kong'
+香港 := proper-noun-lex &
+  [ STEM < "香港" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_香港_n_rel" ].
+
+; toi4 waan1 'Taiwan'
+台灣 := proper-noun-lex &
+  [ STEM < "台灣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_台灣_n_rel" ].
+
+; gwong2 dung1 'Canton'
+廣東 := proper-noun-lex &
+  [ STEM < "廣東" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廣東_n_rel" ].
+
+; zung1 gwok3
+中國 := proper-noun-lex &
+  [ STEM < "中國" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_中國_n_rel" ].
+
+; baa1 lai4 tit3 taap3
+巴黎鐵塔 := proper-noun-lex &
+  [ STEM < "巴黎鐵塔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_巴黎鐵塔_n_rel" ].
+
+; aa3 ji4
+阿怡 := proper-noun-lex &
+  [ STEM < "阿怡" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿怡_n_rel" ].
+
+
+;; Kin terms
+
+; de1 di4 'daddy'
+爹哋 := kin-noun-lex &
+  [ STEM < "爹哋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爹哋_n_rel" ].
+
+; maa1 mi4 'mommy'
+媽咪 := kin-noun-lex &
+  [ STEM < "媽咪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_媽咪_n_rel" ].
+
+; aa3 go1 'brother'
+阿哥 := kin-noun-lex &
+  [ STEM < "阿哥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿哥_n_rel" ].
+
+; aa3 baa4 'Dad'
+阿爸 := kin-noun-lex &
+  [ STEM < "阿爸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿爸_n_rel" ].
+
+; lou5 po4 'wife'
+老婆 := kin-noun-lex &
+  [ STEM < "老婆" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_老婆_n_rel" ].
+
+; lou5 gung1 'husband'
+老公 := kin-noun-lex &
+  [ STEM < "老公" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_老公_n_rel" ].
+
+
+;; Role nouns
+
+; lou5 sai3 'boss'
+老細 := role-noun-lex &
+  [ STEM < "老細" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_老細_n_rel" ].
+
+; neoi5 pang4 jau5 'girlfriend'
+女朋友 := role-noun-lex &
+  [ STEM < "女朋友" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_女朋友_n_rel" ].
+
+
+;; Classifiers
+
+; bun2 'counter for books'
+本 := classifier-lex &
+  [ STEM < "本" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_本_x_rel" ].
+
+; gaa3 'counter for vehicles'
+架 := classifier-lex &
+  [ STEM < "架" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_架_x_rel" ].
+
+; fung1 'counter for letters'
+封 := classifier-lex &
+  [ STEM < "封" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_封_x_rel" ].
+
+
+;; Adjectives
+
+; gwai3 'expensive'
+貴 := pred-adj-optspr-lex &
+  [ STEM < "貴" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_貴_a_rel" ].
+
+; jit6 'hot'
+熱 := pred-adj-optspr-lex &
+  [ STEM < "熱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_熱_a_rel" ].
+
+; tim4 'sweet'
+甜 := pred-adj-optspr-lex &
+  [ STEM < "甜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_甜_a_rel" ].
+
+; lek1 'smart, skillful; to be smart'
+叻 := pred-adj-optspr-lex &
+  [ STEM < "叻" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_叻_a_rel" ].
+
+; ho2 oi3 'cute'
+可愛 := pred-adj-optspr-lex &
+  [ STEM < "可愛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_可愛_a_rel" ].
+
+; gau6 'old'
+舊 := pred-adj-optspr-lex &
+  [ STEM < "舊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_舊_a_rel" ].
+
+; nau1 'angry'
+嬲 := pred-adj-optspr-lex &
+  [ STEM < "嬲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嬲_a_rel" ].
+
+; hung2 bou3 'scary'
+恐怖 := pred-adj-optspr-lex &
+  [ STEM < "恐怖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_恐怖_a_rel" ].
+
+; faai3 'fast'
+快 := pred-adj-optspr-lex &
+  [ STEM < "快" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_快_a_rel" ].
+
+; maan6 'slow'
+慢 := pred-adj-optspr-lex &
+  [ STEM < "慢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_慢_a_rel" ].
+
+; mun6 'bored'
+悶 := pred-adj-optspr-lex &
+  [ STEM < "悶" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_悶_a_rel" ].
+
+; tou5 ngo6 'hungry'
+肚餓 := pred-adj-optspr-lex &
+  [ STEM < "肚餓" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_肚餓_a_rel" ].
+
+; dak1 haan4 'available/free'
+得閒 := pred-adj-optspr-lex &
+  [ STEM < "得閒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_得閒_a_rel" ].
+
+
+;; Intransitive verbs
+
+; tiu3 mou5 'to dance'
+跳舞 := simple_intransitive-verb-lex &
+  [ STEM < "跳舞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_跳舞_v_rel" ].
+
+; zau2 'to leave'
+走 := simple_intransitive-verb-lex &
+  [ STEM < "走" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_走_v_rel" ].
+
+; jau1 sik1 'to rest'
+休息 := simple_intransitive-verb-lex &
+  [ STEM < "休息" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_休息_v_rel" ].
+
+; haang4 gaai1 'to stroll around'
+行街 := simple_intransitive-verb-lex &
+  [ STEM < "行街" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_行街_v_rel" ].
+
+; hoi1 wui2 'to have a meeting'
+開會 := simple_intransitive-verb-lex &
+  [ STEM < "開會" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_開會_v_rel" ].
+
+; gong2 je5 'to talk stuff (intransitive)'
+講嘢 := simple_intransitive-verb-lex &
+  [ STEM < "講嘢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_講嘢_v_rel" ].
+
+; kei5 'to stand'
+企 := simple_intransitive-verb-lex &
+  [ STEM < "企" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_企_v_rel" ].
+
+; ceot1 faat3 'to set off'
+出發 := simple_intransitive-verb-lex &
+  [ STEM < "出發" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出發_v_rel" ].
+
+; seng2 'to wake up'
+醒 := simple_intransitive-verb-lex &
+  [ STEM < "醒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_醒_v_rel" ].
+
+; gaam2 fei4 'to lose weight'
+減肥 := simple_intransitive-verb-lex &
+  [ STEM < "減肥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_減肥_v_rel" ].
+
+; tiu3 'to jump'
+跳 := simple_intransitive-verb-lex &
+  [ STEM < "跳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_跳_v_rel" ].
+
+
+;; Transitive verbs (the object can be left out)
+
+; daa2 'to hit'
+打 := simple_transitive-verb-lex &
+  [ STEM < "打" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打_v_rel" ].
+
+; gei3 'to send'
+寄 := simple_transitive-verb-lex &
+  [ STEM < "寄" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_寄_v_rel" ].
+
+; jam2 'to drink'
+飲 := simple_transitive-verb-lex &
+  [ STEM < "飲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_飲_v_rel" ].
+
+; zyu2 'to cook'
+煮 := simple_transitive-verb-lex &
+  [ STEM < "煮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_煮_v_rel" ].
+
+; zoek3 'to wear'
+着 := simple_transitive-verb-lex &
+  [ STEM < "着" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_着_v_rel" ].
+
+; dang2 'to wait'
+等 := simple_transitive-verb-lex &
+  [ STEM < "等" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_等_v_rel" ].
+
+; hok6 'to learn, study; to learn'
+學 := simple_transitive-verb-lex &
+  [ STEM < "學" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_學_v_rel" ].
+
+; teng1 'to listen'
+聽 := simple_transitive-verb-lex &
+  [ STEM < "聽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聽_v_rel" ].
+
+; gong2 'to speak; to talk'
+講 := simple_transitive-verb-lex &
+  [ STEM < "講" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_講_v_rel" ].
+
+; wan2 'to find; to look for'
+搵 := simple_transitive-verb-lex &
+  [ STEM < "搵" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_搵_v_rel" ].
+
+; zaan6 'to earn'
+賺 := simple_transitive-verb-lex &
+  [ STEM < "賺" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_賺_v_rel" ].
+
+; taan4 'to play (an instrument)'
+彈 := simple_transitive-verb-lex &
+  [ STEM < "彈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_彈_v_rel" ].
+
+; sou2 'to count'
+數 := simple_transitive-verb-lex &
+  [ STEM < "數" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_數_v_rel" ].
+
+; tai2 'to watch; to look at/watch/read'
+睇 := simple_transitive-verb-lex &
+  [ STEM < "睇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_睇_v_rel" ].
+
+; zaa1 'to hold/grab'
+揸 := simple_transitive-verb-lex &
+  [ STEM < "揸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_揸_v_rel" ].
+
+; zo2 'to block, to be in the way'
+阻 := simple_transitive-verb-lex &
+  [ STEM < "阻" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阻_v_rel" ].

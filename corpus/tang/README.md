@@ -8,6 +8,7 @@ The source itself is not in this repository.
 |------|----------|
 | `examples.tsv` | every example: id, section, layout, type (`s` sentence, `frag` phrase or word), well-formedness, text, segmented text, Jyutping, word gloss, translation, notes |
 | `vocab.tsv` | vocabulary: form, Jyutping, gloss, guessed part of speech, source, sections, whether the form is already in `lexicon.tdl` |
+| `vocab-to-check.tsv` | the vocabulary not yet in the grammar (2026-11-26), grouped by the question that has to be answered first, with an empty `decision` column; written by hand, not by the script |
 | `../../tsdb/skeletons/tang/` | the examples as an [incr tsdb()] skeleton |
 | `extract.py` | the script that produced all of the above |
 

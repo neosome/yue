@@ -3,7 +3,7 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 日	jat6	sun; day		list,text	2,4,5	
 晴	cing4	clear sky		text	2	
 青	cing1			text	2	
-朱古力	zyu1 gu1 lik1	chocolate		list,text	2,6	
+朱古力	zyu1 gu1 lik1	chocolate		list,text	2,6	yes
 唔	m4	not		list,text	2,3,6	yes
 五	ng5	5		table,text	2,5.1	yes
 蝴蝶	wu4 dip6	→ wu4 dip2		text	2	
@@ -12,9 +12,9 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 方言	fong1 jin4			text	2	
 官話	gun1 waa2			text	2	
 現代標準漢語	jin6 doi6 biu1 zeon2 hon3 jyu5			text	2	
-廣東話	gwong2 dung1 waa2	Cantonese		list,text	2,6	
+廣東話	gwong2 dung1 waa2	Cantonese		list,text	2,6	yes
 粵語	jyut6 jyu5			text	2	
-廣東	gwong2 dung1	Canton		list,text	2,6	
+廣東	gwong2 dung1	Canton		list,text	2,6	yes
 書面語	syu1 min2 jyu5			text	2	
 文言	man4 jin4			text	2	
 白話文	baak6 waa2 man4			text	2	
@@ -40,40 +40,40 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 佢	keoi5	he/she/it		list,text	3,4	yes
 老師	lou5 si1	teacher		list	3,4,6	yes
 你	nei5	you		list,text	3,4	yes
-學生	hok6 saang1	student		list	3	
+學生	hok6 saang1	student		list	3	yes
 薯仔	syu4 zai2	potato		list	3	yes
-生果	saang1 gwo2	fruit		list	3	
+生果	saang1 gwo2	fruit		list	3	yes
 喺	hai2	to be at	verb	list,text	3,6	
-厠所	ci3 so2	toilet		list	3	
-老細	lou5 sai3	boss		list,table	3,4,4.1	
+厠所	ci3 so2	toilet		list	3	yes
+老細	lou5 sai3	boss		list,table	3,4,4.1	yes
 位	wai2	position, seat		list,text	3,4	
 家姐	gaa1 ze1	older sister		list	3	yes
 高	gou1	tall; to be tall		list,text	3,6	yes
-肚餓	tou5 ngo6	hungry		list	3,6	
+肚餓	tou5 ngo6	hungry		list	3,6	yes
 細佬	sai3 lou2	younger brother		list	3,4,6	yes
 好	hou2	very; properly		list,text	3,4,6	
 矮	ngai2	short		list	3	yes
 唔係	m4 hai6	not		list,text	3,6	
-電話	din6 waa2	phone		list	3,4	
+電話	din6 waa2	phone		list	3,4	yes
 幾	gei2	quite; a few		list,text	3,5	
-貴	gwai3	expensive		list	3	
-爹哋	de1 di4	daddy		list	3,6	
+貴	gwai3	expensive		list	3	yes
+爹哋	de1 di4	daddy		list	3,6	yes
 但係	daan6 hai6	but		list	3	
 啲	di1	more/a bit		list,text	3,4,5	
 黃色	wong4 sik1	yellow		list	3,4	
-香蕉	hoeng1 ziu1	banana		list,table	3,4,4.1	
-雪	syut3	snow		list	3	
+香蕉	hoeng1 ziu1	banana		list,table	3,4,4.1	yes
+雪	syut3	snow		list	3	yes
 黑色	hak1 sik1	black		list	3	
 有	jau5	to have	verb	list,text	3	yes
-車	ce1	car		list,text	3,4,6	
+車	ce1	car		list,text	3,4,6	yes
 細妹	sai3 mui2	younger sister		list	3,6	yes
 人	jan4	person, people		list	3,4	yes
-銀包	ngan4 baau1	wallet/purse		list	3	
-錢	cin2	money		list	3	
+銀包	ngan4 baau1	wallet/purse		list	3	yes
+錢	cin2	money		list	3	yes
 冇	mou5	to not have	verb	list,text	3,6	
 無	mou5	to not have	verb	list,text	3	
-媽咪	maa1 mi4	mommy		list	3,6	
-阿哥	aa3 go1	brother		list	3	
+媽咪	maa1 mi4	mommy		list	3,6	yes
+阿哥	aa3 go1	brother		list	3	yes
 响	hoeng2			text	3	
 度	dou6	place/location; place		text	3,4	
 嘅	ge3			text	3,4	yes
@@ -81,42 +81,42 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 謂語	wai6 jyu5			text	3	
 動詞	dung6 ci4			text	3	
 賓語	ban1 jyu5			text	3	
-科學	fo1 hok6	science		list,table	4,4.1	
+科學	fo1 hok6	science		list,table	4,4.1	yes
 貓	maau1	cat		list,table	4,4.1	yes
-香港	hoeng1 gong2	Hong Kong		list	4	
-飛機	fei1 gei1	aeroplane		list	4	
-巴士	baa1 si2	bus		list	4	
+香港	hoeng1 gong2	Hong Kong		list	4	yes
+飛機	fei1 gei1	aeroplane		list	4	yes
+巴士	baa1 si2	bus		list	4	yes
 蘋果	ping4 gwo2	apple		list	4	yes
-籃球	laam4 kau4	basketball		list	4	
-客人	haak3 jan4	customer		list	4	
+籃球	laam4 kau4	basketball		list	4	yes
+客人	haak3 jan4	customer		list	4	yes
 蚊	man1	dollar		list	4,6	
 年	nin4	year		list,text	4,5	
 對	deoi3	pair		list,text	4,6	
 手	sau2	hand		list	4	yes
 杯	bui1	cup		list	4	
-熱	jit6	hot		list	4	
-水	seoi2	water		list	4,6	
-血	hyut3	blood		list	4	
-廚房	cyu4 fong2	kitchen		list	4	
-橙	caang2	orange		list	4	
+熱	jit6	hot		list	4	yes
+水	seoi2	water		list	4,6	yes
+血	hyut3	blood		list	4	yes
+廚房	cyu4 fong2	kitchen		list	4	yes
+橙	caang2	orange		list	4	yes
 碗	wun2	bowl		list	4	
-飯	faan6	rice; rice, meal		list,text	4,6	
-雪櫃	syut3 gwai6	fridge		list	4	
-甜	tim4	sweet		list	4	
-叻	lek1	smart, skillful; to be smart		list,text	4,6	
-果汁	gwo2 zap1	fruit juice		list	4	
+飯	faan6	rice; rice, meal		list,text	4,6	yes
+雪櫃	syut3 gwai6	fridge		list	4	yes
+甜	tim4	sweet		list	4	yes
+叻	lek1	smart, skillful; to be smart		list,text	4,6	yes
+果汁	gwo2 zap1	fruit juice		list	4	yes
 每	mui5	every		list,text	4	
 都	dou1	also		list,text	4,6	
-可愛	ho2 oi3	cute		list	4	
-本	bun2	counter for books	classifier	list	4	
-書	syu1	book		list	4	
-舊	gau6	old		list	4	
-架	gaa3	counter for vehicles	classifier	list,text	4	
+可愛	ho2 oi3	cute		list	4	yes
+本	bun2	counter for books	classifier	list	4	yes
+書	syu1	book		list	4	yes
+舊	gau6	old		list	4	yes
+架	gaa3	counter for vehicles	classifier	list,text	4	yes
 靚	leng3	pretty		list	4	yes
-老婆	lou5 po4	wife		list	4	
-老公	lou5 gung1	husband		list	4	
-女朋友	neoi5 pang4 jau5	girlfriend		list	4,6	
-電腦	din6 nou5	computer		list	4	
+老婆	lou5 po4	wife		list	4	yes
+老公	lou5 gung1	husband		list	4	yes
+女朋友	neoi5 pang4 jau5	girlfriend		list	4,6	yes
+電腦	din6 nou5	computer		list	4	yes
 個	go3			text	4	yes
 一	jat1	one; 1		table,text	4,5.1	yes
 呢	ni1/nei1			text	4	yes
@@ -133,8 +133,8 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 分類詞	fan1 leoi6 ci4			text	4	
 量詞	loeng6 ci4			text	4	
 兩	loeng5			text	5	yes
-二	ji6	2		table,text	5,5.1	
-十	sap6	10		table,text	5,5.1	
+二	ji6	2		table,text	5,5.1	yes
+十	sap6	10		table,text	5,5.1	yes
 三百二十	saam1 baak3 ji6 sap6			text	5	
 三百二	saam1 baak3 ji6			text	5	
 一千五百	jat1 cin1 ng5 baak3			text	5	
@@ -186,108 +186,108 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 一年(嘅)時間	jat1 nin4 (ge3) si4 gaan3			text	5	
 (之)前	zi1 cin4	before		text	5	
 (之)後	zi1 hau6	after		text	5	
-零	ling4	0		table,text	5,5.1	
+零	ling4	0		table,text	5,5.1	yes
 二十	ji6 sap6	20		table,text	5,5.1	
 廿	jaa6			text	5	yes
 三十	saam1 sap6			text	5	
 卅	saa1 aa6			text	5	yes
-打	daa2	to hit	verb	list	6	
+打	daa2	to hit	verb	list	6	yes
 食	sik6	to eat; eat	verb	list,text	6	yes
-甜品	tim4 ban2	dessert		list	6	
-寄	gei3	to send	verb	list	6	
-封	fung1	counter for letters	classifier	list	6	
-信	seon3	letter/mail		list	6	
+甜品	tim4 ban2	dessert		list	6	yes
+寄	gei3	to send	verb	list	6	yes
+封	fung1	counter for letters	classifier	list	6	yes
+信	seon3	letter/mail		list	6	yes
 滾	gwan2	to boil	verb	list	6	
-小朋友	siu2 pang4 jau5	child		list	6	
-飲	jam2	to drink	verb	list	6	
-咖啡	gaa3 fe1	coffee		list	6	
-煮	zyu2	to cook	verb	list	6	
-着	zoek3	to wear	verb	list	6	
+小朋友	siu2 pang4 jau5	child		list	6	yes
+飲	jam2	to drink	verb	list	6	yes
+咖啡	gaa3 fe1	coffee		list	6	yes
+煮	zyu2	to cook	verb	list	6	yes
+着	zoek3	to wear	verb	list	6	yes
 衫	saam1	clothes		list	6	yes
-等	dang2	to wait	verb	list	6	
-歌	go1	song		list	6	
-廣東歌	gwong2 dung1 go1	Cantonese song		list	6	
-運動員	wan6 dung6 jyun4	sportsperson, athlete		list	6	
+等	dang2	to wait	verb	list	6	yes
+歌	go1	song		list	6	yes
+廣東歌	gwong2 dung1 go1	Cantonese song		list	6	yes
+運動員	wan6 dung6 jyun4	sportsperson, athlete		list	6	yes
 跑	paau2	to run	verb	list	6	yes
 長跑	coeng4 paau2	long distance running		list	6	
 去	heoi3	to go	verb	list	6	yes
 日本	jat6 bun2	Japan		list	6	yes
-學	hok6	to learn, study; to learn	verb	list,text	6	
-跳舞	tiu3 mou5	to dance	verb	list	6	
-台灣	toi4 waan1	Taiwan		list	6	
-走	zau2	to leave	verb	list,text	6	
+學	hok6	to learn, study; to learn	verb	list,text	6	yes
+跳舞	tiu3 mou5	to dance	verb	list	6	yes
+台灣	toi4 waan1	Taiwan		list	6	yes
+走	zau2	to leave	verb	list,text	6	yes
 試	si3	to try	verb	list	6	yes
-休息	jau1 sik1	to rest	verb	list	6	
+休息	jau1 sik1	to rest	verb	list	6	yes
 買	maai5	to buy	verb	list	6	yes
-垃圾	laap6 saap3	rubbish		list	6	
-食物	sik6 mat6	food		list	6	
-聽	teng1	to listen	verb	list	6	
+垃圾	laap6 saap3	rubbish		list	6	yes
+食物	sik6 mat6	food		list	6	yes
+聽	teng1	to listen	verb	list	6	yes
 聲	seng1	sound, voice; literally means 'sound'		list,text	6	
 掂	dim3	to touch	verb	list	6	
 俾	bei2	to let, allow	verb	list	6	
-講	gong2	to speak; to talk	verb	list	6	
+講	gong2	to speak; to talk	verb	list	6	yes
 再	zoi3	again, furthermore		list	6	
 病	beng6	to be sick, sickness	verb	list	6	
 肥	fei4	fat		list	6	yes
 明	ming4	to understand	verb	list	6	
 喊	haam3	to cry	verb	list	6	yes
 約	joek3	to make appointment	verb	list	6	
-得閒	dak1 haan4	available/free		list	6	
+得閒	dak1 haan4	available/free		list	6	yes
 突然間	dat6 jin4 gaan1	suddenly		list	6	
-嬲	nau1	angry		list	6	
-恐怖	hung2 bou3	scary		list	6	
-阻	zo2	to block, to be in the way	verb	list	6	
-搵	wan2	to find; to look for	verb	list,text	6	
-商場	soeng1 coeng4	shopping mall		list	6	
-行街	haang4 gaai1	to stroll around	verb	list,text	6	
-開會	hoi1 wui2	to have a meeting	verb	list	6	
-屋企	uk1 kei2	home		list	6	
+嬲	nau1	angry		list	6	yes
+恐怖	hung2 bou3	scary		list	6	yes
+阻	zo2	to block, to be in the way	verb	list	6	yes
+搵	wan2	to find; to look for	verb	list,text	6	yes
+商場	soeng1 coeng4	shopping mall		list	6	yes
+行街	haang4 gaai1	to stroll around	verb	list,text	6	yes
+開會	hoi1 wui2	to have a meeting	verb	list	6	yes
+屋企	uk1 kei2	home		list	6	yes
 朋友	pang4 jau5	friend		list	6	yes
-講嘢	gong2 je5	to talk stuff (intransitive)	verb	list	6	
-企	kei5	to stand	verb	list	6	
-笑話	siu3 waa2	joke, lit. 'laugh-speech'		list	6	
-出發	ceot1 faat3	to set off	verb	list	6	
+講嘢	gong2 je5	to talk stuff (intransitive)	verb	list	6	yes
+企	kei5	to stand	verb	list	6	yes
+笑話	siu3 waa2	joke, lit. 'laugh-speech'		list	6	yes
+出發	ceot1 faat3	to set off	verb	list	6	yes
 全部	cyun4 bou6	all		list	6	
-法文	faat3 man2	French		list	6	
-英文	jing1 man2	English		list	6	
-韓文	hon4 man2	Korean		list	6	
+法文	faat3 man2	French		list	6	yes
+英文	jing1 man2	English		list	6	yes
+韓文	hon4 man2	Korean		list	6	yes
 未	mei6	not yet		list,text	6	
 瞓覺	fan3 gaau3	to sleep	verb	list,text	6	yes
-學校	hok6 haau6	school		list	6	
+學校	hok6 haau6	school		list	6	yes
 對面	deoi3 min6	opposite		list	6	
 聽日	ting1 jat6	tomorrow		list,table	6,5.5.1	
-賺	zaan6	to earn	verb	list	6	
+賺	zaan6	to earn	verb	list	6	yes
 一定	jat1 ding6	definitely		list	6	
-醒	seng2	to wake up	verb	list	6	
-快	faai3	fast		list	6	
-慢	maan6	slow		list,text	6	
+醒	seng2	to wake up	verb	list	6	yes
+快	faai3	fast		list	6	yes
+慢	maan6	slow		list,text	6	yes
 行	haang4	to walk	verb	list,text	6	yes
-彈	taan4	to play (an instrument)	verb	list	6	
+彈	taan4	to play (an instrument)	verb	list	6	yes
 不停	bat1 ting4	non-stop		list	6	
 嘔	au2	vomit		list	6	
-悶	mun6	bored		list	6	
+悶	mun6	bored		list	6	yes
 死	sei2	die		list	6	yes
 成功	sing4 gung1	success, to succeed		list	6	
-數	sou2	to count	verb	list	6	
+數	sou2	to count	verb	list	6	yes
 望	mong6	look		list	6	yes
 踢	tek3	to kick	verb	list	6	yes
 旅行	leoi5 hang4	trip, travel		list	6	
 決定	kyut3 ding6	to decide	verb	list	6	
-減肥	gaam2 fei4	to lose weight	verb	list	6	
+減肥	gaam2 fei4	to lose weight	verb	list	6	yes
 表演	biu2 jin2	to perform	verb	list	6	
-睇	tai2	to watch; to look at/watch/read	verb	list,text	6	
+睇	tai2	to watch; to look at/watch/read	verb	list,text	6	yes
 送	sung3	to gift	verb	text	6	
 畀	bei2	to give	verb	text	6	
 交	gaau1	to hand over	verb	text	6	
 停	ting4	to stop	verb	text	6	
-跳	tiu3	to jump	verb	text	6	
-舞	mou5	dance (noun)		text	6	
+跳	tiu3	to jump	verb	text	6	yes
+舞	mou5	dance (noun)		text	6	yes
 跳緊舞	tiu3 gan2 mou5			text	6	
 食飯	sik6 faan6			text	6	
-街	gaai1	street		text	6	
+街	gaai1	street		text	6	yes
 瞓	fan3	to lie down	verb	text	6	yes
 覺	gaau3			text	6	
-揸	zaa1	to hold/grab	verb	text	6	
+揸	zaa1	to hold/grab	verb	text	6	yes
 揸車	zaa1 ce1			text	6	
 我食飯	ngo5 sik6 faan6	I have a meal		text	6	
 舊年	gau6 nin2	last year		table,text	6,5.5.1	
@@ -326,17 +326,17 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 次	ci3	times, regardless of the action being completed or not		text	6	
 下	haa5	brief action		text	6	
 餐	caan1	originally the counter for 'meals'		text	6	
-眼	ngaan5	eye		text	6	
-腳	goek3	foot		text	6	
+眼	ngaan5	eye		text	6	yes
+腳	goek3	foot		text	6	yes
 拳	kyun4	fist		text	6	
 倒	dou2			text	6	
-〇	ling4	0		table	5.1	
-六	luk6	6		table	5.1	
-七	cat1	7		table	5.1	
+〇	ling4	0		table	5.1	yes
+六	luk6	6		table	5.1	yes
+七	cat1	7		table	5.1	yes
 三	saam1	3		table	5.1	yes
-八	baat3	8		table	5.1	
+八	baat3	8		table	5.1	yes
 四	sei3	4		table	5.1	yes
-九	gau2	9		table	5.1	
+九	gau2	9		table	5.1	yes
 十一	sap6 jat1	11		table	5.1	
 十六	sap6 luk6	16		table	5.1	
 十二	sap6 ji6	12		table	5.1	
@@ -437,11 +437,17 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 一個月	jat1 go3 jyut6	a month		table	5.5.3	
 一年	jat1 nin4	a year		table	5.5.3	
 要	jiu3	want		example	4.1.1	
-中國	zung1 gwok3			example	4.2	
-巴黎鐵塔	baa1 lai4 tit3 taap3			example	4.2	
+隻	zek3			example	4.1.1,4.3,5.4,6.3	yes
+中國	zung1 gwok3			example	4.2	yes
+巴黎鐵塔	baa1 lai4 tit3 taap3			example	4.2	yes
+見	gin3			example	4.3	yes
 㗎	gaa3			example	4.3	
 歲	seoi3			example	5.1,5.4	
-兆	siu6			example	5.2	
+百	baak3			example	5.2,5.3,6.5	yes
+千	cin1			example	5.2	yes
+萬	maan6			example	5.2	yes
+億	jik1			example	5.2	yes
+兆	siu6			example	5.2	yes
 名	ming4			example	5.2	
 加	gaa1			example	5.4	
 畢業	bat1 jip6			example	5.4	
@@ -462,11 +468,14 @@ orth	jyutping	gloss	pos_guess	source	sections	in_grammar
 頭	tau4			example	5.5.3	
 之	zi1			example	5.5.3	
 鐘頭	zung1 tau4			example	5.5.3,6.8	
+我哋	ngo5 dei6			example	6.3	yes
 唱	coeng3			example	6.3	
+件	gin6			example	6.3	yes
 份	fan6			example	6.3	
 把	baa2			example	6.3	
 會	wui3			example	6.3	
-阿怡	aa3 ji4			example	6.3	
-阿爸	aa3 baa4	Dad		example	6.4	
+阿怡	aa3 ji4			example	6.3	yes
+老豆	lou5 dau6			example	6.3	yes
+阿爸	aa3 baa4	Dad		example	6.4	yes
 識	sik1			example	6.5	
 返	faan1			example	6.5	
