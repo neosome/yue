@@ -2113,7 +2113,7 @@ only the reading with 而家 as a time adverb.
 Not covered: a numeral without a demonstrative; that phrase is built by
 the bare noun phrase rule and cannot be told from a plain noun here.
 """
-  [ SYNSEM.LOCAL [ CAT [ HEAD #head & noun,
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head & noun & [ TIME - ],
                          VAL #val ],
                    COORD - ],
     HEAD-DTR [ SYNSEM.LOCAL [ CAT [ HEAD #head,
@@ -2558,8 +2558,7 @@ a noun phrase by itself, like a classifier and noun.
 <ex> 我 要 兩 個
 <nex> 我 要 個
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD common & [ TIME -,
-                                           MOD < >,
+  [ SYNSEM [ LOCAL [ CAT [ HEAD common & [ MOD < >,
                                            POSSESSOR nonpossessive ],
                            POSSESSUM nonpossessive,
                            VAL [ SUBJ < >,
@@ -2586,18 +2585,29 @@ a noun phrase by itself, like a classifier and noun.
 ; subtypes, not on clp-n-phrase, so that a reduplicated classifier
 ; (clp-n-quant-phrase, with the reduplication rules) can be a noun phrase
 ; with nothing missing.
-; number + classifier: may be a noun phrase by itself
-clp-n-num-phrase := clp-n-phrase &
+; 2026-11-26: whether the understood noun is a time noun is also stated
+; on the subtypes: a thing for classifiers that count things, an occasion
+; (a time) for event classifiers (see "Event classifiers")
+clp-n-num-super := clp-n-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT [ HEAD det & [ PRON - ],
                                              VAL.SPR < > ] ] >,
     ARGS < spec-head-phrase > ].
 
-; bare classifier: needs a demonstrative
-clp-n-bare-phrase := clp-n-phrase &
+clp-n-bare-super := clp-n-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT -,
                                  LOCAL.CAT [ HEAD det & [ PRON - ],
                                              VAL.SPR < > ] ] >,
     ARGS < bare-clp-phrase > ].
+
+; number + classifier: may be a noun phrase by itself
+clp-n-num-phrase := clp-n-num-super &
+  [ SYNSEM.LOCAL.CAT.HEAD.TIME -,
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD noun-cls ] > ].
+
+; bare classifier: needs a demonstrative
+clp-n-bare-phrase := clp-n-bare-super &
+  [ SYNSEM.LOCAL.CAT.HEAD.TIME -,
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD noun-cls ] > ].
 
 ditrans-verb-lex := verb-lex & ditransitive-lex-item &
 """
@@ -3766,7 +3776,8 @@ so the result is a complete noun phrase.
 <ex> 個 個 都 食 蘋果
 <ex> 我 鍾意 個 個
 """
-  [ SYNSEM.LOCAL.CAT.VAL.SPR < >,
+  [ SYNSEM.LOCAL.CAT [ HEAD.TIME -,
+                       VAL.SPR < > ],
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD quant-cls ] > ].
 
 ; classifiers are plain classifiers, and only those take a noun by the
@@ -3800,6 +3811,35 @@ adverb (redup-ecl-lex-rule).  趟 and 勻 are candidates.
 """
   [ SYNSEM.LOCAL.CAT.HEAD event-cls ].
 
+clp-n-event-num-phrase := clp-n-num-super &
+"""
+A numeral and an event classifier with no noun: 三 次 "three times", 第一
+次 "the first time".  As for other classifiers the rule supplies the
+understood noun, but here it is a time noun (an occasion), so the phrase
+is a time expression: np-time-adv-phrase makes it a modifier before the
+clause or the verb phrase, with time_p between the event and the
+occasion.  It is not possessed and is no possessor (those are not time
+nouns).  As a time noun phrase it can still be an object (用 一 次), until
+the count after the verb has its own analysis.
+
+<ex> 佢 第一 次 食 蘋果
+<ex> 第一 次 佢 食 蘋果
+<nex> 佢 食 第一 次 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.TIME +,
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD event-cls ] > ].
+
+clp-n-event-bare-phrase := clp-n-bare-super &
+"""
+An event classifier with a demonstrative or 每 and no noun: 呢 次 "this
+time", 每 次 "every time".  A time noun, as clp-n-event-num-phrase.
+
+<ex> 呢 次 佢 食 蘋果
+<ex> 佢 每 次 都 遲到
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.TIME +,
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD event-cls ] > ].
+
 redup-ecl-lex-rule := same-modified-lex-rule &
                       same-light-lex-rule &
                       same-ctxt-lex-rule &
@@ -3810,7 +3850,8 @@ redup-ecl-lex-rule := same-modified-lex-rule &
 A doubled event classifier is an adverb before the verb phrase: 次 次
 "every time".  It keeps the classifier's predicate, quantifies the
 occasion with every_q as redup-cl-lex-rule does for things, and locates
-the event at the occasion (loc_nonsp, as the ERG does for "every time").
+the event at the occasion with time_p, the relation of 今日 and of 呢 次
+(the ERG has loc_nonsp for "every time").
 It attaches where the pre-verbal adverbs do (vp-pre-adv), so it follows
 the subject; 次 次 before the subject is not covered.  It is not a noun
 phrase: a doubled event classifier takes no noun and is no argument.
@@ -3846,7 +3887,7 @@ phrase: a doubled event classifier takes no noun and is no argument.
                            ARG0 #occasion,
                            RSTR #harg ],
                          arg12-ev-relation &
-                         [ PRED "loc_nonsp_rel",
+                         [ PRED "time_p_rel",
                            LBL #vltop,
                            ARG0 #loc,
                            ARG1 #event,
