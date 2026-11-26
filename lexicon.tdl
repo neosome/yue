@@ -1876,10 +1876,6 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "年" >,
     SYNSEM.LKEYS.KEYREL.PRED "_年_x_rel" ].
 
-個月_cl2 := classifier-lex &
-  [ STEM < "個月" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_個月_x_rel" ].
-
 分鐘_cl2 := classifier-lex &
 """ /fan1 zung1/ """
   [ STEM < "分鐘" >,
@@ -6456,8 +6452,20 @@ check_vo := simple_transitive-verb-lex &
 
 ; 2026-11-23: added from 2026-11-23-redup.tsv by add_yue_words.py
 
-; every time; (次次 都 "every time")
-次次_adv := int-adv-vp-pre-lex &
-""" /ci3 ci3/ """
-  [ STEM < "次次" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_次次_a_rel" ].
+
+; 2026-11-26: added from 2026-11-26-not-classifiers.tsv by add_yue_words.py
+
+; Kobe; was a guessed classifier (from 户)
+神戶_pn := proper-noun-lex &
+  [ STEM < "神戶" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_神戶_n_rel" ].
+
+; pencil case; was a guessed classifier (from 袋)
+筆袋_n := common-noun-lex &
+  [ STEM < "筆袋" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_筆袋_n_rel" ].
+
+; dark circles under the eyes; was a guessed classifier (from 圈)
+黑眼圈_n := common-noun-lex &
+  [ STEM < "黑眼圈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_黑眼圈_n_rel" ].

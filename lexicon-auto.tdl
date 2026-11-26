@@ -96,10 +96,6 @@
   [ STEM < "下" >,
     SYNSEM.LKEYS.KEYREL.PRED "_下_a_rel" ].
 
-一個_cl := classifier-lex &  ; guess:cl guess-gloss; one (measure)
-  [ STEM < "一個" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一個_x_rel" ].
-
 因為_p := prep-lex &  ; 因为 p_-_n-mod_le used; because
   [ STEM < "因為" >,
     SYNSEM.LKEYS.KEYREL.PRED "_因為_p_rel" ].
@@ -1431,10 +1427,6 @@ Tom_pn := proper-noun-lex &  ; Tom n_-_h_pn_le used
 枱_n := common-noun-lex &  ; 桌子 n_-_c_le aligned-used; table
   [ STEM < "枱" >,
     SYNSEM.LKEYS.KEYREL.PRED "_枱_n_rel" ].
-
-次次_cl := classifier-lex &  ; 次 guess:cl guess-cmn; every time
-  [ STEM < "次次" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_次次_x_rel" ].
 
 生日_n := common-noun-lex &  ; 生日 n_-_le used; birthday
   [ STEM < "生日" >,
@@ -10268,10 +10260,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "土生土長" >,
     SYNSEM.LKEYS.KEYREL.PRED "_土生土長_n_rel" ].
 
-在座_cl := classifier-lex &  ; 座 guess:cl guess-cmn; present and seated
-  [ STEM < "在座" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_在座_x_rel" ].
-
 地圖_n := common-noun-lex &  ; 地图 n_-_le used; map
   [ STEM < "地圖" >,
     SYNSEM.LKEYS.KEYREL.PRED "_地圖_n_rel" ].
@@ -13732,10 +13720,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "神情" >,
     SYNSEM.LKEYS.KEYREL.PRED "_神情_n_rel" ].
 
-神戶_cl := classifier-lex &  ; 户 guess:cl guess-cmn
-  [ STEM < "神戶" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_神戶_x_rel" ].
-
 神社_n := unknown-noun-lex &  ; 社 guess:n guess-cmn
   [ STEM < "神社" >,
     SYNSEM.LKEYS.KEYREL.PRED "_神社_n_rel" ].
@@ -13895,10 +13879,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 筆友_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "筆友" >,
     SYNSEM.LKEYS.KEYREL.PRED "_筆友_n_rel" ].
-
-筆袋_cl := classifier-lex &  ; 袋 guess:cl guess-cmn; pencil case
-  [ STEM < "筆袋" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_筆袋_x_rel" ].
 
 等如_vt := simple_transitive-verb-lex &  ; guess:v guess-upos
   [ STEM < "等如" >,
@@ -16191,10 +16171,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 黑夜不再來_pn := unknown-name-lex &  ; guess:pn guess-upos
   [ STEM < "黑夜不再來" >,
     SYNSEM.LKEYS.KEYREL.PRED "_黑夜不再來_n_rel" ].
-
-黑眼圈_cl := classifier-lex &  ; 圈 guess:cl guess-cmn; dark circle
-  [ STEM < "黑眼圈" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_黑眼圈_x_rel" ].
 
 點唱_vt := simple_transitive-verb-lex &  ; guess:v guess-upos
   [ STEM < "點唱" >,
