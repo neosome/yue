@@ -38,6 +38,7 @@ num-add := num-add-phrase.
 num-zero := num-zero-phrase.
 num-ord := num-ord-phrase.
 num-frac := num-frac-phrase.
+num-pair := num-pair-phrase.
 clp-add := clp-add-phrase.
 num-min := num-min-phrase.
 hour-minute := hour-minute-phrase.

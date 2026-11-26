@@ -630,7 +630,7 @@ Sentence final particle for polar questions
   [ STEM < "一" >,
     SYNSEM.LKEYS.KEYREL.CARG "1"].
     
-兩 := numeral-lex &
+兩 := unit-numeral-lex &
 """ /loeng5/ """
   [ STEM < "兩" >,
     SYNSEM [ LOCAL.CAT.HEAD loeng-num,
@@ -6835,6 +6835,36 @@ check_vo := simple_transitive-verb-lex &
 第_ord := ord-link-lex &
 """ /dai6/ """
   [ STEM < "第" > ].
+
+大約_approx := approx-link-lex &
+""" /daai6 joek3/ about, before a number (Tang 5.20) """
+  [ STEM < "大約" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大約_x_deg_rel" ].
+
+大概_approx := approx-link-lex &
+""" /daai6 koi3/ about, before a number """
+  [ STEM < "大概" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大概_x_deg_rel" ].
+
+差唔多_approx := approx-link-lex &
+""" /caa1 m4 do1/ nearly, before a number (Tang 5.20) """
+  [ STEM < "差唔多" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_差唔多_x_deg_rel" ].
+
+秒_cl := classifier-lex &
+""" /miu5/ second (Tang 5.33) """
+  [ STEM < "秒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_秒_x_rel" ].
+
+秒鐘_cl := classifier-lex &
+""" /miu5 zung1/ second (Tang 5.33) """
+  [ STEM < "秒鐘" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_秒_x_rel" ].
+
+箱_cl := classifier-lex &
+""" /soeng1/ a box of (Tang 5.20) """
+  [ STEM < "箱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_箱_x_rel" ].
 
 負_neg := neg-link-lex &
 """ /fu6/ minus (Tang 5.13) """

@@ -194,6 +194,8 @@ link-num := num.
 ord-num := nosize-num & link-num.
 neg-num := nosize-num & link-num.
 frac-num := link-num.
+approx-num := nosize-num & link-num.
+pair-num := nosize-num.
 cl-add := head.
 num-d1 := num-ple1 & cl-num & clk-step.
 num-d2 := num-ple2 & cl-num & num-c3 & base-num.
@@ -842,7 +844,13 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 numeral-lex :=  numeral-super-lex & non-local-none-lex-item &
 [ SYNSEM.LOCAL.CAT.VAL.SPEC <  [ LOCAL.CAT.HEAD [PRON + ] ] > ].
 
-digit-numeral-lex := numeral-lex &
+; 2026-11-26: the listed one-digit words, 兩 included: what num-pair-phrase joins
+unit-numeral-lex := numeral-lex.
+; a number the lexicon does not list (generic_num): its own type, so that
+; a rule asking for a unit-numeral-lex does not take it
+generic-numeral-lex := numeral-lex.
+
+digit-numeral-lex := unit-numeral-lex &
 """
 一 to 九 (兩 has its own head and 二 a narrower one, see cl-num) and 幾 "a few",
 which stands where a digit does (十 幾, 幾 百).
@@ -1397,6 +1405,96 @@ nothing.
                                         SPEC #spec ] ] ],
     NON-HEAD-DTR.SYNSEM #spr,
     C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Roughly a number (2026-11-26; Tang 5.20, 5.22)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+approx-link-lex := single-rel-lex-item & basic-icons-lex-item &
+                   no-hcons-lex-item & non-local-none-lex-item &
+"""
+大約, 大概, 差唔多 "about, nearly" before a number: 大約 六 個 人 "about
+six people".  The same shape as 第 and 負: a word that takes a complete
+number (num-ord-phrase).  Its relation has ARG1 what is counted and ARG2
+the label of the number.  In the ERG "about" is a degree specifier of
+the number and shares its label (av_-_dg-jo-num_le); here the number can
+be several words, so its label is the argument.  The same words are
+also adverbs before a verb (呢度 差唔多 有 五 十 箱 文件).
+
+The number is one a classifier can take, 兩 included, and not bare 二.
+The result is a number a classifier takes, but no part of a larger
+number and not the hour (大約 八 點 is not done).
+
+<ex> 我 食 大約 六 個 蘋果
+<ex> 我 食 大約 兩 個 蘋果
+<ex> 我 食 大約 一 百 二 十 個 蘋果
+<nex> 我 食 大約 二 個 蘋果
+<nex> 我 食 六 大約 個 蘋果
+<nex> 我 食 第 大約 六 個 蘋果
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD approx-num & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 COMPS < [ LOCAL.CAT [ HEAD cl-num & num-le12,
+                                                       VAL [ SPR < >,
+                                                             COMPS < >,
+                                                             SPEC < [ LOCAL.CONT.HOOK.LTOP #nh ] > ] ],
+                                           OPT - ] >,
+                                 SPEC < [ LOCAL [ CAT.HEAD [ PRON + ],
+                                                  CONT.HOOK [ LTOP #lbl,
+                                                              INDEX #arg1 ] ] ] > ] ],
+                     CONT [ HOOK.LTOP #lbl,
+                            RELS.LIST < #rel > ] ],
+             LKEYS.KEYREL arg12-ev-relation & #rel & [ LBL #lbl,
+                                                       ARG1 #arg1,
+                                                       ARG2 #nh ] ] ].
+
+num-pair-phrase := binary-nonloc-phrase & binary-phrase &
+"""
+Two digits side by side for a small range: 三 四 分鐘 "three or four
+minutes", 一 兩 日 "a day or two", 五 六 歲 "five or six years old".  The
+second is the one next to the classifier, so it is 兩 and not 二 (一 兩
+日).  The rule has no head: the result is its own kind of number.
+The rule adds num_or (my name): ARG1 what is counted, ARG2 and ARG3 the
+labels of the two digits, in the shape of times and plus.  The ERG has
+"three or four" as ordinary coordination.
+
+Both are single digit words (not a number written as one token: 九零三
+九零三 is a number said twice).  The result is a number a classifier takes
+and no part of a larger number (三 四 十 "thirty or forty" and 十 三 四
+"thirteen or fourteen" are not done).  That the two digits are
+neighbours (三 四, not 三 七) is not checked.
+
+<ex> 我 食 三 四 個 蘋果
+<ex> 我 食 一 兩 個 蘋果
+<nex> 我 食 三 四 五 個 蘋果
+<nex> 我 食 三 十 個 四 蘋果
+<nex> 我 食 三 第 四 個 蘋果
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD pair-num & [ MOD < > ],
+                         VAL [ SUBJ < >,
+                               SPR < >,
+                               COMPS < >,
+                               SPEC < [ LOCAL [ CAT #scat,
+                                                CONT.HOOK [ LTOP #top,
+                                                            INDEX #thing ] ] ] > ] ],
+                   COORD - ],
+    ARGS < unit-numeral-lex &
+           [ SYNSEM.LOCAL.CAT [ HEAD num-le1,
+                                VAL.SPEC < [ LOCAL.CONT.HOOK.LTOP #h1 ] > ] ],
+           unit-numeral-lex &
+           [ SYNSEM.LOCAL.CAT [ HEAD cl-num & num-le1,
+                                VAL.SPEC < [ LOCAL [ CAT #scat,
+                                                     CONT.HOOK.LTOP #h2 ] ] > ] ] >,
+    C-CONT [ HOOK.LTOP #top,
+             RELS.LIST < arg123-ev-relation &
+                         [ PRED "num_or_rel",
+                           LBL #top,
+                           ARG1 #thing,
+                           ARG2 #h1,
+                           ARG3 #h2 ] >,
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
 
