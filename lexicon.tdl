@@ -6893,3 +6893,920 @@ check_vo := simple_transitive-verb-lex &
 """ /gaak3/ a compartment, a shelf """
   [ STEM < "格" >,
     SYNSEM.LKEYS.KEYREL.PRED "_格_x_rel" ].
+
+; 2026-11-26: added from 2026-11-26-little-prince.tsv by add_yue_words.py
+
+; prince; 193 units; wn:n hk:-
+王子_n := common-noun-lex &
+""" /wong4 zi2/ """
+  [ STEM < "王子" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_王子_n_rel" ].
+
+; planet; 48 units; wn:an hk:-
+行星_n := common-noun-lex &
+""" /hang4 sing1/ """
+  [ STEM < "行星" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_行星_n_rel" ].
+
+; planet; 25 units; wn:n hk:n:1; CC-Canto: (noun) (of astronomy) Planet
+星球_n := common-noun-lex &
+""" /sing1 kau4/ """
+  [ STEM < "星球" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星球_n_rel" ].
+
+; rose; 23 units; wn:- hk:-
+玫瑰花_n := common-noun-lex &
+""" /mui4 gwai3 faa1/ """
+  [ STEM < "玫瑰花" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_玫瑰花_n_rel" ].
+
+; geographer; 22 units; wn:- hk:-
+地理學家_n := common-noun-lex &
+""" /dei6 lei5 hok6 gaa1/ """
+  [ STEM < "地理學家" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_地理學家_n_rel" ].
+
+; monkey(猢猻 樹 baobab); 21 units; wn:- hk:-
+猢猻_n := common-noun-lex &
+""" /wu4 syun1/ """
+  [ STEM < "猢猻" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_猢猻_n_rel" ].
+
+; desert; 19 units; wn:n hk:-
+沙漠_n := common-noun-lex &
+""" /saa1 mok6/ """
+  [ STEM < "沙漠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_沙漠_n_rel" ].
+
+; sheep; 18 units; wn:n hk:-
+綿羊_n := common-noun-lex &
+""" /min4 joeng4/ """
+  [ STEM < "綿羊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_綿羊_n_rel" ].
+
+; lamb,little sheep; 16 units; wn:- hk:-; CC-Canto: the slang for a scooter or moped; literal meaning 'sheep'
+綿羊仔_n := common-noun-lex &
+""" /min4 joeng2 zai2/ """
+  [ STEM < "綿羊仔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_綿羊仔_n_rel" ].
+
+; asteroid; 11 units; wn:n hk:-
+小行星_n := common-noun-lex &
+""" /siu2 haang4 sing1/ """
+  [ STEM < "小行星" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_小行星_n_rel" ].
+
+; drunkard; 11 units; wn:n hk:-; CC-Canto: (noun) 1. Drunky; 2. Alcoholic
+酒鬼_n := common-noun-lex &
+""" /zau2 gwai2/ """
+  [ STEM < "酒鬼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_酒鬼_n_rel" ].
+
+; python,boa; 9 units; wn:n hk:-
+蟒蛇_n := common-noun-lex &
+""" /mong5 se4/ """
+  [ STEM < "蟒蛇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_蟒蛇_n_rel" ].
+
+; boa constrictor; 4 units; wn:- hk:-; CC-Canto: a boa constrictor [written and colloquial]; a big penis [colloquial]
+大蟒蛇_n := common-noun-lex &
+  [ STEM < "大蟒蛇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大蟒蛇_n_rel" ].
+
+; railway switchman; 8 units; wn:- hk:-
+扳道員_n := common-noun-lex &
+""" /paan1 dou6 jyun4/ """
+  [ STEM < "扳道員" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_扳道員_n_rel" ].
+
+; picture; 7 units; wn:n hk:-
+圖畫_n := common-noun-lex &
+""" /tou4 waa2/ """
+  [ STEM < "圖畫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_圖畫_n_rel" ].
+
+; glass cover; 7 units; wn:- hk:-
+玻璃罩_n := common-noun-lex &
+  [ STEM < "玻璃罩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_玻璃罩_n_rel" ].
+
+; extinct volcano; 7 units; wn:- hk:-; CC-Canto: extinct volcano
+死火山_n := common-noun-lex &
+  [ STEM < "死火山" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_死火山_n_rel" ].
+
+; active volcano; 3 units; wn:- hk:-
+活火山_n := common-noun-lex &
+  [ STEM < "活火山" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_活火山_n_rel" ].
+
+; volcano; 6 units; wn:an hk:n:1
+火山_n := common-noun-lex &
+""" /fo2 saan1/ """
+  [ STEM < "火山" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_火山_n_rel" ].
+
+; pulley; 7 units; wn:- hk:-
+滑輪_n := common-noun-lex &
+""" /waat6 leon4/ """
+  [ STEM < "滑輪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_滑輪_n_rel" ].
+
+; geography; 5 units; wn:- hk:-
+地理_n := common-noun-lex &
+""" /dei6 lei5/ """
+  [ STEM < "地理" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_地理_n_rel" ].
+
+; mood; 5 units; wn:n hk:n:2
+心情_n := common-noun-lex &
+""" /sam1 cing4/ """
+  [ STEM < "心情" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_心情_n_rel" ].
+
+; train; 5 units; wn:n hk:n:1
+列車_n := common-noun-lex &
+""" /lit6 ce1/ """
+  [ STEM < "列車" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_列車_n_rel" ].
+
+; night sky; 4 units; wn:- hk:-
+夜空_n := common-noun-lex &
+""" /je6 hung1/ """
+  [ STEM < "夜空" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_夜空_n_rel" ].
+
+; subject(of a king); 4 units; wn:- hk:-
+子民_n := common-noun-lex &
+""" /zi2 man4/ """
+  [ STEM < "子民" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_子民_n_rel" ].
+
+; Your Majesty; 4 units; wn:- hk:-
+陛下_n := common-noun-lex &
+""" /bai6 haa6/ """
+  [ STEM < "陛下" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_陛下_n_rel" ].
+
+; hunter; 4 units; wn:- hk:-
+獵人_n := common-noun-lex &
+""" /lip6 jan4/ """
+  [ STEM < "獵人" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_獵人_n_rel" ].
+
+; merchant; 4 units; wn:n hk:-
+商人_n := common-noun-lex &
+""" /soeng1 jan4/ """
+  [ STEM < "商人" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_商人_n_rel" ].
+
+; laughter; 4 units; wn:n hk:-
+笑聲_n := common-noun-lex &
+""" /siu3 seng1/ """
+  [ STEM < "笑聲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_笑聲_n_rel" ].
+
+; life; 3 units; wn:n hk:n:3; CC-Canto: one's lifetime
+人生_n := common-noun-lex &
+""" /jan4 sang1/ """
+  [ STEM < "人生" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_人生_n_rel" ].
+
+; belly; 3 units; wn:- hk:-
+肚皮_n := common-noun-lex &
+""" /tou5 pei4/ """
+  [ STEM < "肚皮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_肚皮_n_rel" ].
+
+; figure,numeral; 3 units; wn:- hk:-; CC-Canto: noun; numbers; numerals
+數目字_n := common-noun-lex &
+""" /sou3 muk6 zi6/ """
+  [ STEM < "數目字" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_數目字_n_rel" ].
+
+; stool,chair; 3 units; wn:n hk:-; CC-Canto: bench; stool; chair
+凳_n := common-noun-lex &
+  [ STEM < "凳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_凳_n_rel" ].
+
+; hammer; 3 units; wn:- hk:-; CC-Canto: hammer (spoken)
+鎚仔_n := common-noun-lex &
+""" /ceoi4 zai2/ """
+  [ STEM < "鎚仔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鎚仔_n_rel" ].
+
+; machine; 3 units; wn:n hk:-; CC-Canto: (noun) equipment
+機器_n := common-noun-lex &
+""" /gei1 hei3/ """
+  [ STEM < "機器" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_機器_n_rel" ].
+
+; golden hair; 3 units; wn:- hk:-
+金髮_n := common-noun-lex &
+""" /gam1 faat3/ """
+  [ STEM < "金髮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_金髮_n_rel" ].
+
+; petal; 3 units; wn:n hk:-
+花瓣_n := common-noun-lex &
+""" /faa1 faan2/ """
+  [ STEM < "花瓣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_花瓣_n_rel" ].
+
+; seedling; 3 units; wn:- hk:-
+幼苗_n := common-noun-lex &
+""" /jau3 miu4/ """
+  [ STEM < "幼苗" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_幼苗_n_rel" ].
+
+; radiance; 3 units; wn:n hk:-
+光芒_n := common-noun-lex &
+""" /gwong1 mong4/ """
+  [ STEM < "光芒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_光芒_n_rel" ].
+
+; screen; 3 units; wn:- hk:-
+屏風_n := common-noun-lex &
+""" /ping4 fung1/ """
+  [ STEM < "屏風" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_屏風_n_rel" ].
+
+; ermine,fur; 3 units; wn:n hk:-
+貂皮_n := common-noun-lex &
+""" /diu1 pei4/ """
+  [ STEM < "貂皮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_貂皮_n_rel" ].
+
+; death penalty; 3 units; wn:n hk:-
+死刑_n := common-noun-lex &
+""" /sei2 jing4/ """
+  [ STEM < "死刑" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_死刑_n_rel" ].
+
+; mountain range; 3 units; wn:n hk:-
+山脈_n := common-noun-lex &
+""" /saan1 mak6/ """
+  [ STEM < "山脈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_山脈_n_rel" ].
+
+; town; 3 units; wn:n hk:-
+城鎮_n := common-noun-lex &
+""" /sing4 zan3/ """
+  [ STEM < "城鎮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_城鎮_n_rel" ].
+
+; rock; 3 units; wn:n hk:-
+岩石_n := common-noun-lex &
+""" /ngaam4 sek6/ """
+  [ STEM < "岩石" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_岩石_n_rel" ].
+
+; echo; 3 units; wn:n hk:n:1
+回音_n := common-noun-lex &
+""" /wui4 jam1/ """
+  [ STEM < "回音" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_回音_n_rel" ].
+
+; wheat; 3 units; wn:n hk:-
+小麥_n := common-noun-lex &
+""" /siu2 mak6/ """
+  [ STEM < "小麥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_小麥_n_rel" ].
+
+; field; 3 units; wn:n hk:nr:1; CC-Canto: field; farm M: 片piàn [片]; a surname; a Kangxi radical 102; to farm; to
+田_n := common-noun-lex &
+  [ STEM < "田" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_田_n_rel" ].
+
+; wheat; 3 units; wn:- hk:nr:1; CC-Canto: wheat; barley; oats; rye; a surname; wheat; barley; oats; rye; a surna
+麥_n := common-noun-lex &
+  [ STEM < "麥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_麥_n_rel" ].
+
+; thorn; 12 units; wn:nv hk:-; CC-Canto: (adjective) 1. Stimulated; 2. Irritated; (noun) Splinter; thorn; sting
+刺_n := common-noun-lex &
+  [ STEM < "刺" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_刺_n_rel" ].
+
+; bucket; 3 units; wn:n hk:-; CC-Canto: (noun) Water bucket
+水桶_n := common-noun-lex &
+""" /seoi2 tung2/ """
+  [ STEM < "水桶" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_水桶_n_rel" ].
+
+; scenery; 3 units; wn:n hk:n:1
+景色_n := common-noun-lex &
+""" /ging2 sik1/ """
+  [ STEM < "景色" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_景色_n_rel" ].
+
+; wild beast; 2 units; wn:n hk:-
+野獸_n := common-noun-lex &
+""" /je5 sau3/ """
+  [ STEM < "野獸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_野獸_n_rel" ].
+
+; grammar; 2 units; wn:n hk:-
+文法_n := common-noun-lex &
+""" /man4 faat3/ """
+  [ STEM < "文法" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_文法_n_rel" ].
+
+; opinion; 2 units; wn:n hk:n:2; CC-Canto: opinions or views
+睇法_n := common-noun-lex &
+""" /tai2 faat3/ """
+  [ STEM < "睇法" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_睇法_n_rel" ].
+
+; impression; 2 units; wn:n hk:n:2
+印象_n := common-noun-lex &
+""" /jan3 zoeng6/ """
+  [ STEM < "印象" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_印象_n_rel" ].
+
+; topic; 2 units; wn:n hk:n:4
+話題_n := common-noun-lex &
+""" /waa6 tai4/ """
+  [ STEM < "話題" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_話題_n_rel" ].
+
+; number(label); 2 units; wn:- hk:-; CC-Canto: (noun) Number
+編號_n := common-noun-lex &
+""" /pin1 hou6/ """
+  [ STEM < "編號" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_編號_n_rel" ].
+
+; dress; 2 units; wn:n hk:-
+服飾_n := common-noun-lex &
+""" /fuk6 sik1/ """
+  [ STEM < "服飾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_服飾_n_rel" ].
+
+; discipline; 2 units; wn:- hk:n:1
+紀律_n := common-noun-lex &
+""" /gei2 leot6/ """
+  [ STEM < "紀律" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_紀律_n_rel" ].
+
+; breeze; 2 units; wn:- hk:-
+微風_n := common-noun-lex &
+""" /mei4 fung1/ """
+  [ STEM < "微風" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_微風_n_rel" ].
+
+; mushroom; 2 units; wn:n hk:-
+蘑菇_n := common-noun-lex &
+""" /mo4 gu1/ """
+  [ STEM < "蘑菇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_蘑菇_n_rel" ].
+
+; smoke; 2 units; wn:n hk:n:3; CC-Canto: (noun) ace (of cards); cigarette or pipe tobacco M: 根gēn [根]; smoke; m
+煙_n := common-noun-lex &
+  [ STEM < "煙" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_煙_n_rel" ].
+
+; starlight; 2 units; wn:a hk:-
+星光_n := common-noun-lex &
+""" /sing1 gwong1/ """
+  [ STEM < "星光" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_星光_n_rel" ].
+
+; claw; 2 units; wn:- hk:-
+利爪_n := common-noun-lex &
+""" /lei6 zaau2/ """
+  [ STEM < "利爪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_利爪_n_rel" ].
+
+; robe; 2 units; wn:- hk:-; CC-Canto: gown (lined); robe; cloak
+袍_n := common-noun-lex &
+  [ STEM < "袍" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_袍_n_rel" ].
+
+; authority; 2 units; wn:n hk:-
+權威_n := common-noun-lex &
+""" /kyun4 wai1/ """
+  [ STEM < "權威" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_權威_n_rel" ].
+
+; monarch; 2 units; wn:n hk:-
+君主_n := common-noun-lex &
+""" /gwan1 zyu2/ """
+  [ STEM < "君主" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_君主_n_rel" ].
+
+; seabird; 2 units; wn:- hk:-
+海鳥_n := common-noun-lex &
+""" /hoi2 niu5/ """
+  [ STEM < "海鳥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_海鳥_n_rel" ].
+
+; star; 2 units; wn:n hk:-
+恆星_n := common-noun-lex &
+""" /hang4 sing1/ """
+  [ STEM < "恆星" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_恆星_n_rel" ].
+
+; right moment; 2 units; wn:n hk:-
+時機_n := common-noun-lex &
+""" /si4 gei1/ """
+  [ STEM < "時機" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_時機_n_rel" ].
+
+; palm; 2 units; wn:an hk:n:2
+手掌_n := common-noun-lex &
+""" /sau2 zoeng2/ """
+  [ STEM < "手掌" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_手掌_n_rel" ].
+
+; island; 2 units; wn:n hk:-
+島_n := common-noun-lex &
+  [ STEM < "島" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_島_n_rel" ].
+
+; meaning; 2 units; wn:n hk:n:2
+意義_n := common-noun-lex &
+""" /ji3 ji6/ """
+  [ STEM < "意義" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_意義_n_rel" ].
+
+; forehead; 2 units; wn:n hk:n:1
+額頭_n := common-noun-lex &
+""" /ngaak6 tau4/ """
+  [ STEM < "額頭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_額頭_n_rel" ].
+
+; character; 2 units; wn:- hk:n:1
+品格_n := common-noun-lex &
+""" /ban2 gaak3/ """
+  [ STEM < "品格" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_品格_n_rel" ].
+
+; army; 2 units; wn:- hk:-
+大軍_n := common-noun-lex &
+""" /daai6 gwan1/ """
+  [ STEM < "大軍" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大軍_n_rel" ].
+
+; sand; 2 units; wn:- hk:-
+沙地_n := common-noun-lex &
+""" /saa1 dei6/ """
+  [ STEM < "沙地" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_沙地_n_rel" ].
+
+; top of the head; 2 units; wn:- hk:-
+頭頂_n := common-noun-lex &
+""" /tau4 deng2/ """
+  [ STEM < "頭頂" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_頭頂_n_rel" ].
+
+; riddle; 2 units; wn:- hk:-
+謎語_n := common-noun-lex &
+""" /mai4 jyu5/ """
+  [ STEM < "謎語" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_謎語_n_rel" ].
+
+; gun; 2 units; wn:- hk:n:1; CC-Canto: name of a comet; gun; firearm; rifle; spear; thing with shape or funct
+槍_n := common-noun-lex &
+  [ STEM < "槍" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_槍_n_rel" ].
+
+; shop; 2 units; wn:- hk:n:2; CC-Canto: a shop lot; store; shop
+鋪頭_n := common-noun-lex &
+""" /pou3 tau2/ """
+  [ STEM < "鋪頭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鋪頭_n_rel" ].
+
+; spring water; 2 units; wn:n hk:-
+泉水_n := common-noun-lex &
+""" /cyun4 seoi2/ """
+  [ STEM < "泉水" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_泉水_n_rel" ].
+
+; soul; 2 units; wn:- hk:-; CC-Canto: soul
+心靈_n := common-noun-lex &
+""" /sam1 ling4/ """
+  [ STEM < "心靈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_心靈_n_rel" ].
+
+; moonlight; 2 units; wn:- hk:-; CC-Canto: (noun) moon
+月光_n := common-noun-lex &
+""" /jyut6 gwong1/ """
+  [ STEM < "月光" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_月光_n_rel" ].
+
+; village; 2 units; wn:- hk:-
+村落_n := common-noun-lex &
+""" /cyun1 lok6/ """
+  [ STEM < "村落" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_村落_n_rel" ].
+
+; venom; 2 units; wn:n hk:-
+毒液_n := common-noun-lex &
+""" /duk6 jik6/ """
+  [ STEM < "毒液" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_毒液_n_rel" ].
+
+; bark; 2 units; wn:n hk:-
+樹皮_n := common-noun-lex &
+""" /syu6 pei4/ """
+  [ STEM < "樹皮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_樹皮_n_rel" ].
+
+; lamp-lighting(點燈 人 lamplighter); 19 units; wn:- hk:-
+點燈_n := common-noun-lex &
+""" /dim2 dang1/ """
+  [ STEM < "點燈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_點燈_n_rel" ].
+
+; dusk; 3 units; wn:- hk:-; CC-Canto: sunset
+黃昏_tm := time-noun-lex &
+""" /wong4 fan1/ """
+  [ STEM < "黃昏" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_黃昏_n_rel" ].
+
+; evening; 3 units; wn:n hk:-
+傍晚_tm := time-noun-lex &
+""" /pong4 maan5/ """
+  [ STEM < "傍晚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_傍晚_n_rel" ].
+
+; Turkey; 3 units; wn:an hk:-
+土耳其_pn := proper-noun-lex &
+""" /tou2 ji5 kei4/ """
+  [ STEM < "土耳其" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_土耳其_n_rel" ].
+
+; Africa; 3 units; wn:an hk:-
+非洲_pn := proper-noun-lex &
+""" /fei1 zau1/ """
+  [ STEM < "非洲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_非洲_n_rel" ].
+
+; the Sahara; 3 units; wn:a hk:-
+撒哈拉沙漠_pn := proper-noun-lex &
+""" /saat3 haa1 laai1 saa1 mok6/ """
+  [ STEM < "撒哈拉沙漠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_撒哈拉沙漠_n_rel" ].
+
+; unique; 8 units; wn:a hk:-; CC-Canto: (adjective) Unique
+獨一無二_adj := pred-adj-optspr-lex &
+""" /duk6 jat1 mou4 ji6/ """
+  [ STEM < "獨一無二" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_獨一無二_a_rel" ].
+
+; fragile; 4 units; wn:a hk:-; CC-Canto: fragile
+脆弱_adj := pred-adj-optspr-lex &
+""" /ceoi3 joek6/ """
+  [ STEM < "脆弱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_脆弱_a_rel" ].
+
+; modest; 3 units; wn:- hk:-; CC-Canto: humble
+謙虛_adj := pred-adj-optspr-lex &
+""" /him1 heoi1/ """
+  [ STEM < "謙虛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_謙虛_a_rel" ].
+
+; careful; 3 units; wn:- hk:a:2
+細心_adj := pred-adj-optspr-lex &
+""" /sai3 sam1/ """
+  [ STEM < "細心" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_細心_a_rel" ].
+
+; sharp; 3 units; wn:a hk:a:1; CC-Canto: (adjective) Top-graded (e.g. students); point (of needle); sharp; shre
+尖_adj := pred-adj-optspr-lex &
+  [ STEM < "尖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_尖_a_rel" ].
+
+; identical; 5 units; wn:a hk:i:2 l:2 a:1; CC-Canto: identical
+一模一樣_adj := pred-adj-optspr-lex &
+""" /jat1 mou4 jat1 joeng6/ """
+  [ STEM < "一模一樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一模一樣_a_rel" ].
+
+; conceited; 11 units; wn:- hk:-
+自戀_adj := pred-adj-optspr-lex &
+""" /zi6 lyun2/ """
+  [ STEM < "自戀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_自戀_a_rel" ].
+
+; lonely; 2 units; wn:- hk:a:1
+孤獨_adj := pred-adj-optspr-lex &
+""" /gu1 duk6/ """
+  [ STEM < "孤獨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_孤獨_a_rel" ].
+
+; gloomy; 2 units; wn:a hk:-; CC-Canto: gloomy; to feel blue
+憂鬱_adj := pred-adj-optspr-lex &
+""" /jau1 wat1/ """
+  [ STEM < "憂鬱" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_憂鬱_a_rel" ].
+
+; magnificent; 2 units; wn:a hk:a:3; CC-Canto: amazing scene; broad and great (scenery)
+壯觀_adj := pred-adj-optspr-lex &
+""" /zong3 gun1/ """
+  [ STEM < "壯觀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_壯觀_a_rel" ].
+
+; monotonous; 2 units; wn:- hk:-; CC-Canto: (adjective) Samey
+單調_adj := pred-adj-optspr-lex &
+""" /daan1 diu6/ """
+  [ STEM < "單調" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_單調_a_rel" ].
+
+; grand; 2 units; wn:a hk:-; CC-Canto: well-dressed
+隆重_adj := pred-adj-optspr-lex &
+""" /lung4 zung6/ """
+  [ STEM < "隆重" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_隆重_a_rel" ].
+
+; sad; 2 units; wn:- hk:-
+傷感_adj := pred-adj-optspr-lex &
+""" /soeng1 gam2/ """
+  [ STEM < "傷感" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_傷感_a_rel" ].
+
+; naive; 2 units; wn:ar hk:-
+天真_adj := pred-adj-optspr-lex &
+""" /tin1 zan1/ """
+  [ STEM < "天真" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_天真_a_rel" ].
+
+; pale; 2 units; wn:- hk:-
+蒼白_adj := pred-adj-optspr-lex &
+""" /cong1 baak6/ """
+  [ STEM < "蒼白" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_蒼白_a_rel" ].
+
+; grave; 2 units; wn:- hk:-; CC-Canto: serious
+凝重_adj := pred-adj-optspr-lex &
+""" /jing4 zung6/ """
+  [ STEM < "凝重" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_凝重_a_rel" ].
+
+; thirsty; 6 units; wn:- hk:-; CC-Canto: mouth feeling dry
+口乾_adj := pred-adj-optspr-lex &
+""" /hau2 gon1/ """
+  [ STEM < "口乾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_口乾_a_rel" ].
+
+; fragile; 2 units; wn:a hk:-
+易碎_adj := pred-adj-optspr-lex &
+""" /ji6 seoi3/ """
+  [ STEM < "易碎" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_易碎_a_rel" ].
+
+; tame; 16 units; wn:- hk:-
+馴服_vo := simple_transitive-verb-lex &
+""" /seon4 fuk6/ """
+  [ STEM < "馴服" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_馴服_v_rel" ].
+
+; repair; 4 units; wn:v hk:-
+修理_vo := simple_transitive-verb-lex &
+""" /sau1 lei5/ """
+  [ STEM < "修理" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_修理_v_rel" ].
+
+; understand; 5 units; wn:nv hk:-
+了解_vo := simple_transitive-verb-lex &
+""" /liu5 gaai2/ """
+  [ STEM < "了解" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_了解_v_rel" ].
+
+; rule; 3 units; wn:nv hk:-
+統治_vo := simple_transitive-verb-lex &
+""" /tung2 zi6/ """
+  [ STEM < "統治" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_統治_v_rel" ].
+
+; obey; 3 units; wn:v hk:-
+服從_vo := simple_transitive-verb-lex &
+""" /fuk6 cung4/ """
+  [ STEM < "服從" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_服從_v_rel" ].
+
+; sweep; 3 units; wn:v hk:v:1; CC-Canto: (verb) 1. clear away; 2. to scan; to sweep; to clear away; to raid; to
+掃_vo := simple_transitive-verb-lex &
+  [ STEM < "掃" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_掃_v_rel" ].
+
+; repeat; 6 units; wn:- hk:-; CC-Canto: (adverb) again
+重複_vo := simple_transitive-verb-lex &
+""" /cung4 fuk1/ """
+  [ STEM < "重複" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_重複_v_rel" ].
+
+; describe; 2 units; wn:nv hk:-
+描述_vo := simple_transitive-verb-lex &
+""" /miu4 seot6/ """
+  [ STEM < "描述" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_描述_v_rel" ].
+
+; tidy; 2 units; wn:nv hk:v:1
+整理_vo := simple_transitive-verb-lex &
+""" /zing2 lei5/ """
+  [ STEM < "整理" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_整理_v_rel" ].
+
+; investigate; 2 units; wn:nv hk:vn:2 v:1
+調查_vo := simple_transitive-verb-lex &
+""" /tiu4 caa4/ """
+  [ STEM < "調查" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_調查_v_rel" ].
+
+; resist; 2 units; wn:anv hk:-; CC-Canto: (preposition) Against;
+反抗_vo := simple_transitive-verb-lex &
+""" /faan2 kong3/ """
+  [ STEM < "反抗" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_反抗_v_rel" ].
+
+; bear; 2 units; wn:v hk:-; CC-Canto: (verb) 1. Undergo; 2. Endure
+承受_vo := simple_transitive-verb-lex &
+""" /sing4 sau6/ """
+  [ STEM < "承受" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_承受_v_rel" ].
+
+; tolerate; 2 units; wn:arv hk:v:2; CC-Canto: to bear or endure; tolerance
+容忍_vo := simple_transitive-verb-lex &
+""" /jung4 jan2/ """
+  [ STEM < "容忍" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_容忍_v_rel" ].
+
+; admire; 7 units; wn:- hk:-
+仰慕_vo := simple_transitive-verb-lex &
+""" /joeng5 mou6/ """
+  [ STEM < "仰慕" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_仰慕_v_rel" ].
+
+; interrupt; 3 units; wn:v hk:-
+打斷_vt := strict_transitive-verb-lex &
+""" /daa2 tyun5/ """
+  [ STEM < "打斷" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打斷_v_rel" ].
+
+; dislike; 3 units; wn:nv hk:-
+討厭_vt := strict_transitive-verb-lex &
+""" /tou2 jim3/ """
+  [ STEM < "討厭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_討厭_v_rel" ].
+
+; establish; 3 units; wn:anv hk:v:1
+建立_vt := strict_transitive-verb-lex &
+""" /gin3 lap6/ """
+  [ STEM < "建立" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_建立_v_rel" ].
+
+; judge; 3 units; wn:nv hk:-; CC-Canto: (noun) Judgment
+審判_vt := strict_transitive-verb-lex &
+""" /sam2 pun3/ """
+  [ STEM < "審判" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_審判_v_rel" ].
+
+; give off; 3 units; wn:- hk:-
+散發_vt := strict_transitive-verb-lex &
+""" /saan3 faat3/ """
+  [ STEM < "散發" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_散發_v_rel" ].
+
+; gaze at; 4 units; wn:n hk:-
+凝望_vt := strict_transitive-verb-lex &
+""" /jing4 mong6/ """
+  [ STEM < "凝望" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_凝望_v_rel" ].
+
+; hold,have room for; 2 units; wn:v hk:v:4
+容納_vt := strict_transitive-verb-lex &
+""" /jung4 naap6/ """
+  [ STEM < "容納" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_容納_v_rel" ].
+
+; occupy; 2 units; wn:- hk:-
+佔用_vt := strict_transitive-verb-lex &
+""" /zim3 jung6/ """
+  [ STEM < "佔用" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_佔用_v_rel" ].
+
+; bury; 2 units; wn:v hk:-
+埋藏_vt := strict_transitive-verb-lex &
+""" /maai4 cong4/ """
+  [ STEM < "埋藏" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_埋藏_v_rel" ].
+
+; forget; 2 units; wn:v hk:-
+遺忘_vt := strict_transitive-verb-lex &
+""" /wai4 mong4/ """
+  [ STEM < "遺忘" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_遺忘_v_rel" ].
+
+; hesitate; 4 units; wn:nv hk:-
+猶豫_vi := simple_intransitive-verb-lex &
+""" /jau4 jyu6/ """
+  [ STEM < "猶豫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_猶豫_v_rel" ].
+
+; salute; 4 units; wn:- hk:-
+敬禮_vi := simple_intransitive-verb-lex &
+""" /ging3 lai5/ """
+  [ STEM < "敬禮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_敬禮_v_rel" ].
+
+; erupt; 3 units; wn:- hk:-
+爆發_vi := simple_intransitive-verb-lex &
+""" /baau3 faat3/ """
+  [ STEM < "爆發" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爆發_v_rel" ].
+
+; dress up; 3 units; wn:anv hk:-
+打扮_vi := simple_intransitive-verb-lex &
+""" /daa2 baan6/ """
+  [ STEM < "打扮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打扮_v_rel" ].
+
+; cough; 4 units; wn:nvx hk:v:2; CC-Canto: sound of sighing; sound of sighing; baby laughing; cough; cough
+咳_vi := simple_intransitive-verb-lex &
+  [ STEM < "咳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_咳_v_rel" ].
+
+; yawn; 6 units; wn:- hk:-; CC-Canto: yawn (slang)
+打喊露_vi := simple_intransitive-verb-lex &
+""" /daa2 haam3 lou6/ """
+  [ STEM < "打喊露" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打喊露_v_rel" ].
+
+; be born; 2 units; wn:- hk:-
+誕生_vi := simple_intransitive-verb-lex &
+""" /daan3 sang1/ """
+  [ STEM < "誕生" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_誕生_v_rel" ].
+
+; grow up; 2 units; wn:v hk:v:1
+長大_vi := simple_intransitive-verb-lex &
+""" /zoeng2 daai6/ """
+  [ STEM < "長大" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_長大_v_rel" ].
+
+; give up; 2 units; wn:v hk:-
+罷休_vi := simple_intransitive-verb-lex &
+""" /baa6 jau1/ """
+  [ STEM < "罷休" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_罷休_v_rel" ].
+
+; raise one's head; 2 units; wn:- hk:-
+抬頭_vi := simple_intransitive-verb-lex &
+""" /toi4 tau4/ """
+  [ STEM < "抬頭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_抬頭_v_rel" ].
+
+; chat; 2 units; wn:- hk:v:1; CC-Canto: (verb) to chitchat; to talk; to gossip; to brag
+吹水_vi := simple_intransitive-verb-lex &
+""" /ceoi1 seoi2/ """
+  [ STEM < "吹水" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_吹水_v_rel" ].
+
+; put out the light; 2 units; wn:- hk:-
+熄燈_vi := simple_intransitive-verb-lex &
+""" /sik1 dang1/ """
+  [ STEM < "熄燈" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_熄燈_v_rel" ].
+
+; again; 7 units; wn:r hk:-
+再次_adv := int-adv-vp-pre-lex &
+  [ STEM < "再次" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_再次_a_rel" ].
+
+; slightly; 3 units; wn:r hk:-
+微微_adv := int-adv-vp-pre-lex &
+""" /mei4 mei4/ """
+  [ STEM < "微微" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_微微_a_rel" ].
+
+; all of a sudden; 3 units; wn:- hk:-; CC-Canto: (a phrase) all of a sudden; (adverb) suddenly; precipitously
+失驚無神_adv := int-adv-vp-pre-lex &
+""" /sat1 geng1 mou4 san4/ """
+  [ STEM < "失驚無神" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_失驚無神_a_rel" ].
+
+; gradually; 2 units; wn:ar hk:-
+逐漸_adv := int-adv-vp-pre-lex &
+""" /zuk6 zim6/ """
+  [ STEM < "逐漸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_逐漸_a_rel" ].
+
+; quickly; 2 units; wn:- hk:-; CC-Canto: hurry up; to hurry someone; immediately; without hesitation
+嗱嗱聲_adv := int-adv-vp-pre-lex &
+  [ STEM < "嗱嗱聲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嗱嗱聲_a_rel" ].
+
+; 2026-11-26: added from 2026-11-26-little-prince-2.tsv by add_yue_words.py
+
+; annoying; 好鬼 討厭 呀, 真係 好 討厭
+討厭_adj := pred-adj-optspr-lex &
+""" /tou2 jim3/ """
+  [ STEM < "討厭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_討厭_a_rel" ].
+
+; salute; 行 敬禮
+敬禮_n := common-noun-lex &
+""" /ging3 lai5/ """
+  [ STEM < "敬禮" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_敬禮_n_rel" ].
