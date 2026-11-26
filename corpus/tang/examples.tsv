@@ -1,0 +1,324 @@
+id	section	layout	type	wf	text	segmented	jyutping	gloss	translation	notes
+3.1	3	igt	s	1	佢打我。	佢 打 我 。	keoi5 daa2 ngo5	He/she hits me.	He/she hits me.	
+3.2a	3.1	igt	s	1	我係阿明。	我 係 阿明 。	ngo5 hai6 aa3 ming4	I am Ah Ming.	I am Ah Ming.	
+3.2b	3.1	igt	s	1	佢係老師。	佢 係 老師 。	keoi5 hai6 lou5 si1	He/she is teacher.	He/she is teacher.	
+3.3	3.1	igt	s	1	你唔係學生。	你 唔 係 學生 。	nei5 m4 hai6 hok6 saang1	You are not student.	You are not student.	
+3.4	3.1	igt	s	1	薯仔唔係生果。	薯仔 唔 係 生果 。	syu4 zai2 m4 hai6 saang1 gwo2	Potato is not fruit.	Potato is not fruit.	
+3.5a	3.2	igt	s	1	我喺厠所(度)。	我 喺 厠所 度 。	ngo5 hai2 ci3 so2 (dou6)	I am at toilet.	I am at toilet.	
+3.5b	3.2	igt	s	1	老細唔喺位(度)。	老細 唔 喺 位 度 。	lou5 sai3 m4 hai2 wai2 (dou6)	Boss is not at (his/her) seat.	Boss is not at (his/her) seat.	
+3.6a	3.3.1	igt	s	1	家姐高。	家姐 高 。	gaa1 ze1 gou1	Older sister is tall.	Older sister is tall.	
+3.6b	3.3.1	igt	s	0	家姐係高。	家姐 係 高 。	gaa1 ze1 hai6 gou1			
+3.6c	3.3.1	igt	s	1	我肚餓。	我 肚餓 。	ngo5 tou5 ngo6	I am hungry.	I am hungry.	
+3.6d	3.3.1	igt	s	0	我係肚餓。	我 係 肚餓 。	ngo5 hai6 tou5 ngo6			
+3.7a	3.3.1	igt	s	1	細佬好矮。	細佬 好 矮 。	sai3 lou2 hou2 ngai2	Younger brother very is short.	Younger brother very is short.	
+3.7b	3.3.1	igt	s	0	細佬係好矮。	細佬 係 好 矮 。	sai3 lou2 hai6 hou2 ngai2			
+3.7c	3.3.1	igt	s	1	電話幾貴。	電話 幾 貴 。	din6 waa2 gei2 gwai3	Phone quite is expensive.	Phone quite is expensive.	
+3.7d	3.3.1	igt	s	0	電話係幾貴。	電話 係 幾 貴 。	din6 waa2 hai6 gei2 gwai3			
+3.8a	3.3.1	igt	s	1	家姐唔高。	家姐 唔 高 。	gaa1 ze1 m4 gou1	Older sister is not tall.	Older sister is not tall.	
+3.8b	3.3.1	igt	s	1	我唔肚餓。	我 唔 肚餓 。	ngo5 m4 tou5 ngo6	I am not hungry.	I am not hungry.	
+3.9a	3.3.1	igt	s	1	細佬唔係好矮。	細佬 唔 係 好 矮 。	sai3 lou2 m4 hai6 hou2 ngai2	Younger brother not very is short.	Younger brother not very is short.	
+3.9b	3.3.1	igt	s	1	電話唔係幾貴。	電話 唔 係 幾 貴 。	din6 waa2 m4 hai6 gei2 gwai3	Phone not quite is expensive.	Phone not quite is expensive.	
+3.10	3.3.1	igt	s	1	家姐(係)高，但係爹哋高啲。	家姐 係 高 ， 但係 爹哋 高 啲 。	gaa1 ze1 (hai6) gou1 daan6 hai6 de1 di4 gou1 di1	Older sister (indeed) is tall, but dad is taller.	Older sister (indeed) is tall, but dad is taller.	
+3.11	3.3.2	igt	frag	1	黃色嘅生果	黃色 嘅 生果	wong4 sik1 ge3 saang1 gwo2	yellow-coloured fruit	yellow-coloured fruit	
+3.12	3.3.2	igt	s	1	香蕉係黃色嘅生果。	香蕉 係 黃色 嘅 生果 。	hoeng1 ziu1 hai6 wong4 sik1 ge3 saang1 gwo2	Banana is yellow-coloured fruit.	Banana is yellow-coloured fruit.	
+3.13	3.3.2	igt	s	1	香蕉係黃色嘅。	香蕉 係 黃色 嘅 。	hoeng1 ziu1 hai6 wong4 sik1 ge3	Banana is yellow-coloured (one/thing).	Banana is yellow-coloured (one/thing).	
+3.14	3.3.2	igt	s	1	雪唔係黑色嘅。	雪 唔 係 黑色 嘅 。	syut3 m4 hai6 hak1 sik1 ge3	Snow is not black-coloured (one/thing).	Snow is not black-coloured (one/thing).	
+3.15a	3.4	igt	s	1	爹哋有車。	爹哋 有 車 。	de1 di4 jau5 ce1	Dad has car.	Dad has car.	
+3.15b	3.4	igt	s	1	我有細妹。	我 有 細妹 。	ngo5 jau5 sai3 mui2	I have younger sister.	I have younger sister.	
+3.16a	3.4	igt	s	1	厠所有人。	厠所 有 人 。	ci3 so2 jau5 jan4	Toilet has person(s).	Someone is in the toilet.	
+3.16b	3.4	igt	s	1	銀包有錢。	銀包 有 錢 。	ngan4 baau1 jau5 cin2	Wallet has money.	There is money in the wallet.	
+3.17a	3.4	igt	s	1	媽咪冇車。	媽咪 冇 車 。	maa1 mi4 mou5 ce1	Mom doesn't have car.	Mom doesn't have car.	
+3.17b	3.4	igt	s	1	我冇阿哥。	我 冇 阿哥 。	ngo5 mou5 aa3 go1	I don't have older brother.	I don't have older brother.	
+3.17c	3.4	igt	s	1	厠所冇人。	厠所 冇 人 。	ci3 so2 mou5 jan4	Toilet doesn't have person.	Toilet doesn't have person.	
+4.1-1	4.1	list	frag	1	香蕉	香蕉	hoeng1 ziu1		banana	
+4.1-2	4.1	list	frag	1	科學	科學	fo1 hok6		science	
+4.1-3	4.1	list	frag	1	老細	老細	lou5 sai3		boss	
+4.1-4	4.1	list	frag	1	貓	貓	maau1		cat	
+4.2a	4.1	side	s	1	香蕉係黃色嘅。	香蕉 係 黃色 嘅 。	hoeng1 ziu1 hai6 wong4 sik1 ge3		Banana is yellow-coloured.	
+4.2b	4.1	side	s	1	老細唔係香港人。	老細 唔 係 香港 人 。	lou5 sai3 m4 hai6 hoeng1 gong2 jan4		Boss is not Hongkongese.	
+4.3a	4.1.1	side	frag	1	一架車	一 架 車	jat1 gaa3 ce1		one car	
+4.3b	4.1.1	side	frag	1	兩架飛機	兩 架 飛機	loeng5 gaa3 fei1 gei1		two aeroplanes	
+4.3c	4.1.1	side	frag	1	三架巴士	三 架 巴士	saam1 gaa3 baa1 si2		three buses	
+4.4a	4.1.1	side	frag	1	四個人	四 個 人	sei3 go3 jan4		four people	
+4.4b	4.1.1	side	frag	1	五個蘋果	五 個 蘋果	ng5 go3 ping4 gwo2		five apples	
+4.4c	4.1.1	side	frag	1	六個籃球	六 個 籃球	luk6 go3 laam4 kau4		six basketballs	
+4.5a	4.1.1	side	frag	1	七位客人	七 位 客人	cat1 wai2 haak3 jan4		seven customers	
+4.5b	4.1.1	side	frag	1	八位	八 位	baat3 wai2		eight people	
+4.5c	4.1.1	side	frag	0	九位人	九 位 人	gau2 wai2 jan4			
+4.6a	4.1.1	side	frag	1	一蚊	一 蚊	jat1 man1		one dollar	
+4.6b	4.1.1	side	frag	1	兩日	兩 日	loeng5 jat6		two days	
+4.6c	4.1.1	side	frag	1	三年	三 年	saam1 nin4		three years	
+4.7a	4.1.1	side	frag	1	一對手	一 對 手	jat1 deoi3 sau2		one pair of hands	
+4.7b	4.1.1	side	frag	1	一杯熱水	一 杯 熱 水	jat1 bui1 jit6 seoi2		one cup/glass of hot water	
+4.8a	4.1.1	side	frag	1	一啲人	一 啲 人	jat1 di1 jan4		some people	
+4.8b	4.1.1	side	frag	1	一啲血	一 啲 血	jat1 di1 hyut3		a bit of blood	
+4.9a	4.1.1	side	frag	1	三架(嘅)巴士	三 架 嘅 巴士	saam1 gaa3 ge3 baa1 si2		three buses	
+4.9b	4.1.1	side	frag	1	一杯(嘅)熱水	一 杯 嘅 熱 水	jat1 bui1 ge3 jit6 seoi2		one glass of hot water	
+4.10	4.1.1	side	s	1	廚房有兩個橙。	廚房 有 兩 個 橙 。	cyu4 fong2 jau5 loeng5 go3 caang2		Kitchen has two oranges.	'There are two oranges in the kitchen.'
+4.11	4.1.1	side	s	1	雪櫃(度)有(一)碗飯。	雪櫃 度 有 一 碗 飯 。	syut3 gwai6 (dou6) jau5 (jat1) wun2 faan6		Fridge has a bowl of rice.	
+4.12a	4.1.1	side	s	1	個橙好甜。	個 橙 好 甜 。	go3 caang2 hou2 tim4		The orange is sweet.	
+4.12b	4.1.1	side	s	1	啲人好叻。	啲 人 好 叻 。	di1 jan4 hou2 lek1		The people are smart.	
+4.13	4.1.1	igt	s	1	我要一杯果汁。	我 要 一 杯 果汁 。	ngo5 jiu3 jat1 bui1 gwo2 zap1	I want a cup of juice.	I want a cup of juice.	
+4.14	4.1.1	igt	s	1	隻隻/每隻貓都好可愛。	隻 隻 貓 都 好 可愛 。	zek3 zek3/ mui5 zek3 maau1 dou1 hou2 ho2 oi3	Every cat is very cute.	Every cat is very cute.	
+4.15	4.1.2	igt	s	1	呢三本書好舊。	呢 三 本 書 好 舊 。	ni1 saam1 bun2 syu1 hou2 gau6	These three books are very old.	These three books are very old.	
+4.16	4.1.2	igt	s	1	嗰(一)架車好靚。	嗰 一 架 車 好 靚 。	go2 (jat1) gaa3 ce1 hou2 leng3	That (one) car is very pretty.	That (one) car is very pretty.	
+4.17a	4.1.2	side	frag	1	呢個	呢 個	ni1 go3		this one	
+4.17b	4.1.2	side	frag	1	嗰個	嗰 個	go2 go3		that one	
+4.17c	4.1.2	side	frag	1	呢度	呢 度	ni1 dou6		this place = here	
+4.17d	4.1.2	side	frag	1	嗰度	嗰 度	go2 dou6		that place = there	
+4.18	4.1.2	side	s	1	廚房嗰度有兩個橙。	廚房 嗰 度 有 兩 個 橙 。	cyu4 fong2 go2 dou6 jau5 loeng5 go3 caang2		Kitchen-there has two oranges.	'There are two oranges over there in the kitchen.'
+4.19a	4.1.3	side	frag	1	你嘅電話	你 嘅 電話	nei5 ge3 din6 waa2		your phone(s)	
+4.19b	4.1.3	side	frag	1	我嘅老師	我 嘅 老師	ngo5 ge3 lou5 si1		my teacher(s)	
+4.20a	4.1.3	side	frag	1	你嘅	你 嘅	nei5 ge3		yours	
+4.20b	4.1.3	side	frag	1	老婆嘅	老婆 嘅	lou5 po4 ge3		wife's	
+4.21a	4.1.3	side	frag	1	你部電話	你 部 電話	nei5 bou6 din6 waa2		your phone	
+4.21b	4.1.3	side	frag	1	我個老師	我 個 老師	ngo5 go3 lou5 si1		my teacher	
+4.22a	4.1.3	side	frag	1	我呢兩本書	我 呢 兩 本 書	ngo5 ni1 loeng5 bun2 syu1		my these two books	(= these two books of mine)
+4.22b	4.1.3	side	frag	1	佢嗰(一)本書	佢 嗰 一 本 書	keoi5 go2 (jat1) bun2 syu1		his/her that (one) book	(= that (one) book of his/hers)
+4.23a	4.1.3	side	frag	1	你老公	你 老公	nei5 lou5 gung1		your husband	
+4.23b	4.1.3	side	frag	1	佢老細	佢 老細	keoi5 lou5 sai3		his/her boss	
+4.24	4.1.3	side	frag	1	我呢個細佬嘅女朋友部電腦	我 呢 個 細佬 嘅 女朋友 部 電腦	ngo5 ni1 go3 sai3 lou2 ge3 neoi5 pang4 jau5 bou6 din6 nou5		this younger brother of mine's girlfriend's computer	
+4.25a	4.2	side	frag	1	中國	中國	zung1 gwok3		China (lit. central country)	
+4.25b	4.2	side	frag	1	巴黎鐵塔	巴黎鐵塔	baa1 lai4 tit3 taap3		Eiffel Tower (lit. 'Paris Iron Tower')	
+4.26	4.3	igt	s	1	爹哋佢有車。	爹哋 佢 有 車 。	de1 di4 keoi5 jau5 ce1	As for Dad, he has a car.	As for Dad, he has a car.	
+4.27	4.3	side	frag	1	家明佢哋	家明 佢哋	gaa1 ming4 keoi5 dei6		Ka Ming and others	
+4.28	4.3	igt	s	1	人哋見到㗎！	人哋 見 到 㗎 ！	jan4 dei6 gin3 dou2 gaa3	People/One can see (it)!	People/One can see (it)!	
+4.29a	4.3	side	frag	1	我自己	我 自己	ngo5 zi6 gei2		myself	
+4.29b	4.3	side	frag	1	佢哋自己	佢哋 自己	keoi5 dei6 zi6 gei2		themselves	
+4.30a	4.3	side	s	1	我去佢度。	我 去 佢 度 。	ngo5 heoi3 keoi5 dou6		I go to his/her place.	
+4.30b	4.3	side	s	1	你隻杯喺阿明度。	你 隻 杯 喺 阿明 度 。	nei5 zek3 bui1 hai2 aa3 ming4 dou6		Your cup is with Ah Ming.	
+5.1-1	5.1	list	frag	1	零/ 〇	零	ling4		0	
+5.1-2	5.1	list	frag	1	一	一	jat1		1	
+5.1-3	5.1	list	frag	1	六	六	luk6		6	
+5.1-4	5.1	list	frag	1	二	二	ji6		2	
+5.1-5	5.1	list	frag	1	七	七	cat1		7	
+5.1-6	5.1	list	frag	1	三	三	saam1		3	
+5.1-7	5.1	list	frag	1	八	八	baat3		8	
+5.1-8	5.1	list	frag	1	四	四	sei3		4	
+5.1-9	5.1	list	frag	1	九	九	gau2		9	
+5.1-10	5.1	list	frag	1	五	五	ng5		5	
+5.1-11	5.1	list	frag	1	十	十	sap6		10	
+5.2-1	5.1	list	frag	1	十一	十 一	sap6 jat1		11	
+5.2-2	5.1	list	frag	1	十六	十 六	sap6 luk6		16	
+5.2-3	5.1	list	frag	1	十二	十 二	sap6 ji6		12	
+5.2-4	5.1	list	frag	1	十七	十 七	sap6 cat1		17	
+5.2-5	5.1	list	frag	1	十三	十 三	sap6 saam1		13	
+5.2-6	5.1	list	frag	1	十八	十 八	sap6 baat3		18	
+5.2-7	5.1	list	frag	1	十四	十 四	sap6 sei3		14	
+5.2-8	5.1	list	frag	1	十九	十 九	sap6 gau2		19	
+5.2-9	5.1	list	frag	1	十五	十 五	sap6 ng5		15	
+5.3-1	5.1	list	frag	1	二十	二 十	ji6 sap6		20	
+5.3-2	5.1	list	frag	1	五十	五 十	ng5 sap6		50	
+5.3-3	5.1	list	frag	1	二十一	二 十 一	ji6 sap6 jat1		21	
+5.3-4	5.1	list	frag	1	六十五	六 十 五	luk6 sap6 ng5		65	
+5.3-5	5.1	list	frag	1	三十七	三 十 七	saam1 sap6 cat1		37	
+5.3-6	5.1	list	frag	1	七十三	七 十 三	cat1 sap6 saam1		73	
+5.3-7	5.1	list	frag	1	四十二	四 十 二	sei3 sap6 ji6		42	
+5.3-8	5.1	list	frag	1	九十九	九 十 九	gau2 sap6 gau2		99	
+5.4	5.1	side	frag	1	二零二四年/二〇二四年	二 零 二 四 年	ji6 ling4 ji6 sei3 nin4		the year 2024	
+5.5-1	5.1	list	frag	1	兩個人	兩 個 人	loeng5 go3 jan4		two people	
+5.5-2	5.1	list	frag	1	十二歲	十 二 歲	sap6 ji6 seoi3		twelve years (of age)	
+5.5-3	5.1	list	frag	1	二十蚊	二 十 蚊	ji6 sap6 man1		twenty dollars	
+5.5-4	5.1	list	frag	0	二個人	二 個 人	ji6 go3 jan4			
+5.5-5	5.1	list	frag	0	十兩歲	十 兩 歲	sap6 loeng5 seoi3			
+5.5-6	5.1	list	frag	0	兩十蚊	兩 十 蚊	loeng5 sap6 man1			
+5.6-1	5.1	list	frag	1	二十蚊	二 十 蚊	ji6 sap6 man1			
+5.6-2	5.1	list	frag	1	廿蚊	廿 蚊	jaa6 man1			
+5.6-3	5.1	list	frag	1	三十二	三 十 二	saam1 sap6 ji6			
+5.6-4	5.1	list	frag	1	三十二/卅二	三 十 二	saa1 aa6/a6 ji6			
+5.6-5	5.1	list	frag	1	四十四	四 十 四	sei3 sap6 sei3			
+5.6-6	5.1	list	frag	1	四十四	四 十 四	sei3 aa6/a6 sei3			
+5.6-7	5.1	list	frag	1	六十歲	六 十 歲	luk6 sap6 seoi3			
+5.6-8	5.1	list	frag	1	六十歲	六 十 歲	luk6 aa6/a6 seoi3			
+5.7a	5.2	side	frag	1	百	百	baak3		100	
+5.7b	5.2	side	frag	1	千	千	cin1		1,000	
+5.7c	5.2	side	frag	1	萬	萬	maan6		10,000	
+5.7d	5.2	side	frag	1	億	億	jik1		10^8	
+5.7e	5.2	side	frag	1	兆	兆	siu6		10^12	
+5.8-1	5.2	table	frag	1	三百五十七	三 百 五 十 七	saam1 baak3 ng5 sap6 cat1	3 x 100 + 5 x 10 + 7	357	
+5.8-2	5.2	table	frag	1	四千一百一十一	四 千 一 百 一 十 一	sei3 cin1 jat1 baak3 jat1 sap6 jat1	4 x 1000 + 1 x 100 + 1 x 10 + 1	4,111	
+5.8-3	5.2	table	frag	1	四百零六	四 百 零 六	sei3 baak3 ling4 luk6	4 x 100 + 0 + 6	406	
+5.8-4	5.2	table	frag	1	七千零二	七 千 零 二	cat1 cin1 ling4 ji6	7 x 1000 + 0 + 2	7,002	
+5.9	5.2	table	frag	1	四萬三千零七十六	四 萬 三 千 零 七 十 六	sei3 maan6 saam1 cin1 ling4 cat1 sap6 luk6	4 3076	43,076	
+5.10	5.2	table	frag	1	七億零六百二十四萬九千二百二十二	七 億 零 六 百 二 十 四 萬 九 千 二 百 二 十 二	cat1 jik1 ling4 luk6 baak3 ji6 sap6 sei3 maan6 gau2 cin1 ji6 baak3 ji6 sap6 ji6	7 0624 9222	706,249,222	
+5.11-1	5.2	list	frag	1	兩萬蚊	兩 萬 蚊	loeng5 maan6 man1		twenty thousand dollars	
+5.11-2	5.2	list	frag	1	二萬蚊	二 萬 蚊	ji6 maan6 man1		twenty thousand dollars	
+5.12-1	5.2	list	frag	1	第一	第 一	dai6 jat1		first	
+5.12-2	5.2	list	frag	1	第二	第 二	dai6 ji6		second	
+5.12-3	5.2	list	frag	1	第一日	第 一 日	dai6 jat1 jat6		first day	
+5.12-4	5.2	list	frag	1	第三名	第 三 名	dai6 saam1 ming4		third place (ranking)	
+5.13-1	5.3	list	frag	1	負二點五	負 二 點 五	fu6 ji6 dim2 ng5		-2.5	
+5.13-2	5.3	list	frag	1	零點三零六	零 點 三 零 六	ling4 dim2 saam1 ling4 luk6		0.306	
+5.13-3	5.3	list	frag	1	八分之三	八 分之 三	baat3 fan6 zi1 saam1		3/8	
+5.13-4	5.3	list	frag	1	百分之八十	百 分之 八 十	baak3 fan6 zi1 baat3 sap6		80%	
+5.13-5	5.3	list	frag	1	八成	八 成	baat3 sing4		80%	
+5.14-1	5.3	list	frag	1	一半	一 半	jat1 bun3		a half	
+5.14-2	5.3	list	frag	1	半碗飯	半 碗 飯	bun3 wun2 faan6		half a bowl of rice	
+5.14-3	5.3	list	frag	1	一碗半飯	一 碗 半 飯	jat1 wun2 bun3 faan6		one and half bowls of rice	
+5.15a	5.4	side	s	1	七大過四。	七 大過 四 。	cat1 daai6 gwo3 sei3		Seven is larger than four.	
+5.15b	5.4	side	s	1	負二細過二。	負 二 細過 二 。	fu6 ji6 sai3 gwo3 ji6		Minus two is smaller than two.	
+5.15c	5.4	side	s	1	一加一等如二。	一 加 一 等如 二 。	jat1 gaa1 jat1 dang2 jyu4 ji6		One plus one equals two.	
+5.16	5.4	side	s	1	七個蘋果多過四個蘋果。	七 個 蘋果 多過 四 個 蘋果 。	cat1 go3 ping4 gwo2 do1 gwo3 sei3 go3 ping4 gwo2		Seven apples are more than four apples.	
+5.17	5.4	side	s	1	七個蘋果多啲。	七 個 蘋果 多啲 。	cat1 go3 ping4 gwo2 do1 di1		Seven apples are more.	
+5.18a	5.4	side	frag	1	十八歲以上嘅學生	十 八 歲 以上 嘅 學生	sap6 baat3 seoi3 ji5 soeng6 ge3 hok6 saang1		students over 18 years old	
+5.18b	5.4	side	frag	1	五歲以下嘅小朋友	五 歲 以下 嘅 小朋友	ng5 seoi3 ji5 haa6 ge3 siu2 pang4 jau5		child(ren) under 5 years old	
+5.19a	5.4	side	frag	1	五年以內畢業	五 年 以內 畢業	ng5 nin4 ji5 noi6 bat1 jip6		graduate within five years	
+5.19b	5.4	side	frag	1	兩個鐘內完成	兩 個 鐘 內 完成	loeng5 go3 zung1 noi6 jyun4 sing4		finish within two hours	
+5.20a	5.4	side	s	1	呢度有大約六個人。	呢 度 有 大約 六 個 人 。	ni1 dou6 jau5 daai6 joek3 luk6 go3 jan4		There are roughly six people here.	
+5.20b	5.4	side	s	1	呢度差唔多有五十箱文件。	呢 度 差唔多 有 五 十 箱 文件 。	ni1 dou6 caa1 m4 do1 jau5 ng5 sap6 soeng1 man4 gin2		There are roughly fifty boxes of documents here.	
+5.21a	5.4	side	frag	1	一公斤咁上下	一 公斤 咁上下	jat1 gung1 gan1 gam3 soeng6 haa2		more or less one kilogram	
+5.21b	5.4	side	frag	1	三日左右	三 日 左右	saam1 jat6 zo2 jau6		about three days	
+5.22a	5.4	side	frag	1	三四分鐘	三 四 分鐘	saam1 sei3 fan1 zung1		three or four minutes	
+5.22b	5.4	side	frag	1	一兩日	一 兩 日	jat1 loeng5 jat6		a day or two	
+5.23-1	5.4	list	frag	1	幾隻杯	幾 隻 杯	gei2 zek3 bui1		a few cups	
+5.23-2	5.4	list	frag	1	幾日	幾 日	gei2 jat6		a few days	
+5.23-3	5.4	list	frag	1	零點幾	零 點 幾	ling4 dim2 gei2		zero point something (a decimal)	
+5.24	5.5.1	side	frag	1	一九九六年三月二十五號	一 九 九 六 年 三 月 二 十 五 號	jat1 gau2 gau2 luk6 nin4 saam1 jyut6 ji6 sap6 ng5 hou6		March 25, 1996	also written 1996年3月25號
+5.25	5.5.1	side	s	1	今日係二零二四年一月七號。	今日 係 二 零 二 四 年 一 月 七 號 。	gam1 jat6 hai6 ji6 ling4 ji6 sei3 nin4 jat1 jyut6 cat1 hou6		Today is January 7, 2024.	also written 今日係2024年1月7號。
+5.26-1	5.5.1	list	frag	1	星期日	星期 日	sing1 kei4 jat6		Sunday	
+5.26-2	5.5.1	list	frag	1	禮拜日	禮拜 日	lai5 baai3 jat6		Sunday	
+5.26-3	5.5.1	list	frag	1	星期一	星期 一	sing1 kei4 jat1		Monday	
+5.26-4	5.5.1	list	frag	1	禮拜一	禮拜 一	lai5 baai3 jat1		Monday	
+5.26-5	5.5.1	list	frag	1	星期二	星期 二	sing1 kei4 ji6		Tuesday	
+5.26-6	5.5.1	list	frag	1	禮拜二	禮拜 二	lai5 baai3 ji6		Tuesday	
+5.26-7	5.5.1	list	frag	1	星期三	星期 三	sing1 kei4 saam1		Wednesday	
+5.26-8	5.5.1	list	frag	1	禮拜三	禮拜 三	lai5 baai3 saam1		Wednesday	
+5.26-9	5.5.1	list	frag	1	星期四	星期 四	sing1 kei4 sei3		Thursday	
+5.26-10	5.5.1	list	frag	1	禮拜四	禮拜 四	lai5 baai3 sei3		Thursday	
+5.26-11	5.5.1	list	frag	1	星期五	星期 五	sing1 kei4 ng5		Friday	
+5.26-12	5.5.1	list	frag	1	禮拜五	禮拜 五	lai5 baai3 ng5		Friday	
+5.26-13	5.5.1	list	frag	1	星期六	星期 六	sing1 kei4 luk6		Saturday	
+5.26-14	5.5.1	list	frag	1	禮拜六	禮拜 六	lai5 baai3 luk6		Saturday	
+5.27-1	5.5.1	list	frag	1	大前日	大 前 日	daai6 cin4 jat6		three days ago	
+5.27-2	5.5.1	list	frag	1	前日	前 日	cin4 jat6		the day before yesterday	
+5.27-3	5.5.1	list	frag	1	尋日/琴日	尋 日	cam4 jat6/kam4 jat6		yesterday	
+5.27-4	5.5.1	list	frag	1	今日	今日	gam1 jat6		today	
+5.27-5	5.5.1	list	frag	1	聽日	聽日	ting1 jat6		tomorrow	
+5.27-6	5.5.1	list	frag	1	後日	後 日	hau6 jat6		the day after tomorrow	
+5.27-7	5.5.1	list	frag	1	大後日	大 後 日	daai6 hau6 jat6		three days after	
+5.27-8	5.5.1	list	frag	1	上個禮拜/星期	上 個 禮拜	soeng6 go3 lai5 baai3/sing1 kei4		last week	
+5.27-9	5.5.1	list	frag	1	今個禮拜/星期	今 個 禮拜	gam1 go3 lai5 baai3/sing1 kei4		this week	
+5.27-10	5.5.1	list	frag	1	下個禮拜/星期	下 個 禮拜	haa6 go3 lai5 baai3/sing1 kei4		next week	
+5.27-11	5.5.1	list	frag	1	上個月	上 個 月	soeng6 go3 jyut6		last month	
+5.27-12	5.5.1	list	frag	1	今個月	今 個 月	gam1 go3 jyut6		this month	
+5.27-13	5.5.1	list	frag	1	下個月	下 個 月	haa6 go3 jyut6		next month	
+5.28-1	5.5.1	list	frag	1	前年	前 年	cin4 nin2		the year before last	
+5.28-2	5.5.1	list	frag	1	上年/舊年	上 年	soeng6 nin2/gau6 nin2		last year	
+5.28-3	5.5.1	list	frag	1	今年	今 年	gam1 nin2		this year	
+5.28-4	5.5.1	list	frag	1	下年/出年	下 年	haa6 nin2/ceot1 nin2		next year	
+5.28-5	5.5.1	list	frag	1	後年	後 年	hau6 nin2		the year after next	
+5.29-1	5.5.2	list	frag	1	朝早/上晝	朝早	ziu1 zou2/soeng6 zau3		morning: after sunrise	
+5.29-2	5.5.2	list	frag	1	中午	中午	zung1 ng5		noon	
+5.29-3	5.5.2	list	frag	1	晏晝/下晝	晏晝	aan3 zau3/haa6 zau3		afternoon: before sunset	
+5.29-4	5.5.2	list	frag	1	夜晚	夜晚	je6 maan5		night: after sunset	
+5.29-5	5.5.2	list	frag	1	深夜	深夜	sam1 je6		late night: after midnight	
+5.29-6	5.5.2	list	frag	1	凌晨	凌晨	ling4 san4		before dawn	
+5.30a	5.5.2	side	frag	1	上晝八點十六分	上晝 八 點 十 六 分	soeng6 zau3 baat3 dim2 sap6 luk6 fan1		morning 8:16 (8:16 am)	
+5.30b	5.5.2	side	frag	1	聽日晏晝四點	聽日 晏晝 四 點	ting1 jat6 aan3 zau3 sei3 dim2		tomorrow afternoon 4 o'clock (4:00 pm)	
+5.31	5.5.2	side	s	1	而家係深夜兩點鐘。	而家 係 深夜 兩 點鐘 。	ji4 gaa1 hai6 sam1 je6 loeng5 dim2 zung1		It's now late night 2 o'clock (2:00 am).	
+5.32a	5.5.2	side	frag	1	八點(搭)七	八 點 搭 七	baat3 dim2 (daap6) cat1		8:35	
+5.32b	5.5.2	side	frag	1	凌晨四點(搭)半	凌晨 四 點 搭半	ling4 san4 sei3 dim2 (daap6) bun3		4:30 in the morning	
+5.32c	5.5.2	side	frag	1	七點搭正/七點正	七 點 搭正	cat1 dim2 daap6 zeng3 / cat1 dim2 zing3		7:00 sharp	
+5.33-1	5.5.3	list	frag	1	一秒(鐘)	一 秒 鐘	jat1 miu5 (zung1)		a second	
+5.33-2	5.5.3	list	frag	1	一分鐘	一 分鐘	jat1 fan1 zung1		a minute	
+5.33-3	5.5.3	list	frag	1	一個字	一 個 字	jat1 go3 zi6		five minutes	
+5.33-4	5.5.3	list	frag	1	一個鐘(頭)	一 個 鐘頭	jat1 go3 zung1 (tau4)		an hour	
+5.33-5	5.5.3	list	frag	1	一日	一 日	jat1 jat6		a day	
+5.33-6	5.5.3	list	frag	1	一個禮拜	一 個 禮拜	jat1 go3 lai5 baai3		a week	
+5.33-7	5.5.3	list	frag	1	一個星期	一 個 星期	jat1 go3 sing1 kei4		a week	
+5.33-8	5.5.3	list	frag	1	一個月	一 個 月	jat1 go3 jyut6		a month	
+5.33-9	5.5.3	list	frag	1	一年	一 年	jat1 nin4		a year	
+5.34a	5.5.3	side	frag	1	一年零四個月之後	一 年 零 四 個 月 之 後	jat1 nin4 ling4 sei3 go3 jyut6 zi1 hau6		1 year and 4 months later	
+5.34b	5.5.3	side	frag	1	兩個鐘頭三十六分鐘零五秒	兩 個 鐘頭 三 十 六 分鐘 零 五 秒	loeng5 go3 zung1 tau4 saam1 sap6 luk6 fan1 zung1 ling4 ng5 miu5		2 hours 36 minutes 5 seconds	
+6.1a	6.1	igt	s	1	佢打我。	佢 打 我 。	keoi5 daa2 ngo5	He/she hits me.	He/she hits me.	
+6.1b	6.1	igt	s	1	細佬食甜品。	細佬 食 甜品 。	sai3 lou2 sik6 tim4 ban2	Younger brother eats dessert.	Younger brother eats dessert.	
+6.2a	6.1	igt	s	1	我寄封信畀你。	我 寄 封 信 畀 你 。	ngo5 gei3 fung1 seon3 bei2 nei5	I mail a letter to you.	I mail a letter to you.	
+6.2b	6.1	igt	s	1	老師畀本書(畀)我。	老師 畀 本 書 畀 我 。	lou5 si1 bei2 bun2 syu1 (bei2) ngo5	Teacher gives the book to me.	Teacher gives the book to me.	
+6.3a	6.1	igt	s	1	啲水滾。	啲 水 滾 。	di1 seoi2 gwan2	The water boils.	The water boils.	
+6.3b	6.1	igt	s	1	佢肚餓。	佢 肚餓 。	keoi5 tou5 ngo6	He/she is hungry.	He/she is hungry.	
+6.4a	6.1	igt	s	1	小朋友跳。	小朋友 跳 。	siu2 pang4 jau5 tiu3	Children jump.	Children jump.	
+6.4b	6.1	igt	s	1	家姐跳舞。	家姐 跳舞 。	gaa1 ze1 tiu3 mou5	Older sister dances.	Older sister dances.	
+6.5a	6.3	igt	s	1	我今日飲咖啡。	我 今日 飲 咖啡 。	ngo5 gam1 jat6 jam2 gaa3 fe1	I today drink coffee.	I today drink coffee.	
+6.5b	6.3	igt	s	1	今日我飲咖啡。	今日 我 飲 咖啡 。	gam1 jat6 ngo5 jam2 gaa3 fe1	Today I drink coffee.	Today I drink coffee.	
+6.6a	6.3	side	s	1	我而家(喺度)煮緊飯。	我 而家 喺 度 煮 緊 飯 。	ngo5 ji4 gaa1 (hai2 dou6) zyu2 gan2 faan6		I right now am cooking.	(Implies the action of cooking will end some time soon.)
+6.6b	6.3	side	s	1	我(喺度)着緊衫。	我 喺 度 着 緊 衫 。	ngo5 (hai2 dou6) zoek3 gan2 saam1		I am putting on clothes.	(Doing the action of putting on clothes.)
+6.7a	6.3	side	s	1	我着住衫。	我 着 住 衫 。	ngo5 zoek3 zyu6 saam1		I am wearing clothes. (The clothes have already been put on.)	
+6.7b	6.3	side	s	1	我哋食住等你。	我哋 食 住 等 你 。	ngo5 dei6 sik6 zyu6 dang2 nei5		We eat while waiting for you.	
+6.8a	6.3	side	s	1	佢唱開廣東歌。	佢 唱 開 廣東歌 。	keoi5 coeng3 hoi1 gwong2 dung1 go1		He/she usually sings Cantonese songs.	
+6.8b	6.3	side	s	1	呢位運動員跑開長跑。	呢 位 運動員 跑 開 長跑 。	ni1 wai2 wan6 dung6 jyun4 paau2 hoi1 coeng4 paau2		This athlete usually runs long-distance.	
+6.9a	6.3	side	s	1	媽咪去過日本。	媽咪 去 過 日本 。	maa1 mi4 heoi3 gwo3 jat6 bun2		Mum has been to Japan.	
+6.9b	6.3	side	s	1	我學過跳舞。	我 學 過 跳舞 。	ngo5 hok6 gwo3 tiu3 mou5		I have learned to dance. (But possibly can't dance anymore.)	
+6.10a	6.3	side	s	1	我食咗飯。	我 食 咗 飯 。	ngo5 sik6 zo2 faan6		I had a meal. (Implies the most recent meal.)	
+6.10b	6.3	side	s	1	今日我飲咗咖啡。	今日 我 飲 咗 咖啡 。	gam1 jat6 ngo5 jam2 zo2 gaa3 fe1		Today I drank coffee.	
+6.11a	6.3	side	s	1	細佬啱啱去完台灣。	細佬 啱啱 去 完 台灣 。	sai3 lou2 aam1 aam1 heoi3 jyun4 toi4 waan1		Younger brother has just been to Taiwan.	
+6.11b	6.3	side	s	1	我煮完飯。	我 煮 完 飯 。	ngo5 zyu2 jyun4 faan6.		I've just finished cooking the meal.	
+6.12	6.3	side	s	1	細妹食晒啲朱古力。	細妹 食 晒 啲 朱古力 。	sai3 mui2 sik6 saai3 di1 zyu1 gu1 lik1		Younger sister ate all the chocolate.	(Emphasises 'all' the chocolate, and 'only' younger sister ate.)
+6.13	6.3	side	s	1	個個(人)都走晒。	個 個 人 都 走 晒 。	go3 go3 (jan4) dou1 zau2 saai3		Everyone has left.	
+6.14a	6.3	side	s	1	我試吓件衫。	我 試 吓 件 衫 。	ngo5 si3 haa5 gin6 saam1		I try this item of clothing.	
+6.14b	6.3	side	s	1	你休息吓。	你 休息 吓 。	nei5 jau1 sik1 haa5		You rest for a bit.	
+6.15	6.3	side	s	1	我買埋你嗰份。	我 買 埋 你 嗰 份 。	ngo5 maai5 maai4 nei5 go2 fan6		I buy your portion as well.	
+6.16	6.3	side	s	1	佢食埋啲垃圾食物。	佢 食 埋 啲 垃圾 食物 。	keoi5 sik6 maai4 di1 laap6 saap3 sik6 mat6		He/she eats all these junk food.	
+6.17a	6.3	side	s	1	我聽到你把聲。	我 聽 到 你 把 聲 。	ngo5 teng1 dou2 nei5 baa2 seng1		I can hear your voice.	
+6.17b	6.3	side	s	1	你掂到我。	你 掂 到 我 。	nei5 dim3 dou2 ngo5		You touched me. (Emphasise on the result that you touched me.)	
+6.18	6.3	side	s	1	俾佢講落去。	俾 佢 講 落去 。	bei2 keoi5 gong2 lok6 heoi3		Let him continue speaking.	
+6.19	6.3	side	s	1	你再食落去會病。	你 再 食 落去 會 病 。	nei5 zoi3 sik6 lok6 heoi3 wui3 beng6		If you continue eating, you will get sick.	
+6.20a	6.3	side	s	1	阿怡食極都唔肥。	阿怡 食 極 都 唔 肥 。	aa3 ji4 sik6 gik6 dou1 m4 fei4		Ah Yi doesn't get fat no matter how much he/she eats.	(lit. Ah Yi eats however much, he/she doesn't get fat.)
+6.20b	6.3	side	s	1	細佬講極都唔明。	細佬 講 極 都 唔 明 。	sai3 lou2 gong2 gik6 dou1 m4 ming4		Younger brother doesn't understand no matter how much one explains.	(lit. Younger brother, (one) explains however much, he doesn't understand.)
+6.21a	6.3	side	s	1	老豆聽親呢隻歌都會喊。	老豆 聽 親 呢 隻 歌 都 會 喊 。	lou5 dau6 teng1 can1 ni1 zek3 go1 dou1 wui3 haam3		Every time dad listens to this song, he cries.	(lit. Dad listens every time to this song, (he) cries.)
+6.21b	6.3	side	s	1	我約親佢都唔得閒。	我 約 親 佢 都 唔 得閒 。	ngo5 joek3 can1 keoi5 dou1 m4 dak1 haan4		Every time I make an appointment with him/her, he/she is not free.	(lit. I make an appointment every time with him/her, (he/she) is not free.)
+6.22a	6.3	side	s	1	佢突然間喊起上嚟。	佢 突然間 喊 起上嚟 。	keoi5 dat6 jin4 gaan1 haam3 hei2 soeng5 lei4		He/she suddenly starts crying.	
+6.22b	6.3	side	s	1	女朋友嬲起上嚟好恐怖。	女朋友 嬲 起上嚟 好 恐怖 。	neoi5 pang4 jau5 nau1 hei2 soeng5 lei4 hou2 hung2 bou3		When girlfriend gets angry, she is very scary.	
+6.23a	6.3	side	frag	1	講埋落去	講 埋 落去	gong2 maai4 lok6 heoi3		continue/finish speaking	
+6.23b	6.3	side	frag	1	阻住晒	阻 住 晒	zo2 zyu6 saai3		blocking the way completely, or to a large extent (Implies disapproval)	
+6.24a	6.4	igt	s	1	我(喺)三點搵你。	我 喺 三 點 搵 你 。	ngo5 hai2 saam1 dim2 wan2 nei5	I at 3 o'clock look for you.	I look for you at 3.	
+6.24b	6.4	igt	s	1	我喺商場行街。	我 喺 商場 行街 。	ngo5 hai2 soeng1 coeng4 haang4 gaai1	I at the mall stroll around.	I stroll around in the mall.	
+6.24c	6.4	igt	s	1	你唔喺八點開會。	你 唔 喺 八 點 開會 。	nei5 m4 hai2 baat3 dim2 hoi1 wui2	You not at 8 o'clock are in a meeting.	Your meeting is not at 8.	
+6.24d	6.4	igt	s	1	阿爸唔喺屋企食飯。	阿爸 唔 喺 屋企 食 飯 。	aa3 baa4 m4 hai2 uk1 kei2 sik6 faan6	Dad not at home has meal.	Dad is not at home for this meal.	
+6.25	6.4	igt	s	1	我同朋友行街。	我 同 朋友 行街 。	ngo5 tung4 pang4 jau5 haang4 gaai1	I with friend(s) stroll around.	I stroll around with friend(s).	
+6.26	6.4	igt	s	1	佢唔同我講嘢。	佢 唔 同 我 講嘢 。	keoi5 m4 tung4 ngo5 gong2 je5	He/she not to me talk.	He/she doesn't talk to me.	
+6.27	6.4	igt	s	1	你同我企好。	你 同 我 企 好 。	nei5 tung4 ngo5 kei5 hou2	You (for my sake) stand properly.	I'm telling you to stand properly.	
+6.28a	6.4	side	frag	1	對你講笑話	對 你 講 笑話	deoi3 nei5 gong2 siu3 waa2		tell jokes to you	
+6.28b	6.4	side	frag	1	由呢度出發	由 呢 度 出發	jau4 ni1 dou6 ceot1 faat3		set off from here	
+6.29a	6.5	side	s	1	我識廣東話，你都識(廣東話)。	我 識 廣東話 ， 你 都 識 廣東話 。	ngo5 sik1 gwong2 dung1 waa2, nei5 dou1 sik1 (gwong2 dung1 waa2)		I know Cantonese, you also know (Cantonese).	
+6.29b	6.5	side	s	1	爹哋高，媽咪都高。	爹哋 高 ， 媽咪 都 高 。	de1 di4 gou1, maa1 mi4 dou1 gou1.		Dad is tall, mom is also tall.	
+6.29c	6.5	side	s	1	爹哋高，媽咪都係。	爹哋 高 ， 媽咪 都 係 。	de1 di4 gou1, maa1 mi4 dou1 hai6.		Dad is tall, mom is too.	
+6.30	6.5	side	s	1	呢度全部都係垃圾。	呢 度 全部 都 係 垃圾 。	ni1 dou6 cyun4 bou6 dou1 hai6 laap6 saap3		Here everything is rubbish.	
+6.31	6.5	side	s	1	我學緊法文，又學緊英文。	我 學 緊 法文 ， 又 學 緊 英文 。	ngo5 hok6 gan2 faat3 man2, jau6 hok6 gan2 jing1 man2		I am learning French, and learning English.	
+6.32	6.5	side	s	1	細佬淨係聽韓文歌。	細佬 淨係 聽 韓文 歌 。	sai3 lou2 zing6 hai6 teng1 hon4 man2 go1		Younger brother only listens to Korean songs.	
+6.33a	6.5	side	s	1	佢仲未走。	佢 仲 未 走 。	keoi5 zung6 mei6 zau2		He/she still hasn't left.	
+6.33b	6.5	side	s	1	佢哋食咗飯，仲食埋甜品。	佢哋 食 咗 飯 ， 仲 食 埋 甜品 。	keoi5 dei6 sik6 zo2 faan6, zung6 sik6 maai4 tim4 ban2		They had a meal, and had desserts as well.	
+6.34a	6.5	side	s	1	我返屋企就瞓覺。	我 返 屋企 就 瞓覺 。	ngo5 faan1 uk1 kei2 zau6 fan3 gaau3		I come back home and subsequently go to bed.	
+6.34b	6.5	side	s	1	學校就喺對面。	學校 就 喺 對面 。	hok6 haau6 zau6 hai2 deoi3 min6		School is precisely on the other side.	
+6.35a	6.5	side	s	1	聽日先係星期三。	聽日 先 係 星期 三 。	ting1 jat6 sin1 hai6 sing1 kei4 saam1		Tomorrow is only Wednesday (not any closer to the weekend).	
+6.35b	6.5	side	s	1	今日先淨係賺得五百蚊。	今日 先 淨係 賺 得 五 百 蚊 。	gam1 jat6 sin1 zing6 hai6 zaan6 dak1 ng5 baak3 man1		Today (one) only earned 500 dollars.	
+6.36a	6.6	side	frag	1	一定去	一定 去	jat1 ding6 heoi3		definitely go	
+6.36b	6.6	side	frag	1	突然間醒	突然間 醒	dat6 jin4 gaan1 seng2		suddenly wake up	
+6.37a	6.6	side	frag	1	好快咁跑	好 快 咁 跑	hou2 faai3 gam2 paau2		quickly run	
+6.37b	6.6	side	frag	1	好慢咁行	好 慢 咁 行	hou2 maan6 gam2 haang4		slowly walk	
+6.38a	6.6	side	frag	1	跑得好快	跑 得 好 快	paau2 dak1 hou2 faai3		run quickly	
+6.38b	6.6	side	frag	1	彈得好叻	彈 得 好 叻	taan4 dak1 hou2 lek1		play (an instrument) skilfully	
+6.39a	6.6	side	frag	1	不停(咁)食	不停 咁 食	bat1 ting4 (gam2) sik6		non-stop eat	
+6.39b	6.6	side	frag	1	慢慢(咁)行	慢 慢 咁 行	maan6 maan2 (gam2) haang4		slowly walk	
+6.40	6.6	side	frag	1	係咁講	係 咁 講	hai6 gam2 gong2		talk non-stop	
+6.41a	6.7	side	frag	1	食到嘔	食 到 嘔	sik6 dou3 au2		'ate too much that one feels unwell'	(lit. ate so much that one vomits)
+6.41b	6.7	side	frag	1	悶到死	悶 到 死	mun6 dou3 sei2		'extremely bored'	(lit. bored to one's death)
+6.42	6.8	side	s	1	試咗三次都唔成功。	試 咗 三 次 都 唔 成功 。	si3 zo2 saam1 ci3 dou1 m4 sing4 gung1		Tried three times without succeeding.	
+6.43	6.8	side	s	1	佢掂咗我一下。	佢 掂 咗 我 一 下 。	keoi5 dim3 zo2 ngo5 jat1 haa5		He/she touched me once.	
+6.44a	6.8	side	frag	1	食一餐飯	食 一 餐 飯	sik6 jat1 caan1 faan6		have a meal	
+6.44b	6.8	side	s	1	喊一餐。	喊 一 餐 。	haam3 jat1 caan1		cry for a while	
+6.45	6.8	side	s	1	我數三聲。	我 數 三 聲 。	ngo5 sou2 saam1 seng1		'I count to three.'	(lit. I count three times.)
+6.46a	6.8	side	frag	1	望一眼	望 一 眼	mong6 jat1 ngaan5		look/glance once	
+6.46b	6.8	side	frag	1	踢一腳	踢 一 腳	tek3 jat1 goek3		kick once	
+6.46c	6.8	side	frag	1	打一拳	打 一 拳	daa2 jat1 kyun4		punch once	
+6.47a	6.8	side	frag	1	食咗三個鐘頭飯	食 咗 三 個 鐘頭 飯	sik6 zo2 saam1 go3 zung1 tau4 faan6		Had a three-hour meal	
+6.47b	6.8	side	frag	1	去兩日旅行	去 兩 日 旅行	heoi3 loeng5 jat6 leoi5 hang4		Go on a two-day trip	
+6.48a	6.9	side	frag	1	決定減肥	決定 減肥	kyut3 ding6 gaam2 fei4		decide to lose weight	
+6.48b	6.9	side	frag	1	表演畀大家睇	表演 畀 大家 睇	biu2 jin2 bei2 daai6 gaa1 tai2		perform for everyone to watch	
+6.48c	6.9	side	frag	1	講畀你聽	講 畀 你 聽	gong2 bei2 nei5 teng1		speak for you to listen (i.e. tell you)	
+d1	draft	side	s	1	你塊面度有啲嘢。	你 塊面 度 有 啲 嘢 。			There's something on your face.	(lit. Your face has something.)
+d2	draft	side	s	1	你聽緊乜嘢啊？	你 聽 緊 乜嘢 啊 ？			What are you listening to?	(lit. You listening to what thing?)
+d3	draft	side	s	1	冇嘢。	冇 嘢 。			Nothing.	
+d4	draft	side	s	1	雪櫃第二格有碟嘢喎。	雪櫃 第 二 格 有 碟 嘢 喎 。			There's a plate of something on the second shelf in the fridge.	(lit. The fridge, the second shelf has a plate of things.)
+d5	draft	side	s	1	你兩隻嘢快啲坐低食飯！	你 兩 隻 嘢 快 啲 坐低 食 飯 ！			Sit down and eat, the two of you!	(lit. You two 'things' quickly sit down to eat!)
+d6	draft	side	s	1	我最近見到啲搞笑嘢。	我 最近 見 到 啲 搞笑 嘢 。			I recently saw some funny things.	
+d7	draft	side	s	1	不如開Netflix搵啲嘢睇？	不如 開 Netflix 搵 啲 嘢 睇 ？			Why don't we find something to watch on Netflix?	(lit. What about opening Netflix to find something to watch?)

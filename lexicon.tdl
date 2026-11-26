@@ -633,7 +633,8 @@ Sentence final particle for polar questions
 兩 := numeral-lex &
 """ /loeng5/ """
   [ STEM < "兩" >,
-    SYNSEM.LKEYS.KEYREL.CARG "2"].
+    SYNSEM [ LOCAL.CAT.HEAD.LOENG +,
+             LKEYS.KEYREL.CARG "2" ] ].
     
 三 := numeral-lex &
 """ /saam1/ """
@@ -649,6 +650,70 @@ Sentence final particle for polar questions
 """ /ng5/ """
   [ STEM < "五" >,
     SYNSEM.LKEYS.KEYREL.CARG "5"].
+
+; 2026-11-26: the other digits (Tang 5.1)
+〇 := numeral-lex &
+  [ STEM < "〇" >,
+    SYNSEM.LKEYS.KEYREL.CARG "0"].
+
+; 2026-11-26: contracted tens (Tang 5.1): 廿 jaa6 = 二十, 卅 saa1 aa6 = 三十
+廿 := tens-numeral-lex &
+  [ STEM < "廿" >,
+    SYNSEM.LKEYS.KEYREL.CARG "20"].
+
+卅 := tens-numeral-lex &
+  [ STEM < "卅" >,
+    SYNSEM.LKEYS.KEYREL.CARG "30"].
+
+; 2026-11-26: bases, on their own (十 二) and with a multiplier (二 十);
+; an interim analysis, see base-numeral-super-lex
+十 := tens-numeral-lex &
+  [ STEM < "十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10"].
+
+十_m := ten-base-numeral-lex &
+  [ STEM < "十" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10"].
+
+百 := tens-numeral-lex &
+  [ STEM < "百" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100"].
+
+百_m := base-numeral-lex &
+  [ STEM < "百" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100"].
+
+千 := tens-numeral-lex &
+  [ STEM < "千" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000"].
+
+千_m := base-numeral-lex &
+  [ STEM < "千" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000"].
+
+萬 := tens-numeral-lex &
+  [ STEM < "萬" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10000"].
+
+萬_m := base-numeral-lex &
+  [ STEM < "萬" >,
+    SYNSEM.LKEYS.KEYREL.CARG "10000"].
+
+億 := tens-numeral-lex &
+  [ STEM < "億" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100000000"].
+
+億_m := base-numeral-lex &
+  [ STEM < "億" >,
+    SYNSEM.LKEYS.KEYREL.CARG "100000000"].
+
+兆 := tens-numeral-lex &
+  [ STEM < "兆" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000000000000"].
+
+兆_m := base-numeral-lex &
+  [ STEM < "兆" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1000000000000"].
     
 ;;; Classifiers
 
@@ -2082,11 +2147,6 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
   [ STEM < "九" >,
     SYNSEM.LKEYS.KEYREL.CARG "9" ].
 
-十_num := numeral-lex &
-""" /sap6/ """
-  [ STEM < "十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "10" ].
-
 十一_num := numeral-lex &
 """ /sap6 jat1/ """
   [ STEM < "十一" >,
@@ -2111,21 +2171,6 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
 """ /jat1 baak3/ """
   [ STEM < "一百" >,
     SYNSEM.LKEYS.KEYREL.CARG "100" ].
-
-百_num := numeral-lex &
-""" /baak3/ """
-  [ STEM < "百" >,
-    SYNSEM.LKEYS.KEYREL.CARG "100" ].
-
-千_num := numeral-lex &
-""" /cin1/ """
-  [ STEM < "千" >,
-    SYNSEM.LKEYS.KEYREL.CARG "1000" ].
-
-萬_num := numeral-lex &
-""" /maan6/ """
-  [ STEM < "萬" >,
-    SYNSEM.LKEYS.KEYREL.CARG "10000" ].
 
 幾_num := numeral-lex &
 """ /gei2/ """
@@ -4964,16 +5009,6 @@ unk6a_only := pred-adj-optspr-lex &
   [ STEM < "每年" >,
     SYNSEM.LKEYS.KEYREL.PRED "_每年_n_rel" ].
 
-; twenty, thirty (contracted forms); HKCanCor: 廿 m, 卅 m
-廿 := numeral-lex &
-""" /jaa6/ """
-  [ STEM < "廿" >,
-    SYNSEM.LKEYS.KEYREL.CARG "20" ].
-
-卅 := numeral-lex &
-  [ STEM < "卅" >,
-    SYNSEM.LKEYS.KEYREL.CARG "30" ].
-
 ; 2026-11-23: added from 2026-11-23-open-class.tsv by add_yue_words.py
 
 ; 33 units; HKCanCor: n 6
@@ -6476,3 +6511,81 @@ check_vo := simple_transitive-verb-lex &
 黑眼圈_n := common-noun-lex &
   [ STEM < "黑眼圈" >,
     SYNSEM.LKEYS.KEYREL.PRED "_黑眼圈_n_rel" ].
+
+    
+
+;;; Vocabulary from Jason Tang's Guide to Cantonese Grammar
+;;; 2026-11-26: words whose class is clear and that had no entry of that
+;;; class (92 others were already in the lexicon); the Jyutping and the
+;;; glosses are the guide's (corpus/tang/vocab.tsv).  The words left out
+;;; are in corpus/tang/vocab-to-check.tsv.
+
+;; Nouns
+
+; cyu4 fong2 'kitchen'
+廚房_n := common-noun-lex &
+  [ STEM < "廚房" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廚房_n_rel" ].
+
+; tim4 ban2 'dessert'
+甜品_n := common-noun-lex &
+  [ STEM < "甜品" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_甜品_n_rel" ].
+
+
+;; Names
+
+; gwong2 dung1 'Canton'
+廣東_pn := proper-noun-lex &
+  [ STEM < "廣東" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_廣東_n_rel" ].
+
+
+;; Kin terms
+
+; aa3 go1 'brother'
+阿哥_n := kin-noun-lex &
+  [ STEM < "阿哥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿哥_n_rel" ].
+
+; aa3 baa4 'Dad'
+阿爸_n := kin-noun-lex &
+  [ STEM < "阿爸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿爸_n_rel" ].
+
+
+;; Role nouns
+
+; neoi5 pang4 jau5 'girlfriend'
+女朋友_n := role-noun-lex &
+  [ STEM < "女朋友" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_女朋友_n_rel" ].
+
+
+
+
+;; Intransitive verbs
+
+; haang4 gaai1 'to stroll around'
+行街_vi := simple_intransitive-verb-lex &
+  [ STEM < "行街" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_行街_v_rel" ].
+
+; seng2 'to wake up'
+醒_vi := simple_intransitive-verb-lex &
+  [ STEM < "醒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_醒_v_rel" ].
+
+; gaam2 fei4 'to lose weight'
+減肥_vi := simple_intransitive-verb-lex &
+  [ STEM < "減肥" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_減肥_v_rel" ].
+
+
+;; Transitive verbs (the object can be left out)
+
+; wan2 'to find; to look for'
+搵_vt := simple_transitive-verb-lex &
+  [ STEM < "搵" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_搵_v_rel" ].
+
