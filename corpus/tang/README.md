@@ -17,7 +17,7 @@ unfinished chapter and have no Jyutping.
 
 In the skeleton, optional material in parentheses and alternatives
 separated by a slash are expanded into separate items, and duplicates are
-dropped.
+dropped.  Punctuation is kept, each mark as a token of its own.
 
 ## Things to know
 

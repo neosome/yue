@@ -24,6 +24,7 @@ import itertools
 import re
 import shutil
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -39,6 +40,7 @@ SYL_ALT_RE = re.compile(rf"\b{SYL}(?:/{SYL})*\b")
 WORD_RE = re.compile(r"[A-Za-z]+[0-9]?")
 FINAL_PUNCT = "。！？"
 STRIP_PUNCT = "。，！？、「」"
+PUNCT_SPLIT_RE = re.compile(rf"([{STRIP_PUNCT}])")
 RULES = ("midrule", "cmidrule", "toprule", "bottomrule", "addlinespace")
 RULE_RE = re.compile(
     r"^\s*\\(midrule|cmidrule|toprule|bottomrule|addlinespace)"
@@ -59,6 +61,7 @@ NOT_WORDS = {"唔係"}
 # segmenter's output; without them their characters are split or misjoined.
 EXTRA_WORDS = {"文件", "完成", "分鐘", "阿明", "家明", "搞笑", "嘢"}
 NUMERALS = "零〇一二兩三四五六七八九十百千萬億廿卅"
+CONTRACTIONS = {"卅": 2}  # characters that stand for more than one syllable
 
 # Layout of blocks the heuristics get wrong, keyed by example number.
 #   igt   -- one sentence, one word (or phrase) per column
@@ -536,6 +539,9 @@ def alternatives(text: str) -> list[str]:
 def pair_variants(orth: str, jp: str) -> list[tuple[str, str]]:
     """Pair up slash-separated spellings with slash-separated readings."""
     forms = alternatives(orth)
+    grouped = len(SYL_ALT_RE.findall(jp))
+    if any(syllable_count(CJK_RE.findall(form)) == grouped for form in forms):
+        return [(form, jp) for form in forms]  # aa6/a6: one syllable, two ways
     readings = [r.strip() for r in jp.split("/")]
     if len(forms) == len(readings) and len(forms) > 1:
         head = readings[0].split()
@@ -667,6 +673,11 @@ def show(word: list[Unit], punctuation: bool = True) -> str:
     return "".join(u.char for u in word)
 
 
+def syllable_count(chars: Iterable[str]) -> int:
+    """Count the syllables that *chars* stand for (卅 is a contraction of two)."""
+    return sum(CONTRACTIONS.get(c, 1) for c in chars)
+
+
 def syllables_for(jp: str, count: int) -> list[str]:
     """Split Jyutping into syllables, to match *count* characters if possible.
 
@@ -680,16 +691,18 @@ def syllables_for(jp: str, count: int) -> list[str]:
 def align(words: list[list[Unit]], jp: str) -> list[str] | None:
     """Return the Jyutping of each word, or None if the counts differ."""
     chars = [u for w in words for u in w]
-    syllables = syllables_for(jp, len(chars))
-    if len(syllables) != len(chars) or not all(CJK_RE.match(u.char) for u in chars):
+    expected = syllable_count(u.char for u in chars)
+    syllables = syllables_for(jp, expected)
+    if len(syllables) != expected or not all(CJK_RE.match(u.char) for u in chars):
         return None
     result, i = [], 0
     for word in words:
-        reading = " ".join(syllables[i : i + len(word)])
+        size = syllable_count(u.char for u in word)
+        reading = " ".join(syllables[i : i + size])
         if word[0].pre.endswith("(") and word[-1].post.startswith(")"):
             reading = f"({reading})"
         result.append(reading)
-        i += len(word)
+        i += size
     return result
 
 
@@ -712,11 +725,18 @@ def expansions(item: Item) -> list[str]:
 
 
 def tokenise(text: str, segmenter: Segmenter) -> str:
-    """Segment a cell-separated string into space-separated tokens."""
+    """Segment a cell-separated string into space-separated tokens.
+
+    Each punctuation mark is kept as a token of its own.
+    """
     tokens = []
     for cell in text.split():
-        cell = cell.translate({ord(c): None for c in STRIP_PUNCT})
-        tokens += [show(w, punctuation=False) for w in segmenter.segment(cell)]
+        for n, piece in enumerate(PUNCT_SPLIT_RE.split(cell)):
+            if n % 2:
+                tokens.append(piece)
+            else:
+                words = segmenter.segment(piece)
+                tokens += [show(w, punctuation=False) for w in words]
     return " ".join(t for t in tokens if t)
 
 
@@ -1017,7 +1037,11 @@ def write_latex(source: Path, target: Path, spans: dict, seg: Segmenter) -> None
         out.mkdir(parents=True, exist_ok=True)
         for extra in source.glob("*.png"):
             shutil.copy(extra, out / extra.name)
-        patched = main.replace(anchor, preamble.strip() + "\n\n" + anchor)
+        if V1_PREAMBLE.strip() in main:  # the source is already numbered
+            preamble = preamble.replace(V1_PREAMBLE, "")
+        patched = main
+        if preamble.strip():
+            patched = main.replace(anchor, preamble.strip() + "\n\n" + anchor)
         (out / "main.tex").write_text(patched, encoding="utf-8")
         for path in sorted(source.glob("0[0-9] *.tex")):
             text = path.read_text(encoding="utf-8")
@@ -1044,20 +1068,25 @@ def write_report(
 
     def record(text: str, jp: str, label: str) -> None:
         chars = CJK_RE.findall(text)
-        syllables = syllables_for(jp, len(chars))
+        expected = syllable_count(chars)
+        syllables = syllables_for(jp, expected)
         bare = [w for w in re.findall(r"[a-z]+[0-9]?", jp) if not re.fullmatch(SYL, w)]
         if bare:
             toneless.append(f"- ({label}) {text} — {jp} — `{' '.join(bare)}`")
         if not jp or "/" in text or re.search(r"[A-Za-z0-9]", text):
             return
-        if len(chars) != len(syllables):
+        if expected != len(syllables):
             mismatched.append(
                 f"- ({label}) {text} — {jp} — {len(chars)} characters, "
                 f"{len(syllables)} syllables"
             )
             return
-        for char, syllable in zip(chars, syllables):
-            for reading in syllable.split("/"):
+        rest = iter(syllables)
+        for char in chars:
+            size = CONTRACTIONS.get(char, 1)
+            options = [s.split("/") for s in itertools.islice(rest, size)]
+            for combo in itertools.product(*options):
+                reading = " ".join(combo)
                 readings[char][reading] += 1
                 where[char, reading].append(label)
 
