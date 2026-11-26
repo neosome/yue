@@ -21,9 +21,14 @@ This is used for sentence final particles and outer aspect particles.
 
 adj-head-int := adj-head-int-phrase.
 
+#| 2026-11-23: switched off; never applied (see poss-phrase-2).  The
+   poss-kin rules below cover its examples.
 poss-2 := poss-phrase-2.
+|#
 
 spec-head := spec-head-phrase.
+
+deg-spec-head := deg-spec-head-phrase.
 
 cl-head := cl-head-phrase.
 num-no-comp := num-no-comp-phrase.
@@ -46,7 +51,13 @@ vp1-mid-coord := vp1-mid-coord-rule.
 
 vp1-bottom-coord := vp1-bottom-coord-rule.
 
-in-situ-ques := insitu-int-cl.
+adj1-top-coord := adj1-top-coord-rule.
+adj1-mid-coord := adj1-mid-coord-rule.
+adj1-bottom-coord := adj1-bottom-coord-rule.
+
+in-situ-ques-sh := insitu-int-sh-cl.
+in-situ-ques-os := insitu-int-os-cl.
+in-situ-ques-hc := insitu-int-hc-cl.
 
 mod-head-scop := adj-head-scop-phrase.
 
@@ -54,6 +65,14 @@ mod-head-scop := adj-head-scop-phrase.
 ; RESULTATIVE CONSTRUCTIONS
 ;============================================================================
 
+;; 2026-11: the resultative rules are switched off for now, as in Zhong.
+;; They combine any verb with any following verb or adjective word.  On the
+;; Hambaanglaang and UD-HK corpora 63 parses used them, and in a sample of
+;; 30 uses 9 were real (攞 走, 做 完, 行 出去); the rest were things like
+;; 就 走, 要 踢波, 鍾意 行路.  The common result and directional words
+;; (走, 完, 出去, 到 ...) are also verbal particles (vpart-lex), which covers
+;; most of the real cases.  The types are still in cantonese.tdl.
+#|
 rslt-1_1-sbj := rslt-1_1-sbj-phrase
 """
 <ex> 明恩 跌 死 咗
@@ -75,3 +94,75 @@ rslt-event := rslt-event-phrase
 <ex>我 食 掂 麵
 FIXME better example
 """.
+|#
+
+np-time-adv := np-time-adv-phrase.
+np-time-adv-wh := np-time-adv-wh-phrase.
+
+frag-np := frag-np-phrase.
+frag-interj := frag-interj-phrase.
+loc-np := loc-np-phrase.
+
+frag-marker := frag-marker-phrase.
+frag-adv-int := frag-adv-int-phrase.
+frag-adv-scop := frag-adv-scop-phrase.
+adj-opt-subj := adj-opt-subj-phrase.
+attr-adj := attr-adj-phrase.
+poss-cl-np := poss-cl-np-phrase.
+poss-dem-np := poss-dem-np-phrase.
+poss-kin-np := poss-kin-np-phrase.
+poss-kin-name-np := poss-kin-name-np-phrase.
+title-np := title-np-phrase.
+vp2-top-hc-coord := vp2-top-hc-coord-rule.
+vp2-top-mk-coord := vp2-top-mk-coord-rule.
+vp2-bottom-hc-coord := vp2-bottom-hc-coord-rule.
+vp2-bottom-mk-coord := vp2-bottom-mk-coord-rule.
+vp2-bottom-int-coord := vp2-bottom-int-coord-rule.
+vp2-bottom-scop-coord := vp2-bottom-scop-coord-rule.
+vp2-bottom-top-coord := vp2-bottom-top-coord-rule.
+;; 2026-11: clauses are joined by a comma (strategy 3 below), no longer by
+;; juxtaposition.  Compared with the ERG's analysis of the translations,
+;; juxtaposition gave about 2,600 coordinations too many.
+#|
+s2-top-coord := s2-top-coord-rule.
+s2-bottom-subj-coord := s2-bottom-subj-coord-rule.
+s2-bottom-scop-coord := s2-bottom-scop-coord-rule.
+s2-bottom-int-coord := s2-bottom-int-coord-rule.
+|#
+vp2-bottom-say-coord := vp2-bottom-say-coord-rule.
+ge-mod := ge-mod-phrase.
+frag-clp := frag-clp-phrase.
+gam-adv := gam-adv-phrase.
+frag-interj-clause := frag-interj-clause-phrase.
+frag-marker-clause := frag-marker-clause-phrase.
+clp-n-num := clp-n-num-phrase.
+clp-n-bare := clp-n-bare-phrase.
+frag-mod-int-adv := frag-mod-int-adv-phrase.
+frag-mod-int-adp := frag-mod-int-adp-phrase.
+frag-mod-scop-adv := frag-mod-scop-adv-phrase.
+
+s3-top-coord := s3-top-coord-rule.
+s3-mid-coord := s3-mid-coord-rule.
+s3-bottom-coord := s3-bottom-coord-rule.
+vp3-top-coord := vp3-top-coord-rule.
+vp3-mid-coord := vp3-mid-coord-rule.
+vp3-bottom-coord := vp3-bottom-coord-rule.
+mod-comma := mod-comma-phrase.
+
+vp2-top-dir-coord := vp2-top-dir-coord-rule.
+
+voc-np := voc-np-phrase.
+voc-clause := voc-clause-phrase.
+voc-final-np := voc-final-np-phrase.
+voc-final-clause := voc-final-clause-phrase.
+rdisloc-gap-comp := rdisloc-gap-comp-phrase.
+rpunct-comp := rpunct-comp-phrase.
+rpunct-subj-decl := rpunct-subj-decl-phrase.
+rpunct-subj-wh := rpunct-subj-wh-phrase.
+rdisloc-pron := rdisloc-pron-phrase.
+rdisloc-spec := rdisloc-spec-phrase.
+rdisloc-cl := rdisloc-cl-phrase.
+rdisloc-poss := rdisloc-poss-phrase.
+clp-n-quant := clp-n-quant-phrase.
+n-n-compound := n-n-compound-common-phrase.
+n-pn-compound := n-n-compound-name-phrase.

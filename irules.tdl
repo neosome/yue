@@ -11,3 +11,22 @@ anota-lex-rule
 <ex> 瞓唔瞓覺
 FIXME add A唔AB  AB唔AB
 """.
+
+;; Reduplication (2026-11-23): the forms in 々AA come from the token mapping
+;; rules redup_aa and redup_aa_sp in tmr.tdl.  From Zhong's irules.tdl.
+
+redup-verb-olr :=
+%suffix (* 々AA)
+redup-verb-lex-rule.
+
+redup-adj-olr :=
+%suffix (* 々AA)
+redup-adj-lex-rule.
+
+redup-cl-olr :=
+%suffix (* 々AA)
+redup-cl-lex-rule.
+
+redup-ecl-olr :=
+%suffix (* 々AA)
+redup-ecl-lex-rule.

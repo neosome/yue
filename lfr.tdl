@@ -1,0 +1,12 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;;
+;;; Lexical filtering (2026-11-21), after Zhong and the ERG: where the
+;;; lexicon has an entry for a word, the generic entries for the same
+;;; stretch of input are thrown out.  A native entry looked up on a
+;;; generic token counts as generic here, and so goes too.
+
+generic+native_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ TRAITS native_token_list ] >,
+    +INPUT < [ TRAITS generic_token_list ] >,
+    +OUTPUT < >,
+    +POSITION "I1@C1" ].

@@ -1,0 +1,132 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;;
+;;; Token mapping types (2026-11-21), after Zhong's tmt.tdl, which follows
+;;; the ERG.  Tokens are feature structures; token mapping rules (tmr.tdl)
+;;; rewrite them before lexical lookup; generic lexical entries (gle.tdl)
+;;; are chosen by a token's class or part-of-speech tag, not its form; and
+;;; lexical filtering rules (lfr.tdl) drop a generic entry where the
+;;; lexicon has a native one.
+;;;
+;;; Every token ends up either native (looked up by form) or generic (made
+;;; by a rule, for generic entries only).  TRAITS on a word records which.
+
+; Character positions of a relation in the input.  With token mapping on,
+; the processor looks these features up, so they must exist.
+relation :+
+  [ CFROM *top*,
+    CTO *top* ].
+
+lex-item :+
+  [ TRAITS #traits,
+    TOKENS tokens & [ +LIST #traits ] ].
+
+word-or-lexrule :+
+  [ TRAITS list ].
+
+lex-rule :+
+  [ TRAITS #traits,
+    DTR.TRAITS #traits ].
+
+tokens := *top* &
+  [ +LIST list,
+    +LAST token ].
+
+token := avm &
+  [ +FORM string,       ; what the lexicon is searched for
+    +CLASS token_class, ; kind of named entity, if any
+    +TRAIT token_trait, ; native or generic
+    +PRED predsort,     ; predicate for a generic entry
+    +CARG string,       ; constant argument for a generic entry
+    +ID diff-list,
+    +FROM string,
+    +TO string,
+    +POS pos ].
+
+token_trait := sort.
+anti_trait := token_trait.
+native_trait := token_trait.
+generic_trait := token_trait.
+
+native_token_list := list.
+native_token_cons := native_token_list & cons &
+  [ FIRST.+TRAIT native_trait, REST native_token_list ].
+native_token_null := native_token_list & null.
+
+generic_token_list := list.
+generic_token_cons := generic_token_list & cons &
+  [ FIRST.+TRAIT generic_trait, REST generic_token_list ].
+generic_token_null := generic_token_list & null.
+
+pos := *top* &
+  [ +TAGS list,
+    +PRBS list ].
+null_pos := pos &
+  [ +TAGS < >,
+    +PRBS < > ].
+
+anti_string := string.
+
+token_class := sort.
+no_class := token_class.
+non_ne := token_class.
+; a reduplicated form made by the token mapping rules (2026-11-23), as in Zhong
+redup_le := token_class.
+; 2026-11-23: an ordinary token is plain_non_ne (the default class); the
+; two tokens of a doubled word (貓 貓) are redup_part.  Both are non_ne,
+; so the other rules treat them alike; the compound rule in cantonese.tdl
+; takes plain tokens only.
+plain_non_ne := non_ne.
+redup_part := non_ne.
+named_entity := token_class.
+card_ne := named_entity.
+year_ne := named_entity.
+
+chart_mapping_rule := *top* &
+  [ +CONTEXT list,
+    +INPUT list,
+    +OUTPUT list,
+    +POSITION string ].
+
+token_mapping_rule := chart_mapping_rule.
+lexical_filtering_rule := chart_mapping_rule.
+
+one_one_tmt := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +ID #id, +FROM #from, +TO #to ] >,
+    +POSITION "O1@I1" ].
+
+two_one_tmt := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +ID [ LIST #front, LAST #middle ], +FROM #from ],
+             [ +ID [ LIST #middle, LAST #back ], +TO #to ] >,
+    +OUTPUT < [ +ID [ LIST #front, LAST #back ], +FROM #from, +TO #to ] >,
+    +POSITION "I1<I2, O1@I1, O1@I2" ].
+
+one_two_tmt := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +ID #id, +FROM #from, +TO #to ],
+              [ +ID #id, +FROM #from, +TO #to ] >,
+    +POSITION "O1@I1, O2@I1" ].
+
+; add a generic token beside a native one
+add_generic_tmt := token_mapping_rule &
+  [ +INPUT < >,
+    +CONTEXT < [ +FORM #form, +TRAIT native_trait, +CLASS non_ne,
+                 +CARG #carg, +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT generic_trait, +CLASS named_entity,
+                +CARG #carg, +ID #id, +FROM #from, +TO #to,
+                +POS null_pos ] >,
+    +POSITION "O1@C1" ].
+
+; a tagged token becomes a native token without the tag and a generic
+; token with it, whose predicate is built from the form
+tagged_tmt := one_two_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT native_trait, +CLASS #class & non_ne,
+               +CARG #carg, +PRED #pred ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS #class,
+                +CARG #carg, +PRED #pred, +POS null_pos ],
+              [ +FORM #form, +TRAIT generic_trait, +CLASS #class,
+                +CARG #carg,
+                +POS [ +TAGS < string >, +PRBS < "1" > ] ] > ].
