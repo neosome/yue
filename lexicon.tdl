@@ -1861,7 +1861,7 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "幾多" >,
     SYNSEM.LKEYS.KEYREL.PRED "_幾多_n_rel" ].
 
-次_cl2 := classifier-lex &
+次_cl2 := verbal-classifier-lex &
 """ /ci3/ """
   [ STEM < "次" >,
     SYNSEM.LKEYS.KEYREL.PRED "_次_x_rel" ].
