@@ -2447,6 +2447,36 @@ numeral and 年 (year_join_tmr).
 """
   [ SYNSEM.LKEYS.KEYREL year-relation ].
 
+; 2026-11-26: months and days of the week (Tang 5.24 to 5.27)
+month-relation := noun-relation & carg-relation &
+  [ PRED "mofy_rel" ].
+
+weekday-relation := noun-relation & carg-relation &
+  [ PRED "dofw_rel" ].
+
+month-noun-lex := time-noun-lex &
+"""
+A month as one word: 三月 "March".  Listed, as in Zhong, which also
+keeps 三月 apart from 三 個 月 "three months" (月 is not a classifier;
+Tang 5.24).  The predicate and CARG are the ERG's (mofy, "Mar").
+
+<ex> 佢 三月 去 日本
+<ex> 今日 係 三月
+"""
+  [ SYNSEM.LKEYS.KEYREL month-relation ].
+
+weekday-noun-lex := time-noun-lex &
+"""
+A day of the week: 星期日 or 禮拜日 "Sunday", which Tang treats as the
+same (note after 5.33), so the two have one predicate and CARG, the
+ERG's (dofw, "Sun").
+
+<ex> 佢 星期日 去 餐廳
+<ex> 佢 禮拜日 去 餐廳
+<ex> 今日 係 禮拜日
+"""
+  [ SYNSEM.LKEYS.KEYREL weekday-relation ].
+
 basic-np-time-adv-phrase := unary-phrase &
 """
 Turns a time noun phrase into a modifier of a following predicate or

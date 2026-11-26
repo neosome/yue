@@ -3389,38 +3389,40 @@ sir_title := title-noun-lex &
   [ STEM < "出年" >,
     SYNSEM.LKEYS.KEYREL.PRED "_出年_n_rel" ].
 
-星期日_tm := time-noun-lex &
+星期日_tm := weekday-noun-lex &
 """ /sing1 kei4 jat6/ """
   [ STEM < "星期日" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期日_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.CARG "Sun" ].
 
-星期一_tm := time-noun-lex &
+星期一_tm := weekday-noun-lex &
 """ /sing1 kei4 jat1/ """
   [ STEM < "星期一" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期一_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.CARG "Mon" ].
 
-星期二_tm := time-noun-lex &
+星期二_tm := weekday-noun-lex &
 """ /sing1 kei4 ji6/ """
   [ STEM < "星期二" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期二_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.CARG "Tue" ].
 
-星期三_tm := time-noun-lex &
+星期三_tm := weekday-noun-lex &
 """ /sing1 kei4 saam1/ """
   [ STEM < "星期三" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期三_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.CARG "Wed" ].
 
-星期四_tm := time-noun-lex &
+星期四_tm := weekday-noun-lex &
+""" /sing1 kei4 sei3/ """
   [ STEM < "星期四" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期四_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.CARG "Thu" ].
 
-星期五_tm := time-noun-lex &
+星期五_tm := weekday-noun-lex &
+""" /sing1 kei4 ng5/ """
   [ STEM < "星期五" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期五_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.CARG "Fri" ].
 
-星期六_tm := time-noun-lex &
+星期六_tm := weekday-noun-lex &
 """ /sing1 kei4 luk6/ """
   [ STEM < "星期六" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_星期六_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.CARG "Sat" ].
 
 朝頭早_tm := time-noun-lex &
 """ /ziu1 tau4 zou2/ """
@@ -6693,3 +6695,162 @@ check_vo := simple_transitive-verb-lex &
 搭_min := daap-link-min-lex &
 """ /daap3/ """
   [ STEM < "搭" > ].
+
+; 2026-11-26: added from 2026-11-26-time-words-2.tsv by add_yue_words.py
+
+; yesterday; 46 units; was a common noun only
+尋日_tm := time-noun-lex &
+""" /cam4 jat6/ """
+  [ STEM < "尋日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_尋日_n_rel" ].
+
+; this morning; 36 units; was a common noun only
+今朝_tm := time-noun-lex &
+""" /gam1 ziu1/ """
+  [ STEM < "今朝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_今朝_n_rel" ].
+
+; tomorrow morning; 9 units; generated entry is an adjective (wrong guess)
+聽朝_tm := time-noun-lex &
+""" /ting1 ziu1/ """
+  [ STEM < "聽朝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聽朝_n_rel" ].
+
+; the day after tomorrow; 4 units; was a common noun only
+後日_tm := time-noun-lex &
+""" /hau6 jat6/ """
+  [ STEM < "後日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_後日_n_rel" ].
+
+; last year; 4 units; was a guessed noun
+上年_tm := time-noun-lex &
+""" /soeng6 nin2/ """
+  [ STEM < "上年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上年_n_rel" ].
+
+; morning; 3 units; Tang 5.30a; was a common noun only
+上晝_tm := time-noun-lex &
+""" /soeng6 zau3/ """
+  [ STEM < "上晝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上晝_n_rel" ].
+
+; the year before last; Tang 5.29
+前年_tm := time-noun-lex &
+""" /cin4 nin2/ """
+  [ STEM < "前年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_前年_n_rel" ].
+
+; the year after next; Tang 5.29
+後年_tm := time-noun-lex &
+""" /hau6 nin2/ """
+  [ STEM < "後年" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_後年_n_rel" ].
+
+; three days ago; Tang 5.27
+大前日_tm := time-noun-lex &
+""" /daai6 cin4 jat6/ """
+  [ STEM < "大前日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大前日_n_rel" ].
+
+; three days from now; Tang 5.27
+大後日_tm := time-noun-lex &
+""" /daai6 hau6 jat6/ """
+  [ STEM < "大後日" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_大後日_n_rel" ].
+
+;;; Months and 禮拜 days of the week (2026-11-26; Tang 5.24 to 5.27)
+
+禮拜日_tm := weekday-noun-lex &
+""" /lai5 baai3 jat6/ """
+  [ STEM < "禮拜日" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Sun" ].
+
+禮拜一_tm := weekday-noun-lex &
+""" /lai5 baai3 jat1/ """
+  [ STEM < "禮拜一" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Mon" ].
+
+禮拜二_tm := weekday-noun-lex &
+""" /lai5 baai3 ji6/ """
+  [ STEM < "禮拜二" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Tue" ].
+
+禮拜三_tm := weekday-noun-lex &
+""" /lai5 baai3 saam1/ """
+  [ STEM < "禮拜三" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Wed" ].
+
+禮拜四_tm := weekday-noun-lex &
+""" /lai5 baai3 sei3/ """
+  [ STEM < "禮拜四" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Thu" ].
+
+禮拜五_tm := weekday-noun-lex &
+""" /lai5 baai3 ng5/ """
+  [ STEM < "禮拜五" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Fri" ].
+
+禮拜六_tm := weekday-noun-lex &
+""" /lai5 baai3 luk6/ """
+  [ STEM < "禮拜六" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Sat" ].
+
+一月_tm := month-noun-lex &
+""" /jat1 jyut6/ """
+  [ STEM < "一月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Jan" ].
+
+二月_tm := month-noun-lex &
+""" /ji6 jyut6/ """
+  [ STEM < "二月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Feb" ].
+
+三月_tm := month-noun-lex &
+""" /saam1 jyut6/ """
+  [ STEM < "三月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Mar" ].
+
+四月_tm := month-noun-lex &
+""" /sei3 jyut6/ """
+  [ STEM < "四月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Apr" ].
+
+五月_tm := month-noun-lex &
+""" /ng5 jyut6/ """
+  [ STEM < "五月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "May" ].
+
+六月_tm := month-noun-lex &
+""" /luk6 jyut6/ """
+  [ STEM < "六月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Jun" ].
+
+七月_tm := month-noun-lex &
+""" /cat1 jyut6/ """
+  [ STEM < "七月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Jul" ].
+
+八月_tm := month-noun-lex &
+""" /baat3 jyut6/ """
+  [ STEM < "八月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Aug" ].
+
+九月_tm := month-noun-lex &
+""" /gau2 jyut6/ """
+  [ STEM < "九月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Sep" ].
+
+十月_tm := month-noun-lex &
+""" /sap6 jyut6/ """
+  [ STEM < "十月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Oct" ].
+
+十一月_tm := month-noun-lex &
+""" /sap6 jat1 jyut6/ """
+  [ STEM < "十一月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Nov" ].
+
+十二月_tm := month-noun-lex &
+""" /sap6 ji6 jyut6/ """
+  [ STEM < "十二月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Dec" ].
