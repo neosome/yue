@@ -3932,16 +3932,6 @@ how-question a second reading that was not a question.
   [ STEM < "一下" >,
     SYNSEM.LKEYS.KEYREL.PRED "_一下_x_rel" ].
 
-一次_vpart := vpart-lex &
-""" /jat1 ci3/ """
-  [ STEM < "一次" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一次_x_rel" ].
-
-幾次_vpart := vpart-lex &
-""" /gei2 ci3/ """
-  [ STEM < "幾次" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_幾次_x_rel" ].
-
 好耐_vpart := vpart-lex &
 """ /hou2 noi6/ """
   [ STEM < "好耐" >,
@@ -3955,10 +3945,6 @@ how-question a second reading that was not a question.
 多一陣_vpart := vpart-lex &
   [ STEM < "多一陣" >,
     SYNSEM.LKEYS.KEYREL.PRED "_多一陣_x_rel" ].
-
-兩次_vpart := vpart-lex &
-  [ STEM < "兩次" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_兩次_x_rel" ].
 
 亂_adv4 := int-adv-vp-pre-lex &
   [ STEM < "亂" >,
