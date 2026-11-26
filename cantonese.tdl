@@ -131,7 +131,7 @@ plain-cls := cls.
 ; "two" that cannot be added after a base or multiply ten.  A base has an
 ; exact size (num-d2 for 十 ... num-d16 for 兆) and states an upper bound
 ; for its multiplier.  A digit is num-d1.  Unknown numerals (generic_num)
-; have the head num, which fits any bound.
+; have the head gen-num, which fits any bound.
 ;
 ; The number added after a base fills the places below it exactly: after
 ; 百 a two-digit number (num-d2) or 零 and a digit (num-z1).  num-cN is
@@ -179,6 +179,9 @@ cl-num := num.
 ji-num := num-ple1 & clk-step.
 loeng-num := num-le1 & cl-num.
 nosize-num := cl-num.
+; an unknown number written as one token (generic_num): it can multiply
+; a base and be added after one, whatever its size, but it is not a digit
+gen-num := num-le1 & cl-num & num-c3 & num-c4 & num-c8 & num-c12 & num-c16.
 num-d1 := num-ple1 & cl-num & clk-step.
 num-d2 := num-ple2 & cl-num & num-c3.
 num-d3 := num-ple3 & cl-num & num-c4.
@@ -828,7 +831,7 @@ numeral-lex :=  numeral-super-lex & non-local-none-lex-item &
 
 digit-numeral-lex := numeral-lex &
 """
-一 to 九 (bare 二 and 兩 have their own heads, see cl-num) and 幾 "a few",
+一 to 九 (兩 has its own head and 二 a narrower one, see cl-num) and 幾 "a few",
 which stands where a digit does (十 幾, 幾 百).
 """
   [ SYNSEM.LOCAL.CAT.HEAD num-ple1 ].
@@ -1157,6 +1160,10 @@ full number or 零 and a number), so there is one reading.  Not for 十
 <ex> 我 有 千 五 蚊
 <ex> 我 有 三 萬 五 蚊
 <nex> 我 有 三 百 兩 蚊
+
+2026-11-26: the digit is a digit word, not an unknown number written as
+one token (25, 二十五; gen-num), which fits any size but is no digit
+(found in the Zhong port).
 """
   [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                          VAL [ SUBJ < >,

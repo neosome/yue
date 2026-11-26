@@ -2102,7 +2102,7 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
   [ STEM < "零" >,
     SYNSEM.LKEYS.KEYREL.CARG "0" ].
 
-二_num := numeral-lex &
+二_num := digit-numeral-lex &
 """ /ji6/ """
   [ STEM < "二" >,
     SYNSEM [ LOCAL.CAT.HEAD ji-num,

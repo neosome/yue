@@ -9,7 +9,8 @@ A numeral the lexicon does not list: 二十九, 三十五萬, 2025.  The numeral
 itself is the CARG.  Zhong: generic_num_ne.
 """
   [ STEM < "_generic_num_" >,
-    SYNSEM.LKEYS.KEYREL.CARG #carg,
+    SYNSEM [ LOCAL.CAT.HEAD gen-num,
+             LKEYS.KEYREL.CARG #carg ],
     TOKENS.+LIST generic_token_list & < [ +CLASS card_ne,
                                           +CARG #carg ] > ].
 
