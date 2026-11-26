@@ -1861,7 +1861,7 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "幾多" >,
     SYNSEM.LKEYS.KEYREL.PRED "_幾多_n_rel" ].
 
-次_cl2 := verbal-classifier-lex &
+次_cl2 := event-classifier-lex &
 """ /ci3/ """
   [ STEM < "次" >,
     SYNSEM.LKEYS.KEYREL.PRED "_次_x_rel" ].
@@ -1980,7 +1980,7 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "聲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_聲_x_rel" ].
 
-下_cl2 := verbal-classifier-lex &
+下_cl2 := event-classifier-lex &
 """ /haa5/
 2026-11-26: an event classifier, for the syntax: doubled it stands before
 the verb phrase (佢 下 下 都 遲到), and a numeral with it counts motions

@@ -128,7 +128,7 @@ plain-cls := cls.
 ; 2026-11-26: classifiers that count things and classifiers that count
 ; events (次 "time"); each lexical type picks one
 noun-cls := plain-cls.
-verb-cls := plain-cls.
+event-cls := plain-cls.
 quant-cls := cls & +vjrpcdmo.
 det := cls-or-det & +do & +dm & +cd & +pd & +rd & +jd & +vd & +nd. 
 
@@ -693,7 +693,7 @@ demonstrative-determiner-lex := determiner-lex & no-icons-lex-item &
 ;;; Classifiers
 
 ; 2026-11-26: basic-classifier-lex, with classifier-lex (nouns) and
-; verbal-classifier-lex (events) below it; see "Verbal classifiers"
+; event-classifier-lex (events) below it; see "Event classifiers"
 basic-classifier-lex := norm-sem-lex-item & non-local-none-lex-item & non-mod-lex-item & no-hcons-lex-item &
 """
 <ex> 我 食 一 個 蘋果 。
@@ -3776,7 +3776,7 @@ basic-classifier-lex :+ [ SYNSEM.LOCAL.CAT.HEAD plain-cls ].
 ; events and take no noun (一 下 貓)
 cl-head-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD noun-cls ].
 
-;;; Verbal classifiers (2026-11-26)
+;;; Event classifiers (2026-11-26)
 
 classifier-lex := basic-classifier-lex &
 """
@@ -3784,30 +3784,36 @@ A classifier that counts things: 個, 隻, 本.
 """
   [ SYNSEM.LOCAL.CAT.HEAD noun-cls ].
 
-verbal-classifier-lex := basic-classifier-lex &
+event-classifier-lex := basic-classifier-lex &
 """
-A classifier that counts events: 次 "time, occasion".  With a numeral it
-is used as any classifier (第一 次, 幾多 次); it differs when doubled
-(redup-vcl-lex-rule).  Only 次 so far; 下, 趟 and 勻 are candidates.
+A classifier that counts events: 次 "time, occasion", 下 (a stroke, a
+go).  The name follows Bond and Paik (1997, "Classifying correspondence
+in Japanese and Korean", PACLING-97), where Japanese -kai and Korean -pun
+are the default classifiers for counting events: beside an ordinary noun
+they count the act, not the noun.  So an event classifier takes no noun
+(cl-head-phrase); nouns with event structure (旅行 "trip") are to come.
+With a numeral it can still stand for a noun phrase (第一 次, 幾多 次),
+until such phrases have an analysis as adverbials.  Doubled it is an
+adverb (redup-ecl-lex-rule).  趟 and 勻 are candidates.
 
 <ex> 佢 次 次 都 遲到
 """
-  [ SYNSEM.LOCAL.CAT.HEAD verb-cls ].
+  [ SYNSEM.LOCAL.CAT.HEAD event-cls ].
 
-redup-vcl-lex-rule := same-modified-lex-rule &
+redup-ecl-lex-rule := same-modified-lex-rule &
                       same-light-lex-rule &
                       same-ctxt-lex-rule &
                       same-agr-lex-rule &
                       same-non-local-lex-rule &
                       infl-lex-rule &
 """
-A doubled verbal classifier is an adverb before the verb phrase: 次 次
+A doubled event classifier is an adverb before the verb phrase: 次 次
 "every time".  It keeps the classifier's predicate, quantifies the
 occasion with every_q as redup-cl-lex-rule does for things, and locates
 the event at the occasion (loc_nonsp, as the ERG does for "every time").
 It attaches where the pre-verbal adverbs do (vp-pre-adv), so it follows
 the subject; 次 次 before the subject is not covered.  It is not a noun
-phrase: a doubled verbal classifier takes no noun and is no argument.
+phrase: a doubled event classifier takes no noun and is no argument.
 
 <ex> 佢 次 次 都 遲到
 <ex> 佢 次 次 食 蘋果
@@ -3827,7 +3833,7 @@ phrase: a doubled verbal classifier takes no noun and is no argument.
                              COMPS < >,
                              SPR < >,
                              SPEC < > ] ],
-    DTR.SYNSEM.LOCAL [ CAT [ HEAD verb-cls,
+    DTR.SYNSEM.LOCAL [ CAT [ HEAD event-cls,
                              MKG #mkg,
                              HC-LIGHT #light,
                              VAL.SPR < [ ] > ],

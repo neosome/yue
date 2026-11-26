@@ -27,6 +27,6 @@ redup-cl-olr :=
 %suffix (* 々AA)
 redup-cl-lex-rule.
 
-redup-vcl-olr :=
+redup-ecl-olr :=
 %suffix (* 々AA)
-redup-vcl-lex-rule.
+redup-ecl-lex-rule.
