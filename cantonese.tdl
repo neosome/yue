@@ -3840,6 +3840,49 @@ time", 每 次 "every time".  A time noun, as clp-n-event-num-phrase.
   [ SYNSEM.LOCAL.CAT.HEAD.TIME +,
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD event-cls ] > ].
 
+vp-event-count-phrase := head-initial & binary-nonloc-phrase &
+"""
+A count of events after the verb phrase: 打 咗 我 兩 下 "hit me twice",
+叫 咗 小吉 幾 次 "called Siu Gat several times".  The count is a numeral
+with an event classifier, taken directly as clp-n-event-num-phrase so
+that no other time phrase fits (a classifier with a time noun, 嗰 陣, is
+also a time noun phrase).  The rule adds the existential quantifier that
+bare-cl-np-phrase would add, and time_p between the event and the
+occasions, as np-time-adv-phrase does before the verb.  The verb phrase
+has its complements and still wants its subject.
+
+Not covered: the count between the verb and its object (去 過 三 次
+日本).  A count directly after a transitive verb can also still be read
+as its object (用 一 次).
+
+<ex> 佢 打 咗 我 兩 下
+<ex> 我 去 過 日本 三 次
+<nex> 佢 遲到 今日
+"""
+  [ SYNSEM.LOCAL [ CAT #cat,
+                   COORD - ],
+    HEAD-DTR.SYNSEM.LOCAL [ CAT #cat & [ HEAD verb,
+                                         VAL [ SUBJ < [ ] >,
+                                               COMPS < > ] ],
+                            CONT.HOOK #hook & [ LTOP #ltop,
+                                                INDEX #event ] ],
+    NON-HEAD-DTR clp-n-event-num-phrase &
+                 [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #larg,
+                                            INDEX #occasion ] ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < quant-relation &
+                         [ PRED "exist_q_rel",
+                           ARG0 #occasion,
+                           RSTR #harg ],
+                         arg12-ev-relation &
+                         [ PRED "time_p_rel",
+                           LBL #ltop,
+                           ARG1 #event,
+                           ARG2 #occasion ] >,
+             HCONS.LIST < qeq & [ HARG #harg,
+                                  LARG #larg ] >,
+             ICONS.LIST < > ] ].
+
 redup-ecl-lex-rule := same-modified-lex-rule &
                       same-light-lex-rule &
                       same-ctxt-lex-rule &
