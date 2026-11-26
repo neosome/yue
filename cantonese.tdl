@@ -3772,7 +3772,9 @@ so the result is a complete noun phrase.
 ; classifiers are plain classifiers, and only those take a noun by the
 ; classifier rule (a reduplicated one is a specifier, above)
 basic-classifier-lex :+ [ SYNSEM.LOCAL.CAT.HEAD plain-cls ].
-cl-head-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD plain-cls ].
+; 2026-11-26: and only classifiers that count things; 次 and 下 count
+; events and take no noun (一 下 貓)
+cl-head-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD noun-cls ].
 
 ;;; Verbal classifiers (2026-11-26)
 

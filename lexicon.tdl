@@ -1980,8 +1980,15 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "聲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_聲_x_rel" ].
 
-下_cl2 := classifier-lex &
-""" /haa5/ """
+下_cl2 := verbal-classifier-lex &
+""" /haa5/
+2026-11-26: an event classifier, for the syntax: doubled it stands before
+the verb phrase (佢 下 下 都 遲到), and a numeral with it counts motions
+such as a slap or a kick (打 咗 我 一 下).
+CHECK the semantics: doubled, the rule gives every_q over occasions, but
+下 下 都 is closer to "whatever happens, at the slightest thing" than to
+"every time" (Francis Bond).  CHECK which verbs it occurs with.
+"""
   [ STEM < "下" >,
     SYNSEM.LKEYS.KEYREL.PRED "_下_x_rel" ].
 
