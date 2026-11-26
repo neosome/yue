@@ -32,6 +32,9 @@ deg-spec-head := deg-spec-head-phrase.
 
 cl-head := cl-head-phrase.
 num-no-comp := num-no-comp-phrase.
+num-no-mult := num-no-mult-phrase.
+num-mult := num-mult-phrase.
+num-add := num-add-phrase.
 
 bare-np := bare-np-phrase.
 

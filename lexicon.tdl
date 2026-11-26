@@ -657,70 +657,41 @@ Sentence final particle for polar questions
     SYNSEM.LKEYS.KEYREL.CARG "0"].
 
 ; 2026-11-26: contracted tens (Tang 5.1): 廿 jaa6 = 二十, 卅 saa1 aa6 = 三十
-廿 := tens-numeral-lex &
+廿 := contracted-ten-numeral-lex &
 """ /jaa6/ """
   [ STEM < "廿" >,
     SYNSEM.LKEYS.KEYREL.CARG "20"].
 
-卅 := tens-numeral-lex &
+卅 := contracted-ten-numeral-lex &
   [ STEM < "卅" >,
     SYNSEM.LKEYS.KEYREL.CARG "30"].
 
-; 2026-11-26: bases, on their own (十 二) and with a multiplier (二 十);
-; an interim analysis, see base-numeral-super-lex
-十 := tens-numeral-lex &
+; 2026-11-26: bases; an interim analysis, see basic-base-numeral-lex
+十 := ten-numeral-lex &
 """ /sap6/ """
   [ STEM < "十" >,
     SYNSEM.LKEYS.KEYREL.CARG "10"].
 
-十_m := ten-base-numeral-lex &
-""" /sap6/ """
-  [ STEM < "十" >,
-    SYNSEM.LKEYS.KEYREL.CARG "10"].
-
-百 := tens-numeral-lex &
+百 := hundred-numeral-lex &
 """ /baak3/ """
   [ STEM < "百" >,
     SYNSEM.LKEYS.KEYREL.CARG "100"].
 
-百_m := base-numeral-lex &
-""" /baak3/ """
-  [ STEM < "百" >,
-    SYNSEM.LKEYS.KEYREL.CARG "100"].
-
-千 := tens-numeral-lex &
+千 := thousand-numeral-lex &
 """ /cin1/ """
   [ STEM < "千" >,
     SYNSEM.LKEYS.KEYREL.CARG "1000"].
 
-千_m := base-numeral-lex &
-""" /cin1/ """
-  [ STEM < "千" >,
-    SYNSEM.LKEYS.KEYREL.CARG "1000"].
-
-萬 := tens-numeral-lex &
+萬 := myriad-numeral-lex &
 """ /maan6/ """
   [ STEM < "萬" >,
     SYNSEM.LKEYS.KEYREL.CARG "10000"].
 
-萬_m := base-numeral-lex &
-""" /maan6/ """
-  [ STEM < "萬" >,
-    SYNSEM.LKEYS.KEYREL.CARG "10000"].
-
-億 := tens-numeral-lex &
+億 := hundred-million-numeral-lex &
   [ STEM < "億" >,
     SYNSEM.LKEYS.KEYREL.CARG "100000000"].
 
-億_m := base-numeral-lex &
-  [ STEM < "億" >,
-    SYNSEM.LKEYS.KEYREL.CARG "100000000"].
-
-兆 := tens-numeral-lex &
-  [ STEM < "兆" >,
-    SYNSEM.LKEYS.KEYREL.CARG "1000000000000"].
-
-兆_m := base-numeral-lex &
+兆 := trillion-numeral-lex &
   [ STEM < "兆" >,
     SYNSEM.LKEYS.KEYREL.CARG "1000000000000"].
     

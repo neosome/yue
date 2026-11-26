@@ -125,12 +125,32 @@ cls := cls-or-det.
 ; the specifier in spec-head-phrase (see redup-cl-lex-rule); that rule
 ; keeps every other classifier out by asking for +vjrpcdmo
 plain-cls := cls.
-; 2026-11-26: 兩 (loeng5), the "two" that cannot be added after a base or
-; multiply ten, has a head type of its own; where it is excluded the
-; grammar asks for plain-num (see base-numeral-super-lex).  Other numerals
-; have the head num, which fits either.
-plain-num := num.
-loeng-num := num.
+; 2026-11-26: sizes of numbers, as head types (after the ERG's intadj1,
+; intadj3- and so on, grouped in fours for Chinese).  num-leN is a number
+; of at most N digits; num-pleN is the same but not bare 兩 (loeng5), the
+; "two" that cannot be added after a base or multiply ten.  A base has an
+; exact size (num-d2 for 十 ... num-d16 for 兆) and states an upper bound
+; for its multiplier and for the number added to it.  Digits and listed
+; numbers have the head num, which fits any bound.
+num-le12 := num.
+num-le8 := num-le12.
+num-le4 := num-le8.
+num-le3 := num-le4.
+num-le2 := num-le3.
+num-le1 := num-le2.
+num-ple12 := num-le12.
+num-ple8 := num-le8 & num-ple12.
+num-ple4 := num-le4 & num-ple8.
+num-ple3 := num-le3 & num-ple4.
+num-ple2 := num-le2 & num-ple3.
+num-ple1 := num-le1 & num-ple2.
+loeng-num := num-le1.
+num-d2 := num-ple2.
+num-d3 := num-ple3.
+num-d4 := num-ple4.
+num-d8 := num-ple8.
+num-d12 := num-ple12.
+num-d16 := num.
 ; 2026-11-26: classifiers that count things and classifiers that count
 ; events (次 "time"); each lexical type picks one
 noun-cls := plain-cls.
@@ -761,126 +781,221 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 numeral-lex :=  numeral-super-lex & non-local-none-lex-item &
 [ SYNSEM.LOCAL.CAT.VAL.SPEC <  [ LOCAL.CAT.HEAD [PRON + ] ] > ].
 
-math_rel := norm_rel.
-
-math-relation := arg123-ev-relation &
-  [ PRED math_rel ].
-
-base-numeral-super-lex := basic-icons-lex-item & no-hcons-lex-item &
-                          non-local-none-lex-item &
+basic-base-numeral-lex := single-rel-lex-item & basic-icons-lex-item &
+                          no-hcons-lex-item & non-local-none-lex-item &
 """
-INTERIM (2026-11-26, FCB): a placeholder for numbers above nine, until we
-have a proper grammar of number names (one exists for Mandarin, but we do
-not have it yet).
+INTERIM (2026-11-26): number names above nine.  The value of the whole
+number is not computed.
 
-A base (十 百 千 萬 億 兆) or a contracted ten (廿 卅) takes the smaller
-number that follows it as a complement; when nothing follows, the
-num-no-comp rule removes the complement.  Its card_rel counts the
-classifier, as for any numeral, and a math_rel joins the parts: ARG1 is the
-base, ARG2 the multiplier (三 in 三 百) and ARG3 the number added (二 in
-十 二).  The multiplier and the added number are predicated of the
-variables in ARG2 and ARG3.  The value of the whole number is not computed.
+A base (十 百 千 萬 億 兆) is the head.  Its multiplier (三 in 三 百) is
+its specifier and the smaller number added after it (二 in 十 二) its
+complement, as in the ERG.  Both are on every base and both have to be
+dealt with, the multiplier first: num-mult-phrase or num-no-mult-phrase,
+then num-add-phrase or num-no-comp-phrase.  Those rules add the relations
+times and plus; the base brings only its own card.
 
-The added number cannot be 兩 (Tang 5.5: 十 二, not 十 兩); it can be a
-number that 兩 multiplies (一 千 兩 百).
+Each base has an exact size and bounds for its two dependents (subtypes
+below), so 十 百 does not parse and 一 百 二 十 has one bracketing.  The
+dependents exclude bare 兩 where Tang 5.5 does (十 二, not 十 兩; 二 十,
+not 兩 十).
 
+Not done: 零 inside a number (四 百 零 六); the shortened forms (三 百 二
+is read as 302, not 320); listed numbers such as 十一 fit any bound.
+
+<ex> 我 食 三 百 二 十 五 個 蘋果
 <ex> 我 食 一 千 兩 百 個 蘋果
+<ex> 我 食 兩 萬 個 蘋果
+<nex> 我 食 十 百 個 蘋果
 <nex> 我 食 十 兩 個 蘋果
-
-Not done: nothing checks that the added number is smaller than the base
-(十 百 parses), 零 cannot be used inside a number (四 百 零 六), and
-一 百 二 十 has a second, wrong bracketing with 一 百 二 as the multiplier
-of 十.
+<nex> 我 食 個 二 十 蘋果
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD num & [ MOD < >,
                                         INIT + ],
                            VAL [ SUBJ < >,
-                                 COMPS < [ LOCAL [ CAT [ HEAD plain-num,
-                                                         VAL [ SPR < >,
-                                                               COMPS < >,
-                                                               SPEC < [ LOCAL.CONT.HOOK [ LTOP #lbl,
-                                                                                          INDEX #add ] ] > ] ] ],
+                                 COMPS < [ LOCAL.CAT [ HEAD num,
+                                                       VAL [ SPR < >,
+                                                             COMPS < > ] ],
                                            OPT - ] >,
                                  SPEC < [ LOCAL [ CAT.HEAD [ PRON + ],
                                                   CONT.HOOK [ LTOP #lbl,
                                                               INDEX #arg1 ] ] ] > ] ],
-                     CONT [ HOOK [ LTOP #lbl ],
-                            RELS.LIST < #rel,
-                                        math-relation &
-                                        [ LBL #lbl,
-                                          ARG1 #arg0,
-                                          ARG3 #add ] > ] ],
+                     CONT [ HOOK.LTOP #lbl,
+                            RELS.LIST < #rel > ] ],
              LKEYS.KEYREL card-relation & #rel & [ LBL #lbl,
-                                                   ARG0 #arg0,
                                                    ARG1 #arg1 ] ] ].
 
-num-no-comp-phrase := unary-nonloc-phrase & head-only & head-compositional &
+base-numeral-lex := basic-base-numeral-lex &
 """
-INTERIM (2026-11-26, FCB): a base numeral with nothing added after it
-(十, 二 十, 三 百).  The complement is not marked optional, so that the
-general rule for dropped complements, which is for the arguments of
-verbs, leaves numerals alone.
+A base that can be multiplied.
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT [ HEAD num,
+                                             VAL [ SPR < >,
+                                                   COMPS < > ] ],
+                                 OPT - ] > ].
+
+ten-numeral-lex := base-numeral-lex &
+"""
+十: its multiplier and the number added are single digits, and neither
+is 兩.
 
 <ex> 我 食 十 個 蘋果
-<ex> 我 食 廿 個 蘋果
+<ex> 我 食 十 二 個 蘋果
+<ex> 我 食 二 十 個 蘋果
+<nex> 我 食 兩 十 個 蘋果
 """
-  [ INFLECTED #infl,
-    SYNSEM.LOCAL.CAT [ VAL [ SUBJ #subj,
-                             COMPS < >,
-                             SPR #spr,
-                             SPEC #spec ],
-                       POSTHEAD #ph,
-                       WH #wh ],
-    HEAD-DTR [ INFLECTED #infl,
-               SYNSEM.LOCAL.CAT [ HEAD num,
-                                  VAL [ SUBJ #subj,
-                                        COMPS < [ ] >,
-                                        SPR #spr,
-                                        SPEC #spec ],
-                                  POSTHEAD #ph,
-                                  WH #wh ] ],
+  [ SYNSEM.LOCAL.CAT [ HEAD num-d2,
+                       VAL [ SPR < [ LOCAL.CAT.HEAD num-ple1 ] >,
+                             COMPS < [ LOCAL.CAT.HEAD num-ple1 ] > ] ] ].
+
+contracted-ten-numeral-lex := basic-base-numeral-lex &
+"""
+廿 "twenty", 卅 "thirty": no multiplier.
+
+<ex> 我 食 廿 個 蘋果
+<ex> 我 食 廿 二 個 蘋果
+<nex> 我 食 二 廿 個 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD num-d2,
+                       VAL [ SPR < >,
+                             COMPS < [ LOCAL.CAT.HEAD num-ple1 ] > ] ] ].
+
+hundred-numeral-lex := base-numeral-lex &
+"""
+<ex> 我 食 兩 百 個 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD num-d3,
+                       VAL [ SPR < [ LOCAL.CAT.HEAD num-le1 ] >,
+                             COMPS < [ LOCAL.CAT.HEAD num-ple2 ] > ] ] ].
+
+thousand-numeral-lex := base-numeral-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-d4,
+                       VAL [ SPR < [ LOCAL.CAT.HEAD num-le1 ] >,
+                             COMPS < [ LOCAL.CAT.HEAD num-ple3 ] > ] ] ].
+
+myriad-numeral-lex := base-numeral-lex &
+"""
+萬: multiplied by up to four digits (三 百 萬).
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD num-d8,
+                       VAL [ SPR < [ LOCAL.CAT.HEAD num-le4 ] >,
+                             COMPS < [ LOCAL.CAT.HEAD num-ple4 ] > ] ] ].
+
+hundred-million-numeral-lex := base-numeral-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-d12,
+                       VAL [ SPR < [ LOCAL.CAT.HEAD num-le4 ] >,
+                             COMPS < [ LOCAL.CAT.HEAD num-ple8 ] > ] ] ].
+
+trillion-numeral-lex := base-numeral-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD num-d16,
+                       VAL [ SPR < [ LOCAL.CAT.HEAD num-le4 ] >,
+                             COMPS < [ LOCAL.CAT.HEAD num-ple12 ] > ] ] ].
+
+num-mult-phrase := head-final & binary-nonloc-phrase &
+"""
+A base with its multiplier: 三 百.  Adds times: ARG1 is what is counted,
+ARG2 the label of the multiplier and ARG3 the label of the base (handles,
+as in the ERG).  The base still has its complement to deal with.
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL [ SUBJ < >,
+                               SPR < >,
+                               COMPS #comps,
+                               SPEC < [ LOCAL [ CAT #scat,
+                                                CONT.HOOK [ LTOP #top,
+                                                            INDEX #thing ] ] ] > ] ],
+                   COORD - ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & num,
+                                VAL [ SUBJ < >,
+                                      SPR < #spr >,
+                                      COMPS #comps & < [ ] >,
+                                      SPEC < [ LOCAL [ CAT #scat,
+                                                       CONT.HOOK.LTOP #bh ] ] > ] ],
+    NON-HEAD-DTR.SYNSEM #spr &
+                        [ LOCAL.CAT.VAL.SPEC < [ LOCAL.CONT.HOOK.LTOP #mh ] > ],
+    C-CONT [ HOOK.LTOP #top,
+             RELS.LIST < arg123-ev-relation &
+                         [ PRED "times_rel",
+                           LBL #top,
+                           ARG1 #thing,
+                           ARG2 #mh,
+                           ARG3 #bh ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+num-no-mult-phrase := unary-nonloc-phrase & head-only & head-compositional &
+"""
+A base with no multiplier: 十 in 十 二, 萬 in 萬 二.
+"""
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < >,
+                           SPR < >,
+                           COMPS #comps,
+                           SPEC #spec ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD num,
+                                VAL [ SUBJ < >,
+                                      SPR < [ ] >,
+                                      COMPS #comps & < [ ] >,
+                                      SPEC #spec ] ],
     C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
 
-tens-numeral-lex := base-numeral-super-lex &
+num-add-phrase := head-initial & binary-nonloc-phrase &
 """
-A base or contracted ten with no multiplier.
+A base, multiplied or not, with the smaller number added after it: 三 百
+二 十, 十 二.  Adds plus: ARG1 is what is counted, ARG2 the label of the
+base part and ARG3 the label of the number added.
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL [ SUBJ < >,
+                               SPR < >,
+                               COMPS < >,
+                               SPEC < [ LOCAL [ CAT #scat,
+                                                CONT.HOOK [ LTOP #top,
+                                                            INDEX #thing ] ] ] > ] ],
+                   COORD - ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD #head & num,
+                                VAL [ SUBJ < >,
+                                      SPR < >,
+                                      COMPS < #comp >,
+                                      SPEC < [ LOCAL [ CAT #scat,
+                                                       CONT.HOOK.LTOP #bh ] ] > ] ],
+    NON-HEAD-DTR.SYNSEM #comp &
+                        [ LOCAL.CAT.VAL.SPEC < [ LOCAL.CONT.HOOK.LTOP #ah ] > ],
+    C-CONT [ HOOK.LTOP #top,
+             RELS.LIST < arg123-ev-relation &
+                         [ PRED "plus_rel",
+                           LBL #top,
+                           ARG1 #thing,
+                           ARG2 #bh,
+                           ARG3 #ah ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+num-no-comp-phrase := unary-nonloc-phrase & head-only & head-compositional &
+"""
+A base with nothing added after it (十, 二 十, 三 百).  The complement is
+not marked optional, so that the general rule for dropped complements,
+which is for the arguments of verbs, leaves numerals alone.
 
 <ex> 我 食 十 個 蘋果
-<ex> 我 食 十 二 個 蘋果
-<ex> 我 食 廿 二 個 蘋果
-<nex> 我 食 二 廿 個 蘋果
+<ex> 我 食 廿 個 蘋果
 """
-  [ SYNSEM.LOCAL.CAT.VAL.SPR < > ].
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < >,
+                           SPR < >,
+                           COMPS < >,
+                           SPEC #spec ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD num,
+                                VAL [ SUBJ < >,
+                                      SPR < >,
+                                      COMPS < [ ] >,
+                                      SPEC #spec ] ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
 
-base-numeral-lex := base-numeral-super-lex &
-"""
-A base with its multiplier, which is its specifier and has to be there;
-the base on its own is a tens-numeral-lex.
-
-<ex> 我 食 二 十 個 蘋果
-<ex> 我 食 三 百 二 十 五 個 蘋果
-<ex> 我 食 兩 萬 個 蘋果
-<nex> 我 食 個 二 十 蘋果
-"""
-  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ LOCAL.CAT [ HEAD num,
-                                               VAL [ SPR < >,
-                                                     COMPS < > ] ],
-                                   OPT - ] >,
-                   CONT [ HOOK.INDEX #mult,
-                          RELS.LIST < relation, [ ARG2 #mult ] > ] ] ].
-
-ten-base-numeral-lex := base-numeral-lex &
-"""
-十 with its multiplier, which cannot be 兩 (Tang 5.5: 二 十, not 兩 十);
-before 百 千 萬 either form of "two" is used.
-
-<ex> 我 食 二 十 個 蘋果
-<ex> 我 食 兩 百 個 蘋果
-<nex> 我 食 兩 十 個 蘋果
-"""
-  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT.HEAD plain-num ] > ].
+; the general rules leave the dependents of a base to the rules above
+; (head-comp-phrase does not take a numeral head, see there)
+spec-head-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
 
 ;numeral-que-lex = numeral-super-lex & ...   
 ; for 幾多
@@ -982,7 +1097,8 @@ basic-adposition-lex :+ [ SYNSEM.LOCAL.CAT [ HEAD.POSSESSOR nonpossessive,
 
 head-comp-phrase := basic-head-1st-comp-phrase & head-initial &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.INIT +,
-    SYNSEM.LOCAL.CAT.HEAD +nvjrpdmo ].
+    ; 2026-11-26: not a numeral head (was +nvjrpdmo); see num-add-phrase
+    SYNSEM.LOCAL.CAT.HEAD +nvjrpdo ].
 
 subj-head-phrase := decl-head-subj-phrase & head-final &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
