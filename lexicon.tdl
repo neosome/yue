@@ -633,7 +633,7 @@ Sentence final particle for polar questions
 兩 := numeral-lex &
 """ /loeng5/ """
   [ STEM < "兩" >,
-    SYNSEM [ LOCAL.CAT.HEAD.LOENG +,
+    SYNSEM [ LOCAL.CAT.HEAD loeng-num,
              LKEYS.KEYREL.CARG "2" ] ].
     
 三 := numeral-lex &

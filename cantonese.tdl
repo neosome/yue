@@ -36,11 +36,8 @@ SERIAL is - on verbs that cannot be the first verb of a serial verb
 DIR is + on directional verbs, which can follow a bare motion verb
     (see vp2-top-dir-coord-rule)
 VOC is - on noun phrases that cannot be a call (see voc-np-phrase)
-LOENG is + on 兩 (loeng5), the "two" that cannot be added after a base
-  or multiply ten (2026-11-26; see base-numeral-super-lex)
 """
 [ PRON bool,
-  LOENG bool,
   POSSESSOR poss,
   INIT bool,
   POLAR bool,
@@ -128,6 +125,12 @@ cls := cls-or-det.
 ; the specifier in spec-head-phrase (see redup-cl-lex-rule); that rule
 ; keeps every other classifier out by asking for +vjrpcdmo
 plain-cls := cls.
+; 2026-11-26: 兩 (loeng5), the "two" that cannot be added after a base or
+; multiply ten, has a head type of its own; where it is excluded the
+; grammar asks for plain-num (see base-numeral-super-lex).  Other numerals
+; have the head num, which fits either.
+plain-num := num.
+loeng-num := num.
 ; 2026-11-26: classifiers that count things and classifiers that count
 ; events (次 "time"); each lexical type picks one
 noun-cls := plain-cls.
@@ -792,7 +795,7 @@ of 十.
   [ SYNSEM [ LOCAL [ CAT [ HEAD num & [ MOD < >,
                                         INIT + ],
                            VAL [ SUBJ < >,
-                                 COMPS < [ LOCAL [ CAT [ HEAD num & [ LOENG - ],
+                                 COMPS < [ LOCAL [ CAT [ HEAD plain-num,
                                                          VAL [ SPR < >,
                                                                COMPS < >,
                                                                SPEC < [ LOCAL.CONT.HOOK [ LTOP #lbl,
@@ -877,7 +880,7 @@ before 百 千 萬 either form of "two" is used.
 <ex> 我 食 兩 百 個 蘋果
 <nex> 我 食 兩 十 個 蘋果
 """
-  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT.HEAD.LOENG - ] > ].
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT.HEAD plain-num ] > ].
 
 ;numeral-que-lex = numeral-super-lex & ...   
 ; for 幾多
