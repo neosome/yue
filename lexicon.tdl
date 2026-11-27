@@ -7878,3 +7878,7 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "拳" >,
     SYNSEM.LKEYS.KEYREL.PRED "_拳_x_rel" ].
 
+
+得_manner := manner-de-lex &
+""" /dak1/ """
+  [ STEM < "得" > ].

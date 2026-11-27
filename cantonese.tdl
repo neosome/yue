@@ -5154,3 +5154,79 @@ guessed to be a name; as above for proper-noun-lex.
 """
   [ SYNSEM.LOCAL.CAT.HEAD proper & [ TIME -, PRON - ] ].
 
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Manner 得 after a verb (2026-11-27)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+comp-marker := marker & +nvjrpdo
+"""
+A marker that takes a complement of its own before it attaches to its
+host, so that it can head a head-comp-phrase (得 with its adjective).
+""".
+
+manner-de-lex := no-icons-lex-item &
+"""
+得 between a verb and an adjective phrase that says how the action is
+done (彈 得 好 叻 'plays very well').  得 has no meaning of its own.  It
+first takes the adjective phrase as a complement (head-comp), then the
+verb, as the aspect markers do (head-marker), so no new rule is needed.
+
+The analysis follows Zhong's 得 (x_-_pre-adv_le, adv_prefix_form_lex): a
+word with no meaning that takes the predicate as its complement.  Two
+things differ.  Zhong makes the result a modifier after the verb; this
+grammar has no rule for modifiers after the head, so 得 selects the verb
+instead.  Zhong predicates the adjective of the verb's event; here an
+adjective's argument must be a thing (ref-ind), so the adjective is
+predicated of the verb's subject and shares the verb's label, as with
+噉 (gam-adv-phrase).  Tang's guide, chapter 6; judgements from Joanna
+Sio, 2026-11-26.
+
+The verb is a bare word with nothing left to find: no aspect marker
+(E.ASPECT no-aspect), no object before or after 得, and not a
+coordination (COORD-STRAT).  The adjective phrase cannot be left out
+(OPT -), or 得 alone would pass for the potential 得.  Its subject is
+OPT -, which keeps a sentence-final particle from attaching to the
+adjective phrase inside (a particle marks the subject of what it
+attaches to as optional), so 佢 彈 得 好 叻 呀 has one reading, with 呀 on
+the clause.  Not covered: the copied verb (彈 琴 彈 得
+好 叻) is read as two verb phrases, and the potential 得 (食 得, 買 得
+起) and extent 到 are separate.
+
+<ex> 佢 彈 得 好 叻
+<ex> 佢 行 得 好 快
+<ex> 佢 彈 得 好 叻 呀
+<nex> 佢 得 好 叻 彈
+<nex> 佢 彈 得 好 叻 琴
+<nex> 佢 彈 得
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ HEAD comp-marker & [ MOD < >,
+                                                INIT + ],
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 SPEC #spec,
+                                 COMPS < [ LOCAL [ CAT [ HEAD adj,
+                                                         VAL [ SUBJ < [ OPT -,
+                                                                        LOCAL.CONT.HOOK.INDEX #xarg ] >,
+                                                               COMPS < > ] ],
+                                                   COORD -,
+                                                   CONT.HOOK.LTOP #ltop ],
+                                           NON-LOCAL non-local-none,
+                                           OPT - ],
+                                         lex-synsem &
+                                         [ MODIFIED notmod,
+                                           LOCAL [ COORD-STRAT "none",
+                                                   CAT [ HEAD verb,
+                                                         VAL [ COMPS < >,
+                                                               SPEC #spec ] ],
+                                                   CONT.HOOK [ LTOP #ltop,
+                                                               INDEX.E.ASPECT no-aspect,
+                                                               XARG #xarg ] ] ] > ],
+                           POSTHEAD + ],
+                     CONT [ RELS.LIST < >,
+                            HCONS.LIST < > ] ],
+             NON-LOCAL [ SLASH.LIST < >,
+                         REL.LIST < >,
+                         QUE.LIST < > ] ] ].
