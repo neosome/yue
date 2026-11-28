@@ -24,6 +24,34 @@ year_tmr := one_one_tmt &
     +OUTPUT < [ +FORM #form, +CARG #carg,
                 +TRAIT generic_trait, +CLASS year_ne, +POS null_pos ] > ].
 
+;; Months (2026-11-27): a number from one to twelve and 月 become one
+;; token, 四月 or 4月, which the lexicon lists (month-noun-lex).  "Three
+;; months" is 三 個 月, so a number directly before 月 is a month name.
+;; The corpus writes 4 月 as two tokens (186 clauses, none parsed).
+month_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^([一二三四五六七八九十]|十[一二]|[1-9１-９]|1[0-2]|１[０-２])$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
+             [ +FORM ^月$ ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}月", +CARG "${I1:+FORM:1}月",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos ] > ].
+
+;; Days of the month (2026-11-27): after a month, a number and 號 or 日
+;; become one generic token (generic_day).  Only after a month: elsewhere
+;; 三 日 is "three days" and 3 號 a number (of a bus, a typhoon signal).
+;; 2026-11-28: the number is 1 to 31 (it was any two digits: 99 號 passed).
+;; Full-width digits are not covered.
+day_join_tmr := token_mapping_rule &
+  [ +CONTEXT < [ +FORM ^([一二三四五六七八九十]|十[一二]|[1-9１-９]|1[0-2]|１[０-２])月$ ] >,
+    +INPUT < [ +FORM ^([一二三四五六七八九十]|十[一二三四五六七八九]|二十[一二三四五六七八九]?|廿[一二三四五六七八九]?|三十一?|卅一?|0?[1-9]|[12][0-9]|3[01])$,
+               +ID [ LIST #front, LAST #middle ], +FROM #from ],
+             [ +FORM ^(號|日)$,
+               +ID [ LIST #middle, LAST #back ], +TO #to ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}", +CARG "${I1:+FORM:1}",
+                +TRAIT generic_trait, +CLASS day_ne, +POS null_pos,
+                +ID [ LIST #front, LAST #back ], +FROM #from, +TO #to ] >,
+    +POSITION "C1<I1, I1<I2, O1@I1, O1@I2" ].
+
 ;; Ordinals (2026-11-26): 第一, 第四十二 written as one token become 第
 ;; and the number, which the grammar joins again (ord-link-lex), so that
 ;; the number is analysed like any other.

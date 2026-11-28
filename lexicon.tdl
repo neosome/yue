@@ -7895,3 +7895,54 @@ check_vo := simple_transitive-verb-lex &
 """ /hou2/ good, with a degree word before it: 好 好, 幾 好, 唔 係 幾 好 """
   [ STEM < "好" >,
     SYNSEM.LKEYS.KEYREL.PRED "_好_a_rel" ].
+
+
+; 2026-11-27: months written with digits (4 月 is joined to 4月 by month_join_tmr)
+
+1月_tm := month-noun-lex &
+  [ STEM < "1月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Jan" ].
+
+2月_tm := month-noun-lex &
+  [ STEM < "2月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Feb" ].
+
+3月_tm := month-noun-lex &
+  [ STEM < "3月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Mar" ].
+
+4月_tm := month-noun-lex &
+  [ STEM < "4月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Apr" ].
+
+5月_tm := month-noun-lex &
+  [ STEM < "5月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "May" ].
+
+6月_tm := month-noun-lex &
+  [ STEM < "6月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Jun" ].
+
+7月_tm := month-noun-lex &
+  [ STEM < "7月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Jul" ].
+
+8月_tm := month-noun-lex &
+  [ STEM < "8月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Aug" ].
+
+9月_tm := month-noun-lex &
+  [ STEM < "9月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Sep" ].
+
+10月_tm := month-noun-lex &
+  [ STEM < "10月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Oct" ].
+
+11月_tm := month-noun-lex &
+  [ STEM < "11月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Nov" ].
+
+12月_tm := month-noun-lex &
+  [ STEM < "12月" >,
+    SYNSEM.LKEYS.KEYREL.CARG "Dec" ].

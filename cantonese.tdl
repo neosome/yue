@@ -2976,6 +2976,109 @@ Tang 5.24).  The predicate and CARG are the ERG's (mofy, "Mar").
 """
   [ SYNSEM.LKEYS.KEYREL month-relation ].
 
+; 2026-11-27: days of the month and whole dates (Francis Bond: "fix the
+; months and years"; digit + 月 was in 186 corpus clauses and none parsed)
+day-relation := noun-relation & carg-relation &
+  [ PRED "dofm_rel" ].
+
+day-noun-lex := time-noun-lex &
+"""
+A day of the month, number and 號 or 日 as one word, joined by a token
+mapping rule after a month only (day_join_tmr).  The only entry is the
+generic one (generic_day in gle.tdl).  The predicate and CARG are the
+ERG's (dofm, "26").  A bare 26 號 with no month is not a day-noun: it is
+still the classifier 號 with a number.
+
+The day is no noun phrase on its own: its specifier is not one that the
+bare noun phrase rules accept (PRON -), and the date rules give the date
+the specifier of the month.  Otherwise 4 月 26 號 was also two time
+adverbs, or a time adverb and a subject, and 11 月 4 號 係 一 個 日子 had
+eight readings.
+
+<ex> 今日 係 4 月 26 號
+<ex> 佢 四月 二十六 日 去 日本
+"""
+  [ SYNSEM [ LOCAL.CAT.VAL.SPR < [ LOCAL.CAT.HEAD.PRON - ] >,
+             LKEYS.KEYREL day-relation ] ].
+
+date-phrase := head-final & binary-nonloc-phrase &
+"""
+A date: the larger unit before the smaller, year, month, day, with
+nothing between them.  The smaller unit is the head, and the two are
+related by the ERG's of_p (the 26th of April; April of 2025), with a
+quantifier for the larger one as in n-n-compound-phrase, which does not
+take time words.  Three instances, so that a date has one structure:
+year and month; month and day; year-and-month and day.  Zhong has no
+rule for dates (checked 2026-11-27, zhs-port-16: 2025 年 4 月 26 日 parses
+there only as noun compounds and classifier phrases).
+
+Not covered: a year directly before a day; a weekday after the date
+(4 月 26 號 星期六); a part of the day after it (4 月 26 號 下晝).
+"""
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                         VAL [ SPR #spr,
+                               SUBJ #subj,
+                               COMPS #comps,
+                               SPEC #spec ],
+                         POSSESSUM #possessum ],
+                   COORD - ],
+    HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD #head & [ TIME + ],
+                                  VAL [ SPR < [ ] >,
+                                        SUBJ #subj,
+                                        COMPS #comps,
+                                        SPEC #spec ],
+                                  POSSESSUM #possessum ],
+                            CONT.HOOK #hook & [ LTOP #ltop,
+                                                INDEX #part ] ],
+    ; the specifier is the larger unit's: a day has none of its own
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME + ],
+                                      VAL [ SPR #spr & < [ ] >,
+                                            SUBJ < >,
+                                            COMPS < > ] ],
+                                COORD -,
+                                CONT.HOOK [ LTOP #larg,
+                                            INDEX #whole ] ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < quant-relation &
+                         [ PRED "exist_q_rel",
+                           ARG0 #whole,
+                           RSTR #harg ],
+                         arg12-ev-relation &
+                         [ PRED "of_p_rel",
+                           LBL #ltop,
+                           ARG1 #part,
+                           ARG2 #whole ] >,
+             HCONS.LIST < qeq & [ HARG #harg,
+                                  LARG #larg ] >,
+             ICONS.LIST < > ] ].
+
+date-ym-phrase := date-phrase &
+"""
+<ex> 佢 2025 年 4 月 去 日本
+<ex> 今日 係 2025 年 四月
+<nex> 今日 係 4 月 2025 年
+"""
+  [ NON-HEAD-DTR year-noun-lex,
+    HEAD-DTR month-noun-lex ].
+
+date-md-phrase := date-phrase &
+"""
+<ex> 今日 係 4 月 26 號
+<ex> 佢 4 月 26 號 去 日本
+<nex> 佢 去 4 月 26 號 日本
+<nex> 佢 2025 年 26 號 去 日本
+"""
+  [ NON-HEAD-DTR month-noun-lex,
+    HEAD-DTR day-noun-lex ].
+
+date-ymd-phrase := date-phrase &
+"""
+<ex> 今日 係 2025 年 4 月 26 號
+<ex> 2021 年 11 月 4 號 係 一 個 日子
+"""
+  [ NON-HEAD-DTR date-ym-phrase,
+    HEAD-DTR day-noun-lex ].
+
 weekday-noun-lex := time-noun-lex &
 """
 A day of the week: 星期日 or 禮拜日 "Sunday", which Tang treats as the

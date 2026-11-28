@@ -23,6 +23,15 @@ A year: 一九九七年, 2025年.  Zhong: generic_year_ne.
     TOKENS.+LIST generic_token_list & < [ +CLASS year_ne,
                                           +CARG #carg ] > ].
 
+generic_day := day-noun-lex &
+"""
+A day of the month: 26號, 二十六日, after a month (day_join_tmr).
+"""
+  [ STEM < "_generic_day_" >,
+    SYNSEM.LKEYS.KEYREL.CARG #carg,
+    TOKENS.+LIST generic_token_list & < [ +CLASS day_ne,
+                                          +CARG #carg ] > ].
+
 generic_noun := unknown-noun-lex &
 """
 An unknown word the tagger calls a noun (HKCanCor n and its relatives).

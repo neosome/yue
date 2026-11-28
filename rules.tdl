@@ -188,3 +188,8 @@ rdisloc-poss := rdisloc-poss-phrase.
 clp-n-quant := clp-n-quant-phrase.
 n-n-compound := n-n-compound-common-phrase.
 n-pn-compound := n-n-compound-name-phrase.
+
+; 2026-11-27: dates (year, month, day)
+date-ym := date-ym-phrase.
+date-md := date-md-phrase.
+date-ymd := date-ymd-phrase.

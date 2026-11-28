@@ -80,6 +80,8 @@ redup_part := non_ne.
 named_entity := token_class.
 card_ne := named_entity.
 year_ne := named_entity.
+; 2026-11-27: a day of the month after a month (4 月 26 號)
+day_ne := named_entity.
 
 chart_mapping_rule := *top* &
   [ +CONTEXT list,
