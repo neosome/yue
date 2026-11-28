@@ -7989,25 +7989,25 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "住" >,
     SYNSEM.LKEYS.KEYREL.PRED "_住_v_rel" ].
 
-; 2026-11-28: places and bodies one belongs to; the first three were
+; 2026-11-28: possessed nouns (places and bodies one belongs to); the first three were
 ; generated common nouns (removed from lexicon-auto.tdl)
 
-公司_n := belonging-noun-lex &
+公司_n := possessed-noun-lex &
 """ /gung1 si1/ company """
   [ STEM < "公司" >,
     SYNSEM.LKEYS.KEYREL.PRED "_公司_n_rel" ].
 
-屋企_n := belonging-noun-lex &
+屋企_n := possessed-noun-lex &
 """ /uk1 kei2/ home """
   [ STEM < "屋企" >,
     SYNSEM.LKEYS.KEYREL.PRED "_屋企_n_rel" ].
 
-學校_n := belonging-noun-lex &
+學校_n := possessed-noun-lex &
 """ /hok6 haau6/ school """
   [ STEM < "學校" >,
     SYNSEM.LKEYS.KEYREL.PRED "_學校_n_rel" ].
 
-酒吧_n := belonging-noun-lex &
+酒吧_n := possessed-noun-lex &
 """ /zau2 baa1/ bar """
   [ STEM < "酒吧" >,
     SYNSEM.LKEYS.KEYREL.PRED "_酒吧_n_rel" ].

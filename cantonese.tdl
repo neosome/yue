@@ -114,12 +114,13 @@ possessum-2 := possessum & possessive-2.
 
 common := noun. 
 ; 2026-11-28: the two kinds of common noun.  Every type that is a common
-; noun says plain-common, so that it cannot be taken for a belonging noun
+; noun says plain-common, so that it cannot be taken for a possessed noun
 ; (a type left at common unifies with either).
 plain-common := common.
-; a place or body one belongs to (公司, 屋企, 學校), which takes a pronoun
-; possessor with no 嘅 (poss-belong-np-phrase)
-belonging := common.
+; a possessed noun (Bond 1996, 2005), here a place or body one belongs
+; to (公司, 屋企, 學校): it takes a pronoun possessor with no 嘅
+; (poss-possessed-np-phrase)
+possessed := common.
 proper := noun.
 kin-or-role := noun. 
 ; 2026-11-23: pronouns have a head type of their own, so that a rule asking
@@ -307,21 +308,29 @@ kin-noun-lex := noun-lex &
 role-noun-lex :=noun-lex &
  [ SYNSEM.LOCAL.CAT.HEAD role ].
 
-belonging-noun-lex := basic-common-noun-lex &
+possessed-noun-lex := basic-common-noun-lex &
 """
 A place or body one belongs to: 公司 "company", 屋企 "home", 學校
 "school", 酒吧 "bar".  A pronoun possessor needs no 嘅 before it
-(poss-belong-np-phrase); the second author accepts 我 公司 好 大, 我 屋企 好
+(poss-possessed-np-phrase); the second author accepts 我 公司 好 大, 我 屋企 好
 大, 我哋 學校 好 大 and 我哋 酒吧 好 大 (2026-11-28), with a singular
 pronoun too.  It is a common noun in every other way: it heads a
 compound (電腦 公司) and, unlike kin and role nouns, is not used to call
 someone.
 
+The class is named after the possessed nouns of Bond (1996) and Bond
+(2005), nouns that normally come with a possessor:
+Francis Bond (1996) Possessive Pronouns in English contrasted with
+  Japanese.  Presented at the Annual Meeting of the Australian
+  Linguistic Society (ALS '96), Canberra.
+Francis Bond (2005) Translating the Untranslatable: A solution to the
+  Problem of Generating English Determiners.  CSLI Publications.
+
 <ex> 我 公司 好 大
 <ex> 我哋 學校 好 大
 <nex> 我 蘋果 好 大
 """
- [ SYNSEM.LOCAL.CAT.HEAD belonging ].
+ [ SYNSEM.LOCAL.CAT.HEAD possessed ].
 
 ;;; ::d rule 
 ;;; FCB FIXME -- CONT.HOOK #hdhook ???
@@ -3680,7 +3689,7 @@ poss-kin-np-phrase := poss-juxt-phrase &
 """
 A pronoun possessor before a bare relationship noun: kin (細佬, 老公) or
 role (老師, 老細) (Tang 4.23).  For a place or body one belongs to (公司,
-屋企) see poss-belong-np-phrase.  Other nouns need 嘅 or a classifier.
+屋企) see poss-possessed-np-phrase.  Other nouns need 嘅 or a classifier.
 
 <ex> 我 細佬 鍾意 大笨象
 <ex> 我 老師 笑
@@ -3693,10 +3702,10 @@ role (老師, 老細) (Tang 4.23).  For a place or body one belongs to (公司,
              [ SYNSEM.LOCAL.CAT.HEAD kin-or-role ],
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD pron-noun ].
 
-poss-belong-np-phrase := poss-juxt-phrase &
+poss-possessed-np-phrase := poss-juxt-phrase &
 """
 A pronoun possessor before a bare noun for a place or body one belongs
-to (belonging-noun-lex): 我 公司, 我哋 學校.  A rule of its own beside
+to (possessed-noun-lex): 我 公司, 我哋 學校.  A rule of its own beside
 poss-kin-np-phrase, so that the head types of kin nouns and of common
 nouns need no common subtype.
 
@@ -3704,7 +3713,7 @@ nouns need no common subtype.
 <nex> 我 蘋果 好 靚
 """
   [ HEAD-DTR bare-np-phrase &
-             [ SYNSEM.LOCAL.CAT.HEAD belonging ],
+             [ SYNSEM.LOCAL.CAT.HEAD possessed ],
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD pron-noun ].
 
 poss-kin-name-np-phrase := poss-juxt-phrase &
