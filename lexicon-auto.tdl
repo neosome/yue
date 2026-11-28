@@ -68,10 +68,6 @@
   [ STEM < "叫" >,
     SYNSEM.LKEYS.KEYREL.PRED "_叫_v_rel" ].
 
-屋企_n := common-noun-lex &  ; 家 n_-_c_le aligned-used; home
-  [ STEM < "屋企" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_屋企_n_rel" ].
-
 見到_vt := simple_transitive-verb-lex &  ; 看见 v_np_le aligned-used; see
   [ STEM < "見到" >,
     SYNSEM.LKEYS.KEYREL.PRED "_見到_v_rel" ].
@@ -507,10 +503,6 @@
 公園_pn := proper-noun-lex &  ; 公园 n_-_l_pn_le used; park
   [ STEM < "公園" >,
     SYNSEM.LKEYS.KEYREL.PRED "_公園_n_rel" ].
-
-學校_n := common-noun-lex &  ; 学校 n_-_le used; school
-  [ STEM < "學校" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_學校_n_rel" ].
 
 恐龍_n := common-noun-lex &  ; 恐龙 n_-_le used; dinosaur
   [ STEM < "恐龍" >,
@@ -3759,10 +3751,6 @@ An鴨_pn := proper-noun-lex &  ; An鸭 n_-_pn_le name; An Duck
 兄弟_n := common-noun-lex &  ; 兄弟 n_-_le single; brothers
   [ STEM < "兄弟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_兄弟_n_rel" ].
-
-公司_n := common-noun-lex &  ; 公司 n_-_le used
-  [ STEM < "公司" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_公司_n_rel" ].
 
 出席_vt := simple_transitive-verb-lex &  ; 出席 v_np_le used
   [ STEM < "出席" >,

@@ -113,6 +113,13 @@ possessum-2 := possessum & possessive-2.
 ;;; sub-part-of-speech: 
 
 common := noun. 
+; 2026-11-28: the two kinds of common noun.  Every type that is a common
+; noun says plain-common, so that it cannot be taken for a belonging noun
+; (a type left at common unifies with either).
+plain-common := common.
+; a place or body one belongs to (公司, 屋企, 學校), which takes a pronoun
+; possessor with no 嘅 (poss-belong-np-phrase)
+belonging := common.
 proper := noun.
 kin-or-role := noun. 
 ; 2026-11-23: pronouns have a head type of their own, so that a rule asking
@@ -221,6 +228,7 @@ kin := kin-or-role.
 role := kin-or-role. 
 
 
+
 rslt := predsort.
 
 
@@ -278,8 +286,11 @@ The specifier cannot be a classifier; we do this to block the spec-head rule to 
     SYNSEM.LOCAL.CONT.HOOK.XARG #x, 
     HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.XARG #x].
 
-common-noun-lex := noun-lex &
+basic-common-noun-lex := noun-lex &
 [ SYNSEM.LOCAL.CAT.HEAD common ].
+
+common-noun-lex := basic-common-noun-lex &
+[ SYNSEM.LOCAL.CAT.HEAD plain-common ].
 
 pronoun-noun-lex := no-spr-noun-lex &
   [ SYNSEM.LOCAL.CAT.HEAD pron-noun & [ PRON + ] ].
@@ -295,6 +306,22 @@ kin-noun-lex := noun-lex &
  
 role-noun-lex :=noun-lex &
  [ SYNSEM.LOCAL.CAT.HEAD role ].
+
+belonging-noun-lex := basic-common-noun-lex &
+"""
+A place or body one belongs to: 公司 "company", 屋企 "home", 學校
+"school", 酒吧 "bar".  A pronoun possessor needs no 嘅 before it
+(poss-belong-np-phrase); the second author accepts 我 公司 好 大, 我 屋企 好
+大, 我哋 學校 好 大 and 我哋 酒吧 好 大 (2026-11-28), with a singular
+pronoun too.  It is a common noun in every other way: it heads a
+compound (電腦 公司) and, unlike kin and role nouns, is not used to call
+someone.
+
+<ex> 我 公司 好 大
+<ex> 我哋 學校 好 大
+<nex> 我 蘋果 好 大
+"""
+ [ SYNSEM.LOCAL.CAT.HEAD belonging ].
 
 ;;; ::d rule 
 ;;; FCB FIXME -- CONT.HOOK #hdhook ???
@@ -1704,7 +1731,7 @@ clp-n-event-num-phrase, so that it can be a time adverbial or the
 complement of 喺 or 係.  Shaped as clp-n-phrase, but the noun it
 supplies is numbered_hour, not an understood thing.
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD common & [ MOD < >,
+  [ SYNSEM [ LOCAL [ CAT [ HEAD plain-common & [ MOD < >,
                                            POSSESSOR nonpossessive,
                                            TIME +,
                                            VOC -,
@@ -3008,7 +3035,7 @@ well-formed predication.)
 ; (Zhong uses the semantic sort of the index, which this grammar lacks.)
 noun :+ [ TIME bool ].
 
-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+basic-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 proper-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
@@ -3026,7 +3053,7 @@ Nouns that name a time.  They are ordinary nouns (今日 係 星期日), and
 np-time-adv-phrase lets them modify a clause or a predicate.
 Zhong: time-noun-lex (n_-_tm_le), e.g. 今天, 现在.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD common & [ TIME + ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME + ] ].
 
 year-relation := noun-relation & carg-relation &
   [ PRED "yofc_rel" ].
@@ -3391,7 +3418,7 @@ names the reference object (餐廳 入面).
 Zhong treats these as postpositions (p_loc_post_le); here they stay
 nouns so that 喺 can take them like any other noun phrase.
 """
-  [ SYNSEM [ LOCAL.CAT.HEAD common & [ TIME - ],
+  [ SYNSEM [ LOCAL.CAT.HEAD plain-common & [ TIME - ],
              LKEYS.KEYREL noun-arg1-relation ] ].
 
 loc-np-phrase := head-final & binary-nonloc-phrase &
@@ -3652,7 +3679,8 @@ Possessor before a phrase with a demonstrative (Tang 4.22).
 poss-kin-np-phrase := poss-juxt-phrase &
 """
 A pronoun possessor before a bare relationship noun: kin (細佬, 老公) or
-role (老師, 老細) (Tang 4.23).  Other nouns need 嘅 or a classifier.
+role (老師, 老細) (Tang 4.23).  For a place or body one belongs to (公司,
+屋企) see poss-belong-np-phrase.  Other nouns need 嘅 or a classifier.
 
 <ex> 我 細佬 鍾意 大笨象
 <ex> 我 老師 笑
@@ -3663,6 +3691,20 @@ role (老師, 老細) (Tang 4.23).  Other nouns need 嘅 or a classifier.
 """
   [ HEAD-DTR bare-np-phrase &
              [ SYNSEM.LOCAL.CAT.HEAD kin-or-role ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD pron-noun ].
+
+poss-belong-np-phrase := poss-juxt-phrase &
+"""
+A pronoun possessor before a bare noun for a place or body one belongs
+to (belonging-noun-lex): 我 公司, 我哋 學校.  A rule of its own beside
+poss-kin-np-phrase, so that the head types of kin nouns and of common
+nouns need no common subtype.
+
+<ex> 我 屋企 好 大
+<nex> 我 蘋果 好 靚
+"""
+  [ HEAD-DTR bare-np-phrase &
+             [ SYNSEM.LOCAL.CAT.HEAD belonging ],
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD pron-noun ].
 
 poss-kin-name-np-phrase := poss-juxt-phrase &
@@ -3682,7 +3724,7 @@ title-noun-lex := noun-lex &
 """
 Titles and kin terms that follow a name: 獅子 先生, 陳 老師.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD common & [ TIME - ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME - ] ].
 
 title-np-phrase := head-final & binary-nonloc-phrase &
 """
@@ -4126,7 +4168,7 @@ a noun phrase by itself, like a classifier and noun.
 <ex> 我 要 兩 個
 <nex> 我 要 個
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD common & [ MOD < >,
+  [ SYNSEM [ LOCAL [ CAT [ HEAD plain-common & [ MOD < >,
                                            POSSESSOR nonpossessive ],
                            POSSESSUM nonpossessive,
                            VAL [ SUBJ < >,
@@ -4703,7 +4745,7 @@ np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 loc-np-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 clp-n-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 
-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+basic-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 localizer-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 
@@ -4947,7 +4989,7 @@ The dislocated phrase is a possessor, classifier and noun.
   [ ARGS < [ ], poss-cl-np-phrase > ].
 
 ; nouns that are not pronouns say so (the dislocation rules tell them apart)
-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+basic-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 proper-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 role-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
@@ -5567,7 +5609,7 @@ objects (畀 學生 蘋果): the compound reading is extra there.
                          VAL #val,
                          POSSESSUM #possessum ],
                    COORD - ],
-    HEAD-DTR common-noun-lex &
+    HEAD-DTR basic-common-noun-lex &
              [ TOKENS.+LIST.FIRST.+CLASS plain_non_ne,
                SYNSEM.LOCAL [ CAT [ HEAD #head,
                                     VAL #val & [ SPR < [ ] > ],
@@ -5601,7 +5643,7 @@ n-n-compound-common-phrase := n-n-compound-phrase &
 <ex> 佢 鍾意 蘋果 汁
 <ex> 圖書館 有 好多 法文 書
 """
-  [ NON-HEAD-DTR common-noun-lex ].
+  [ NON-HEAD-DTR basic-common-noun-lex ].
 
 n-n-compound-name-phrase := n-n-compound-phrase &
 """
@@ -5619,7 +5661,7 @@ common-noun-lex, so that a guessed noun cannot be a
 member of a compound: of 851 compounds in a corpus run, 238 had an
 unknown word in them, nearly all wrong (嗰個 公仔 with 嗰個 as a noun).
 """
-  [ SYNSEM.LOCAL.CAT.HEAD common & [ TIME -, VOC -, PRON - ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME -, VOC -, PRON - ] ].
 
 unknown-name-lex := noun-lex &
 """

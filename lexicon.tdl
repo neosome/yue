@@ -5280,7 +5280,7 @@ unk6a_only := pred-adj-optspr-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_老細_n_rel" ].
 
 ; 6 units; HKCanCor: n 20; CC-Canto: (noun) employer
-老闆_n := common-noun-lex &
+老闆_n := role-noun-lex &
 """ /lou5 baan2/ """
   [ STEM < "老闆" >,
     SYNSEM.LKEYS.KEYREL.PRED "_老闆_n_rel" ].
@@ -7988,3 +7988,26 @@ check_vo := simple_transitive-verb-lex &
 """ /zyu6/ live, stay: 佢 喺 香港 住, 佢 同 朋友 住.  The word had only its entry as the aspect marker.  Intransitive on purpose (2026-11-28): with an object, a verb before the marker 住 was also a serial verb phrase with "live" (摸 住 頭髮), and clauses with continuous aspect in the stored reading fell from 141 to 114.  As it is, 24 corpus clauses use the entry, about 17 of them for "live" (read by Claude Fable 5.2); the others are 住 after a verb at the end of a phrase (睇 住 呀, 扶 住 張 櫈).  Not covered for that reason: the place as object (佢 住 香港, 呢度 住 咗 好多 動物); and the place after the verb with 喺 (佢 住 喺 香港), which no verb takes yet. """
   [ STEM < "住" >,
     SYNSEM.LKEYS.KEYREL.PRED "_住_v_rel" ].
+
+; 2026-11-28: places and bodies one belongs to; the first three were
+; generated common nouns (removed from lexicon-auto.tdl)
+
+公司_n := belonging-noun-lex &
+""" /gung1 si1/ company """
+  [ STEM < "公司" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_公司_n_rel" ].
+
+屋企_n := belonging-noun-lex &
+""" /uk1 kei2/ home """
+  [ STEM < "屋企" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_屋企_n_rel" ].
+
+學校_n := belonging-noun-lex &
+""" /hok6 haau6/ school """
+  [ STEM < "學校" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_學校_n_rel" ].
+
+酒吧_n := belonging-noun-lex &
+""" /zau2 baa1/ bar """
+  [ STEM < "酒吧" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_酒吧_n_rel" ].
