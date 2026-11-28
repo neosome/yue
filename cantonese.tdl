@@ -586,6 +586,22 @@ tentative  := has-aspect.
 habitual  := has-aspect. 
 experiential  := perfective-or-experential & no-or-experiential-aspect.
 
+; 2026-11-28: aspect values that combine, for a second marker after 住,
+; 開 or 慣.  The second author accepts 攞 住 咗, 唱 開 咗, 唱 開 緊 and
+; 慣 咗 (not 慣 緊); before, 住 and 咗 clashed on the one event and 攞 住 咗
+; parsed only with a verbal particle 住, which was then the chosen
+; analysis of nearly every 住 in the corpus, with no continuous aspect.
+; Markers with no joint value still clash (住 緊).
+; FIXME: the order is not restricted.  The values unify in either order,
+; so 佢 食 咗 住 蘋果 parses; 住, 開 and 慣 should attach to the bare verb
+; and 咗 and 緊 outside them (Francis Bond: overgenerate until the order
+; is sorted out).
+accustomed := habitual.
+continuous-perfective := continuous & perfective.
+habitual-perfective := habitual & perfective.
+habitual-progressive := habitual & progressive.
+accustomed-perfective := accustomed & habitual-perfective.
+
 verbal-marker :=  no-icons-lex-item &
 """
 

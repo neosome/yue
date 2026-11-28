@@ -553,8 +553,9 @@ sei2 := simple_intransitive-verb-lex &
   [ STEM < "開" >].
   
 慣  := hab-marker-lex & 
-""" /gwaan3/ """
-  [ STEM < "慣" >].
+""" /gwaan3/ be used to.  2026-11-28: accustomed, a habitual that 咗 can follow and 緊 cannot. """
+  [ STEM < "慣" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT accustomed ] > ].
   
 過  := exp-marker-lex & 
 """ /gwo3/ experiential.  2026-11-28: was hab-marker-lex. """
@@ -2921,11 +2922,6 @@ sir_title := title-noun-lex &
 """ /faan1 zyun3 tau4/ """
   [ STEM < "返轉頭" >,
     SYNSEM.LKEYS.KEYREL.PRED "_返轉頭_x_rel" ].
-
-住_vpart := vpart-lex &
-""" /zyu6/ """
-  [ STEM < "住" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_住_x_rel" ].
 
 掂_vpart := vpart-lex &
 """ /dim6/ """
@@ -7987,3 +7983,8 @@ check_vo := simple_transitive-verb-lex &
 """ /ci4/ late: 班 火車 遲 咗 """
   [ STEM < "遲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_遲_a_rel" ].
+
+住_vi := simple_intransitive-verb-lex &
+""" /zyu6/ live, stay: 佢 喺 香港 住, 佢 同 朋友 住.  The word had only its entry as the aspect marker.  Intransitive on purpose (2026-11-28): with an object, a verb before the marker 住 was also a serial verb phrase with "live" (摸 住 頭髮), and clauses with continuous aspect in the stored reading fell from 141 to 114.  As it is, 24 corpus clauses use the entry, about 17 of them for "live" (read by Claude Fable 5.2); the others are 住 after a verb at the end of a phrase (睇 住 呀, 扶 住 張 櫈).  Not covered for that reason: the place as object (佢 住 香港, 呢度 住 咗 好多 動物); and the place after the verb with 喺 (佢 住 喺 香港), which no verb takes yet. """
+  [ STEM < "住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_住_v_rel" ].
