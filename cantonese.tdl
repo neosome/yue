@@ -1942,7 +1942,10 @@ head-comp-phrase := basic-head-1st-comp-phrase & head-initial &
     SYNSEM.LOCAL.CAT.HEAD +nvjrpdo ].
 
 subj-head-phrase := decl-head-subj-phrase & head-final &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  ; 2026-11-27: SPR olist, so that an adjective that needs its degree
+  ; word (好 "good") is no predicate without it
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ COMPS < >,
+                                    SPR olist ] ].
 
 ; comp-head-phrase requires things that are [ HEAD comp or adp ].
 
@@ -2207,11 +2210,131 @@ maybe a specl head-spr rule : the normal rule would be intersective; This would 
 the special one would be scopal and allow BU
 
 """
-  [ SYNSEM.LOCAL.CAT [ VAL [ COMPS < >,
-			     SPEC < > ],
-		       HEAD.MOD < [ LOCAL.CAT [ HEAD +vj,
-						VAL [SUBJ cons,
-						     COMPS < >] ] ] > ] ].
+  ; 2026-11-28: the negated predicate keeps its XARG.  Left open, a
+  ; negated adjective passed as the head of spec-head-phrase, which gave
+  ; 好 唔 靚 a second analysis.
+  [ SYNSEM.LOCAL [ CAT [ VAL [ COMPS < >,
+			       SPEC < > ],
+		         HEAD.MOD < [ LOCAL [ CAT [ HEAD +vj,
+						  VAL [SUBJ cons,
+						       COMPS < >] ],
+					      CONT.HOOK.XARG #xarg ] ] > ],
+		   CONT.HOOK.XARG #xarg ] ].
+
+
+neg-spec-adv-lex := basic-adv-lex & non-local-none-lex-item &
+"""
+唔 filling the degree slot of an adjective that needs its degree word:
+佢 唔 好 "he is not good" (Francis Bond and Joanna Sio, 2026-11-28).  好
+"good" is no predicate without a degree word, and with 唔 it is one, so
+this 唔 is the adjective's specifier.  It is still negation: its
+argument is the adjective's label under a qeq, and the phrase has 唔's
+label (neg-spec-head-phrase).  Only for
+adjectives whose degree word is obligatory (SPR OPT -); the others take
+the modifier (neg-adv-adj-lex), so 佢 唔 靚 has one analysis.
+
+Zhong's second 不 (不_intersective_r) also fills the degree slot, but as
+a degree word of the type of 很: its argument is the adjective's event
+and it shares the adjective's label, so it is not scopal, and it takes
+any adjective, so 他 不 高 has two analyses there.
+
+<ex> 佢 唔 好
+<ex> 佢 好 好
+<nex> 佢 好
+<nex> 佢 唔 好 靚
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD.MOD < >,
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < [ LOCAL [ CAT.HEAD adj,
+                                                  CONT.HOOK [ LTOP #larg,
+                                                              INDEX #ind ] ] ] > ] ],
+                     ; XARG is the adjective's event: the Matrix asks that of
+                     ; an adjective's specifier (see deg-adv-lex)
+                     CONT [ HOOK [ LTOP #lbl,
+                                   INDEX #ind,
+                                   XARG #ind ],
+                            RELS.LIST < #key >,
+                            HCONS.LIST < qeq & [ HARG #harg,
+                                                 LARG #larg ] > ] ],
+             LKEYS.KEYREL #key & arg1-ev-relation &
+                          [ LBL #lbl,
+                            ARG1 #harg ] ] ].
+
+neg-spec-head-phrase := basic-head-spec-phrase-super & head-final &
+"""
+An adjective that needs its degree word, with 唔 in that place
+(neg-spec-adv-lex): 唔 好.  As deg-spec-head-phrase, but the specifier is
+scopal, so the phrase has the specifier's label and the adjective's
+index and subject.  The specifier is told from a degree word by its
+handle constraint (a degree word has none).  spec-head-phrase cannot be
+used: it gives the phrase the specifier's XARG, which for an adjective's
+specifier is the adjective's event, not its subject.
+
+<ex> 佢 唔 好
+<nex> 佢 唔 好 靚
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD adj,
+                                  VAL.SUBJ cons ],
+                            CONT.HOOK [ INDEX #ind,
+                                        XARG #xarg ] ],
+    ; OPT -: only an adjective whose degree word is obligatory (the
+    ; specifier's own SPEC does not see the adjective's SPR)
+    NON-HEAD-DTR.SYNSEM [ OPT -,
+                          LOCAL [ CAT.HEAD adv,
+                                  CONT [ HOOK.LTOP #ltop,
+                                         HCONS.LIST < [ ] > ] ] ],
+    C-CONT.HOOK [ LTOP #ltop,
+                  INDEX #ind,
+                  XARG #xarg ] ].
+
+neg-adv-verb-lex := neg-adv-lex &
+"""
+唔 before a verb.
+
+<ex> 佢 唔 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD verb ] > ].
+
+neg-adv-adj-lex := neg-adv-lex &
+"""
+唔 before an adjective.  唔 does not stand before a degree word: 唔 好 靚
+is bad and "not very pretty" is 唔 係 好 靚 (Yip 1988: 461; Joanna Sio,
+2026-11-28), so the adjective must not have found its degree word yet
+(SPR cons).  A verb has no such slot, hence two types: this is the split
+that the note in neg-adv-lex asks for.
+
+The other order is fine: a degree word takes a negated adjective, 好 唔
+靚, 好 唔 開心, 好 唔 整齊 (Joanna Sio, 2026-11-28).  From 2026-11-27 to
+c69 the grammar excluded it (deg-adv-lex asked for an unmodified
+adjective) and listed 唔開心 and six more as words; she rejects 好
+唔開心 as one word, and both are undone.
+
+Zhong makes the split another way: 不_r is the scopal adverb and
+不_intersective_r (adv_-_deg-pre_le, cmn/zhs/lex-base.tdl) a degree
+specifier, so that 不 itself fills the adjective's degree slot; here the
+slot stays open and 唔 asks for it to be open.
+
+FIXME: 唔 夠 高 "not tall enough" is good and has no parse.  夠 is a
+degree word here and 唔 does not stand before a degree word; but 夠 is
+clearly different from 好 (唔 夠 高 good, 唔 係 夠 高 bad; 唔 夠 錢 with a
+noun), and how is not settled (Francis Bond, 2026-11-28).  Left
+unparsed.  佢 唔 好 "he is not good" is neg-spec-adv-lex.
+
+<ex> 佢 唔 靚
+<ex> 佢 好 唔 靚
+<ex> 佢 好 唔 開心
+<nex> 佢 唔 好 靚
+
+FIXME: 佢 唔 唔 開心 is bad (Joanna Sio, 2026-11-28) and parses, with 唔
+over 唔.  Tried on 2026-11-28: asking for an unmodified adjective, which
+lost 唔 一定 啱 "not necessarily right"; asking for no handle constraint
+in what 唔 modifies, which did not stop it (the constraint does not see
+a phrase's handle constraints).
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ HEAD adj,
+                                              VAL.SPR cons ] ] > ].
 
 
 ;;redefining the types in matrix.tdl. Taken out raise-index-mod-lex-item from basic-adverb-lex and put it in basic-scopal-adverb-lex. 
@@ -2260,12 +2383,32 @@ also parsed as an in-situ wh-question, e.g. 佢 靚 呀
 
 
 		      
-pred-adj-optspr-lex := pred-adj-lex &
+; 2026-11-28: the degree word of an ordinary adjective is OPT + (it was
+; bool), and pred-adj-spr-lex is no longer a subtype with OPT -, so that
+; a word can ask for an adjective whose degree word is obligatory
+; (neg-spec-adv-lex) without also taking every other adjective.
+pred-adj-anyspr-lex := pred-adj-lex &
   [ SYNSEM [ LOCAL [ CAT [ VAL [ SPR < [ LOCAL [ CAT [ HEAD adv,
-						       VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ] ],
-					 OPT bool ] > ] ] ] ] ].
+						       VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ] ] ] > ] ] ] ] ].
 
-pred-adj-spr-lex := pred-adj-optspr-lex &
+pred-adj-optspr-lex := pred-adj-anyspr-lex &
+  [ SYNSEM [ LOCAL [ CAT [ VAL [ SPR < [ OPT + ] > ] ] ] ] ].
+
+pred-adj-spr-lex := pred-adj-anyspr-lex &
+"""
+An adjective whose degree word is obligatory: 好 "good".
+
+<ex> 佢 好 好
+<ex> 佢 唔 好
+<nex> 佢 好
+
+FIXME (2026-11-28): the bare adjective still passes as a predicate
+where the subject is dropped (decl-head-opt-subj): 你 知 就 好 喇 parses
+as "you know it is then good", which is the wrong analysis of a
+conditional.  Closing that rule to an unfilled degree slot would lose
+就 好, 又 好 and 都 好, which are good with no degree word: what lets
+好 go bare there is not worked out.
+"""
   [ SYNSEM [ LOCAL [ CAT [ VAL [ SPR < [ OPT - ] > ] ] ] ] ].
 
 inner-aspect-lex := basic-verb-lex &
@@ -2497,9 +2640,12 @@ The adjective must not have found its subject yet.
 <nex> 佢 靚 好
 <nex> 好 佢 靚
 """
+  ; 2026-11-28: the degree word has no handle constraint; the scopal 唔 in
+  ; this place has one and goes through neg-spec-head-phrase
   [ HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD adj,
                                 VAL.SUBJ cons ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD adv ].
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD adv,
+                                CONT.HCONS.LIST < > ] ].
 
 vp-pre-adv := lex-item &
 """
@@ -3170,7 +3316,8 @@ SLASH up (for relative clauses).
              MODIFIED #mod ],
     HEAD-DTR [ INFLECTED #infl & infl-satisfied,
                SYNSEM [ LOCAL [ CAT [ HEAD adj & [ MOD < > ],
-                                      VAL [ SUBJ < [ ] >,
+                                      VAL [ SPR olist,
+                                            SUBJ < [ ] >,
                                             COMPS #comps & < >,
                                             SPR #spr,
                                             SPEC #spec ],
@@ -3188,7 +3335,6 @@ attr-adj-phrase := unary-phrase &
 An adjective used before a noun.  The adjective's subject becomes the
 noun it modifies.
 
-<ex> 佢 係 好 朋友
 <ex> 大 貓 食 蘋果
 <nex> 貓 大 食 蘋果
 """
@@ -3208,8 +3354,11 @@ noun it modifies.
              RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
+    ; 2026-11-27: SPR OPT +, so not an adjective that needs its degree
+    ; word (好 "good"), which otherwise stood before anything nominal
     ARGS < pred-adj-lex &
-           [ SYNSEM.LOCAL [ CAT.VAL.SUBJ < [ LOCAL.CONT.HOOK.INDEX #index ] >,
+           [ SYNSEM.LOCAL [ CAT.VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #index ] >,
+                                      SPR < [ OPT + ] > ],
                             CONT.HOOK #hook ] ] > ].
 
 poss-juxt-phrase := head-final & binary-nonloc-phrase &
@@ -4816,6 +4965,9 @@ redup-adj-lex-rule := redup-lex-rule &
 """
 A reduplicated adjective takes no degree word.  Zhong: redup-adj-lex-rule.
 
+2026-11-27: not an adjective that needs its degree word (好 "good"), so
+that 好 好 is only "very good".
+
 <ex> 佢 高 高
 <nex> 佢 好 高 高
 """
@@ -4826,7 +4978,7 @@ A reduplicated adjective takes no degree word.  Zhong: redup-adj-lex-rule.
                              SPEC #spec ] ],
     DTR.SYNSEM.LOCAL [ CAT.VAL [ SUBJ #subj,
                                  COMPS #comps,
-                                 SPR < [ ] >,
+                                 SPR < [ OPT + ] >,
                                  SPEC #spec ],
                        CONT.HOOK.INDEX #index ],
     C-CONT.RELS.LIST < [ ARG1 #index ] > ].
@@ -5210,6 +5362,7 @@ the clause.  Not covered: the copied verb (彈 琴 彈 得
                                  COMPS < [ LOCAL [ CAT [ HEAD adj,
                                                          VAL [ SUBJ < [ OPT -,
                                                                         LOCAL.CONT.HOOK.INDEX #xarg ] >,
+                                                               SPR olist,
                                                                COMPS < > ] ],
                                                    COORD -,
                                                    CONT.HOOK.LTOP #ltop ],

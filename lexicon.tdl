@@ -32,8 +32,18 @@
 
 ;;; Adverbs
 
-唔 := neg-adv-lex & 
+唔 := neg-adv-verb-lex &
 """ /m4/ """
+  [ STEM < "唔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
+
+唔_a := neg-adv-adj-lex &
+""" /m4/ """
+  [ STEM < "唔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
+
+唔_s := neg-spec-adv-lex &
+""" /m4/ before an adjective that needs its degree word: 唔 好 """
   [ STEM < "唔" >,
     SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
   
@@ -7880,3 +7890,8 @@ check_vo := simple_transitive-verb-lex &
 得_manner := manner-de-lex &
 """ /dak1/ """
   [ STEM < "得" > ].
+
+好_a := pred-adj-spr-lex &
+""" /hou2/ good, with a degree word before it: 好 好, 幾 好, 唔 係 幾 好 """
+  [ STEM < "好" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_好_a_rel" ].

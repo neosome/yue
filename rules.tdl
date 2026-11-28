@@ -29,6 +29,8 @@ poss-2 := poss-phrase-2.
 spec-head := spec-head-phrase.
 
 deg-spec-head := deg-spec-head-phrase.
+; 2026-11-28: 唔 in the degree slot of an adjective that needs one (唔 好)
+neg-spec-head := neg-spec-head-phrase.
 
 cl-head := cl-head-phrase.
 num-no-comp := num-no-comp-phrase.
