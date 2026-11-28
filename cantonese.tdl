@@ -4076,7 +4076,8 @@ frag-mod-scop-adv-phrase := frag-mod-scop-phrase &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ; Coordination of verb phrases and clauses: the coordination relation
-; points to the label of each conjunct (L-HNDL, R-HNDL).  The right
+; pointed to the label of each conjunct (L-HNDL, R-HNDL; since 2026-11-28
+; the conjuncts share the conjunction's label instead).  The right
 ; conjunct is first wrapped by a bottom rule, which did not pass the
 ; conjunct's label up, so R-HNDL pointed nowhere.
 vp-bottom-coord-phrase :+
@@ -4085,9 +4086,11 @@ vp-bottom-coord-phrase :+
     NONCONJ-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
                                          XARG #xarg ] ].
 
-s-bottom-coord-phrase :+
-  [ C-CONT.HOOK.LTOP #ltop,
-    NONCONJ-DTR.SYNSEM.LOCAL.CONT.HOOK.LTOP #ltop ].
+; 2026-11-28: the same for clauses and adjectives is stated further down,
+; in the redefinition of s-bottom-coord-phrase and after it.  It stood
+; here as an addendum (s-bottom-coord-phrase :+), which the later
+; redefinition (:=) discarded, so the conjunction's R-HNDL was the label
+; of nothing in every clause coordination.
 
 ; Coordinated verb phrases share their subject, also when the subject is
 ; raised from above (邊個 可以 幫 我 出 書).
@@ -4773,12 +4776,21 @@ s-bottom-coord-phrase := bottom-coord-phrase &
 Redefinition of a Matrix type: the last conjunct of a clause
 coordination may be adjectival (see s-coord-phrase).
 """
+  ; 2026-11-28: the label of the conjunct is passed up, so that the
+  ; conjunct's label is the conjunction's (2026-11-28: no R-HNDL any more)
   [ SYNSEM [ LOCAL.CAT [ HEAD verb,
                          VAL.SUBJ < > ],
              NON-LOCAL non-local-none ],
-    NONCONJ-DTR.SYNSEM [ LOCAL.CAT [ HEAD +vj,
-                                     VAL.SUBJ < > ],
+    C-CONT.HOOK.LTOP #ltop,
+    NONCONJ-DTR.SYNSEM [ LOCAL [ CAT [ HEAD +vj,
+                                       VAL.SUBJ < > ],
+                                 CONT.HOOK.LTOP #ltop ],
                          NON-LOCAL non-local-none ] ].
+
+; 2026-11-28: the same for coordinated adjectives (佢 靚 同埋 肥)
+adj-bottom-coord-phrase :+
+  [ C-CONT.HOOK.LTOP #ltop,
+    NONCONJ-DTR.SYNSEM.LOCAL.CONT.HOOK.LTOP #ltop ].
 
 coord-phrase := binary-phrase &
 """

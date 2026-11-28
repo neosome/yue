@@ -716,8 +716,13 @@ subord-or-coord-relation := relation &
   [ L-HNDL handle,
     R-HNDL handle ].
 
-coordination-relation := subord-or-coord-relation &
-  [ C-ARG coord-index,
+; 2026-11-28 (yue; Francis Bond): as in the ERG, the coordination's own
+; index is ARG0 (the Matrix calls it C-ARG, which left the relation with
+; no intrinsic variable), and the relation has no handle arguments
+; (L-HNDL, R-HNDL): the conjuncts share its label (event-coord-phrase).
+; subord-relation keeps the handle arguments.
+coordination-relation := arg0-relation &
+  [ ARG0 coord-index,
     L-INDEX individual,
     R-INDEX individual ].
 
@@ -3599,7 +3604,7 @@ conj-lex := basic-conj-lex & single-rel-lex-item &
                                    INDEX #index ],
                             RELS.LIST.FIRST #keyrel ]],
              LKEYS.KEYREL #keyrel & coordination-relation & [ LBL #ltop,
-                                                              C-ARG #index ]]].
+                                                              ARG0 #index ]]].
 
 ; A nosem-conj-lex is a conjunction that contributes no relation.
 ; Used below in "omnisyndeton" coordination.
@@ -3632,7 +3637,7 @@ topormid-coord-phrase := coord-phrase &
   [ C-CONT.HOOK [ LTOP #lbl, INDEX #carg ],
     LCOORD-DTR.SYNSEM.LOCAL.CONT.HOOK.INDEX #lind,
     RCOORD-DTR.SYNSEM.LOCAL [ COORD-REL [ LBL #lbl,
-                                          C-ARG #carg,
+                                          ARG0 #carg,
                                           L-INDEX #lind,
                                           R-INDEX #rind ],
                               CONT.HOOK.INDEX #rind ]].
@@ -3823,7 +3828,7 @@ omni-coord-phrase := coord-phrase &
     LCOORD-DTR omni-left-coord-rule &
                [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
                                 COORD-REL [ LBL #lbl,
-                                            C-ARG #carg,
+                                            ARG0 #carg,
                                             L-INDEX #lind,
                                             R-INDEX #rind ],
                                 CONT.HOOK.INDEX #lind ]],
@@ -3880,7 +3885,7 @@ basic-np-mid-coord-rule := np-coord-phrase &
     C-CONT [ RELS.LIST < [ ARG0 #carg, RSTR #lbl ], #crel >,
 	     HCONS.LIST < > ],
     RCOORD-DTR.SYNSEM.LOCAL.COORD-REL [ LBL #lbl,
-                                        C-ARG #carg ]].
+                                        ARG0 #carg ]].
 
 np-bottom-coord-phrase := bottom-coord-phrase &
   [ SYNSEM.LOCAL.CAT [ HEAD noun,
@@ -3893,11 +3898,12 @@ np-bottom-coord-phrase := bottom-coord-phrase &
 
 event-coord-phrase := coord-phrase &
   [ SYNSEM.LOCAL.CONT.HOOK.INDEX [ E #tam, SF #sf ],
-    LCOORD-DTR.SYNSEM.LOCAL.CONT.HOOK.LTOP #lhndl,
-    RCOORD-DTR.SYNSEM.LOCAL [ COORD-REL [ L-HNDL #lhndl,
-                                          R-HNDL #rhndl,
+    ; 2026-11-28 (yue): the conjuncts have the label of the conjunction
+    ; (were its L-HNDL and R-HNDL)
+    LCOORD-DTR.SYNSEM.LOCAL.CONT.HOOK.LTOP #lbl,
+    RCOORD-DTR.SYNSEM.LOCAL [ COORD-REL [ LBL #lbl,
                                           R-INDEX [ E #tam, SF #sf ] ],
-                              CONT.HOOK.LTOP #rhndl ] ].
+                              CONT.HOOK.LTOP #lbl ] ].
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; ADJ Coordination rules
