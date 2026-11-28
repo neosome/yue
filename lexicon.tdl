@@ -35,17 +35,17 @@
 唔 := neg-adv-verb-lex &
 """ /m4/ """
   [ STEM < "唔" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED _唔_x_rel ].
 
 唔_a := neg-adv-adj-lex &
 """ /m4/ """
   [ STEM < "唔" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED _唔_x_rel ].
 
 唔_s := neg-spec-adv-lex &
 """ /m4/ before an adjective that needs its degree word: 唔 好 """
   [ STEM < "唔" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED _唔_x_rel ].
   
 ; 嗎 := q-particle1-lex &
 ;   [ STEM < "嗎" > ].
@@ -63,13 +63,13 @@ possessor-N-adp := possessor-adp-N-lex &
 同 := conj-lex &
 """ /tung4/ """
   [ STEM < "同" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _同_c_rel,
     CFORM "1" ].
 
 同埋 := conj-lex &
 """ /tung4 maai4/ """
   [ STEM < "同埋" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _同埋_c_rel,
     CFORM "1" ].
     
     
@@ -2974,7 +2974,7 @@ sir_title := title-noun-lex &
 冇_aux := aux-verb-lex &
 """ /mou5/ """
   [ STEM < "冇" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_冇_v_modal_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED _冇_v_modal_rel ].
 
 ; 2026-11-26: switched off.  未 "not yet" before a verb is the adverb
 ; (未_adv3), like 唔 and 冇; with both, 佢 仲 未 走 had six readings
@@ -2983,7 +2983,7 @@ sir_title := title-noun-lex &
 未_aux := aux-verb-lex &
 """ /mei6/ """
   [ STEM < "未" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_未_v_modal_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED _未_v_modal_rel ].
 |#
 
 好多_a2 := pred-adj-optspr-lex &
@@ -3784,12 +3784,12 @@ sir_title := title-noun-lex &
 未_adv3 := int-adv-vp-pre-lex &
 """ /mei6/ """
   [ STEM < "未" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_未_a_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED _未_a_rel ].
 
 未曾_adv3 := int-adv-vp-pre-lex &
 """ /mei6 cang4/ """
   [ STEM < "未曾" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_未曾_a_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED _未曾_a_rel ].
 
 差唔多_adv3 := int-adv-vp-pre-lex &
 """ /caa1 m4 do1/ """
@@ -4111,54 +4111,56 @@ how-question a second reading that was not a question.
 
 與_conj := conj-lex &
   [ STEM < "與" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _與_c_rel,
     CFORM "1" ].
 
 ; 2026-11-27: 定, 定係, 或者 and 或 are "or"; they had the predicate of "and"
-; (found by the literature check of the coordination section)
+; (found by the literature check of the coordination section).
+; 2026-11-28: each conjunction has its own predicate, a type under
+; and_c_rel or or_c_rel (see coord_rel in cantonese.tdl)
 定_conj := conj-lex &
 """ /ding6/ """
   [ STEM < "定" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_or_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _定_c_rel,
     CFORM "1" ].
 
 定係_conj := conj-lex &
 """ /ding6 hai6/ """
   [ STEM < "定係" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_or_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _定係_c_rel,
     CFORM "1" ].
 
 或者_conj := conj-lex &
 """ /waak6 ze2/ """
   [ STEM < "或者" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_or_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _或者_c_rel,
     CFORM "1" ].
 
 或_conj := conj-lex &
   [ STEM < "或" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_or_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _或_c_rel,
     CFORM "1" ].
 
 及_conj := conj-lex &
   [ STEM < "及" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _及_c_rel,
     CFORM "1" ].
 
 和_conj := conj-lex &
   [ STEM < "和" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _和_c_rel,
     CFORM "1" ].
 
 跟_conj := conj-lex &
 """ /gan1/ """
   [ STEM < "跟" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _跟_c_rel,
     CFORM "1" ].
 
 加_conj := conj-lex &
 """ /gaa1/ """
   [ STEM < "加" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _加_c_rel,
     CFORM "1" ].
 
 一百_num2 := numeral-lex &
@@ -4382,7 +4384,7 @@ unk6_a := pred-adj-optspr-lex &
 
 ，_conj := conj-lex &
   [ STEM < "，" >,
-    SYNSEM.LKEYS.KEYREL.PRED "implicit_conj_rel",
+    SYNSEM.LKEYS.KEYREL.PRED implicit_conj_rel,
     CFORM "3" ].
 
 ，_mark := comma-mark-lex &
@@ -4506,7 +4508,7 @@ unk6a_only := pred-adj-optspr-lex &
 唔_係_cleft := neg-cleft-verb-lex &
 """ /m4 hai6/ """
   [ STEM < "唔", "係" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_唔_x_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED _唔_x_rel ].
 
 ; 2026-11-21: added from 2026-11-21-function-words.tsv by add_yue_words.py
 

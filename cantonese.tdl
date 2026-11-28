@@ -536,6 +536,38 @@ question particle 嗎 could follow it.
 ; confirmed the readings for Cantonese (Francis Bond).
 serial_rel := predsort.
 
+; 2026-11-28 (Francis Bond): the predicates of conjunctions and of negation
+; are types in a small hierarchy, not strings, so that the predicates of
+; different words are known to be related.  A word's predicate is made
+; from the word (_同埋_c_rel), not from English; the types above them have
+; the ERG's kind of name.  and_c_rel itself is the predicate of clauses
+; put side by side with no word between them (s2-bottom-coord-rule).
+coord_rel := predsort.
+and_c_rel := coord_rel.
+or_c_rel := coord_rel.
+implicit_conj_rel := coord_rel.
+_同_c_rel := and_c_rel.
+_同埋_c_rel := and_c_rel.
+_與_c_rel := and_c_rel.
+_及_c_rel := and_c_rel.
+_和_c_rel := and_c_rel.
+_跟_c_rel := and_c_rel.
+_加_c_rel := and_c_rel.
+_定_c_rel := or_c_rel.
+_定係_c_rel := or_c_rel.
+_或者_c_rel := or_c_rel.
+_或_c_rel := or_c_rel.
+
+; Negation: 唔, 未 "not yet", 未曾, and the auxiliary 冇 "did not".  Not
+; under neg_rel: the verb 冇 "not have", prohibitive 唔好, and words with
+; 唔 inside them (唔使, 唔該 ...).
+neg_rel := predsort.
+_唔_x_rel := neg_rel.
+_未_a_rel := neg_rel.
+_未曾_a_rel := neg_rel.
+_冇_v_modal_rel := neg_rel.
+_未_v_modal_rel := neg_rel.
+
 ; 2026-11-28: experiential is under perfective-or-experential (it stood
 ; beside it, with a misspelt twin, experential, in its place), and under
 ; no-or-experiential-aspect, for 喺 "be at", which takes 過 and no other
@@ -3665,7 +3697,7 @@ something else, not a second event.  有 人 ... is a pivot (有_voc).
 <nex> 我 知道 佢 靚 食 麵
 """
   ; 2026-11-28: the relation is serial_rel (vp2-bottom-coord-rule), not
-  ; _and_coord_rel
+  ; a conjunction's predicate
   [ SYNSEM.LOCAL.COORD-STRAT "2",
     LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SERIAL + ].
 
@@ -3778,7 +3810,7 @@ s2-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
 
 s2-bottom-coord-rule := unary-bottom-coord-rule & s-bottom-coord-phrase &
   [ SYNSEM.LOCAL [ COORD-STRAT "2",
-                   COORD-REL.PRED "_and_coord_rel" ] ].
+                   COORD-REL.PRED and_c_rel ] ].
 
 s2-bottom-subj-coord-rule := s2-bottom-coord-rule &
   [ NONCONJ-DTR subj-head-phrase ].
