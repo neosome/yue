@@ -7952,3 +7952,38 @@ check_vo := simple_transitive-verb-lex &
 12月_tm := month-noun-lex &
   [ STEM < "12月" >,
     SYNSEM.LKEYS.KEYREL.CARG "Dec" ].
+
+; 2026-11-28: words met in the second author's sentences that had no
+; entry (架 車 塞 住 咗 條 路, 間 房 好 唔 整齊, 呢 種 物料 唔 夠 彈力,
+; 我 第一 次 食 榴槤, 呢 個 杯 墊 好 靚, 班 火車 遲 咗)
+
+塞_vo := simple_transitive-verb-lex &
+""" /sak1/ block, stuff: 架 車 塞 住 條 路 """
+  [ STEM < "塞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_塞_v_rel" ].
+
+整齊_a := pred-adj-optspr-lex &
+""" /zing2 cai4/ tidy """
+  [ STEM < "整齊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_整齊_a_rel" ].
+
+彈力_n := common-noun-lex &
+""" /daan6 lik6/ elasticity """
+  [ STEM < "彈力" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_彈力_n_rel" ].
+
+榴槤_n := common-noun-lex &
+""" /lau4 lin4/ durian """
+  [ STEM < "榴槤" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_榴槤_n_rel" ].
+
+; no Jyutping: the reading of the noun is not confirmed
+墊_n := common-noun-lex &
+""" mat, cushion: 杯 墊 """
+  [ STEM < "墊" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_墊_n_rel" ].
+
+遲_a := pred-adj-optspr-lex &
+""" /ci4/ late: 班 火車 遲 咗 """
+  [ STEM < "遲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_遲_a_rel" ].

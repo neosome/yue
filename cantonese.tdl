@@ -546,6 +546,9 @@ coord_rel := predsort.
 and_c_rel := coord_rel.
 or_c_rel := coord_rel.
 implicit_conj_rel := coord_rel.
+; the Matrix's predicate for a coordination with no word for it
+; (implicit-coord-rel in matrix.tdl)
+implicit_coord_rel := coord_rel.
 _同_c_rel := and_c_rel.
 _同埋_c_rel := and_c_rel.
 _與_c_rel := and_c_rel.

@@ -3584,8 +3584,9 @@ basic-non-wh-word-lex := word &
 ;null-coord-rel := coordination-relation &
 ;  [ PRED 'null_coord_rel ].
 
+; 2026-11-28: a type under coord_rel (cantonese.tdl), not a string
 implicit-coord-rel := coordination-relation &
-  [ PRED "implicit_coord_rel" ].
+  [ PRED implicit_coord_rel ].
 null-coord-rel := coordination-relation &
   [ PRED "null_coord_rel" ].
 
