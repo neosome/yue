@@ -132,6 +132,15 @@ poss-kin-np := poss-kin-np-phrase.
 poss-kin-name-np := poss-kin-name-np-phrase.
 title-np := title-np-phrase.
 vp2-top-hc-coord := vp2-top-hc-coord-rule.
+#| 2026-11-28: switched off the same day.  Two verbs sharing an object
+   (種 菜 賣).  The rule gives 佢 種 菜 賣 the right meaning (the object of
+   賣 is 菜), but with no limit on the verbs it was the chosen analysis of
+   277 corpus clauses, nearly all wrong (跟 我 嚟, 去 果園 玩, 我 幫 你 講,
+   媽媽 對住 我 笑), and it let the test item *佢 食 麵 餐廳 喺 through.
+   It needs the verb classes of Müller and Lipenkova (2009): creation or
+   acquisition for the first verb, disposal for the second.
+serial-shared-obj := serial-shared-obj-phrase.
+|#
 vp2-top-mk-coord := vp2-top-mk-coord-rule.
 vp2-bottom-hc-coord := vp2-bottom-hc-coord-rule.
 vp2-bottom-mk-coord := vp2-bottom-mk-coord-rule.

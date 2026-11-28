@@ -36,8 +36,14 @@ SERIAL is - on verbs that cannot be the first verb of a serial verb
 DIR is + on directional verbs, which can follow a bare motion verb
     (see vp2-top-dir-coord-rule)
 VOC is - on noun phrases that cannot be a call (see voc-np-phrase)
+
+SV-FIRST and SV-SECOND (2026-11-28) say what relation a verb allows to
+   the other verb of a serial verb phrase when it is the first or the
+   second verb; the aspect markers narrow them (see vp2-top-coord-rule)
 """
 [ PRON bool,
+  SV-FIRST serial_rel,
+  SV-SECOND serial_rel,
   POSSESSOR poss,
   INIT bool,
   POLAR bool,
@@ -515,6 +521,23 @@ question particle 嗎 could follow it.
    ARGS < [ SYNSEM.LOCAL.CAT.HEAD #head ],
 	  [ SYNSEM.LOCAL.CAT.HEAD marker ] > ].
  
+; 2026-11-28: the relation between the two events of a serial verb phrase
+; (vp2-top-coord-rule), after Müller and Lipenkova (2009) and the source
+; of ChinGram: underspecified, and narrowed by the aspect marker on either
+; verb.  They set plain sequence aside, so serial_rel stays a possible
+; result.  In ChinGram the two verbs cannot both be perfective (final and
+; causation clash); here that is a relation of its own, consecutive_rel,
+; until the corpus clauses with 咗 on both verbs have been read.
+serial_rel := predsort.
+final_rel := serial_rel.
+causation_rel := serial_rel.
+manner_or_instrument_rel := serial_rel.
+consecutive_rel := final_rel & causation_rel.
+; 住 on the first verb and 咗 on the second (攞 住 筆 畫 咗 羊): still manner
+; or instrument, with the second event completed; without this type the
+; two markers would clash and the sentence fail.
+manner_or_instrument_pfv_rel := manner_or_instrument_rel & causation_rel.
+
 no-aspect := aspect.
 has-aspect := aspect.
 perfective-or-experential  := has-aspect.
@@ -561,7 +584,9 @@ This is used for 咗, to mark perfective aspect.
 
 
 """
- [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT perfective ] > ] ].
+ [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL [ CAT.HEAD [ SV-FIRST final_rel,
+                                                     SV-SECOND causation_rel ],
+                                          CONT.HOOK.INDEX.E.ASPECT perfective ] ] > ] ].
 
 
 exp-marker-lex := aspect-marker &
@@ -584,7 +609,8 @@ This is used for 住, to mark continous aspect.
 
 
 """
- [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT continuous ] > ] ].
+ [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL [ CAT.HEAD.SV-FIRST manner_or_instrument_rel,
+                                          CONT.HOOK.INDEX.E.ASPECT continuous ] ] > ] ].
 					    
 prog-marker-lex := aspect-marker &
 """
@@ -3628,8 +3654,86 @@ something else, not a second event.  有 人 ... is a pivot (有_voc).
 <nex> 佢 係 學生 食 飯
 <nex> 我 知道 佢 靚 食 麵
 """
+  ; 2026-11-28: the relation is what both verbs allow (SV-FIRST of the
+  ; first, SV-SECOND of the second): final_rel after 咗 on the first verb,
+  ; causation_rel with 咗 on the second, manner_or_instrument_rel after 住
+  ; on the first, serial_rel with no marker.  Before, _and_coord_rel.
   [ SYNSEM.LOCAL.COORD-STRAT "2",
-    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SERIAL + ].
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD [ SERIAL +,
+                                       SV-FIRST #rel ],
+    RCOORD-DTR.SYNSEM.LOCAL [ CAT.HEAD.SV-SECOND #rel,
+                              COORD-REL.PRED #rel ] ].
+
+serial-shared-obj-phrase := ternary-phrase &
+"""
+2026-11-28: a serial verb phrase whose verbs share an object: 種 菜 賣
+"grow vegetables to sell".  A verb, its object, and a second transitive
+verb with nothing after it; the object is the object of both, and the
+relation is final_rel (purpose).  After Müller and Lipenkova (2009),
+whose grammar keeps the realised object visible on the first verb
+phrase; here one rule has three daughters, since a verb phrase no longer
+shows its object.  No head, no extraction from any daughter.  Their
+limits on the verbs (creation or acquisition first, disposal second) are
+not stated.
+
+Before this rule 佢 種 菜 賣 parsed with the object of 賣 dropped and not
+identified with 菜; that reading is still there (vp2-bottom-say-coord).
+The second verb can have found another complement first (買 一 本 書
+送 我, with 送 我 waiting for what is given); ChinGram stars the Mandarin
+sentence without 给, and no speaker has judged the Cantonese.  Not
+covered: 買 一 本 書 送 畀 我.
+
+The rule is switched off in rules.tdl (2026-11-28) until the verbs are
+limited by class: see the note there.  Its examples, for when it is on:
+佢 種 菜 賣; 佢 買 書 睇; not 佢 種 賣 菜.
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
+                           WH #wh,
+                           VAL [ SUBJ #subj,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     COORD - ],
+             NON-LOCAL [ SLASH.LIST < >,
+                         REL.LIST < >,
+                         QUE.LIST < > ] ],
+    C-CONT [ HOOK [ LTOP #lbl,
+                    INDEX #event & [ E #tam, SF #sf ],
+                    XARG #xarg ],
+             RELS.LIST < coordination-relation &
+                         [ PRED final_rel,
+                           LBL #lbl,
+                           ARG0 #event,
+                           L-INDEX #first,
+                           R-INDEX #second & [ E #tam, SF #sf ] ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD #head & verb & [ SERIAL + ],
+                                    WH #wh,
+                                    VAL [ SUBJ #subj & < [ ] >,
+                                          COMPS < #obj > ] ],
+                              CONT.HOOK [ LTOP #lbl,
+                                          INDEX #first,
+                                          XARG #xarg ] ],
+                      NON-LOCAL [ SLASH.LIST < >,
+                                  REL.LIST < >,
+                                  QUE.LIST < > ] ] ],
+           [ SYNSEM #obj & [ LOCAL [ CAT [ HEAD noun,
+                                           VAL [ SPR < >,
+                                                 COMPS < > ] ],
+                                     CONT.HOOK.INDEX #thing ],
+                             NON-LOCAL [ SLASH.LIST < >,
+                                         REL.LIST < >,
+                                         QUE.LIST < > ] ] ],
+           [ SYNSEM [ LOCAL [ CAT [ HEAD verb,
+                                    VAL [ SUBJ #subj,
+                                          COMPS < [ LOCAL [ CAT.HEAD noun,
+                                                            CONT.HOOK.INDEX #thing ] ] > ] ],
+                              CONT.HOOK [ LTOP #lbl,
+                                          INDEX #second ] ],
+                      NON-LOCAL [ SLASH.LIST < >,
+                                  REL.LIST < >,
+                                  QUE.LIST < > ] ] ] > ].
 
 vp2-top-hc-coord-rule := vp2-top-coord-rule &
   [ LCOORD-DTR head-comp-phrase ].
@@ -3639,9 +3743,11 @@ vp2-top-mk-coord-rule := vp2-top-coord-rule &
 
 vp2-bottom-coord-rule := unary-bottom-coord-rule & vp-bottom-coord-phrase &
   [ SYNSEM.LOCAL [ COORD-STRAT "2",
-                   COORD-REL.PRED "_and_coord_rel",
-                   CAT.HEAD.DIR #dir ],
-    NONCONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD.DIR #dir,
+                   COORD-REL.PRED serial_rel,
+                   CAT.HEAD [ DIR #dir,
+                              SV-SECOND #second ] ],
+    NONCONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD [ DIR #dir,
+                                          SV-SECOND #second ],
                                    VAL.COMPS < > ] ].
 
 vp2-bottom-hc-coord-rule := vp2-bottom-coord-rule &
