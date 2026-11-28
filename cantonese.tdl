@@ -36,14 +36,8 @@ SERIAL is - on verbs that cannot be the first verb of a serial verb
 DIR is + on directional verbs, which can follow a bare motion verb
     (see vp2-top-dir-coord-rule)
 VOC is - on noun phrases that cannot be a call (see voc-np-phrase)
-
-SV-FIRST and SV-SECOND (2026-11-28) say what relation a verb allows to
-   the other verb of a serial verb phrase when it is the first or the
-   second verb; the aspect markers narrow them (see vp2-top-coord-rule)
 """
 [ PRON bool,
-  SV-FIRST serial_rel,
-  SV-SECOND serial_rel,
   POSSESSOR poss,
   INIT bool,
   POLAR bool,
@@ -533,21 +527,14 @@ question particle 嗎 could follow it.
 	  [ SYNSEM.LOCAL.CAT.HEAD marker ] > ].
  
 ; 2026-11-28: the relation between the two events of a serial verb phrase
-; (vp2-top-coord-rule), after Müller and Lipenkova (2009) and the source
-; of ChinGram: underspecified, and narrowed by the aspect marker on either
-; verb.  They set plain sequence aside, so serial_rel stays a possible
-; result.  In ChinGram the two verbs cannot both be perfective (final and
-; causation clash); here that is a relation of its own, consecutive_rel,
-; until the corpus clauses with 咗 on both verbs have been read.
+; (vp2-top-coord-rule).  It is left underspecified.  Müller and Lipenkova
+; (2009) narrow it for Mandarin by the aspect marker on either verb
+; (perfective on the first verb: purpose; on the second: cause; 着 on the
+; first: manner or instrument).  That was tried here the same day with
+; two head features and five narrower predicates, and taken out: the
+; events carry their aspect, so the MRS loses nothing, and no speaker has
+; confirmed the readings for Cantonese (Francis Bond).
 serial_rel := predsort.
-final_rel := serial_rel.
-causation_rel := serial_rel.
-manner_or_instrument_rel := serial_rel.
-consecutive_rel := final_rel & causation_rel.
-; 住 on the first verb and 咗 on the second (攞 住 筆 畫 咗 羊): still manner
-; or instrument, with the second event completed; without this type the
-; two markers would clash and the sentence fail.
-manner_or_instrument_pfv_rel := manner_or_instrument_rel & causation_rel.
 
 ; 2026-11-28: experiential is under perfective-or-experential (it stood
 ; beside it, with a misspelt twin, experential, in its place), and under
@@ -599,9 +586,7 @@ This is used for 咗, to mark perfective aspect.
 
 
 """
- [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL [ CAT.HEAD [ SV-FIRST final_rel,
-                                                     SV-SECOND causation_rel ],
-                                          CONT.HOOK.INDEX.E.ASPECT perfective ] ] > ] ].
+ [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT perfective ] > ] ].
 
 
 exp-marker-lex := aspect-marker &
@@ -627,8 +612,7 @@ This is used for 住, to mark continous aspect.
 
 
 """
- [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL [ CAT.HEAD.SV-FIRST manner_or_instrument_rel,
-                                          CONT.HOOK.INDEX.E.ASPECT continuous ] ] > ] ].
+ [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT continuous ] > ] ].
 					    
 prog-marker-lex := aspect-marker &
 """
@@ -3680,22 +3664,17 @@ something else, not a second event.  有 人 ... is a pivot (有_voc).
 <nex> 佢 係 學生 食 飯
 <nex> 我 知道 佢 靚 食 麵
 """
-  ; 2026-11-28: the relation is what both verbs allow (SV-FIRST of the
-  ; first, SV-SECOND of the second): final_rel after 咗 on the first verb,
-  ; causation_rel with 咗 on the second, manner_or_instrument_rel after 住
-  ; on the first, serial_rel with no marker.  Before, _and_coord_rel.
+  ; 2026-11-28: the relation is serial_rel (vp2-bottom-coord-rule), not
+  ; _and_coord_rel
   [ SYNSEM.LOCAL.COORD-STRAT "2",
-    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD [ SERIAL +,
-                                       SV-FIRST #rel ],
-    RCOORD-DTR.SYNSEM.LOCAL [ CAT.HEAD.SV-SECOND #rel,
-                              COORD-REL.PRED #rel ] ].
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SERIAL + ].
 
 serial-shared-obj-phrase := ternary-phrase &
 """
 2026-11-28: a serial verb phrase whose verbs share an object: 種 菜 賣
 "grow vegetables to sell".  A verb, its object, and a second transitive
 verb with nothing after it; the object is the object of both, and the
-relation is final_rel (purpose).  After Müller and Lipenkova (2009),
+relation is serial_rel.  After Müller and Lipenkova (2009),
 whose grammar keeps the realised object visible on the first verb
 phrase; here one rule has three daughters, since a verb phrase no longer
 shows its object.  No head, no extraction from any daughter.  Their
@@ -3727,7 +3706,7 @@ limited by class: see the note there.  Its examples, for when it is on:
                     INDEX #event & [ E #tam, SF #sf ],
                     XARG #xarg ],
              RELS.LIST < coordination-relation &
-                         [ PRED final_rel,
+                         [ PRED serial_rel,
                            LBL #lbl,
                            ARG0 #event,
                            L-INDEX #first,
@@ -3770,10 +3749,8 @@ vp2-top-mk-coord-rule := vp2-top-coord-rule &
 vp2-bottom-coord-rule := unary-bottom-coord-rule & vp-bottom-coord-phrase &
   [ SYNSEM.LOCAL [ COORD-STRAT "2",
                    COORD-REL.PRED serial_rel,
-                   CAT.HEAD [ DIR #dir,
-                              SV-SECOND #second ] ],
-    NONCONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD [ DIR #dir,
-                                          SV-SECOND #second ],
+                   CAT.HEAD.DIR #dir ],
+    NONCONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD.DIR #dir,
                                    VAL.COMPS < > ] ].
 
 vp2-bottom-hc-coord-rule := vp2-bottom-coord-rule &
