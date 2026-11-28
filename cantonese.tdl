@@ -3046,7 +3046,9 @@ numeral and 年 (year_join_tmr).
   [ SYNSEM.LKEYS.KEYREL year-relation ].
 
 ; 2026-11-26: months and days of the week (Tang 5.24 to 5.27)
-month-relation := noun-relation & carg-relation &
+; 2026-11-28: the month's relation has an ARG1 for its year, as the ERG's
+; mofy has (March 2024)
+month-relation := noun-arg1-relation & carg-relation &
   [ PRED "mofy_rel" ].
 
 weekday-relation := noun-relation & carg-relation &
@@ -3056,15 +3058,27 @@ month-noun-lex := time-noun-lex &
 """
 A month as one word: 三月 "March".  Listed, as in Zhong, which also
 keeps 三月 apart from 三 個 月 "three months" (月 is not a classifier;
-Tang 5.24).  The predicate and CARG are the ERG's (mofy, "Mar").
+Tang, notes after 5.33).  The predicate and CARG are the ERG's (mofy,
+"Mar").
+
+2026-11-28: the month takes its year as an argument, the ARG1 of mofy,
+as in the ERG (March 2024); the XARG of the month points to it for
+date-ym-phrase, and is unbound when no year is given.
+
+FIXME: 佢 26 號 4 月 去 日本 parses, with 26 號 as a number and the
+classifier 號, once before the noun 4月 and once as "his number 26".
+Tried on 2026-11-28: a specifier that the bare noun phrase rules accept
+and the classifier rule should not (PRON +).  The classifier rule does
+not look at it, and 呢 個 三月 "this March" lost its analysis.
 
 <ex> 佢 三月 去 日本
 <ex> 今日 係 三月
 """
-  [ SYNSEM.LKEYS.KEYREL month-relation ].
+  [ SYNSEM [ LOCAL.CONT.HOOK.XARG #year,
+             LKEYS.KEYREL month-relation & [ ARG1 #year ] ] ].
 
 ; 2026-11-27: days of the month and whole dates (Francis Bond: "fix the
-; months and years"; digit + 月 was in 186 corpus clauses and none parsed)
+; months and years"; digit + 月 was in 185 corpus clauses and none parsed)
 day-relation := noun-relation & carg-relation &
   [ PRED "dofm_rel" ].
 
@@ -3091,16 +3105,28 @@ eight readings.
 date-phrase := head-final & binary-nonloc-phrase &
 """
 A date: the larger unit before the smaller, year, month, day, with
-nothing between them.  The smaller unit is the head, and the two are
-related by the ERG's of_p (the 26th of April; April of 2025), with a
-quantifier for the larger one as in n-n-compound-phrase, which does not
-take time words.  Three instances, so that a date has one structure:
-year and month; month and day; year-and-month and day.  Zhong has no
-rule for dates (checked 2026-11-27, zhs-port-16: 2025 年 4 月 26 日 parses
-there only as noun compounds and classifier phrases).
+nothing between them.  The smaller unit is the head, and the larger one
+gets a quantifier, as in n-n-compound-phrase, which does not take time
+words.  Three instances, so that a date has one structure: year and
+month; month and day; year-and-month and day.
 
-Not covered: a year directly before a day; a weekday after the date
-(4 月 26 號 星期六); a part of the day after it (4 月 26 號 下晝).
+The semantics follows the ERG (2026-11-28, after a check against
+ERG_2025 by the paper's literature session).  The year is the ARG1 of
+the month's mofy (March 2024): date-ym-phrase.  A day and its month are
+related by of_p, the day its ARG1 and the month its ARG2 (June third;
+the third of June): date-of-phrase.  Before, a year and a month were
+related by of_p too, which the ERG does not do.  Not as in the ERG: in
+"March 5, 2024" the year is the ARG1 of dofm; here it stays with the
+month.
+
+Zhong has no rule that builds a date: its REPP joins a month and a day
+written in characters into one token (三月五日, date_n_rel), and a date
+in digits gets no date analysis (zhs-port-23).
+
+Not covered: a year directly before a day.  A weekday or a part of the
+day after the date (4 月 26 號 星期六, 4 月 26 號 下晝) parses as a second
+time adverb before a verb, and not at all after the copula.  The
+constants are not normalised: 26 號 gives "26" and 二十六 日 "二十六".
 """
   [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                          VAL [ SPR #spr,
@@ -3126,18 +3152,27 @@ Not covered: a year directly before a day; a weekday after the date
                                 CONT.HOOK [ LTOP #larg,
                                             INDEX #whole ] ],
     C-CONT [ HOOK #hook,
-             RELS.LIST < quant-relation &
-                         [ PRED "exist_q_rel",
-                           ARG0 #whole,
-                           RSTR #harg ],
-                         arg12-ev-relation &
-                         [ PRED "of_p_rel",
-                           LBL #ltop,
-                           ARG1 #part,
-                           ARG2 #whole ] >,
+             RELS.LIST.FIRST quant-relation &
+                             [ PRED "exist_q_rel",
+                               ARG0 #whole,
+                               RSTR #harg ],
              HCONS.LIST < qeq & [ HARG #harg,
                                   LARG #larg ] >,
              ICONS.LIST < > ] ].
+
+date-of-phrase := date-phrase &
+"""
+A day and the month, or the year and month, before it: of_p.
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+                                      INDEX #part ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.INDEX #whole,
+    C-CONT.RELS.LIST < [ ],
+                       arg12-ev-relation &
+                       [ PRED "of_p_rel",
+                         LBL #ltop,
+                         ARG1 #part,
+                         ARG2 #whole ] > ].
 
 date-ym-phrase := date-phrase &
 """
@@ -3145,10 +3180,13 @@ date-ym-phrase := date-phrase &
 <ex> 今日 係 2025 年 四月
 <nex> 今日 係 4 月 2025 年
 """
-  [ NON-HEAD-DTR year-noun-lex,
-    HEAD-DTR month-noun-lex ].
+  [ NON-HEAD-DTR year-noun-lex &
+                 [ SYNSEM.LOCAL.CONT.HOOK.INDEX #year ],
+    HEAD-DTR month-noun-lex &
+             [ SYNSEM.LOCAL.CONT.HOOK.XARG #year ],
+    C-CONT.RELS.LIST < [ ] > ].
 
-date-md-phrase := date-phrase &
+date-md-phrase := date-of-phrase &
 """
 <ex> 今日 係 4 月 26 號
 <ex> 佢 4 月 26 號 去 日本
@@ -3158,7 +3196,7 @@ date-md-phrase := date-phrase &
   [ NON-HEAD-DTR month-noun-lex,
     HEAD-DTR day-noun-lex ].
 
-date-ymd-phrase := date-phrase &
+date-ymd-phrase := date-of-phrase &
 """
 <ex> 今日 係 2025 年 4 月 26 號
 <ex> 2021 年 11 月 4 號 係 一 個 日子
