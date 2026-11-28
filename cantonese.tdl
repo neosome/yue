@@ -393,10 +393,21 @@ copula-verb-lex := simple_transitive-verb-lex &
 The copula 係.  [ SERIAL - ]: a verb phrase after 係 and its noun phrase
 is not a second event.
 
+2026-11-28 (Francis Bond): no aspect marker on the copula.  Its event
+is no-aspect, which clashes with what every aspect marker sets.  The
+same for the auxiliaries (aux-verb-lex), the cleft verbs, 好似 "seem"
+and 喺 "be at" (in their entries).  有 "have" does take aspect.
+
 <ex> 佢 係 學生
 <nex> 佢 係 學生 食 飯
+<nex> 佢 係 咗 學生
+<nex> 佢 係 住 學生
+
+佢 係 過 學生 is no test for this: it still parses, with emphatic 係 (係_aux)
+before the verb 過 "pass".
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.SERIAL - ].
+  [ SYNSEM.LOCAL [ CAT.HEAD.SERIAL -,
+                   CONT.HOOK.INDEX.E.ASPECT no-aspect ] ].
 
 no-serial-transitive-verb-lex := transitive-verb-lex &
 """
@@ -538,16 +549,20 @@ consecutive_rel := final_rel & causation_rel.
 ; two markers would clash and the sentence fail.
 manner_or_instrument_pfv_rel := manner_or_instrument_rel & causation_rel.
 
-no-aspect := aspect.
+; 2026-11-28: experiential is under perfective-or-experential (it stood
+; beside it, with a misspelt twin, experential, in its place), and under
+; no-or-experiential-aspect, for 喺 "be at", which takes 過 and no other
+; marker (我 都 喺 過 呢度; Francis Bond).
+no-or-experiential-aspect := aspect.
+no-aspect := no-or-experiential-aspect.
 has-aspect := aspect.
 perfective-or-experential  := has-aspect.
 perfective  := perfective-or-experential.
-experential  := perfective-or-experential.
 progressive := has-aspect.
 continuous   := has-aspect.
 tentative  := has-aspect. 
 habitual  := has-aspect. 
-experiential  := has-aspect. 
+experiential  := perfective-or-experential & no-or-experiential-aspect.
 
 verbal-marker :=  no-icons-lex-item &
 """
@@ -593,12 +608,15 @@ exp-marker-lex := aspect-marker &
 """
 This is used for 過, to mark experiential aspect.
 
+2026-11-28: the value is experiential; it was perfective, and 過 itself
+was entered as the habitual marker.
+
 <ex> 我 食 過 蘋果 
-
-
-
+<ex> 佢 喺 過 餐廳
+<nex> 佢 喺 咗 餐廳
+<nex> 佢 喺 住 餐廳
 """
- [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT perfective ] > ] ].
+ [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT experiential ] > ] ].
 
 
 cont-marker-lex := aspect-marker &
@@ -2788,17 +2806,25 @@ rdisloc-comp-phrase fill a gap that was not there).
                               SERIAL -,
                               DIR - ] ] ].
 
-aux-verb-lex := vp-comp-verb & trans-first-arg-raising-lex-item-1
+aux-verb-lex := vp-comp-verb & trans-first-arg-raising-lex-item-1 &
 """
 Auxiliaries (modals): subject raising.  The subject is not a semantic
 argument of the auxiliary; its only argument (ARG1) is the verb phrase,
 under a qeq.
 Zhong: v_aux-aux-lex (v_vp_aux_le), e.g. 会, 可以, 要.
 
+2026-11-28 (Francis Bond): no aspect marker on an auxiliary (see
+copula-verb-lex).  The verb under it can have one.
+
 <ex> 佢 會 食 蘋果
 <ex> 佢 唔 會 跑
+<ex> 佢 會 食 咗 蘋果
 <nex> 佢 食 蘋果 會
-""".
+<nex> 佢 會 咗 食 蘋果
+<nex> 佢 會 過 食 蘋果
+<nex> 佢 會 住 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.E.ASPECT no-aspect ].
 
 control-verb-lex := vp-comp-verb & trans-first-arg-control-lex-item
 """
@@ -4342,6 +4368,13 @@ cleft-verb-super := basic-verb-lex-super & one-icons-lex-item &
 What the cleft verbs share (see cleft-verb-lex): two complements, a
 noun phrase and a predicate whose subject it is, and the noun phrase
 marked as the focus of the clause in ICONS.
+
+2026-11-28: the cleft verb has an event of its own, with no predicate,
+as "be" has in the ERG's it-cleft (It was Kim who gave the apple: the
+clause's INDEX is not the event of "give", and the focus is on that
+event).  Before, its INDEX was the predicate's.  With its own event it
+can say no-aspect, as the copula does (copula-verb-lex), so no aspect
+marker goes on it, and the predicate keeps its own (係 媽媽 食 咗 蘋果).
 """
   [ ARG-ST < #np &
              [ OPT -,
@@ -4362,7 +4395,7 @@ marked as the focus of the clause in ICONS.
                          VAL [ SUBJ < >,
                                SPR < >,
                                COMPS < #np, #vp > ] ],
-                   CONT [ HOOK [ INDEX #clause,
+                   CONT [ HOOK [ INDEX event & [ E.ASPECT no-aspect ],
                                  XARG #focus ],
                           ICONS.LIST < focus &
                                        [ IARG1 #clause,
@@ -4374,12 +4407,14 @@ cleft-verb-lex := cleft-verb-super & no-rels-hcons-lex-item &
 in focus: 係 媽媽 畀 'it was mother who gave it'.  係 takes the noun
 phrase and the predicate as two complements, adds no predicate of its
 own and marks the noun phrase as the focus of the clause in ICONS.  The
-MRS is that of 媽媽 畀 with the focus added.
+MRS is that of 媽媽 畀 with the focus added and, since 2026-11-28, an
+INDEX that is the cleft verb's own event (see cleft-verb-super).
 
 After Zhong's shi-subj-dep-lex (是 他 完成 任务 的), which requires the
 final 的; here 嘅 is not required.  Not covered: focus on an adverbial
-or an auxiliary (Zhong's other shi-...-dep-lex types).  The ERG's
-it-cleft is a different analysis.
+or an auxiliary (Zhong's other shi-...-dep-lex types).  The semantics
+has the shape of the ERG's it-cleft: no predicate for the cleft verb, an
+event of its own as INDEX, and the focus in ICONS.
 
 Known problem (corpus run of 2026-11-21, 25 parses read): about half
 the uses are copular sentences that the copula cannot yet parse, with a

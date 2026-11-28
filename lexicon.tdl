@@ -556,8 +556,8 @@ sei2 := simple_intransitive-verb-lex &
 """ /gwaan3/ """
   [ STEM < "慣" >].
   
-過  := hab-marker-lex & 
-""" /gwo3/ """
+過  := exp-marker-lex & 
+""" /gwo3/ experiential.  2026-11-28: was hab-marker-lex. """
   [ STEM < "過" >].
 
 ;;; Inner aspect markers
@@ -1000,9 +1000,10 @@ Sentence final particle for polar questions
 ;;; Locative verb
 
 喺_v := strict_transitive-verb-lex &
-""" /hai2/ """
+""" /hai2/ be at.  2026-11-28: takes 過 and no other aspect marker (see copula-verb-lex, exp-marker-lex). """
   [ STEM < "喺" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_喺_v_rel" ].
+    SYNSEM [ LOCAL.CONT.HOOK.INDEX.E.ASPECT no-or-experiential-aspect,
+             LKEYS.KEYREL.PRED "_喺_v_rel" ] ].
 
 ;;; Clause-taking verbs
 
@@ -6228,9 +6229,10 @@ unk6a_only := pred-adj-optspr-lex &
 
 ; to resemble, seem like (gloss mine); generated 好似_vt dropped by the filter
 好似_vo := simple_transitive-verb-lex &
-""" /hou2 ci5/ """
+""" /hou2 ci5/ seem, be like.  2026-11-28: takes no aspect marker (see copula-verb-lex). """
   [ STEM < "好似" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_好似_v_rel" ].
+    SYNSEM [ LOCAL.CONT.HOOK.INDEX.E.ASPECT no-aspect,
+             LKEYS.KEYREL.PRED "_好似_v_rel" ] ].
 
 ; possibility (gloss mine); generated 可能_n dropped by the filter (有 可能 "there is a possibility")
 可能_n := common-noun-lex &
