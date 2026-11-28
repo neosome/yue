@@ -581,7 +581,6 @@ FIXME better example
 ;;; Sentence Final Particles (sfp)
 
 
-
 呀_sfp  := sfp-lex &
 """
 呀 (aa3): (i) compatible with A-not-A and copula questions, but not sufficient to mark
@@ -2966,10 +2965,15 @@ sir_title := title-noun-lex &
   [ STEM < "冇" >,
     SYNSEM.LKEYS.KEYREL.PRED "_冇_v_modal_rel" ].
 
+; 2026-11-26: switched off.  未 "not yet" before a verb is the adverb
+; (未_adv3), like 唔 and 冇; with both, 佢 仲 未 走 had six readings
+; (Francis Bond).
+#|
 未_aux := aux-verb-lex &
 """ /mei6/ """
   [ STEM < "未" >,
     SYNSEM.LKEYS.KEYREL.PRED "_未_v_modal_rel" ].
+|#
 
 好多_a2 := pred-adj-optspr-lex &
 """ /hou2 do1/ """
@@ -3637,10 +3641,6 @@ sir_title := title-noun-lex &
   [ STEM < "仲要" >,
     SYNSEM.LKEYS.KEYREL.PRED "_仲要_a_rel" ].
 
-仲_adv3 := int-adv-vp-pre-lex &
-  [ STEM < "仲" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_仲_a_rel" ].
-
 都係_adv3 := int-adv-vp-pre-lex &
   [ STEM < "都係" >,
     SYNSEM.LKEYS.KEYREL.PRED "_都係_a_rel" ].
@@ -3789,11 +3789,6 @@ sir_title := title-noun-lex &
 """ /gam3/ """
   [ STEM < "咁" >,
     SYNSEM.LKEYS.KEYREL.PRED "_咁_a_rel" ].
-
-幾_adv3 := int-adv-vp-pre-lex &
-""" /gei2/ """
-  [ STEM < "幾" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_幾_a_rel" ].
 
 #| 2026-11-21: switched off.  點 and 點樣 'how' are question adverbs
 (點_wh, 點樣_wh, wh-manner-adv-lex); as plain adverbs they gave every
@@ -6533,8 +6528,6 @@ check_vo := simple_transitive-verb-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_女朋友_n_rel" ].
 
 
-
-
 ;; Intransitive verbs
 
 ; haang4 gaai1 'to stroll around'
@@ -7812,6 +7805,11 @@ check_vo := simple_transitive-verb-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_敬禮_n_rel" ].
 
 ; 2026-11-26: words from Tang chapter 6 (verbs), proposed by the guide session
+
+開_vo := simple_transitive-verb-lex &
+""" /hoi1/ open, turn on, prescribe: 開 門, 開 窗, 開 藥.  The generated adjective 開 stood in for it before a noun. """
+  [ STEM < "開" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_開_v_rel" ].
 
 掂_vo := simple_transitive-verb-lex &
 """ /dim3/ touch (Tang 6.17b, 6.43) """

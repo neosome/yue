@@ -40,10 +40,6 @@
   [ STEM < "得" >,
     SYNSEM.LKEYS.KEYREL.PRED "_得_v_rel" ].
 
-得_aux := aux-verb-lex &  ; 得 v_vp_aux_le used; (suffix)
-  [ STEM < "得" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_得_v_modal_rel" ].
-
 睇_vt := simple_transitive-verb-lex &  ; 看 v_np_le aligned-used; look
   [ STEM < "睇" >,
     SYNSEM.LKEYS.KEYREL.PRED "_睇_v_rel" ].
@@ -228,10 +224,6 @@
   [ STEM < "原來" >,
     SYNSEM.LKEYS.KEYREL.PRED "_原來_a_rel" ].
 
-完_a := pred-adj-optspr-lex &  ; 完 a_-_pred_le used; finish
-  [ STEM < "完" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_完_a_rel" ].
-
 見_vs := clause-comp-verb-lex &  ; 见 v_s_le used; see
   [ STEM < "見" >,
     SYNSEM.LKEYS.KEYREL.PRED "_見_v_rel" ].
@@ -351,10 +343,6 @@
 規則_n := common-noun-lex &  ; 规则 n_-_le used; rule
   [ STEM < "規則" >,
     SYNSEM.LKEYS.KEYREL.PRED "_規則_n_rel" ].
-
-開_a := pred-adj-optspr-lex &  ; 开 a_-_pred_le used; open
-  [ STEM < "開" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_開_a_rel" ].
 
 太陽_n := common-noun-lex &  ; 太阳 n_-_le used; sun
   [ STEM < "太陽" >,
