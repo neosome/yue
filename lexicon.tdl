@@ -4113,27 +4113,29 @@ how-question a second reading that was not a question.
     SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
     CFORM "1" ].
 
+; 2026-11-27: 定, 定係, 或者 and 或 are "or"; they had the predicate of "and"
+; (found by the literature check of the coordination section)
 定_conj := conj-lex &
 """ /ding6/ """
   [ STEM < "定" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_or_coord_rel",
     CFORM "1" ].
 
 定係_conj := conj-lex &
 """ /ding6 hai6/ """
   [ STEM < "定係" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_or_coord_rel",
     CFORM "1" ].
 
 或者_conj := conj-lex &
 """ /waak6 ze2/ """
   [ STEM < "或者" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_or_coord_rel",
     CFORM "1" ].
 
 或_conj := conj-lex &
   [ STEM < "或" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_and_coord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_or_coord_rel",
     CFORM "1" ].
 
 及_conj := conj-lex &
@@ -6667,11 +6669,11 @@ check_vo := simple_transitive-verb-lex &
     SYNSEM.LKEYS.KEYREL.CARG "0" ].
 
 搭_step := daap-link-step-lex &
-""" /daap3/ """
+""" /daap6/ """
   [ STEM < "搭" > ].
 
 搭_min := daap-link-min-lex &
-""" /daap3/ """
+""" /daap6/ """
   [ STEM < "搭" > ].
 
 ; 2026-11-26: added from 2026-11-26-time-words-2.tsv by add_yue_words.py

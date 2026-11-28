@@ -610,7 +610,7 @@ This is used for 吓, to mark tentative aspect.
 					    
 hab-marker-lex := aspect-marker &
 """
-This is used for 開／慣, to mark perfective aspect.
+This is used for 開／慣, to mark habitual aspect.
 
 <ex> 你 食 開 蘋果
 
