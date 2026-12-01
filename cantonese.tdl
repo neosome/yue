@@ -5826,3 +5826,51 @@ the clause.  Not covered: the copied verb (彈 琴 彈 得
              NON-LOCAL [ SLASH.LIST < >,
                          REL.LIST < >,
                          QUE.LIST < > ] ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; A fragment set off by a comma before a clause (2026-11-28)
+
+frag-comma-clause-phrase := ternary-phrase &
+"""
+frag-clause-phrase with a comma after the fragment: the fragment is a
+modifier of the clause (discourse_x_rel), not a second utterance.
+
+<ex> 哎吔 ， 佢 跑
+<ex> 媽媽 呀 ， 佢 食 蘋果
+<ex> 但係 呢 ， 佢 食 蘋果
+<nex> 蘋果 ， 你 食 麵
+<nex> 我 ， 你 食 蘋果
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
+                           VAL #val,
+                           MC #mc ],
+                     COORD - ],
+             NON-LOCAL #nonloc,
+             PUNCTUATED #punct ],
+    C-CONT [ HOOK #hook & [ LTOP #ltop,
+                            INDEX #event ],
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "discourse_x_rel",
+                           LBL #ltop,
+                           ARG1 #fragment,
+                           ARG2 #event ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM.LOCAL [ CAT.HEAD fragment-head,
+                            CONT.HOOK.INDEX #fragment ] ],
+           comma-mark-lex,
+           [ SYNSEM [ LOCAL [ COORD -,
+                              CAT [ HEAD #head & +vj,
+                                    VAL #val & [ SUBJ < >,
+                                                 COMPS < > ],
+                                    MC #mc ],
+                              CONT.HOOK #hook ],
+                      NON-LOCAL #nonloc,
+                      PUNCTUATED #punct ] ] > ].
+
+frag-interj-comma-clause-phrase := frag-comma-clause-phrase &
+  [ ARGS.FIRST frag-interj-phrase ].
+
+frag-marker-comma-clause-phrase := frag-comma-clause-phrase &
+  [ ARGS.FIRST frag-marker-phrase & [ SYNSEM.PUNCTUATED - ] ].

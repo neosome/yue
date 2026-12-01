@@ -205,3 +205,6 @@ n-pn-compound := n-n-compound-name-phrase.
 date-ym := date-ym-phrase.
 date-md := date-md-phrase.
 date-ymd := date-ymd-phrase.
+
+frag-interj-comma-clause := frag-interj-comma-clause-phrase.
+frag-marker-comma-clause := frag-marker-comma-clause-phrase.
