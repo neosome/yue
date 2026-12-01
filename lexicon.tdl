@@ -8226,6 +8226,11 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "涼" >,
     SYNSEM.LKEYS.KEYREL.PRED "_涼_a_rel" ].
 
+涼_n := common-noun-lex &
+""" /loeng4/ the noun in 沖 涼 "take a shower" (沖 個 涼, 沖 緊 涼); a noun on the second author's judgement, 2026-12-01 """
+  [ STEM < "涼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_涼_n_rel" ].
+
 步_ecl := event-classifier-lex &
 """ a step: 行 一 步.  A classifier that takes no noun (second author) """
   [ STEM < "步" >,
