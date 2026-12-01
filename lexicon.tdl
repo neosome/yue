@@ -2416,22 +2416,22 @@ sir_title := title-noun-lex &
   [ STEM < "阿姨" >,
     SYNSEM.LKEYS.KEYREL.PRED "_阿姨_n_rel" ].
 
-爺爺_title := title-noun-lex &
+爺爺_title := kin-title-noun-lex &
 """ /je4 je2/ """
   [ STEM < "爺爺" >,
     SYNSEM.LKEYS.KEYREL.PRED "_爺爺_n_rel" ].
 
-嫲嫲_title := title-noun-lex &
+嫲嫲_title := kin-title-noun-lex &
 """ /maa4 maa4/ """
   [ STEM < "嫲嫲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_嫲嫲_n_rel" ].
 
-媽媽_title := title-noun-lex &
+媽媽_title := kin-title-noun-lex &
 """ /maa4 maa1/ """
   [ STEM < "媽媽" >,
     SYNSEM.LKEYS.KEYREL.PRED "_媽媽_n_rel" ].
 
-爸爸_title := title-noun-lex &
+爸爸_title := kin-title-noun-lex &
 """ /baa4 baa1/ """
   [ STEM < "爸爸" >,
     SYNSEM.LKEYS.KEYREL.PRED "_爸爸_n_rel" ].
@@ -4387,7 +4387,9 @@ unk6_a := pred-adj-optspr-lex &
   [ STEM < "，" > ].
 
 阿_fam := fam-prefix-lex &
-  [ STEM < "阿" > ].
+""" /aa3/ familiar prefix """
+  [ STEM < "阿" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_阿_x_rel" ].
 
 unk1n_only := common-noun-lex &
   [ STEM < "unk1n" >,

@@ -68,21 +68,33 @@ ord_split_tmr := token_mapping_rule &
                 +CLASS #class, +PRED #pred, +POS null_pos,
                 +ID #id, +FROM #from, +TO #to ] > ].
 
-;; 阿 and one character (2026-11-28) become one token: a nickname (阿 湯,
-;; 阿 陳, 90 and 1 uses in the corpus) or a kin term the lexicon has as one
-;; word (阿 仔 for 阿仔).  The token is tagged as a name, so that it gets
-;; the generic name entry when the lexicon does not have it.  Not before a
-;; pronoun or a function word, where 阿 is the sentence particle 呀.  阿
-;; before a longer name stays a word of its own (fam-name-phrase).
+;; 阿 and one character (2026-11-28; 2026-12-01).  Kin terms the lexicon
+;; has as one word become that word (阿 仔 for 阿仔).  Any other single
+;; character after 阿 is a name (阿 湯, 阿 陳: 90 and 1 uses in the
+;; corpus): it becomes a generic token of the class fam_ne, which only
+;; generic_fam_name takes, so 湯 is not "soup" here.  阿 stays a word of
+;; its own (fam-name-phrase).  Not before a pronoun or a function word,
+;; where 阿 is the sentence particle 呀.  After Sio & Tang (2020), for
+;; whom 阿 and one syllable is a kind of its own.
 ;; <ex> 阿 湯 食 蘋果
 ;; <ex> 我 鍾意 阿 仔
+;; <ex> 我 鍾意 阿 陳
 fam_join_tmr := two_one_tmt &
   [ +INPUT < [ +FORM ^(阿)$,
                +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
-             [ +FORM ^(?![我你佢係唔都就又好有冇喺同嘅個])([一-龥])$ ] >,
+             [ +FORM ^([仔女爺哥爸媽妹姨叔婆])$ ] >,
     +OUTPUT < [ +FORM "阿${I2:+FORM:1}", +CARG "阿${I2:+FORM:1}",
                 +TRAIT anti_trait, +CLASS #class, +PRED #pred,
-                +POS [ +TAGS < "nr" >, +PRBS < "1" > ] ] > ].
+                +POS null_pos ] > ].
+fam_name_tmr := token_mapping_rule &
+  [ +CONTEXT < [ +FORM ^阿$ ] >,
+    +INPUT < [ +FORM #form & ^(?![我你佢係唔都就又好有冇喺同嘅個])([一-龥])$,
+               +TRAIT anti_trait,
+               +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM #form, +CARG #form,
+                +TRAIT generic_trait, +CLASS fam_ne, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] >,
+    +POSITION "C1<I1, O1@I1" ].
 
 ;; Words the corpus writes as one token (2026-11-28) become the two
 ;; words they are, as with the ordinals above.  Listed pair by pair: each

@@ -226,6 +226,10 @@ det := cls-or-det & +do & +dm & +cd & +pd & +rd & +jd & +vd & +nd.
 
 
 kin := kin-or-role.
+; 2026-12-01: a kin term that also follows a name as a title (陳 媽媽) is
+; title-kin; the others are plain-kin.  Rules that take any kin term say kin.
+plain-kin := kin.
+title-kin := kin.
 role := kin-or-role. 
 
 
@@ -303,7 +307,7 @@ proper-noun-lex := noun-lex &
 interrogative_pronoun-noun-lex := wh-pronoun-noun-lex.
 
 kin-noun-lex := noun-lex & 
- [ SYNSEM.LOCAL.CAT.HEAD kin ].
+ [ SYNSEM.LOCAL.CAT.HEAD plain-kin ].
  
 role-noun-lex :=noun-lex &
  [ SYNSEM.LOCAL.CAT.HEAD role ].
@@ -3754,9 +3758,22 @@ corpus uses showed.
 
 title-noun-lex := noun-lex &
 """
-Titles and kin terms that follow a name: 獅子 先生, 陳 老師.
+Titles that follow a name: 獅子 先生, 陳 老師.
 """
   [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME - ] ].
+
+kin-title-noun-lex := noun-lex &
+"""
+A kin term that also follows a name as a title: 爸爸, 媽媽, 爺爺, 嫲嫲
+(陳 媽媽).  They are kin terms (Francis Bond, 2026-12-01); until then
+they were title nouns only.  The head type is title-kin, so that the
+other kin terms (plain-kin) do not follow a name this way.
+
+<ex> 明恩 媽媽 食 蘋果
+<ex> 我 媽媽 食 蘋果
+<ex> 媽媽 ， 你 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD title-kin & [ TIME -, PRON - ] ].
 
 title-np-phrase := head-final & binary-nonloc-phrase &
 """
@@ -3769,7 +3786,7 @@ A name followed by a title.
                          VAL #val,
                          POSSESSUM #possessum ],
                    COORD - ],
-    HEAD-DTR title-noun-lex &
+    HEAD-DTR noun-lex &
              [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                                     VAL #val,
                                     POSSESSUM #possessum ],
@@ -3790,42 +3807,98 @@ A name followed by a title.
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
 
-fam-prefix-lex := empty-marker-lex
+title-noun-np-phrase := title-np-phrase &
+  [ HEAD-DTR title-noun-lex ].
+
+title-kin-np-phrase := title-np-phrase &
 """
-阿 before a name or a kin term (阿 Tom, 阿 陳, 阿 大佬): the familiar
-prefix.  It has no meaning of its own here; the familiarity is not
-represented.  See fam-noun-phrase.
-""".
+A noun and a kin term as its title (陳 媽媽, 龍 媽媽 "Mother Dragon").
+Not after a pronoun: there the kin term has a possessor (我 媽媽,
+poss-kin-np-phrase).  明恩 媽媽 has both readings, the title and "明恩's
+mother".  爸爸 媽媽 "mum and dad" also parses this way, as it did when
+both were title nouns; it should be a coordination.
+
+<ex> 龍 媽媽 食 蘋果
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD title-kin,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+
+fam-prefix-lex := no-icons-lex-item &
+"""
+阿 before a noun for a person (阿 Tom, 阿 湯, 阿 大佬, 阿 Sir): the
+familiar prefix.  Sio & Tang (2020) show that 阿 attaches only to
+[+human] nouns and that there are two kinds of 阿-nominal: with one
+syllable after it 阿 fills a two-syllable template, with more it is a
+word in the referential layer of the noun phrase.  Here 阿 is one word
+in both; what differs is the noun (see fam-noun-phrase).  Its relation
+says that the one named is spoken of in a familiar, informal way: its
+ARG1 is the noun's referent (XARG, which fam-noun-phrase ties to the
+noun's index) and it has the noun's label.
+
+Sio, Joanna Ut-Seong & Sze-Wing Tang. 2020. Two types of aa3-nominals
+in Cantonese. Language and Linguistics 21(1). 80-103.
+https://doi.org/10.1075/lali.00058.sio
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ HEAD marker & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     CONT [ HOOK [ LTOP #ltop,
+                                   INDEX #event,
+                                   XARG #person ],
+                            RELS.LIST < arg1-ev-relation & #key &
+                                        [ LBL #ltop,
+                                          ARG0 #event,
+                                          ARG1 #person ] >,
+                            HCONS.LIST < > ] ],
+             LKEYS.KEYREL #key,
+             NON-LOCAL [ SLASH.LIST < >,
+                         REL.LIST < >,
+                         QUE.LIST < > ] ] ].
 
 fam-noun-phrase := head-final & binary-nonloc-phrase &
 """
-阿 and the name or kin term it goes with.  The result is the same noun:
-it takes a title (阿 陳 先生), a classifier or a possessor as the bare
-name does, and can be a call.  The corpus writes 阿 as a token of its
-own before 337 names in units that did not parse (2026-11-28); kin
-terms written as one token (阿爸, 阿媽) are lexical entries.
+阿 and the noun it goes with.  The result is the same noun: it takes a
+title (阿 陳 先生), a classifier or a possessor as the bare noun does,
+and can be a call.  阿's relation is added, with the noun's referent as
+its ARG1.  The corpus writes 阿 as a token of its own before 337 names
+in clauses that did not parse (2026-11-28).
 
 The noun must be a word, so 阿 does not go before a name and title or a
-compound.  Subtypes fam-name-phrase and fam-kin-phrase fix the class of
-noun: not a common noun, a role or a pronoun.  爸爸, 媽媽 and 爺爺 are
-title nouns in the lexicon (they follow a name), so 阿 爺爺 (once in the
-corpus) does not parse.  Whether 阿 goes with
-role nouns (阿 主席 occurs once, 阿 Sir) is a question for a speaker.
+compound.  The subtypes fix its class: a name (fam-name-phrase), a kin
+term or a role (fam-kin-role-phrase: 阿 大佬, 阿 爺爺, 阿 主席) or a title
+(fam-title-phrase: 阿 Sir).  Not a common noun or a pronoun.  Roles and
+titles after 阿 are Francis Bond's decision (2026-12-01).
+
+One syllable after 阿 (阿 湯, 阿 陳) is a name whatever else the
+character means: a token mapping rule (fam_name_tmr) makes it a generic
+name token, and fam-name-noun-lex gives it named_rel with the syllable
+as CARG.  Kin terms the lexicon has as one word (阿仔, 阿爸, 阿媽) are
+joined into that word (fam_join_tmr) and do not get 阿's relation.
 
 <ex> 阿 明恩 食 蘋果
 <ex> 阿 大佬 食 蘋果
+<ex> 阿 爺爺 食 蘋果
+<ex> 阿 主席 食 蘋果
+<ex> 阿 Sir 食 蘋果
 <ex> 阿 明恩 ， 你 食 蘋果
 <nex> 阿 蘋果 好 大
 <nex> 阿 我 食 蘋果
 <nex> 明恩 阿 食 蘋果
+<nex> 阿 明恩 先生 阿 食 蘋果
 """
   [ SYNSEM.LOCAL [ CAT #cat,
                    COORD - ],
     HEAD-DTR noun-lex &
              [ SYNSEM.LOCAL [ CAT #cat,
                               COORD -,
-                              CONT.HOOK #hook ] ],
-    NON-HEAD-DTR fam-prefix-lex,
+                              CONT.HOOK #hook & [ LTOP #ltop,
+                                                  INDEX #person ] ] ],
+    NON-HEAD-DTR fam-prefix-lex &
+                 [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+                                            XARG #person ] ],
     C-CONT [ HOOK #hook,
              RELS.LIST < >,
              HCONS.LIST < >,
@@ -3834,8 +3907,21 @@ role nouns (阿 主席 occurs once, 阿 Sir) is a question for a speaker.
 fam-name-phrase := fam-noun-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD proper ].
 
-fam-kin-phrase := fam-noun-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD kin ].
+fam-kin-role-phrase := fam-noun-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD kin-or-role ].
+
+fam-title-phrase := fam-noun-phrase &
+  [ HEAD-DTR title-noun-lex ].
+
+fam-name-noun-lex := noun-lex &
+"""
+The one syllable after 阿 (阿 湯 "Tom", 阿 陳 "Chan"): a name, with
+named_rel and the syllable as its CARG.  The only entry is the generic
+one (generic_fam_name in gle.tdl), for the token fam_name_tmr makes, so
+the word is found only after 阿.
+"""
+  [ SYNSEM [ LOCAL.CAT.HEAD proper & [ TIME -, PRON - ],
+             LKEYS.KEYREL named-relation ] ].
 
 deg-adv-vp-lex := int-adv-vp-pre-lex &
 """

@@ -10,3 +10,14 @@ generic+native_lfr := lexical_filtering_rule &
     +INPUT < [ TRAITS generic_token_list ] >,
     +OUTPUT < >,
     +POSITION "I1@C1" ].
+
+;;; 2026-12-01: the one syllable after 阿 (a fam_ne token, fam_name_tmr)
+;;; is a name with named_rel.  Entries the lexicon has for the same
+;;; character (陳 the surname, 湯 "soup") are thrown out there: their
+;;; predicate is a string.
+fam_name_lfr := lexical_filtering_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ SYNSEM.LKEYS.KEYREL.PRED string,
+               TOKENS.+LIST < [ +CLASS fam_ne ] > ] >,
+    +OUTPUT < >,
+    +POSITION "" ].

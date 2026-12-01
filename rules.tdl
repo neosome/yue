@@ -131,9 +131,11 @@ poss-dem-np := poss-dem-np-phrase.
 poss-kin-np := poss-kin-np-phrase.
 poss-possessed-np := poss-possessed-np-phrase.
 poss-kin-name-np := poss-kin-name-np-phrase.
-title-np := title-np-phrase.
+title-np := title-noun-np-phrase.
+title-kin-np := title-kin-np-phrase.
 fam-name := fam-name-phrase.
-fam-kin := fam-kin-phrase.
+fam-kin-role := fam-kin-role-phrase.
+fam-title := fam-title-phrase.
 vp2-top-hc-coord := vp2-top-hc-coord-rule.
 #| 2026-11-28: switched off the same day.  Two verbs sharing an object
    (種 菜 賣).  The rule gives 佢 種 菜 賣 the right meaning (the object of

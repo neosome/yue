@@ -54,6 +54,16 @@ vocative.
                                           +PRED #pred,
                                           +POS.+TAGS < "nr" > ] > ].
 
+generic_fam_name := fam-name-noun-lex &
+"""
+The one syllable after 阿 (2026-12-01): 阿 湯, 阿 陳.  The syllable is
+the CARG.  See fam_name_tmr and fam-noun-phrase.
+"""
+  [ STEM < "_generic_fam_name_" >,
+    SYNSEM.LKEYS.KEYREL.CARG #carg,
+    TOKENS.+LIST generic_token_list & < [ +CLASS fam_ne,
+                                          +CARG #carg ] > ].
+
 #| 2026-11-26: switched off.  Unknown words are not time nouns (Francis
    Bond): an unknown word after a classifier was read as a time
    expression (個 帳號).  Time words go in the lexicon.
