@@ -208,3 +208,7 @@ date-ymd := date-ymd-phrase.
 
 frag-interj-comma-clause := frag-interj-comma-clause-phrase.
 frag-marker-comma-clause := frag-marker-comma-clause-phrase.
+
+frag-interj-comma-frag := frag-interj-comma-frag-phrase.
+voc-frag-marker := voc-frag-marker-phrase.
+voc-frag-interj := voc-frag-interj-phrase.

@@ -5874,3 +5874,76 @@ frag-interj-comma-clause-phrase := frag-comma-clause-phrase &
 
 frag-marker-comma-clause-phrase := frag-comma-clause-phrase &
   [ ARGS.FIRST frag-marker-phrase & [ SYNSEM.PUNCTUATED - ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; An interjection or a call before a fragment (2026-11-28)
+
+frag-interj-comma-frag-phrase := ternary-phrase &
+"""
+An interjection set off by a comma before an utterance that is itself a
+fragment.  The same relation as when the utterance is a clause
+(frag-comma-clause-phrase); the result is the host fragment, marked
+[ PUNCTUATED + ] so that a particle attaches to the host and not above.
+
+<ex> 哎吔 ， 媽媽
+<ex> 啊 ， 點解 呀
+<nex> 媽媽 ， 哎吔 ， 貓
+"""
+  [ SYNSEM [ LOCAL [ CAT #cat,
+                     COORD - ],
+             NON-LOCAL #nonloc,
+             PUNCTUATED + ],
+    C-CONT [ HOOK #hook & [ LTOP #ltop,
+                            INDEX #event ],
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "discourse_x_rel",
+                           LBL #ltop,
+                           ARG1 #fragment,
+                           ARG2 #event ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < frag-interj-phrase &
+           [ SYNSEM.LOCAL.CONT.HOOK.INDEX #fragment ],
+           comma-mark-lex,
+           [ SYNSEM [ LOCAL [ COORD -,
+                              CAT #cat & [ HEAD fragment-head ],
+                              CONT.HOOK #hook ],
+                      NON-LOCAL #nonloc ] ] > ].
+
+voc-frag-phrase := basic-binary-phrase &
+"""
+A call before a fragment (voc-clause-phrase with a fragment as host).
+The instances ask for a host that ends in a particle or is an
+interjection: a call before a bare noun phrase is as likely a list.
+
+<ex> 媽媽 ， 點解 呀
+<ex> 媽媽 ， 哎吔
+<nex> 我 ， 點解 呀
+<nex> 媽媽 ， 蘋果
+"""
+  [ SYNSEM [ LOCAL [ CAT #cat,
+                     COORD - ],
+             NON-LOCAL #nonloc,
+             PUNCTUATED + ],
+    C-CONT [ HOOK #hook & [ LTOP #ltop,
+                            INDEX #event ],
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "addressee_rel",
+                           LBL #ltop,
+                           ARG1 #fragment,
+                           ARG2 #event ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < voc-np-phrase &
+           [ SYNSEM.LOCAL.CONT.HOOK.INDEX #fragment ],
+           [ SYNSEM [ LOCAL [ COORD -,
+                              CAT #cat & [ HEAD fragment-head ],
+                              CONT.HOOK #hook ],
+                      NON-LOCAL #nonloc ] ] > ].
+
+voc-frag-marker-phrase := voc-frag-phrase &
+  [ ARGS < [ ], frag-marker-phrase > ].
+
+voc-frag-interj-phrase := voc-frag-phrase &
+  [ ARGS < [ ], frag-interj-phrase > ].
