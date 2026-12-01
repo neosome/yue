@@ -390,6 +390,16 @@ gau2 := common-noun-lex &
   [ STEM < "爹哋" >,
     SYNSEM.LKEYS.KEYREL.PRED "_爹哋_n_rel" ].
 
+媽 := kin-noun-lex &
+""" /maa1/ mum.  2026-12-01: a kin term (it was a generated common noun) """
+  [ STEM < "媽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_媽_n_rel" ].
+
+爸 := kin-noun-lex &
+""" /baa1/ dad.  2026-12-01: a kin term (it was a generated common noun) """
+  [ STEM < "爸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爸_n_rel" ].
+
 阿爺 := kin-noun-lex &
 """ /aa3 je4/ """
   [ STEM < "阿爺" >,

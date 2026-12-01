@@ -30,3 +30,7 @@ redup-cl-lex-rule.
 redup-ecl-olr :=
 %suffix (* 々AA)
 redup-ecl-lex-rule.
+
+redup-noun-olr :=
+%suffix (* 々AA)
+redup-noun-lex-rule.

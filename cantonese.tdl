@@ -5760,7 +5760,6 @@ Neither noun is half of a doubled word: 貓 貓 "kitty" is not a compound
 of 貓 with 貓.  The token mapping rules mark the two halves of a pair
 (+CLASS redup_part, tmr.tdl) and the rule takes plain tokens only.
 
-<nex> 佢 鍾意 貓 貓
 Tang's guide has 香港 人 (4.2b) and 廣東 歌 (6.5).
 
 Over-generates where two nouns meet by chance, as after a verb with two
@@ -6033,3 +6032,53 @@ voc-frag-marker-phrase := voc-frag-phrase &
 
 voc-frag-interj-phrase := voc-frag-phrase &
   [ ARGS < [ ], frag-interj-phrase > ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Doubled nouns (2026-12-01)
+
+redup-noun-lex-rule := same-modified-lex-rule &
+                       same-light-lex-rule &
+                       same-ctxt-lex-rule &
+                       same-cont-lex-rule &
+                       same-agr-lex-rule &
+                       same-non-local-lex-rule &
+                       infl-lex-rule &
+"""
+A doubled one-character common noun, in talk to or about children and
+of things one is fond of: 貓 貓 "kitty", 花 花 "flower".  The same noun,
+with one more predicate, cute, whose ARG1 is the noun's referent
+(Francis Bond, 2026-12-01).  Built as redup-lex-rule is, with the same
+token forms (redup-noun-olr in irules.tdl).  Written with the yue-cmn
+session.
+
+Plain common nouns only: not kin terms (媽媽, 爸爸 are words), names,
+roles, titles or possessed nouns.  A name that happens to be a doubled
+noun (藍藍, 牛牛 in the stories) keeps its own entry and has this
+reading beside it; the corpus script prefers the name.  人 人 "everyone"
+is the doubled classifier and has this reading beside it too.
+
+<ex> 貓 貓 食 蘋果
+<ex> 佢 鍾意 貓 貓
+<ex> 我 鍾意 隻 貓 貓
+<nex> 大佬 大佬 食 蘋果 貓
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD #head & noun,
+                       VAL #val,
+                       MKG #mkg,
+                       HC-LIGHT #light,
+                       POSTHEAD #posthead ],
+    DTR common-noun-lex &
+        [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+                               VAL #val,
+                               MKG #mkg,
+                               HC-LIGHT #light,
+                               POSTHEAD #posthead ],
+                         CONT.HOOK [ LTOP #ltop,
+                                     INDEX #index ] ] ],
+    C-CONT [ RELS.LIST < arg1-ev-relation &
+                         [ LBL #ltop,
+                           PRED "cute_a_rel",
+                           ARG1 #index ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].

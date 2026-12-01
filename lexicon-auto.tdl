@@ -404,10 +404,6 @@
   [ STEM < "天空" >,
     SYNSEM.LKEYS.KEYREL.PRED "_天空_n_rel" ].
 
-媽_n := common-noun-lex &  ; 妈 n_-_h_le used; mom
-  [ STEM < "媽" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_媽_n_rel" ].
-
 樹_n := common-noun-lex &  ; 树 n_-_le used; tree
   [ STEM < "樹" >,
     SYNSEM.LKEYS.KEYREL.PRED "_樹_n_rel" ].
@@ -1428,10 +1424,6 @@ Tom_pn := proper-noun-lex &  ; Tom n_-_h_pn_le used
   [ STEM < "規程" >,
     SYNSEM.LKEYS.KEYREL.PRED "_規程_n_rel" ].
 
-貓貓_n := unknown-noun-lex &  ; guess:n guess-eng; kitty
-  [ STEM < "貓貓" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_貓貓_n_rel" ].
-
 輸_vt := simple_transitive-verb-lex &  ; 输 v_np_le used; lose
   [ STEM < "輸" >,
     SYNSEM.LKEYS.KEYREL.PRED "_輸_v_rel" ].
@@ -1543,10 +1535,6 @@ Tom_pn := proper-noun-lex &  ; Tom n_-_h_pn_le used
 爬_vt := simple_transitive-verb-lex &  ; 爬 v_np_le used; to climb
   [ STEM < "爬" >,
     SYNSEM.LKEYS.KEYREL.PRED "_爬_v_rel" ].
-
-爸_n := common-noun-lex &  ; 爸 n_-_le used; dad
-  [ STEM < "爸" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_爸_n_rel" ].
 
 發言_vi := simple_intransitive-verb-lex &  ; 发言 v_-_le used
   [ STEM < "發言" >,
@@ -2559,10 +2547,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
 聖誕_pn := proper-noun-lex &  ; 圣诞 n_-_pn_le name; Christmas
   [ STEM < "聖誕" >,
     SYNSEM.LKEYS.KEYREL.PRED "_聖誕_n_rel" ].
-
-花花_n := unknown-noun-lex &  ; guess:n guess-eng; flower
-  [ STEM < "花花" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_花花_n_rel" ].
 
 草_n := common-noun-lex &  ; 草 n_-_le used; grass
   [ STEM < "草" >,
@@ -11244,10 +11228,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "手套" >,
     SYNSEM.LKEYS.KEYREL.PRED "_手套_n_rel" ].
 
-手手_n := unknown-noun-lex &  ; guess:n guess-default; hands
-  [ STEM < "手手" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_手手_n_rel" ].
-
 手手腳腳_n := unknown-noun-lex &  ; guess:n guess-default; hands and legs
   [ STEM < "手手腳腳" >,
     SYNSEM.LKEYS.KEYREL.PRED "_手手腳腳_n_rel" ].
@@ -12519,10 +12499,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 法國_pn := proper-noun-lex &  ; 法国 n_-_l_pn_le used
   [ STEM < "法國" >,
     SYNSEM.LKEYS.KEYREL.PRED "_法國_n_rel" ].
-
-波波_n := unknown-noun-lex &  ; 球 guess:n guess-cmn; ball
-  [ STEM < "波波" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_波波_n_rel" ].
 
 注_n := common-noun-lex &  ; 注 n_-_le single; bet
   [ STEM < "注" >,
@@ -13804,10 +13780,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "精美" >,
     SYNSEM.LKEYS.KEYREL.PRED "_精美_a_rel" ].
 
-糖糖_n := unknown-noun-lex &  ; guess:n guess-eng; candy
-  [ STEM < "糖糖" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_糖糖_n_rel" ].
-
 糟糕_a := pred-adj-optspr-lex &  ; 糟糕 a_-_pred_le used
   [ STEM < "糟糕" >,
     SYNSEM.LKEYS.KEYREL.PRED "_糟糕_a_rel" ].
@@ -14095,10 +14067,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 腳步_n := common-noun-lex &  ; dict:n wn; footstep
   [ STEM < "腳步" >,
     SYNSEM.LKEYS.KEYREL.PRED "_腳步_n_rel" ].
-
-腳腳_n := unknown-noun-lex &  ; guess:n guess-default; feet
-  [ STEM < "腳腳" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_腳腳_n_rel" ].
 
 腸胃_n := common-noun-lex &  ; 肠胃 n_-_le single; digestive system
   [ STEM < "腸胃" >,
@@ -15011,10 +14979,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 身軀_n := common-noun-lex &  ; 身躯 n_-_le single
   [ STEM < "身軀" >,
     SYNSEM.LKEYS.KEYREL.PRED "_身軀_n_rel" ].
-
-車車_n := unknown-noun-lex &  ; guess:n guess-eng; car
-  [ STEM < "車車" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_車車_n_rel" ].
 
 軒軒_pn := unknown-name-lex &  ; guess:pn guess-upos
   [ STEM < "軒軒" >,
