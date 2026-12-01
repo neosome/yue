@@ -132,3 +132,18 @@ tagged_tmt := one_two_tmt &
               [ +FORM #form, +TRAIT generic_trait, +CLASS #class,
                 +CARG #carg,
                 +POS [ +TAGS < string >, +PRBS < "1" > ] ] > ].
+
+; One token becomes two (2026-11-28): the rule gives a +FORM pattern with
+; two groups.  The token is taken as input, not as context, so the rule
+; applies once.
+split_two_tmt := token_mapping_rule &
+  [ +CONTEXT < >,
+    +POSITION "O1<O2, I1@O1, I1@O2",
+    +INPUT < [ +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+               +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}", +CARG "${I1:+FORM:1}", +TRAIT anti_trait,
+                +CLASS #class, +PRED #pred, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ],
+              [ +FORM "${I1:+FORM:2}", +CARG "${I1:+FORM:2}", +TRAIT anti_trait,
+                +CLASS #class, +PRED #pred, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] > ].

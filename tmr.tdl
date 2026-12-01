@@ -68,6 +68,38 @@ ord_split_tmr := token_mapping_rule &
                 +CLASS #class, +PRED #pred, +POS null_pos,
                 +ID #id, +FROM #from, +TO #to ] > ].
 
+;; Words the corpus writes as one token (2026-11-28) become the two
+;; words they are, as with the ordinals above.  Listed pair by pair: each
+;; had no entry or a wrong generated one (都會 a name, 仲未 a transitive
+;; verb, 先好 and 冇乜 nouns), and each kept its clause from parsing: 好鍾意
+;; 22 units that parse once split, 都會 15, 仲未 13, 我唔知 7, 先好 4, 冇乜 3,
+;; 冇嘢 3.  Merged tokens with a hand entry (都係, 就係, 仲有, 唔好, 有冇,
+;; 係咪) are left alone.  split_two_tmt is in tmt.tdl.
+;; 唔知 has no entry at all; it is split wherever it occurs.
+;; <ex> 我 都會 食 蘋果
+;; <ex> 佢 仲未 食 蘋果
+;; <ex> 我 好鍾意 佢
+;; <ex> 我唔知 佢 食 蘋果
+merged_dou_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(都)(會)$ ] > ].
+merged_zung_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(仲)(未)$ ] > ].
+merged_hou_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(好)(鍾意)$ ] > ].
+merged_sin_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(先)(好)$ ] > ].
+merged_mou_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(冇)(乜|嘢)$ ] > ].
+merged_ngo_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(我)(唔知)$ ] > ].
+merged_m_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(唔)(知)$ ] > ].
+
+;; A number and a classifier written as one token (一個, 兩次, 幾年):
+;; 一個 alone is in 873 units that do not parse, 兩個 in 130.  Not 一啲
+;; (a pronoun and a quantifier in the lexicon) and not 幾歲 (a question
+;; word).
+;; <ex> 一個 蘋果 好 大
+;; <ex> 佢 食 咗 兩個 蘋果
+;; <ex> 我 食 一個
+num_cl_split_tmr := split_two_tmt &
+  [ +INPUT < [ +FORM ^([一二兩三四五六七八九十])([個隻條本張間次日年歲])$ ] > ].
+several_cl_split_tmr := split_two_tmt &
+  [ +INPUT < [ +FORM ^(幾)([個隻條本張間次日年])$ ] > ].
+
 ;; everything else is native, and not a named entity until a rule says so
 default_trait_tmr := one_one_tmt &
   [ +INPUT < [ +FORM #form, +TRAIT anti_trait, +CLASS #class,
