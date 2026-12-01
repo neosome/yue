@@ -100,6 +100,45 @@ num_cl_split_tmr := split_two_tmt &
 several_cl_split_tmr := split_two_tmt &
   [ +INPUT < [ +FORM ^(幾)([個隻條本張間次日年])$ ] > ].
 
+;; Other spellings (2026-11-28) become the spelling the lexicon has: 無
+;; for 冇 (70 units that do not parse), 渠 for 佢 (46), 有無 for 有冇 (13),
+;; 恁 for 諗 (12), and written 的 for 嘅 (6).  俾 for 畀 has entries of its
+;; own.  The predicate is then that of the lexicon's spelling.
+;; <ex> 渠 無 食 蘋果
+variant_mou_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^無$ ] >, +OUTPUT < [ +FORM "冇", +CARG "冇" ] > ].
+variant_keoi_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^渠$ ] >, +OUTPUT < [ +FORM "佢", +CARG "佢" ] > ].
+variant_jaumou_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^有無$ ] >, +OUTPUT < [ +FORM "有冇", +CARG "有冇" ] > ].
+variant_nam_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^恁$ ] >, +OUTPUT < [ +FORM "諗", +CARG "諗" ] > ].
+variant_ge_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^的$ ] >, +OUTPUT < [ +FORM "嘅", +CARG "嘅" ] > ].
+
+;; 度 "place" after 喺, 呢, 嗰 and 邊 (2026-11-28).  Some of the corpus
+;; writes it 到 and as a token of its own (喺 到, 呢 到: 58 units that do
+;; not parse); the lexicon has 喺度, 呢度, 嗰度 and 邊度.  The two tokens
+;; become that word.  到 "arrive, until" directly after one of the four
+;; is taken to be 度 as well.
+;; <ex> 我 喺 呢 到 食 蘋果
+;; <ex> 我 喺 嗰 度 食 蘋果
+;; <ex> 佢 喺 到 食 蘋果
+loc_dou_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^(喺|呢|嗰|邊)$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
+             [ +FORM ^到$ ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}度", +CARG "${I1:+FORM:1}度",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos ] > ].
+loc_dou2_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^(呢|嗰|邊)$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
+             [ +FORM ^度$ ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}度", +CARG "${I1:+FORM:1}度",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos ] > ].
+
 ;; everything else is native, and not a named entity until a rule says so
 default_trait_tmr := one_one_tmt &
   [ +INPUT < [ +FORM #form, +TRAIT anti_trait, +CLASS #class,

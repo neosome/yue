@@ -147,3 +147,10 @@ split_two_tmt := token_mapping_rule &
               [ +FORM "${I1:+FORM:2}", +CARG "${I1:+FORM:2}", +TRAIT anti_trait,
                 +CLASS #class, +PRED #pred, +POS null_pos,
                 +ID #id, +FROM #from, +TO #to ] > ].
+
+; A token gets another spelling (2026-11-28); the rule gives the two
+; +FORMs.
+respell_tmt := one_one_tmt &
+  [ +INPUT < [ +TRAIT anti_trait, +CLASS #class, +PRED #pred ] >,
+    +OUTPUT < [ +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos ] > ].
