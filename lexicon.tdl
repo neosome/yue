@@ -1000,7 +1000,7 @@ Sentence final particle for polar questions
 
 ;;; Locative verb
 
-喺_v := strict_transitive-verb-lex &
+喺_v := loc-verb-lex &
 """ /hai2/ be at.  2026-11-28: takes 過 and no other aspect marker (see copula-verb-lex, exp-marker-lex). """
   [ STEM < "喺" >,
     SYNSEM [ LOCAL.CONT.HOOK.INDEX.E.ASPECT no-or-experiential-aspect,

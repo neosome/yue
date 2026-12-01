@@ -418,6 +418,29 @@ strict_transitive-verb-lex := transitive-verb-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD.DIR -,
                        VAL.COMPS.FIRST.OPT - ] ].
 
+loc-verb-lex := transitive-verb-lex &
+"""
+喺 "be at" (2026-11-28).  Its place cannot be dropped.  It is [ DIR + ],
+as the directional verbs are, so that it can follow a bare verb
+(vp2-top-dir-coord-rule): 坐 喺 梳化 "sit on the sofa", 住 喺 香港 "live
+in Hong Kong", 瞓 喺 草 度.  The two verbs are two events joined by
+serial_rel, and they share the subject: who sits is who is on the sofa.
+The first verb is a bare intransitive verb; it is not limited to verbs
+of posture (坐, 瞓, 企, 住), which are the ones found before 喺 in the
+corpus.  Not covered: a verb of putting whose object is elsewhere (將 啲
+嘢 放 喺 個 盒 度), where the thing put is in the box, not the one who
+puts it.  This needs an analysis in which the place is a complement of
+the first verb.
+
+<ex> 佢 坐 喺 餐廳
+<ex> 佢 住 喺 日本
+<ex> 佢 喺 餐廳
+<nex> 佢 坐 喺
+<nex> 佢 食 喺 餐廳
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.DIR +,
+                       VAL.COMPS.FIRST.OPT - ] ].
+
 copula-verb-lex := simple_transitive-verb-lex &
 """
 The copula 係.  [ SERIAL - ]: a verb phrase after 係 and its noun phrase
