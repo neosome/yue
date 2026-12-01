@@ -68,6 +68,22 @@ ord_split_tmr := token_mapping_rule &
                 +CLASS #class, +PRED #pred, +POS null_pos,
                 +ID #id, +FROM #from, +TO #to ] > ].
 
+;; 阿 and one character (2026-11-28) become one token: a nickname (阿 湯,
+;; 阿 陳, 90 and 1 uses in the corpus) or a kin term the lexicon has as one
+;; word (阿 仔 for 阿仔).  The token is tagged as a name, so that it gets
+;; the generic name entry when the lexicon does not have it.  Not before a
+;; pronoun or a function word, where 阿 is the sentence particle 呀.  阿
+;; before a longer name stays a word of its own (fam-name-phrase).
+;; <ex> 阿 湯 食 蘋果
+;; <ex> 我 鍾意 阿 仔
+fam_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^(阿)$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
+             [ +FORM ^(?![我你佢係唔都就又好有冇喺同嘅個])([一-龥])$ ] >,
+    +OUTPUT < [ +FORM "阿${I2:+FORM:1}", +CARG "阿${I2:+FORM:1}",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS [ +TAGS < "nr" >, +PRBS < "1" > ] ] > ].
+
 ;; Words the corpus writes as one token (2026-11-28) become the two
 ;; words they are, as with the ordinals above.  Listed pair by pair: each
 ;; had no entry or a wrong generated one (都會 a name, 仲未 a transitive
