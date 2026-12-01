@@ -27,6 +27,10 @@ redup-cl-olr :=
 %suffix (* 々AA)
 redup-thing-cl-lex-rule.
 
+redup-person-cl-olr :=
+%suffix (* 々AA)
+redup-person-cl-lex-rule.
+
 redup-time-cl-olr :=
 %suffix (* 々AA)
 redup-time-cl-lex-rule.

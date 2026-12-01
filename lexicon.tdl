@@ -370,15 +370,15 @@ gau2 := common-noun-lex &
   [ STEM < "𡃁仔" >,
     SYNSEM.LKEYS.KEYREL.PRED "_𡃁仔_n_rel" ].
 
-阿女 := kin-noun-lex &
+阿女_n := fam-plain-kin-noun-lex &
 """ /aa3 neoi2/ """
   [ STEM < "阿女" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿女_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_女_n_rel" ].
 
-阿仔 := kin-noun-lex &
+阿仔_n := fam-plain-kin-noun-lex &
 """ /aa3 zai2/ """
   [ STEM < "阿仔" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿仔_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_仔_n_rel" ].
 
 媽咪 := kin-noun-lex &
 """ /maa1 mi4/ """
@@ -400,10 +400,10 @@ gau2 := common-noun-lex &
   [ STEM < "爸" >,
     SYNSEM.LKEYS.KEYREL.PRED "_爸_n_rel" ].
 
-阿爺 := kin-noun-lex &
+阿爺_n := fam-plain-kin-noun-lex &
 """ /aa3 je4/ """
   [ STEM < "阿爺" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿爺_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_爺_n_rel" ].
 
 老婆 := kin-noun-lex &
 """ /lou5 po4/ """
@@ -1952,8 +1952,8 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "朝" >,
     SYNSEM.LKEYS.KEYREL.PRED "_朝_x_rel" ].
 
-人_cl := classifier-lex &
-""" /jan4/ person, counted with no noun after it: 一 人 一 杯; doubled, 人 人 "everyone".  2026-12-01 """
+人_cl := person-classifier-lex &
+""" /jan4/ person, after a number with no noun: 三 人; doubled, 人 人 "everyone".  2026-12-01 """
   [ STEM < "人" >,
     SYNSEM.LKEYS.KEYREL.PRED "_人_x_rel" ].
 
@@ -2436,10 +2436,10 @@ sir_title := title-noun-lex &
   [ STEM < "校長" >,
     SYNSEM.LKEYS.KEYREL.PRED "_校長_n_rel" ].
 
-阿姨_title := title-noun-lex &
+阿姨_n := fam-title-kin-noun-lex &
 """ /aa3 ji1/ """
   [ STEM < "阿姨" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿姨_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_姨_n_rel" ].
 
 爺爺_title := kin-title-noun-lex &
 """ /je4 je2/ """
@@ -5543,10 +5543,10 @@ unk6a_only := pred-adj-optspr-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_覆_v_rel" ].
 
 ; 4 units; HKCanCor: n 8
-阿妹_n := common-noun-lex &
+阿妹_n := fam-plain-kin-noun-lex &
 """ /aa3 mui2/ """
   [ STEM < "阿妹" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿妹_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_妹_n_rel" ].
 
 ; 4 units; HKCanCor: n 11; CC-Canto: sound; noise
 音_n := common-noun-lex &
@@ -6544,16 +6544,31 @@ check_vo := simple_transitive-verb-lex &
 ;; Kin terms
 
 ; aa3 go1 'brother'
-阿哥_n := kin-noun-lex &
+阿哥_n := fam-plain-kin-noun-lex &
 """ /aa3 go1/ """
   [ STEM < "阿哥" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿哥_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_哥_n_rel" ].
 
 ; aa3 baa4 'Dad'
-阿爸_n := kin-noun-lex &
+阿爸_n := fam-plain-kin-noun-lex &
 """ /aa3 baa4/ """
   [ STEM < "阿爸" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿爸_n_rel" ].
+    SYNSEM.LKEYS.KEYREL.PRED "_爸_n_rel" ].
+
+阿媽_n := fam-plain-kin-noun-lex &
+""" /aa3 maa1/ """
+  [ STEM < "阿媽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_媽_n_rel" ].
+
+阿叔_n := fam-plain-kin-noun-lex &
+""" /aa3 suk1/ """
+  [ STEM < "阿叔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_叔_n_rel" ].
+
+阿婆_n := fam-plain-kin-noun-lex &
+""" /aa3 po4/ """
+  [ STEM < "阿婆" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_婆_n_rel" ].
 
 
 ;; Role nouns

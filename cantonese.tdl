@@ -187,14 +187,17 @@ num-ple1 := num-le1 & num-ple2.
 ; 人); a number that only ends in 二 is headed by its base (十 二 歲).
 cl-num := num.
 ji-num := num-ple1 & clk-step.
-loeng-num := num-le1 & cl-num.
+loeng-num := num-le1 & sized-num.
 ; base-num: a base (十 ... 兆) or a phrase headed by one; the rules that
 ; deal with what a base takes ask for it, so that they leave 第 alone
 base-num := num.
 nosize-num := cl-num.
+; 2026-12-01: a number proper (三, 兩, 十 二), against the quantity words
+; 好多 and 幾多 (nosize-num); 人 as a classifier asks for it
+sized-num := cl-num.
 ; an unknown number written as one token (generic_num): it can multiply
 ; a base and be added after one, whatever its size, but it is not a digit
-gen-num := num-le1 & cl-num & num-c3 & num-c4 & num-c8 & num-c12 & num-c16 &
+gen-num := num-le1 & sized-num & num-c3 & num-c4 & num-c8 & num-c12 & num-c16 &
            ord-base.
 ; an ordinal: 第 and a number
 ; 2026-11-26: link-num: 第, 負 and 分之, the words num-ord-phrase takes
@@ -205,20 +208,26 @@ frac-num := link-num.
 approx-num := nosize-num & link-num.
 pair-num := nosize-num.
 cl-add := head.
-num-d1 := num-ple1 & cl-num & clk-step.
-num-d2 := num-ple2 & cl-num & num-c3 & base-num.
-num-d3 := num-ple3 & cl-num & num-c4 & base-num.
-num-d4 := num-ple4 & cl-num & num-c8 & base-num.
-num-d8 := num-ple8 & cl-num & num-c12 & base-num.
-num-d12 := num-ple12 & cl-num & num-c16 & base-num.
-num-d16 := cl-num & ord-base & base-num.
+num-d1 := num-ple1 & sized-num & clk-step.
+num-d2 := num-ple2 & sized-num & num-c3 & base-num.
+num-d3 := num-ple3 & sized-num & num-c4 & base-num.
+num-d4 := num-ple4 & sized-num & num-c8 & base-num.
+num-d8 := num-ple8 & sized-num & num-c12 & base-num.
+num-d12 := num-ple12 & sized-num & num-c16 & base-num.
+num-d16 := sized-num & ord-base & base-num.
 ; 2026-11-26: classifiers that count things and classifiers that count
 ; events (次 "time"); each lexical type picks one
 ; 2026-11-26: both are count-cls, which can stand without a numeral for
 ; "one" (bare-clp-phrase); the hour of the clock (點; see "Clock time")
 ; cannot: 又 點 呀 has the question word 點, not an hour.
 count-cls := plain-cls.
-noun-cls := count-cls.
+; 2026-12-01: np-cls: with a number it can be a noun phrase (三 個), and
+; it can be doubled.  person-cls (人) is that and nothing more: it is
+; not count-cls, so it does not stand bare for "one", and not noun-cls,
+; so it takes no noun.
+np-cls := plain-cls.
+noun-cls := count-cls & np-cls.
+person-cls := np-cls.
 ; 2026-12-01: classifiers that count things, and those that count time
 ; with no noun after them (日, 年, 晚, 朝)
 thing-cls := noun-cls.
@@ -265,16 +274,21 @@ wh-pronoun-noun-lex := basic-wh-word-lex & norm-hook-lex-item & basic-icons-lex-
                                            LARG #larg ] > ] ],
              NON-LOCAL.QUE.LIST < #arg0 > ] ].
 
-noun-lex := basic-noun-lex & basic-non-wh-word-lex & non-local-none-lex-item & no-hcons-lex-item & non-mod-lex-item &
+; 2026-12-01: noun-word is noun-lex without the limit to one relation,
+; for fam-kin-noun-lex (阿仔), which has two
+noun-word := norm-hook-lex-item & basic-icons-lex-item & basic-non-wh-word-lex & non-local-none-lex-item & no-hcons-lex-item & non-mod-lex-item &
   [ ARG-ST < #spr >,
-    SYNSEM.LOCAL.CAT [ VAL [ SPR < #spr &
-                                   [ LOCAL.CAT [ HEAD cls, 
-                                   VAL.SPR <> ] ] >,
-                             COMPS < >,
-                             SUBJ < >,
-                             SPEC < > ],
-                       HEAD.POSSESSOR nonpossessive,
-                       POSSESSUM nonpossessive ] ].
+    SYNSEM [ LOCAL.CAT [ VAL [ SPR < #spr &
+                                     [ LOCAL.CAT [ HEAD cls,
+                                                   VAL.SPR <> ] ] >,
+                               COMPS < >,
+                               SUBJ < >,
+                               SPEC < > ],
+                         HEAD noun & [ POSSESSOR nonpossessive ],
+                         POSSESSUM nonpossessive ],
+             LKEYS.KEYREL noun-relation ] ].
+
+noun-lex := basic-noun-lex & noun-word.
 
 no-spr-noun-lex := noun-lex &
   [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ].
@@ -3792,7 +3806,7 @@ A name followed by a title.
                          VAL #val,
                          POSSESSUM #possessum ],
                    COORD - ],
-    HEAD-DTR noun-lex &
+    HEAD-DTR noun-word &
              [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                                     VAL #val,
                                     POSSESSUM #possessum ],
@@ -3881,8 +3895,9 @@ titles after 阿 are Francis Bond's decision (2026-12-01).
 One syllable after 阿 (阿 湯, 阿 陳) is a name whatever else the
 character means: a token mapping rule (fam_name_tmr) makes it a generic
 name token, and fam-name-noun-lex gives it named_rel with the syllable
-as CARG.  Kin terms the lexicon has as one word (阿仔, 阿爸, 阿媽) are
-joined into that word (fam_join_tmr) and do not get 阿's relation.
+as CARG.  阿 and one of ten kin characters (阿仔, 阿爸, 阿媽) are joined
+into one word (fam_join_tmr), which has 阿's relation in its entry
+(fam-kin-noun-lex).
 
 <ex> 阿 明恩 食 蘋果
 <ex> 阿 大佬 食 蘋果
@@ -3918,6 +3933,41 @@ fam-kin-role-phrase := fam-noun-phrase &
 
 fam-title-phrase := fam-noun-phrase &
   [ HEAD-DTR title-noun-lex ].
+
+fam-kin-noun-lex := noun-word &
+"""
+阿 and a one-syllable kin term, written and listed as one word: 阿仔
+"son", 阿女, 阿爺, 阿哥, 阿爸, 阿媽, 阿妹, 阿叔, 阿婆.  It means what the
+kin term means without 阿 (the predicate is that of 仔, 女, ...), and
+has 阿's relation as well, with the one named as its ARG1, as in
+fam-noun-phrase (Francis Bond, 2026-12-01).  The word does not take
+another 阿.
+
+<ex> 阿 仔 食 蘋果
+<ex> 我 阿 媽 食 蘋果
+<ex> 阿 爸 ， 你 食 蘋果
+<nex> 阿 阿 仔 食 蘋果
+"""
+  [ SYNSEM.LOCAL [ CAT.HEAD kin & [ TIME -, PRON - ],
+                   CONT [ HOOK [ LTOP #ltop,
+                                 INDEX #person ],
+                          RELS.LIST < relation,
+                                      arg1-ev-relation &
+                                      [ PRED "_阿_x_rel",
+                                        LBL #ltop,
+                                        ARG1 #person ] > ] ] ].
+
+fam-plain-kin-noun-lex := fam-kin-noun-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD plain-kin ].
+
+fam-title-kin-noun-lex := fam-kin-noun-lex &
+"""
+阿姨 "aunt", which also follows a name as a title (陳 阿姨), as 媽媽
+does (kin-title-noun-lex).
+
+<ex> 明恩 阿 姨 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD title-kin ].
 
 fam-name-noun-lex := noun-lex &
 """
@@ -4383,7 +4433,7 @@ clp-n-bare-super := clp-n-phrase &
 ; number + classifier: may be a noun phrase by itself
 clp-n-num-phrase := clp-n-num-super &
   [ SYNSEM.LOCAL.CAT.HEAD.TIME -,
-    ARGS < [ SYNSEM.LOCAL.CAT.HEAD noun-cls ] > ].
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD np-cls ] > ].
 
 ; bare classifier: needs a demonstrative
 clp-n-bare-phrase := clp-n-bare-super &
@@ -5553,7 +5603,7 @@ one" before 隻 貓, so they cannot serve as counterexamples.)
                              SPEC < [ LOCAL [ CAT.HEAD noun,
                                               CONT.HOOK [ INDEX #thing,
                                                           LTOP #ltop ] ] ] > ] ],
-    DTR.SYNSEM.LOCAL [ CAT [ HEAD noun-cls,
+    DTR.SYNSEM.LOCAL [ CAT [ HEAD np-cls,
                              MKG #mkg,
                              HC-LIGHT #light,
                              POSTHEAD #posthead,
@@ -5574,6 +5624,13 @@ one" before 隻 貓, so they cannot serve as counterexamples.)
 redup-thing-cl-lex-rule := redup-cl-lex-rule &
   [ SYNSEM.LOCAL.CAT.HEAD thing-quant-cls,
     DTR.SYNSEM.LOCAL.CAT.HEAD thing-cls ].
+
+redup-person-cl-lex-rule := redup-cl-lex-rule &
+"""
+Doubled 人: 人 人 "everyone" (person-classifier-lex).
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD thing-quant-cls,
+    DTR.SYNSEM.LOCAL.CAT.HEAD person-cls ].
 
 redup-time-cl-lex-rule := redup-cl-lex-rule &
 """
@@ -5625,6 +5682,23 @@ classifier-lex := basic-classifier-lex &
 A classifier that counts things: 個, 隻, 本.
 """
   [ SYNSEM.LOCAL.CAT.HEAD thing-cls ].
+
+person-classifier-lex := basic-classifier-lex &
+"""
+人 as a classifier: only after a number (三 人 "three people") or
+doubled (人 人 "everyone"), and with no noun after it (Francis Bond,
+2026-12-01).  Anywhere else 人 is the noun.  As a plain classifier it
+had become the reading of 人 after 好多 and in 人 人 as "a person"
+with a bare classifier; so the number must have a size (not 好多, 幾多),
+and the head type keeps it from the bare classifier rule and from the
+classifier and noun rule.
+
+<ex> 三 人 食 蘋果
+<ex> 人 人 都 食 蘋果
+<nex> 三 人 貓 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD person-cls,
+                       VAL.SPR < [ LOCAL.CAT.HEAD sized-num ] > ] ].
 
 time-classifier-lex := basic-classifier-lex &
 """

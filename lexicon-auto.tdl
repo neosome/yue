@@ -620,14 +620,6 @@
   [ STEM < "都會" >,
     SYNSEM.LKEYS.KEYREL.PRED "_都會_n_rel" ].
 
-阿媽_pn := proper-noun-lex &  ; 阿妈 n_-_pn_le name; Mum
-  [ STEM < "阿媽" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿媽_n_rel" ].
-
-阿爸_pn := proper-noun-lex &  ; 阿爸 n_-_pn_le name; Dad
-  [ STEM < "阿爸" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿爸_n_rel" ].
-
 公仔_n := common-noun-lex &  ; dict:n wn+cccanto; doll
   [ STEM < "公仔" >,
     SYNSEM.LKEYS.KEYREL.PRED "_公仔_n_rel" ].
@@ -3523,10 +3515,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 阿十_pn := proper-noun-lex &  ; 阿十 n_-_pn_le name; Ah Ten
   [ STEM < "阿十" >,
     SYNSEM.LKEYS.KEYREL.PRED "_阿十_n_rel" ].
-
-阿叔_n := common-noun-lex &  ; dict:n wn; uncle
-  [ STEM < "阿叔" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿叔_n_rel" ].
 
 阿思_pn := proper-noun-lex &  ; 阿思 n_-_pn_le name; Ah-Si
   [ STEM < "阿思" >,
@@ -8079,10 +8067,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 闊_a := pred-adj-optspr-lex &  ; 阔 guess:a guess-cmn; broad
   [ STEM < "闊" >,
     SYNSEM.LKEYS.KEYREL.PRED "_闊_a_rel" ].
-
-阿婆_n := unknown-noun-lex &  ; guess:n guess-eng; grandma
-  [ STEM < "阿婆" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_阿婆_n_rel" ].
 
 阿貓_pn := proper-noun-lex &  ; 阿猫 n_-_pn_le name; Ah-Cat
   [ STEM < "阿貓" >,
