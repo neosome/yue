@@ -8014,3 +8014,122 @@ check_vo := simple_transitive-verb-lex &
 """ /zau2 baa1/ bar """
   [ STEM < "酒吧" >,
     SYNSEM.LKEYS.KEYREL.PRED "_酒吧_n_rel" ].
+
+;;; 2026-11-28: words whose only entry was in another class than the one
+;;; the corpus mostly uses them in (out/coverage-2026-11-28/
+;;; summary-wrong-class.txt in the yue-cmn repository); the class was
+;;; chosen by Claude from the corpus sentences, not by a speaker.  No
+;;; Jyutping yet.  Verb-object compounds (洗碗, 考試, 睇書) are
+;;; intransitive, as elsewhere in this lexicon.
+
+出世_vi := simple_intransitive-verb-lex &
+  [ STEM < "出世" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出世_v_rel" ].
+
+洗碗_vi := simple_intransitive-verb-lex &
+  [ STEM < "洗碗" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_洗碗_v_rel" ].
+
+考試_vi := simple_intransitive-verb-lex &
+  [ STEM < "考試" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_考試_v_rel" ].
+
+生存_vi := simple_intransitive-verb-lex &
+  [ STEM < "生存" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_生存_v_rel" ].
+
+遲到_vi := simple_intransitive-verb-lex &
+  [ STEM < "遲到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_遲到_v_rel" ].
+
+放假_vi := simple_intransitive-verb-lex &
+  [ STEM < "放假" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_放假_v_rel" ].
+
+閃耀_vi := simple_intransitive-verb-lex &
+  [ STEM < "閃耀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_閃耀_v_rel" ].
+
+爆_vi := simple_intransitive-verb-lex &
+  [ STEM < "爆" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爆_v_rel" ].
+
+碌_vi := simple_intransitive-verb-lex &
+  [ STEM < "碌" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_碌_v_rel" ].
+
+睇書_vi := simple_intransitive-verb-lex &
+  [ STEM < "睇書" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_睇書_v_rel" ].
+
+後悔_vi := simple_intransitive-verb-lex &
+  [ STEM < "後悔" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_後悔_v_rel" ].
+
+蕩失_vt := simple_transitive-verb-lex &
+  [ STEM < "蕩失" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_蕩失_v_rel" ].
+
+填平_vt := simple_transitive-verb-lex &
+  [ STEM < "填平" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_填平_v_rel" ].
+
+唔見_vt := simple_transitive-verb-lex &
+  [ STEM < "唔見" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔見_v_rel" ].
+
+倒_vt := simple_transitive-verb-lex &
+  [ STEM < "倒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_倒_v_rel" ].
+
+派_vt := simple_transitive-verb-lex &
+  [ STEM < "派" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_派_v_rel" ].
+
+明_vt := simple_transitive-verb-lex &
+  [ STEM < "明" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_明_v_rel" ].
+
+夠_vt := simple_transitive-verb-lex &
+  [ STEM < "夠" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_夠_v_rel" ].
+
+要求_n := common-noun-lex &
+  [ STEM < "要求" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_要求_n_rel" ].
+
+建議_n := common-noun-lex &
+  [ STEM < "建議" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_建議_n_rel" ].
+
+學習_n := common-noun-lex &
+  [ STEM < "學習" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_學習_n_rel" ].
+
+和平_n := common-noun-lex &
+  [ STEM < "和平" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_和平_n_rel" ].
+
+油_n := common-noun-lex &
+  [ STEM < "油" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_油_n_rel" ].
+
+包_n := common-noun-lex &
+  [ STEM < "包" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_包_n_rel" ].
+
+蠢_a := pred-adj-optspr-lex &
+  [ STEM < "蠢" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_蠢_a_rel" ].
+
+細聲_a := pred-adj-optspr-lex &
+  [ STEM < "細聲" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_細聲_a_rel" ].
+
+心急_a := pred-adj-optspr-lex &
+  [ STEM < "心急" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_心急_a_rel" ].
+
+真_a := pred-adj-optspr-lex &
+  [ STEM < "真" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_真_a_rel" ].
