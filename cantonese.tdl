@@ -219,9 +219,15 @@ num-d16 := cl-num & ord-base & base-num.
 ; cannot: 又 點 呀 has the question word 點, not an hour.
 count-cls := plain-cls.
 noun-cls := count-cls.
+; 2026-12-01: classifiers that count things, and those that count time
+; with no noun after them (日, 年, 晚, 朝)
+thing-cls := noun-cls.
+time-cls := noun-cls.
 event-cls := count-cls.
 hour-cls := plain-cls.
 quant-cls := cls & +vjrpcdmo.
+thing-quant-cls := quant-cls.
+time-quant-cls := quant-cls.
 det := cls-or-det & +do & +dm & +cd & +pd & +rd & +jd & +vd & +nd. 
 
 
@@ -5565,6 +5571,18 @@ one" before 隻 貓, so they cannot serve as counterexamples.)
                                   LARG #ltop ] >,
              ICONS.LIST < > ] ].
 
+redup-thing-cl-lex-rule := redup-cl-lex-rule &
+  [ SYNSEM.LOCAL.CAT.HEAD thing-quant-cls,
+    DTR.SYNSEM.LOCAL.CAT.HEAD thing-cls ].
+
+redup-time-cl-lex-rule := redup-cl-lex-rule &
+"""
+A doubled time classifier: 日 日 "every day", 年 年 "every year".  The
+noun phrase it makes is a time expression (clp-n-quant-time-phrase).
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD time-quant-cls,
+    DTR.SYNSEM.LOCAL.CAT.HEAD time-cls ].
+
 clp-n-quant-phrase := clp-n-phrase &
 """
 A reduplicated classifier with no noun after it: 個 個 "every one,
@@ -5577,7 +5595,21 @@ so the result is a complete noun phrase.
 """
   [ SYNSEM.LOCAL.CAT [ HEAD.TIME -,
                        VAL.SPR < > ],
-    ARGS < [ SYNSEM.LOCAL.CAT.HEAD quant-cls ] > ].
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD thing-quant-cls ] > ].
+
+clp-n-quant-time-phrase := clp-n-phrase &
+"""
+A doubled time classifier with no noun after it: 日 日 "every day".  As
+clp-n-quant-phrase, but the result is a time noun phrase, which
+np-time-adv-phrase makes a modifier of the verb phrase or the clause.
+
+<ex> 日 日 佢 都 食 蘋果
+<ex> 佢 晚 晚 食 蘋果
+<nex> 佢 個 個 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.TIME +,
+                       VAL.SPR < > ],
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD time-quant-cls ] > ].
 
 ; classifiers are plain classifiers, and only those take a noun by the
 ; classifier rule (a reduplicated one is a specifier, above)
@@ -5592,7 +5624,22 @@ classifier-lex := basic-classifier-lex &
 """
 A classifier that counts things: 個, 隻, 本.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD noun-cls ].
+  [ SYNSEM.LOCAL.CAT.HEAD thing-cls ].
+
+time-classifier-lex := basic-classifier-lex &
+"""
+A classifier that counts time and takes no noun: 日 "day", 年 "year",
+晚 "night", 朝 "morning" (Francis Bond, 2026-12-01).  With a numeral it
+is as any classifier (三 日).  Doubled it is "every day", a time
+expression that can stand between the subject and the verb
+(redup-time-cl-lex-rule, clp-n-quant-time-phrase), so 日日, 年年, 晚晚 and
+朝朝 need no entries of their own.  月 is not one: it takes 個.
+
+<ex> 佢 日 日 食 蘋果
+<ex> 佢 年 年 都 去 日本
+<ex> 佢 食 咗 三 日
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD time-cls ].
 
 event-classifier-lex := basic-classifier-lex &
 """

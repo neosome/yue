@@ -1132,10 +1132,6 @@
   [ STEM < "文" >,
     SYNSEM.LKEYS.KEYREL.PRED "_文_n_rel" ].
 
-日日_adv := int-adv-vp-pre-lex &  ; 天天 adv_-_vp-pre_le aligned-used; every day
-  [ STEM < "日日" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_日日_a_rel" ].
-
 早餐_n := common-noun-lex &  ; 早餐 n_-_le used; breakfast
   [ STEM < "早餐" >,
     SYNSEM.LKEYS.KEYREL.PRED "_早餐_n_rel" ].
@@ -3680,10 +3676,6 @@ An鴨_pn := proper-noun-lex &  ; An鸭 n_-_pn_le name; An Duck
   [ STEM < "不幸" >,
     SYNSEM.LKEYS.KEYREL.PRED "_不幸_a_rel" ].
 
-人人_n := common-noun-lex &  ; 人人 n_-_le used; everyone
-  [ STEM < "人人" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_人人_n_rel" ].
-
 今次_n := unknown-noun-lex &  ; guess:n guess-eng; this time
   [ STEM < "今次" >,
     SYNSEM.LKEYS.KEYREL.PRED "_今次_n_rel" ].
@@ -5092,10 +5084,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
   [ STEM < "晏" >,
     SYNSEM.LKEYS.KEYREL.PRED "_晏_n_rel" ].
 
-晚晚_adv := int-adv-vp-pre-lex &  ; guess:r guess-upos; every night
-  [ STEM < "晚晚" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_晚晚_a_rel" ].
-
 智慧_n := common-noun-lex &  ; 智慧 n_-_le single
   [ STEM < "智慧" >,
     SYNSEM.LKEYS.KEYREL.PRED "_智慧_n_rel" ].
@@ -5687,10 +5675,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
 除非_p := prep-lex &  ; 除非 p_-_n-mod_le single
   [ STEM < "除非" >,
     SYNSEM.LKEYS.KEYREL.PRED "_除非_p_rel" ].
-
-隻隻_n := unknown-noun-lex &  ; guess:n guess-default; all
-  [ STEM < "隻隻" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_隻隻_n_rel" ].
 
 雞_n := common-noun-lex &  ; 鸡 n_-_le used; chicken
   [ STEM < "雞" >,
@@ -12083,10 +12067,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 望遠鏡_n := common-noun-lex &  ; 望远镜 n_-_le used
   [ STEM < "望遠鏡" >,
     SYNSEM.LKEYS.KEYREL.PRED "_望遠鏡_n_rel" ].
-
-朝朝_n := unknown-noun-lex &  ; guess:n guess-eng; every morning
-  [ STEM < "朝朝" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_朝朝_n_rel" ].
 
 期待_vs := clause-comp-verb-lex &  ; 期待 v_s_le single; to expect
   [ STEM < "期待" >,

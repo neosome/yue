@@ -1932,15 +1932,30 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "次" >,
     SYNSEM.LKEYS.KEYREL.PRED "_次_x_rel" ].
 
-日_cl2 := classifier-lex &
+日_cl2 := time-classifier-lex &
 """ /jat6/ """
   [ STEM < "日" >,
     SYNSEM.LKEYS.KEYREL.PRED "_日_x_rel" ].
 
-年_cl2 := classifier-lex &
+年_cl2 := time-classifier-lex &
 """ /nin4/ """
   [ STEM < "年" >,
     SYNSEM.LKEYS.KEYREL.PRED "_年_x_rel" ].
+
+晚_cl := time-classifier-lex &
+""" /maan5/ night.  2026-12-01 """
+  [ STEM < "晚" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_晚_x_rel" ].
+
+朝_cl := time-classifier-lex &
+""" /ziu1/ morning.  2026-12-01 """
+  [ STEM < "朝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_朝_x_rel" ].
+
+人_cl := classifier-lex &
+""" /jan4/ person, counted with no noun after it: 一 人 一 杯; doubled, 人 人 "everyone".  2026-12-01 """
+  [ STEM < "人" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_人_x_rel" ].
 
 分鐘_cl2 := classifier-lex &
 """ /fan1 zung1/ """
@@ -6319,11 +6334,6 @@ check_vo := simple_transitive-verb-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_號_x_rel" ].
 
 ; every year; HKCanCor q 6
-年年_adv := int-adv-vp-pre-lex &
-""" /nin4 nin4/ """
-  [ STEM < "年年" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_年年_a_rel" ].
-
 ; any which way; HKCanCor d 8
 是但_adv := int-adv-vp-pre-lex &
 """ /si6 daan6/ """

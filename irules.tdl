@@ -25,7 +25,11 @@ redup-adj-lex-rule.
 
 redup-cl-olr :=
 %suffix (* 々AA)
-redup-cl-lex-rule.
+redup-thing-cl-lex-rule.
+
+redup-time-cl-olr :=
+%suffix (* 々AA)
+redup-time-cl-lex-rule.
 
 redup-ecl-olr :=
 %suffix (* 々AA)
