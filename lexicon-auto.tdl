@@ -420,10 +420,6 @@
   [ STEM < "熱" >,
     SYNSEM.LKEYS.KEYREL.PRED "_熱_v_rel" ].
 
-兩個_n := unknown-noun-lex &  ; guess:n guess-default; two
-  [ STEM < "兩個" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_兩個_n_rel" ].
-
 寫_vt := simple_transitive-verb-lex &  ; 写 v_np_le used; write
   [ STEM < "寫" >,
     SYNSEM.LKEYS.KEYREL.PRED "_寫_v_rel" ].
@@ -1604,10 +1600,6 @@ Putti_pn := proper-noun-lex &  ; Putti n_-_pn_le name; Putti
   [ STEM < "唔應該" >,
     SYNSEM.LKEYS.KEYREL.PRED "_唔應該_a_rel" ].
 
-啲人_n := unknown-noun-lex &  ; guess:n guess-eng; those people
-  [ STEM < "啲人" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_啲人_n_rel" ].
-
 地_n := common-noun-lex &  ; 地 n_-_le used; ground
   [ STEM < "地" >,
     SYNSEM.LKEYS.KEYREL.PRED "_地_n_rel" ].
@@ -1868,10 +1860,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
   [ STEM < "正" >,
     SYNSEM.LKEYS.KEYREL.PRED "_正_a_rel" ].
 
-步_n := unknown-noun-lex &  ; guess:n guess-upos; step
-  [ STEM < "步" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_步_n_rel" ].
-
 浮_vt := simple_transitive-verb-lex &  ; 浮 guess:v guess-cmn; float
   [ STEM < "浮" >,
     SYNSEM.LKEYS.KEYREL.PRED "_浮_v_rel" ].
@@ -2023,10 +2011,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
 意見_n := common-noun-lex &  ; 意见 n_-_le used
   [ STEM < "意見" >,
     SYNSEM.LKEYS.KEYREL.PRED "_意見_n_rel" ].
-
-我哋嘅_n := unknown-noun-lex &  ; guess:n guess-default; our
-  [ STEM < "我哋嘅" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_我哋嘅_n_rel" ].
 
 手錶_n := common-noun-lex &  ; 手表 n_-_le used; wristwatch
   [ STEM < "手錶" >,
@@ -2192,10 +2176,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
   [ STEM < "好食" >,
     SYNSEM.LKEYS.KEYREL.PRED "_好食_a_rel" ].
 
-幾多歲_n := unknown-noun-lex &  ; guess:n guess-eng; how old
-  [ STEM < "幾多歲" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_幾多歲_n_rel" ].
-
 廚房_pn := proper-noun-lex &  ; 厨房 n_-_l_pn_le used; kitchen
   [ STEM < "廚房" >,
     SYNSEM.LKEYS.KEYREL.PRED "_廚房_n_rel" ].
@@ -2243,10 +2223,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
 沖涼_vi := simple_intransitive-verb-lex &  ; 洗澡 v_-_le aligned-single; take a shower
   [ STEM < "沖涼" >,
     SYNSEM.LKEYS.KEYREL.PRED "_沖涼_v_rel" ].
-
-涼_n := unknown-noun-lex &  ; guess:n guess-upos; cool
-  [ STEM < "涼" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_涼_n_rel" ].
 
 游水_vi := simple_intransitive-verb-lex &  ; 游泳 v_-_le aligned-used; swim
   [ STEM < "游水" >,
@@ -2340,21 +2316,9 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
   [ STEM < "不停" >,
     SYNSEM.LKEYS.KEYREL.PRED "_不停_a_rel" ].
 
-之下_n := unknown-noun-lex &  ; guess:n guess-upos
-  [ STEM < "之下" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_之下_n_rel" ].
-
 似_vt := simple_transitive-verb-lex &  ; guess:v guess-upos; look alike
   [ STEM < "似" >,
     SYNSEM.LKEYS.KEYREL.PRED "_似_v_rel" ].
-
-你嘅_n := unknown-noun-lex &  ; guess:n guess-eng; you
-  [ STEM < "你嘅" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_你嘅_n_rel" ].
-
-佢嘅_n := unknown-noun-lex &  ; guess:n guess-eng; his
-  [ STEM < "佢嘅" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_佢嘅_n_rel" ].
 
 傻_a := pred-adj-optspr-lex &  ; 傻 a_-_pred_le used; silly
   [ STEM < "傻" >,
@@ -2423,10 +2387,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
 感覺_n := common-noun-lex &  ; 感觉 n_-_le used; feel
   [ STEM < "感覺" >,
     SYNSEM.LKEYS.KEYREL.PRED "_感覺_n_rel" ].
-
-我係_n := unknown-noun-lex &  ; guess:n guess-default; I am
-  [ STEM < "我係" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_我係_n_rel" ].
 
 打開_vt := simple_transitive-verb-lex &  ; 打开 v_np_le single; open
   [ STEM < "打開" >,
@@ -2511,10 +2471,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
 滿_vt := simple_transitive-verb-lex &  ; 满 v_np_le used; full
   [ STEM < "滿" >,
     SYNSEM.LKEYS.KEYREL.PRED "_滿_v_rel" ].
-
-無論_n := unknown-noun-lex &  ; guess:n guess-eng; no matter
-  [ STEM < "無論" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_無論_n_rel" ].
 
 玩具_n := common-noun-lex &  ; 玩具 n_-_le single; toy
   [ STEM < "玩具" >,
@@ -2624,14 +2580,6 @@ Eason_pn := unknown-name-lex &  ; guess:pn guess-upos
   [ STEM < "一半" >,
     SYNSEM.LKEYS.KEYREL.PRED "_一半_n_rel" ].
 
-一塊_n := unknown-noun-lex &  ; guess:n guess-default; a piece of
-  [ STEM < "一塊" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一塊_n_rel" ].
-
-一日_n := unknown-noun-lex &  ; guess:n guess-eng; one day
-  [ STEM < "一日" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一日_n_rel" ].
-
 並_adv := int-adv-vp-pre-lex &  ; 并 adv_-_vp-pre_le used; and
   [ STEM < "並" >,
     SYNSEM.LKEYS.KEYREL.PRED "_並_a_rel" ].
@@ -2663,14 +2611,6 @@ Eason_pn := unknown-name-lex &  ; guess:pn guess-upos
 做嘢_vt := simple_transitive-verb-lex &  ; dict:v wn+cccanto; work
   [ STEM < "做嘢" >,
     SYNSEM.LKEYS.KEYREL.PRED "_做嘢_v_rel" ].
-
-冇乜_n := unknown-noun-lex &  ; guess:n guess-default; have not really
-  [ STEM < "冇乜" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_冇乜_n_rel" ].
-
-冇人_n := unknown-noun-lex &  ; guess:n guess-eng; no one
-  [ STEM < "冇人" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_冇人_n_rel" ].
 
 冷氣_n := common-noun-lex &  ; dict:n wn; air-conditioning
   [ STEM < "冷氣" >,
@@ -3072,10 +3012,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
   [ STEM < "作為" >,
     SYNSEM.LKEYS.KEYREL.PRED "_作為_v_rel" ].
 
-係咩_n := unknown-noun-lex &  ; guess:n guess-eng; is what
-  [ STEM < "係咩" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_係咩_n_rel" ].
-
 保護_vt := simple_transitive-verb-lex &  ; 保护 v_np_le used; protect
   [ STEM < "保護" >,
     SYNSEM.LKEYS.KEYREL.PRED "_保護_v_rel" ].
@@ -3123,10 +3059,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 同意_vs := clause-comp-verb-lex &  ; 同意 v_s_le pos; agree
   [ STEM < "同意" >,
     SYNSEM.LKEYS.KEYREL.PRED "_同意_v_rel" ].
-
-呢條_n := unknown-noun-lex &  ; guess:n guess-default; this
-  [ STEM < "呢條" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_呢條_n_rel" ].
 
 咖嘛_sfp := sfp-lex &  ; 咖嘛 sfp particle
   [ STEM < "咖嘛" >,
@@ -3339,10 +3271,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 權_n := common-noun-lex &  ; 权 n_-_le pos
   [ STEM < "權" >,
     SYNSEM.LKEYS.KEYREL.PRED "_權_n_rel" ].
-
-每日_n := unknown-noun-lex &  ; guess:n guess-eng; every day
-  [ STEM < "每日" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_每日_n_rel" ].
 
 毛孟靜_pn := unknown-name-lex &  ; guess:pn guess-upos
   [ STEM < "毛孟靜" >,

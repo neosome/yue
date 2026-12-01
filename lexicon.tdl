@@ -8155,3 +8155,67 @@ check_vo := simple_transitive-verb-lex &
 真_a := pred-adj-optspr-lex &
   [ STEM < "真" >,
     SYNSEM.LKEYS.KEYREL.PRED "_真_a_rel" ].
+
+;;; 2026-12-01: classes given by the second author (her answers V4 and V5
+;;; of 1 December).  No Jyutping yet.
+
+出頭_vi := simple_intransitive-verb-lex &
+  [ STEM < "出頭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出頭_v_rel" ].
+
+污染_vt := simple_transitive-verb-lex &
+  [ STEM < "污染" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_污染_v_rel" ].
+
+污染_n := common-noun-lex &
+  [ STEM < "污染" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_污染_n_rel" ].
+
+量度_vt := simple_transitive-verb-lex &
+  [ STEM < "量度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_量度_v_rel" ].
+
+賭_vt := simple_transitive-verb-lex &
+  [ STEM < "賭" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_賭_v_rel" ].
+
+逃_vi := simple_intransitive-verb-lex &
+  [ STEM < "逃" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_逃_v_rel" ].
+
+擒_vt := simple_transitive-verb-lex &
+  [ STEM < "擒" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_擒_v_rel" ].
+
+擉_vt := simple_transitive-verb-lex &
+  [ STEM < "擉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_擉_v_rel" ].
+
+正話_adv := int-adv-vp-pre-lex &
+  [ STEM < "正話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_正話_a_rel" ].
+
+無啦啦_adv := int-adv-vp-pre-lex &
+  [ STEM < "無啦啦" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_無啦啦_a_rel" ].
+
+總係_adv := int-adv-vp-pre-lex &
+  [ STEM < "總係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_總係_a_rel" ].
+
+到時_adv := int-adv-vp-pre-lex &
+  [ STEM < "到時" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_到時_a_rel" ].
+
+涼_a := pred-adj-optspr-lex &
+  [ STEM < "涼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_涼_a_rel" ].
+
+步_ecl := event-classifier-lex &
+""" a step: 行 一 步.  A classifier that takes no noun (second author) """
+  [ STEM < "步" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_步_x_rel" ].
+
+運動_n := common-noun-lex &
+  [ STEM < "運動" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_運動_n_rel" ].
