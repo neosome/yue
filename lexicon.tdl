@@ -183,7 +183,7 @@ gau2 := common-noun-lex &
   [ STEM < "老師" >,
     SYNSEM.LKEYS.KEYREL.PRED "_老師_n_rel" ]. 
    
-人 := common-noun-lex &
+人 := undoubled-noun-lex &
 """ /jan4/ """
   [ STEM < "人" >,
     SYNSEM.LKEYS.KEYREL.PRED "_人_n_rel" ].  

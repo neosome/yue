@@ -222,12 +222,12 @@ num-d16 := sized-num & ord-base & base-num.
 ; cannot: 又 點 呀 has the question word 點, not an hour.
 count-cls := plain-cls.
 ; 2026-12-01: np-cls: with a number it can be a noun phrase (三 個), and
-; it can be doubled.  person-cls (人) is that and nothing more: it is
-; not count-cls, so it does not stand bare for "one", and not noun-cls,
-; so it takes no noun.
+; it can be doubled.  person-cls (人) is that, and count-cls so that
+; it can follow 每 with no number (clp-n-each-person-phrase); it is not
+; noun-cls, so it takes no noun and no other demonstrative.
 np-cls := plain-cls.
 noun-cls := count-cls & np-cls.
-person-cls := np-cls.
+person-cls := count-cls & np-cls.
 ; 2026-12-01: classifiers that count things, and those that count time
 ; with no noun after them (日, 年, 晚, 朝)
 thing-cls := noun-cls.
@@ -315,6 +315,14 @@ basic-common-noun-lex := noun-lex &
 [ SYNSEM.LOCAL.CAT.HEAD common ].
 
 common-noun-lex := basic-common-noun-lex &
+[ SYNSEM.LOCAL.CAT.HEAD plain-common ].
+
+undoubled-noun-lex := basic-common-noun-lex &
+"""
+A common noun that is not doubled for the fond or childish sense
+(redup-noun-lex-rule asks for common-noun-lex): 人, where 人 人 is
+only the doubled classifier, "everyone" (Francis Bond, 2026-12-01).
+"""
 [ SYNSEM.LOCAL.CAT.HEAD plain-common ].
 
 pronoun-noun-lex := no-spr-noun-lex &
@@ -4440,6 +4448,17 @@ clp-n-bare-phrase := clp-n-bare-super &
   [ SYNSEM.LOCAL.CAT.HEAD.TIME -,
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD noun-cls ] > ].
 
+; 每 人 "each person": 人 as a classifier with no number, after 每 only
+; (呢 人 is out); the determiner is picked out by its predicate
+clp-n-each-person-phrase := clp-n-bare-super &
+"""
+<ex> 每 人 食 一 個 蘋果
+<nex> 呢 人 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.TIME -,
+                       VAL.SPR < [ LKEYS.KEYREL.PRED "_每_q_rel" ] > ],
+    ARGS < [ SYNSEM.LOCAL.CAT.HEAD person-cls ] > ].
+
 ditrans-verb-lex := verb-lex & ditransitive-lex-item &
 """
 Verbs with two noun phrase objects: 畀 佢 一 個 蘋果, 教 我 廣東話.
@@ -5685,9 +5704,9 @@ A classifier that counts things: 個, 隻, 本.
 
 person-classifier-lex := basic-classifier-lex &
 """
-人 as a classifier: only after a number (三 人 "three people") or
-doubled (人 人 "everyone"), and with no noun after it (Francis Bond,
-2026-12-01).  Anywhere else 人 is the noun.  As a plain classifier it
+人 as a classifier: only after a number (三 人 "three people"), after
+每 (每 人 "each person") or doubled (人 人 "everyone"), and with no
+noun after it (Francis Bond, 2026-12-01).  Anywhere else 人 is the noun.  As a plain classifier it
 had become the reading of 人 after 好多 and in 人 人 as "a person"
 with a bare classifier; so the number must have a size (not 好多, 幾多),
 and the head type keeps it from the bare classifier rule and from the
@@ -6177,7 +6196,7 @@ Plain common nouns only: not kin terms (媽媽, 爸爸 are words), names,
 roles, titles or possessed nouns.  A name that happens to be a doubled
 noun (藍藍, 牛牛 in the stories) keeps its own entry and has this
 reading beside it; the corpus script prefers the name.  人 人 "everyone"
-is the doubled classifier and has this reading beside it too.
+is the doubled classifier only: the noun 人 is an undoubled-noun-lex.
 
 <ex> 貓 貓 食 蘋果
 <ex> 佢 鍾意 貓 貓

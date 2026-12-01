@@ -169,6 +169,7 @@ frag-interj-clause := frag-interj-clause-phrase.
 frag-marker-clause := frag-marker-clause-phrase.
 clp-n-num := clp-n-num-phrase.
 clp-n-bare := clp-n-bare-phrase.
+clp-n-each-person := clp-n-each-person-phrase.
 ; 2026-11-26: the same for event classifiers (次, 下): a time expression
 clp-n-event-num := clp-n-event-num-phrase.
 clp-n-event-bare := clp-n-event-bare-phrase.
