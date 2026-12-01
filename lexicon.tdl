@@ -4386,6 +4386,9 @@ unk6_a := pred-adj-optspr-lex &
 ，_mark := comma-mark-lex &
   [ STEM < "，" > ].
 
+阿_fam := fam-prefix-lex &
+  [ STEM < "阿" > ].
+
 unk1n_only := common-noun-lex &
   [ STEM < "unk1n" >,
     SYNSEM.LKEYS.KEYREL.PRED "_unk1n_n_unknown_rel" ].

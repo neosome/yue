@@ -3767,6 +3767,53 @@ A name followed by a title.
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
 
+fam-prefix-lex := empty-marker-lex
+"""
+阿 before a name or a kin term (阿 Tom, 阿 陳, 阿 大佬): the familiar
+prefix.  It has no meaning of its own here; the familiarity is not
+represented.  See fam-noun-phrase.
+""".
+
+fam-noun-phrase := head-final & binary-nonloc-phrase &
+"""
+阿 and the name or kin term it goes with.  The result is the same noun:
+it takes a title (阿 陳 先生), a classifier or a possessor as the bare
+name does, and can be a call.  The corpus writes 阿 as a token of its
+own before 337 names in units that did not parse (2026-11-28); kin
+terms written as one token (阿爸, 阿媽) are lexical entries.
+
+The noun must be a word, so 阿 does not go before a name and title or a
+compound.  Subtypes fam-name-phrase and fam-kin-phrase fix the class of
+noun: not a common noun, a role or a pronoun.  爸爸, 媽媽 and 爺爺 are
+title nouns in the lexicon (they follow a name), so 阿 爺爺 (once in the
+corpus) does not parse.  Whether 阿 goes with
+role nouns (阿 主席 occurs once, 阿 Sir) is a question for a speaker.
+
+<ex> 阿 明恩 食 蘋果
+<ex> 阿 大佬 食 蘋果
+<ex> 阿 明恩 ， 你 食 蘋果
+<nex> 阿 蘋果 好 大
+<nex> 阿 我 食 蘋果
+<nex> 明恩 阿 食 蘋果
+"""
+  [ SYNSEM.LOCAL [ CAT #cat,
+                   COORD - ],
+    HEAD-DTR noun-lex &
+             [ SYNSEM.LOCAL [ CAT #cat,
+                              COORD -,
+                              CONT.HOOK #hook ] ],
+    NON-HEAD-DTR fam-prefix-lex,
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ] ].
+
+fam-name-phrase := fam-noun-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD proper ].
+
+fam-kin-phrase := fam-noun-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD kin ].
+
 deg-adv-vp-lex := int-adv-vp-pre-lex &
 """
 Degree adverbs before a verb: 好 鍾意, 好 想, 最 驚.
