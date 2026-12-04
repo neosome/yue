@@ -16,6 +16,22 @@
 ;;; the more specific one must appear first in this list, or
 ;;; it will never get used.
 
+; 2026-12-04: punctuation marks, fragments and interjections have labels
+; of their own.  PT and FRG are the ERG's names (parse-nodes.tdl: PT for
+; HEAD punct_hd).  The colon is not a mark here or there: it is a marker
+; or a verb with a predicate and keeps that label.
+punct-label := label &
+  [ SYNSEM.LOCAL.CAT.HEAD punct,
+    LABEL-NAME "PT" ].
+
+frag-label := label &
+  [ SYNSEM.LOCAL.CAT.HEAD fragment-head,
+    LABEL-NAME "FRG" ].
+
+intj-label := label &
+  [ SYNSEM.LOCAL.CAT.HEAD interj,
+    LABEL-NAME "INTJ" ].
+
 asp-marker-label := label &
   [ SYNSEM [ LOCAL [ CAT [ HEAD marker,
 			   VAL.COMPS.FIRST lex-synsem ],
@@ -168,13 +184,9 @@ s-bottom-label := label &
                             COORD + ],
              LABEL-NAME "S-B"].
 
- asp-inner-label := label &
-  [ SYNSEM lex-synsem & 
-	   [ LOCAL [ CAT [ HEAD +vj,
-			   VAL [ COMPS < >,
-				 SUBJ < > ] ],
-		     COORD-STRAT "" ] ],
-    LABEL-NAME "ASP"].
+; 2026-12-04: asp-inner-label (a saturated verbal lex-synsem sign, "ASP")
+; removed: it matched every clause with a particle on it, which now shows
+; as S.
 
 s-label := label & 
  [ SYNSEM [LOCAL [ CAT [ HEAD +vj,

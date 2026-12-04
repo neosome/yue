@@ -6386,10 +6386,27 @@ basic-unary-phrase :+ [ SYNSEM.LEXID phrase-lexid ].
 basic-binary-phrase :+ [ SYNSEM.LEXID phrase-lexid ].
 basic-ternary-phrase :+ [ SYNSEM.LEXID phrase-lexid ].
 
-lquote-mark-lex := empty-marker-lex.
-rquote-mark-lex := empty-marker-lex.
-comma-mark-lex := empty-marker-lex.
-final-mark-lex := empty-marker-lex.
+punct-mark-lex := no-icons-lex-item &
+"""
+A punctuation mark: no relation, no valence, and its own head type
+(punct), which the tree labels use (labels.tdl: PUNCT).
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ HEAD punct & [ MOD < > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     CONT [ RELS.LIST < >,
+                            HCONS.LIST < > ] ],
+             NON-LOCAL [ SLASH.LIST < >,
+                         REL.LIST < >,
+                         QUE.LIST < > ] ] ].
+
+lquote-mark-lex := punct-mark-lex.
+rquote-mark-lex := punct-mark-lex.
+comma-mark-lex := punct-mark-lex.
+final-mark-lex := punct-mark-lex.
 stop-mark-lex := final-mark-lex.
 ques-mark-lex := final-mark-lex.
 
