@@ -4868,44 +4868,6 @@ role-noun-lex or kin-noun-lex in the lexicon.
                       RFINAL #rfinal & nonfinal-rfinal,
                       RCOMMA + ] ] > ].
 
-voc-bare-np-phrase := phrase &
-"""
-The one called in a call with no comma (voc-bare-frag-phrase): 貓貓 in
-貓貓 早晨.  As voc-np-phrase, for a noun phrase with no comma on it, so
-that the one called has a node and a label of its own (2026-12-04).  The
-rules for a call on a clause name voc-np-phrase and do not take it.
-Examples at voc-bare-frag-phrase.
-"""
-  [ INFLECTED infl-satisfied,
-    SYNSEM [ LOCAL [ CAT [ HEAD vocative-head & [ MOD < > ],
-                           VAL [ SUBJ < >,
-                                 COMPS < >,
-                                 SPR < >,
-                                 SPEC < > ] ],
-                     COORD -,
-                     CONT #cont ],
-             NON-LOCAL non-local-none,
-             RPUNCT -,
-             RFINAL #rfinal,
-             RCOMMA -,
-             RQUOTE -,
-             LEXID phrase-lexid ],
-    C-CONT [ RELS.LIST < >,
-             HCONS.LIST < >,
-             ICONS.LIST < > ],
-    ARGS < [ INFLECTED infl-satisfied,
-             SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
-                                                  PRON -,
-                                                  VOC + ],
-                                    VAL [ SPR < >,
-                                          COMPS < > ] ],
-                              COORD -,
-                              CONT #cont ],
-                      MODIFIED notmod,
-                      NON-LOCAL non-local-none,
-                      RFINAL #rfinal & nonfinal-rfinal,
-                      RCOMMA - ] ] > ].
-
 voc-clause-phrase := basic-binary-phrase &
 """
 A vocative before a clause.  In the UD Cantonese treebank all 65
@@ -6314,8 +6276,15 @@ or a doubled noun (redup-noun-lex-rule).
                            ARG2 #event ] >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < voc-bare-np-phrase &
-           [ SYNSEM.LOCAL.CONT.HOOK.INDEX #person ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+                                                  PRON -,
+                                                  VOC + ],
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              COORD -,
+                              CONT.HOOK.INDEX #person ],
+                      MODIFIED notmod,
+                      NON-LOCAL non-local-none ] ],
            frag-interj-phrase &
            [ SYNSEM [ LOCAL [ COORD -,
                               CAT #cat,

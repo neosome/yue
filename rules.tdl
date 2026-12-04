@@ -217,7 +217,6 @@ frag-interj-comma-frag := frag-interj-comma-frag-phrase.
 voc-frag-marker := voc-frag-marker-phrase.
 voc-frag-interj := voc-frag-interj-phrase.
 
-voc-bare-np := voc-bare-np-phrase.
 voc-bare-frag := voc-bare-frag-phrase.
 
 lquote-word := lquote-word-word-phrase.
