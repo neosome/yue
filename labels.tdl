@@ -17,27 +17,35 @@
 ;;; it will never get used.
 
 ; 2026-12-04: punctuation marks, fragments and interjections have labels
-; of their own, and 嘅 has ge and geP.  The names follow Zhong's labels.tdl
-; (PU, FRG, AS, SP, CL, CLP; Francis Bond, 2026-12-04); neither Zhong nor
-; the ERG has a label for interjections.  A label that picks a word by its
-; spelling also needs a head constraint: STEM is unspecified on phrases.
+; of their own, and 嘅 has ge and geP.  Names (Francis Bond, 2026-12-04):
+; a shortened word is written as a word (Asp, Cl, Adj, Punct), an
+; initialism in capitals (SFP, NP), and P for "phrase" in capitals (ClP,
+; NumP); single letters and the coordination suffixes -T, -M, -B stay.
+; A label that picks a word by its spelling (嘅) also needs a head
+; constraint: STEM is unspecified on phrases.
 punct-label := label &
   [ SYNSEM.LOCAL.CAT.HEAD punct,
-    LABEL-NAME "PU" ].
+    LABEL-NAME "Punct" ].
 
-; the colon after a verb is a marker with a predicate; it is shown as a mark
+; the colon after a verb is a marker with a predicate; it is shown as a
+; mark.  STEM is unspecified on phrases, so the label also says that no
+; mark follows: without that it matched a marker with a full stop on it
+; (咗 。, 呀 。).
 punct-colon-label := label &
   [ STEM < "：" >,
-    SYNSEM.LOCAL.CAT.HEAD marker,
-    LABEL-NAME "PU" ].
+    SYNSEM [ LOCAL.CAT.HEAD marker,
+             RFINAL no-rfinal,
+             RCOMMA -,
+             RQUOTE - ],
+    LABEL-NAME "Punct" ].
 
 frag-label := label &
   [ SYNSEM.LOCAL.CAT.HEAD fragment-head,
-    LABEL-NAME "FRG" ].
+    LABEL-NAME "Frag" ].
 
 intj-label := label &
   [ SYNSEM.LOCAL.CAT.HEAD interj,
-    LABEL-NAME "INTJ" ].
+    LABEL-NAME "Intj" ].
 
 ; 嘅 before a noun (嘅_rel); it must come before asp-marker-label
 ge-marker-label := label &
@@ -51,14 +59,14 @@ asp-marker-label := label &
 			   VAL.COMPS.FIRST lex-synsem ],
 		     COORD-STRAT "" ], 
 	     LIGHT +  ],
-    LABEL-NAME "AS" ].
+    LABEL-NAME "Asp" ].
     
 sfp-marker-label := label &
   [ SYNSEM [ LOCAL [ CAT [ HEAD marker,
 			   VAL.COMPS.FIRST phr-synsem ],
 		     COORD-STRAT "" ], 
 	     LIGHT +  ],
-    LABEL-NAME "SP" ].
+    LABEL-NAME "SFP" ].
 
 ; possessive 嘅 and the possessor phrase 我 嘅
 ge-poss-label := label &
@@ -123,13 +131,13 @@ clp-label := label &
             [ SYNSEM.LOCAL [ CAT [ HEAD cls,
                                    VAL.SPR < > ],
                              COORD-STRAT "" ],
-              LABEL-NAME "CLP" ].
+              LABEL-NAME "ClP" ].
               
 cl-label := label & 
             [ SYNSEM.LOCAL [ CAT [ HEAD cls,
                                    VAL.SPR < [ ] > ],
                              COORD-STRAT "" ],
-              LABEL-NAME "CL" ].
+              LABEL-NAME "Cl" ].
               
 np-label := label & 
             [ SYNSEM.LOCAL [ CAT [ HEAD noun,
@@ -254,59 +262,59 @@ adv-mid-label := label &
 	   [ SYNSEM.LOCAL [ CAT.HEAD adv,
                             COORD +,
                             COORD-REL implicit-coord-rel ],
-	     LABEL-NAME "ADV-M" ].
+	     LABEL-NAME "Adv-M" ].
 
 adv-bottom-label := label & 
 	   [ SYNSEM.LOCAL [ CAT.HEAD adv,
                             COORD + ],
-	     LABEL-NAME "ADV-B" ].
+	     LABEL-NAME "Adv-B" ].
 
 adv-label := label & 
 	     [ SYNSEM.LOCAL [ CAT.HEAD adv,
                               COORD-STRAT "" ],
-               LABEL-NAME "ADV" ].
+               LABEL-NAME "Adv" ].
 
 adv-top-label := label & 
 	     [ SYNSEM.LOCAL.CAT.HEAD adv,
-	       LABEL-NAME "ADV-T" ].
+	       LABEL-NAME "Adv-T" ].
 
 adj-mid-label := label & 
 	   [ SYNSEM.LOCAL [ CAT.HEAD adj,
                             COORD +,
                             COORD-REL implicit-coord-rel ],
-	     LABEL-NAME "ADJ-M" ].
+	     LABEL-NAME "Adj-M" ].
 
 adj-bottom-label := label & 
 	   [ SYNSEM.LOCAL [ CAT.HEAD adj,
                             COORD + ],
-	     LABEL-NAME "ADJ-B" ].
+	     LABEL-NAME "Adj-B" ].
 
 adj-label := label & 
 	   [ SYNSEM.LOCAL[ CAT.HEAD adj,
                            COORD-STRAT "" ],
-	     LABEL-NAME "ADJ" ].
+	     LABEL-NAME "Adj" ].
 
 adj-top-label := label & 
 	   [ SYNSEM.LOCAL.CAT.HEAD adj,
-	     LABEL-NAME "ADJ-T" ].
+	     LABEL-NAME "Adj-T" ].
 
 conj-label := label & 
 	      [ SYNSEM.LOCAL.CAT.HEAD conj,
-		LABEL-NAME "CONJ" ].
+		LABEL-NAME "Conj" ].
 
 num-label := label & 
 	     [ SYNSEM.LOCAL.CAT [ HEAD num,
 				  VAL.COMPS < [ ], ... > ],
-	       LABEL-NAME "NUM" ].
+	       LABEL-NAME "Num" ].
 
 numbar-label := label &
 	     [ SYNSEM.LOCAL.CAT [ HEAD num,
 				  VAL [ COMPS < >,
 					SPR < [ ] > ]],
-	       LABEL-NAME "NUM-BAR" ].
+	       LABEL-NAME "Num′" ].
 
 nump-label := label &
 	     [ SYNSEM.LOCAL.CAT [ HEAD num,
 				  VAL [ COMPS < >,
 					SPR < > ]],
-	       LABEL-NAME "NUMP" ].
+	       LABEL-NAME "NumP" ].
