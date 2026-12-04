@@ -6371,7 +6371,6 @@ an opening quotation mark, most after 話, 講, 問, 答.
 
 <ex> 佢 話 ： 我 食 蘋果
 <ex> 佢 話 ： 「 我 食 蘋果 。 」
-<nex> 佢 ： 話 我 食 蘋果
 <nex> ： 佢 話 我 食 蘋果
 """
   [ SYNSEM [ PUNCTUATED -,
@@ -6385,3 +6384,38 @@ an opening quotation mark, most after 話, 講, 問, 答.
                      CONT.RELS.LIST < [ LBL #lbl,
                                         ARG1 #arg1 ] > ],
              LKEYS.KEYREL arg1-ev-relation ] ].
+
+colon-label-lex := verb-lex & clausal-second-arg-trans-lex-item &
+"""
+The colon after a speaker's name in a dialogue: 媽 ： 我哋 去 睇吓.  The
+speaker is the subject and what is said the complement, with the
+colon's predicate between them (ARG1 the speaker, ARG2 what is said,
+under a qeq).  What is said is a clause (colon-label-clause-lex) or a
+fragment (colon-label-frag-lex).  The ERG has the label as a noun
+phrase fragment modified by colon_subord, with the same predicate and
+arguments.  The subject is not dropped and the colon takes no aspect
+marker.  68 items in the corpus begin 女：, 媽： or 爸：.
+
+<ex> 媽 ： 佢 食 蘋果
+<ex> 媽 ： 哎吔
+<nex> 媽 佢 ： 食 蘋果 貓
+<nex> 媽 ： 咗 佢 食 蘋果
+"""
+  [ ARG-ST < [ LOCAL.CAT.HEAD noun,
+               OPT - ],
+             #comp &
+             [ OPT -,
+               PUNCTUATED -,
+               LOCAL.CAT.VAL [ SUBJ < >,
+                               COMPS < > ] ] >,
+    SYNSEM.LOCAL [ CAT [ VAL.COMPS < #comp >,
+                         HEAD [ INIT +,
+                                SERIAL -,
+                                DIR - ] ],
+                   CONT.HOOK.INDEX.E.ASPECT no-aspect ] ].
+
+colon-label-clause-lex := colon-label-lex &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD +vj ] > ].
+
+colon-label-frag-lex := colon-label-lex &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD fragment-head ] > ].

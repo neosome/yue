@@ -1179,6 +1179,14 @@ colon-punct := colon-marker-lex &
   [ STEM < "：" >,
     SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
 
+colon-label := colon-label-clause-lex &
+  [ STEM < "：" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
+
+colon-label-frag := colon-label-frag-lex &
+  [ STEM < "：" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
+
 ;;; Verbs of saying with a noun phrase object (問 媽媽, 答 佢, 講 故事)
 
 問_vt := simple_transitive-verb-lex &
