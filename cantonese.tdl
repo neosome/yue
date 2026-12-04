@@ -4242,8 +4242,8 @@ and attributive adjectives).
                       NON-LOCAL non-local-none ] ],
            [ SYNSEM.LEXID ge-rel-lexid ] > ].
 
-obj-control-verb-lex := verb-lex & non-local-none-lex-item &
-                        basic-icons-lex-item &
+basic-obj-control-verb-lex := verb-lex & non-local-none-lex-item &
+                              basic-icons-lex-item &
 """
 Verbs with an object and a verb phrase whose subject is that object
 (the pivot construction): 請 你 去, 叫 佢 食 飯, 幫 我 做.
@@ -4256,8 +4256,7 @@ Zhong: v_a-equi-lex types.
   [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
                        CONT.HOOK.INDEX #subj ] ],
              #obj &
-             [ OPT -,
-               LOCAL [ CAT [ HEAD noun,
+             [ LOCAL [ CAT [ HEAD noun,
                              VAL [ SPR < >,
                                    COMPS < > ] ],
                        CONT.HOOK.INDEX #pivot ] ],
@@ -4279,6 +4278,24 @@ Zhong: v_a-equi-lex types.
                           [ ARG1 #subj,
                             ARG2 #pivot,
                             ARG3 #harg ] ] ].
+
+obj-control-verb-lex := basic-obj-control-verb-lex &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT - ].
+
+obj-control-optobj-verb-lex := basic-obj-control-verb-lex &
+"""
+An object control verb whose object can be left out (2026-12-04): 俾, 畀
+"let", as in 唔 俾 出去 "(I) do not let (you) go out".  The verb phrase
+stays; the one let is then not expressed (ARG2 and the verb phrase's
+subject are the same unbound variable).  One entry with an optional
+object, not a second entry.  With it 媽媽 畀 係 parses ("lets be"), as
+媽媽 想 係 did already; the cleft's negative example now has 食.
+
+<ex> 門 唔 俾 我 出去
+<ex> 門 唔 俾 出去
+<nex> 門 俾 出去 唔
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT + ].
 
 frag-clp-phrase := unary-phrase &
 """
@@ -4783,7 +4800,7 @@ takes those predicates.
 <ex> 係 媽媽 畀
 <ex> 係咪 媽媽 畀
 <ex> 係 媽媽 畀 蘋果 呀
-<nex> 媽媽 畀 係
+<nex> 媽媽 食 係
 """
   [ SYNSEM.LOCAL [ CAT.VAL.COMPS < [ ], [ LOCAL.CONT.HOOK.LTOP #ltop ] >,
                    CONT.HOOK.LTOP #ltop ] ].
@@ -6947,7 +6964,7 @@ colon-label-lex :+
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ RFINAL settled-rfinal ] > ].
 vp-comp-verb :+
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ RFINAL settled-rfinal ] > ].
-obj-control-verb-lex :+
+basic-obj-control-verb-lex :+
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ ], [ RFINAL settled-rfinal ] > ].
 
 ;;; The exact LEXID of each lexical type the lexicon uses (see LEXID above).
@@ -7058,6 +7075,7 @@ ditrans-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 exist-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 loc-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 obj-control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+obj-control-optobj-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 simple_intransitive-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 strict_transitive-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 unknown-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].

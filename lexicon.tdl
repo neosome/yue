@@ -2765,11 +2765,11 @@ sir_title := title-noun-lex &
   [ STEM < "帶" >,
     SYNSEM.LKEYS.KEYREL.PRED "_帶_v_3_rel" ].
 
-畀_voc := obj-control-verb-lex &
+畀_voc := obj-control-optobj-verb-lex &
   [ STEM < "畀" >,
     SYNSEM.LKEYS.KEYREL.PRED "_畀_v_3_rel" ].
 
-俾_voc := obj-control-verb-lex &
+俾_voc := obj-control-optobj-verb-lex &
 """ /bei2/ """
   [ STEM < "俾" >,
     SYNSEM.LKEYS.KEYREL.PRED "_俾_v_3_rel" ].
@@ -8418,3 +8418,19 @@ check_vo := simple_transitive-verb-lex &
 """ pass, hand: 遞 咗 枝 煙 畀 李四 (the thing passed as the only object).  2026-12-01: this parsed only with 枝 煙 as a compound, while 枝 was also a noun """
   [ STEM < "遞" >,
     SYNSEM.LKEYS.KEYREL.PRED "_遞_v_rel" ].
+
+;;; 2026-12-04: for the story 貓貓 唔見 咗 (tsdb/skeletons/hbl/hbl256)
+聽_vs := clause-comp-verb-lex &
+""" /teng1/ hear someone do something: 我 聽 唔到 貓貓 講 早晨.  The generated 聽_vt gave only a serial verb, with the hearer as the one speaking """
+  [ STEM < "聽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聽_v_rel" ].
+
+坐_vt := strict_transitive-verb-lex &
+""" /co5/ sit on, ride: 坐 巴士, 坐 到 佢 條 尾.  Strict, beside the generated intransitive 坐_vi """
+  [ STEM < "坐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_坐_v_2_rel" ].
+
+喵_int := interj-lex &
+""" /miu1/ miaow, as a cry; the generated 喵_n is the noun """
+  [ STEM < "喵" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_喵_x_rel" ].
