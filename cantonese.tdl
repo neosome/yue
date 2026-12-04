@@ -6468,6 +6468,15 @@ basic-ternary-phrase :+ [ SYNSEM.RCOMMA #rcomma,
                                  [ SYNSEM.RCOMMA - ],
                                  [ SYNSEM.RCOMMA #rcomma ] > ].
 
+;;; MKD: a verb with a marker on it (2026-12-04).  An object is not
+;;; dropped from it: the marker goes on after the object is dropped
+;;; (head-marker over basic-head-opt-comp), which is the order the serial
+;;; verb rules take.  Before, 貓貓 食 咗 had both orders, with one MRS.
+synsem :+ [ MKD bool ].
+lex-item :+ [ SYNSEM.MKD - ].
+head-marker-phrase :+ [ SYNSEM.MKD + ].
+basic-head-opt-comp-phrase :+ [ HEAD-DTR.SYNSEM.MKD - ].
+
 ;;; RQUOTE: the sign ends in a closing quotation mark (2026-12-04), so
 ;;; that what is said can be told from any clause before a comma (the
 ;;; said-first rules).  Passed up from the last daughter.
