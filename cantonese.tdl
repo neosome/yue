@@ -6415,7 +6415,9 @@ ques-mark-lex := final-mark-lex.
 ;;; RFINAL: the sign ends in a sentence-final mark.  Words have none; a
 ;;; phrase takes the value of its last daughter, and no other daughter
 ;;; has one, so nothing follows a final mark, except a final mark inside
-;;; a closing quotation mark (inner-rfinal: 「 佢 跑 。 」 ， 我 話).  A
+;;; a closing quotation mark (inner-rfinal: 「 佢 跑 。 」 ， 我 話; a
+;;; question mark there is inner-ques-rfinal until ques-inner-phrase has
+;;; made the quoted clause a question).  A
 ;;; question mark is ques-rfinal until ques-final-phrase has made the utterance a
 ;;; question (quesdone-rfinal); the roots do not take ques-rfinal, and no
 ;;; rule takes a quesdone-rfinal daughter, so that rule applies once, at
@@ -6424,12 +6426,22 @@ rfinal := *top*.
 root-rfinal := rfinal.
 raw-rfinal := rfinal.
 nonfinal-rfinal := rfinal.
-no-rfinal := root-rfinal & raw-rfinal & nonfinal-rfinal.
-inner-rfinal := raw-rfinal & nonfinal-rfinal.
+no-or-inner-rfinal := rfinal.
+; settled: every value but inner-ques-rfinal, a quoted question that
+; ques-inner-phrase has still to make a question
+settled-rfinal := rfinal.
+no-rfinal := root-rfinal & raw-rfinal & nonfinal-rfinal &
+             no-or-inner-rfinal & settled-rfinal.
+inner-rfinal := raw-rfinal & no-or-inner-rfinal.
+inner-stop-rfinal := inner-rfinal & nonfinal-rfinal & root-rfinal &
+                     settled-rfinal.
+inner-ques-rfinal := inner-rfinal.
+inner-quesdone-rfinal := inner-rfinal & nonfinal-rfinal & root-rfinal &
+                         settled-rfinal.
 some-rfinal := raw-rfinal.
-stop-rfinal := some-rfinal & root-rfinal.
-ques-rfinal := some-rfinal.
-quesdone-rfinal := root-rfinal.
+stop-rfinal := some-rfinal & root-rfinal & settled-rfinal.
+ques-rfinal := some-rfinal & settled-rfinal.
+quesdone-rfinal := root-rfinal & settled-rfinal.
 
 synsem :+ [ RFINAL rfinal ].
 lex-item :+ [ SYNSEM.RFINAL no-rfinal ].
@@ -6629,23 +6641,32 @@ its head daughter's key relation (喺 個 衫櫃 度 ， ...).
                       TCLASS #tclass ] ],
            [ ] > ].
 
+; after a comma only: after a final mark the closing mark is always
+; rquote-inner-phrase, at the end of the sentence too
 rquote-word-edge-phrase := rquote-word-phrase &
-  [ ARGS < copy-mark-phrase, [ ] > ].
+  [ ARGS < comma-punct-phrase, [ ] > ].
 
 rquote-inner-phrase := rquote-phrase & copy-mark-phrase &
 """
-A closing quotation mark after a final mark, when more follows: the
-final mark is inside the quotation and does not end the sentence
-(RFINAL inner-rfinal).  At the end of the sentence rquote-word-phrase
-is used and the final mark counts.  The sentence force of a quoted
-question is not set this way.
+A closing quotation mark after a final mark: the final mark is inside
+the quotation (RFINAL inner-rfinal).  More can follow, or the sentence
+can end there (the roots take inner-stop-rfinal and
+inner-quesdone-rfinal).  After a question mark the value is
+inner-ques-rfinal, which ques-inner-phrase takes.
 
 <ex> 「 佢 跑 」 ， 我 話
 """
-  [ SYNSEM [ RFINAL inner-rfinal,
-             RCOMMA -,
+  [ SYNSEM [ RCOMMA -,
              RQUOTE + ],
     ARGS < final-punct-phrase, rquote-mark-lex > ].
+
+rquote-inner-stop-phrase := rquote-inner-phrase &
+  [ SYNSEM.RFINAL inner-stop-rfinal,
+    ARGS < stop-punct-phrase, [ ] > ].
+
+rquote-inner-ques-phrase := rquote-inner-phrase &
+  [ SYNSEM.RFINAL inner-ques-rfinal,
+    ARGS < ques-punct-phrase, [ ] > ].
 
 comma-punct-phrase := copy-mark-phrase &
 """
@@ -6659,7 +6680,7 @@ it.
   [ SYNSEM [ RFINAL #rfinal,
              RCOMMA +,
              RQUOTE #rquote ],
-    ARGS < [ SYNSEM [ RFINAL #rfinal & nonfinal-rfinal,
+    ARGS < [ SYNSEM [ RFINAL #rfinal & no-or-inner-rfinal,
                       RCOMMA -,
                       RQUOTE #rquote ] ],
            comma-mark-lex > ].
@@ -6796,6 +6817,42 @@ colon-label-clause-lex := colon-label-lex &
 colon-label-frag-lex := colon-label-lex &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD fragment-head ] > ].
 
+ques-inner-phrase := phrase &
+"""
+A clause that ends in a question mark inside a closing quotation mark is
+a question: 「 你 去 邊度 ？ 」 佢 問, 佢 話 ： 「 你 食 蘋果 ？ 」.  As
+ques-final-phrase, for the quoted clause.  No daughter but a last one
+can be inner-ques-rfinal, and a verb's clause or verb phrase complement
+cannot, so the rule applies to the quotation before it combines with
+what is before or after it.  There is no record of where a quotation
+starts: in other positions (a quotation inside a coordination) the rule
+can apply to more than one clause that ends there.
+Examples in tests/yue-punct-items.txt.
+"""
+  [ INFLECTED infl-satisfied,
+    SYNSEM phr-synsem &
+           [ LOCAL [ CAT #cat,
+                     COORD -,
+                     CONT #cont ],
+             NON-LOCAL #nonloc,
+             RPUNCT -,
+             RCOMMA #rcomma,
+             RQUOTE +,
+             LEXID phrase-lexid,
+             RFINAL inner-quesdone-rfinal ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ INFLECTED infl-satisfied,
+             SYNSEM [ LOCAL [ CAT #cat & [ VAL [ SUBJ < >,
+                                                 COMPS < > ] ],
+                              COORD -,
+                              CONT #cont & [ HOOK.INDEX.SF ques ] ],
+                      NON-LOCAL #nonloc & non-local-none,
+                      RCOMMA #rcomma,
+                      RQUOTE +,
+                      RFINAL inner-ques-rfinal ] ] > ].
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; What is said before the verb of saying (2026-12-04)
 ;;;
@@ -6880,6 +6937,18 @@ in tests/yue-punct-items.txt: 「 我 食 蘋果 。 」 佢 話.
                       NON-LOCAL [ SLASH.LIST < #said >,
                                   QUE.LIST < >,
                                   REL.LIST < > ] ] ] > ].
+
+; 2026-12-04: what a verb takes as a clause or verb phrase does not end
+; in a quoted question still to be settled, so in 佢 話 ： 「 你 食 蘋果
+; ？ 」 the question is the quoted clause and not the whole sentence.
+clause-comp-verb-lex :+
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ RFINAL settled-rfinal ] > ].
+colon-label-lex :+
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ RFINAL settled-rfinal ] > ].
+vp-comp-verb :+
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ RFINAL settled-rfinal ] > ].
+obj-control-verb-lex :+
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ ], [ RFINAL settled-rfinal ] > ].
 
 ;;; The exact LEXID of each lexical type the lexicon uses (see LEXID above).
 adjpart-lex :+ [ SYNSEM.LEXID other-lexid ].
