@@ -23,6 +23,7 @@
 ((:path . "matrix") (:content . "matrix: A test suite created automatically from the test sentences given in the Grammar Matrix questionnaire."))
 ((:path . "mrs") (:content . "MRS test suite in Cantonese"))
 ((:path . "tang") (:content . "Examples from Jason Tang's Guide to Cantonese Grammar"))
+((:path . "hbl/hbl256") (:content . "Hambaanglaang story 00256, 貓貓唔見咗 (I Lost My Cat), by 黎奕葆; CC BY 4.0"))
  ; New test suites here. For example:
 ; ((:path . "new-test-suite") (:content . "New Test Suite: A description of the new test suite located at the subdirectory new-test-suite."))
 )
