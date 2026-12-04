@@ -5010,6 +5010,11 @@ basic-unary-phrase :+ [ SYNSEM.RPUNCT #rpunct,
                         ARGS < [ SYNSEM.RPUNCT #rpunct ] > ].
 basic-binary-phrase :+ [ SYNSEM.RPUNCT #rpunct,
                          ARGS < [ ], [ SYNSEM.RPUNCT #rpunct ] > ].
+; 2026-12-01: and of three; left open, a clause built by
+; frag-comma-clause-phrase passed as ending in the dislocation comma
+; (哎吔 ， 我 食 咗 喇 個 蘋果 parsed)
+basic-ternary-phrase :+ [ SYNSEM.RPUNCT #rpunct,
+                          ARGS < [ ], [ ], [ SYNSEM.RPUNCT #rpunct ] > ].
 
 ; nothing is added to the left of a clause marked for dislocation, and it
 ; is not a complement or a conjunct
@@ -6066,6 +6071,7 @@ modifier of the clause (discourse_x_rel), not a second utterance.
 <ex> 但係 呢 ， 佢 食 蘋果
 <nex> 蘋果 ， 你 食 麵
 <nex> 我 ， 你 食 蘋果
+<nex> 哎吔 ， 我 食 咗 喇 個 蘋果
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
                            VAL #val,
