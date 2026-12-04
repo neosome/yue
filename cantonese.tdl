@@ -6283,3 +6283,64 @@ or a doubled noun (redup-noun-lex-rule).
 ; 2026-12-04: a clause with a call on it is not a left conjunct (the call
 ; attaches outside the coordination): 有 貓 ， 老鼠 ， 雀仔 is a list.
 ; the mark stays on a called clause when a modifier attaches to it
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; Quotation marks and the colon (2026-12-04)
+;;;
+;;; The marks are words with no relation, as the ERG's quotation marks
+;;; and colon add no predicate (there they are affixes on the token;
+;;; here punctuation marks are tokens).  Zhong gives each mark a relation
+;;; with the mark as CARG.  Direct speech is the clause complement of the
+;;; verb of saying, as in the ERG.
+
+lquote-mark-lex := empty-marker-lex.
+rquote-mark-lex := empty-marker-lex.
+colon-mark-lex := empty-marker-lex.
+
+quote-phrase := basic-ternary-phrase &
+"""
+A quoted word, phrase or sentence: the marks add nothing, and the result
+is what was quoted, not yet punctuated (the quotation's own final mark
+is inside).
+
+<ex> 「 佢 跑 。 」
+<ex> 佢 話 「 我 食 蘋果 。 」
+<nex> 「 佢 跑 。
+<nex> 佢 跑 。 」
+"""
+  [ SYNSEM [ LOCAL [ CAT #cat,
+                     COORD - ],
+             NON-LOCAL #nonloc,
+             PUNCTUATED - ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < lquote-mark-lex,
+           [ SYNSEM [ LOCAL [ CAT #cat,
+                              COORD -,
+                              CONT.HOOK #hook ],
+                      NON-LOCAL #nonloc & non-local-none ] ],
+           rquote-mark-lex > ].
+
+colon-quote-phrase := basic-binary-phrase &
+"""
+A colon before a quotation: 話 ： 「 ... 」.
+
+<ex> 佢 話 ： 「 我 食 蘋果 。 」
+<nex> 佢 話 ： 我 食 蘋果 貓
+"""
+  [ SYNSEM [ LOCAL [ CAT #cat,
+                     COORD - ],
+             NON-LOCAL #nonloc,
+             PUNCTUATED - ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < colon-mark-lex,
+           quote-phrase &
+           [ SYNSEM [ LOCAL [ CAT #cat,
+                              CONT.HOOK #hook ],
+                      NON-LOCAL #nonloc ] ] > ].

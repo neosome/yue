@@ -1166,6 +1166,18 @@ ques-punct := punct-ques-lex &
 ques-hw-punct := punct-ques-lex &
   [ STEM < "?" > ].
 
+ellipsis-punct := punct-end-lex &
+  [ STEM < "……" > ].
+
+lquote-punct := lquote-mark-lex &
+  [ STEM < "「" > ].
+
+rquote-punct := rquote-mark-lex &
+  [ STEM < "」" > ].
+
+colon-punct := colon-mark-lex &
+  [ STEM < "：" > ].
+
 ;;; Verbs of saying with a noun phrase object (問 媽媽, 答 佢, 講 故事)
 
 問_vt := simple_transitive-verb-lex &
