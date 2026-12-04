@@ -4664,6 +4664,7 @@ the second daughter of this rule.
              RPUNCT -,
              RFINAL #rfinal,
              RCOMMA -,
+             RQUOTE -,
              LEXID phrase-lexid ],
     C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
@@ -4849,6 +4850,7 @@ role-noun-lex or kin-noun-lex in the lexicon.
              RPUNCT -,
              RFINAL #rfinal,
              RCOMMA -,
+             RQUOTE -,
              LEXID phrase-lexid ],
     C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
@@ -6466,6 +6468,21 @@ basic-ternary-phrase :+ [ SYNSEM.RCOMMA #rcomma,
                                  [ SYNSEM.RCOMMA - ],
                                  [ SYNSEM.RCOMMA #rcomma ] > ].
 
+;;; RQUOTE: the sign ends in a closing quotation mark (2026-12-04), so
+;;; that what is said can be told from any clause before a comma (the
+;;; said-first rules).  Passed up from the last daughter.
+synsem :+ [ RQUOTE bool ].
+lex-item :+ [ SYNSEM.RQUOTE - ].
+lex-rule :+ [ SYNSEM.RQUOTE #rquote,
+              DTR.SYNSEM.RQUOTE #rquote ].
+basic-unary-phrase :+ [ SYNSEM.RQUOTE #rquote,
+                        ARGS < [ SYNSEM.RQUOTE #rquote ] > ].
+basic-binary-phrase :+ [ SYNSEM.RQUOTE #rquote,
+                         ARGS < [ ], [ SYNSEM.RQUOTE #rquote ] > ].
+basic-ternary-phrase :+ [ SYNSEM.RQUOTE #rquote,
+                          ARGS < [ ], [ ], [ SYNSEM.RQUOTE #rquote ] > ].
+rpunct-phrase :+ [ SYNSEM.RQUOTE - ].
+
 comma-first-binary-phrase := phrase &
 """
 Two daughters, the first ending in a comma: a fragment or a clause set
@@ -6480,6 +6497,7 @@ features from the second daughter.
              RPUNCT #rpunct,
              RFINAL #rfinal,
              RCOMMA #rcomma,
+             RQUOTE #rquote,
              LEXID phrase-lexid ],
     C-CONT [ RELS #r1,
              HCONS #h1,
@@ -6498,7 +6516,8 @@ features from the second daughter.
                                                     ICONS #i3 ] ],
                              RPUNCT #rpunct,
                              RFINAL #rfinal & raw-rfinal,
-                             RCOMMA #rcomma ] ] > ].
+                             RCOMMA #rcomma,
+                             RQUOTE #rquote ] ] > ].
 
 punct-word-phrase := phrase &
 """
@@ -6547,24 +6566,23 @@ A word and a closing quotation mark after it.  ERG: hd-pct_c with
 dqright_pct.
 """.
 
-rquote-word-phrase := rquote-phrase &
+rquote-word-phrase := rquote-phrase & copy-mark-phrase &
 """
 The result is the word as it was, with whatever final mark or comma it
-already had.
+already had, marked as ending in a closing quotation mark (RQUOTE +).
 
 <ex> 佢 跑 」
 <nex> 」 佢 跑
 """
-  [ SYNSEM #synsem,
-    ARGS < [ SYNSEM #synsem,
-             INFLECTED infl-satisfied ],
+  [ SYNSEM [ RFINAL #rfinal,
+             RCOMMA #rcomma,
+             RQUOTE + ],
+    ARGS < [ SYNSEM [ RFINAL #rfinal,
+                      RCOMMA #rcomma ] ],
            rquote-mark-lex > ].
 
 rquote-word-word-phrase := rquote-word-phrase &
   [ ARGS < word-or-lexrule, [ ] > ].
-
-rquote-word-edge-phrase := rquote-word-phrase &
-  [ ARGS < copy-mark-phrase, [ ] > ].
 
 copy-mark-phrase := rmark-word-phrase &
 """
@@ -6602,6 +6620,9 @@ its head daughter's key relation (喺 個 衫櫃 度 ， ...).
                       TCLASS #tclass ] ],
            [ ] > ].
 
+rquote-word-edge-phrase := rquote-word-phrase &
+  [ ARGS < copy-mark-phrase, [ ] > ].
+
 rquote-inner-phrase := rquote-phrase & copy-mark-phrase &
 """
 A closing quotation mark after a final mark, when more follows: the
@@ -6613,7 +6634,8 @@ question is not set this way.
 <ex> 「 佢 跑 」 ， 我 話
 """
   [ SYNSEM [ RFINAL inner-rfinal,
-             RCOMMA - ],
+             RCOMMA -,
+             RQUOTE + ],
     ARGS < final-punct-phrase, rquote-mark-lex > ].
 
 comma-punct-phrase := copy-mark-phrase &
@@ -6626,9 +6648,11 @@ it.
 <nex> 佢 ， 食 蘋果 ， 貓
 """
   [ SYNSEM [ RFINAL #rfinal,
-             RCOMMA + ],
+             RCOMMA +,
+             RQUOTE #rquote ],
     ARGS < [ SYNSEM [ RFINAL #rfinal & nonfinal-rfinal,
-                      RCOMMA - ] ],
+                      RCOMMA -,
+                      RQUOTE #rquote ] ],
            comma-mark-lex > ].
 
 comma-punct-word-phrase := comma-punct-phrase &
@@ -6648,9 +6672,11 @@ parse; a mark at the start, in the middle, doubled, or before a
 particle does not.
 """
   [ SYNSEM [ RFINAL some-rfinal,
-             RCOMMA - ],
+             RCOMMA -,
+             RQUOTE #rquote ],
     ARGS < [ SYNSEM [ RFINAL no-rfinal,
-                      RCOMMA - ] ],
+                      RCOMMA -,
+                      RQUOTE #rquote ] ],
            final-mark-lex > ].
 
 stop-punct-phrase := final-punct-phrase &
@@ -6686,6 +6712,7 @@ clause and set it there.  Examples in tests/yue-punct-items.txt:
              NON-LOCAL #nonloc,
              RPUNCT -,
              RCOMMA -,
+             RQUOTE #rquote,
              LEXID phrase-lexid,
              RFINAL quesdone-rfinal ],
     C-CONT [ RELS.LIST < >,
@@ -6697,6 +6724,7 @@ clause and set it there.  Examples in tests/yue-punct-items.txt:
                               COORD -,
                               CONT #cont & [ HOOK.INDEX.SF ques ] ],
                       NON-LOCAL #nonloc & non-local-none,
+                      RQUOTE #rquote,
                       RFINAL ques-rfinal ] ] > ].
 
 colon-marker-lex := verbal-marker & norm-sem-lex-item &
@@ -6758,6 +6786,91 @@ colon-label-clause-lex := colon-label-lex &
 
 colon-label-frag-lex := colon-label-lex &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD fragment-head ] > ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; What is said before the verb of saying (2026-12-04)
+;;;
+;;; 「 我 食 蘋果 」 ， 佢 話; 「 你 去 邊度 ？ 」 佢 問.  As in the ERG, where the
+;;; clause is the fronted complement of the verb (flr-hd_nwh_c over
+;;; hd_xcmp_c, with or without quotation marks): the verb's clause
+;;; complement is a gap, and the clause before fills it, so it is the
+;;; verb's ARG2 as in 佢 話 我 食 蘋果.  Only a clause complement is
+;;; fronted; a fronted noun phrase (蘋果 ， 我 食) is not covered
+;;; (Francis Bond, 2026-12-04: clauses first).  Unlike the ERG, what is
+;;; said must end in a closing quotation mark (RQUOTE +).  Without that
+;;; the rule was the chosen analysis of 46 corpus clauses, nearly all a
+;;; narrated clause and then a frame whose quotation follows (文仔 好
+;;; 開心 ， 佢 問), and 13 of them had an ill-formed MRS.
+
+said-gap-comp-phrase := basic-extracted-comp-phrase &
+"""
+A verb whose only complement, a clause, is a gap.  Built on the Matrix's
+basic-extracted-comp-phrase, as rdisloc-gap-comp-phrase is for a noun
+phrase.  The only rules that fill the gap are the said-first rules.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD verb,
+    HEAD-DTR [ SYNSEM [ LEXID word-lexid,
+                        LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT [ HEAD +vj,
+                                                            VAL [ SUBJ < >,
+                                                                  COMPS < > ] ] ] > ] ] ].
+
+said-first-comma-phrase := comma-first-binary-phrase &
+"""
+What is said, a comma, and the clause with the verb of saying.
+
+<ex> 「 我 食 蘋果 」 ， 佢 話
+<nex> 「 我 食 蘋果 」 ， 佢 話 你 跑 ， 貓
+"""
+  [ SYNSEM [ LOCAL [ CAT #cat,
+                     COORD -,
+                     CONT.HOOK #hook ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL #said & [ CAT [ HEAD +vj,
+                                            VAL [ SUBJ < >,
+                                                  COMPS < > ] ] ],
+                      RQUOTE +,
+                      NON-LOCAL non-local-none ] ],
+           [ SYNSEM [ LOCAL [ CAT #cat & [ HEAD verb,
+                                           VAL [ SUBJ < >,
+                                                 COMPS < > ] ],
+                              CONT.HOOK #hook ],
+                      NON-LOCAL [ SLASH.LIST < #said >,
+                                  QUE.LIST < >,
+                                  REL.LIST < > ] ] ] > ].
+
+said-first-quote-phrase := binary-phrase &
+"""
+What is said, ending in a final mark inside a closing quotation mark,
+and the clause with the verb of saying, with no comma.  The examples are
+in tests/yue-punct-items.txt: 「 我 食 蘋果 。 」 佢 話.
+"""
+  [ SYNSEM [ LOCAL [ CAT #cat,
+                     COORD -,
+                     CONT.HOOK #hook ],
+             NON-LOCAL non-local-none ],
+    C-CONT [ HOOK #hook,
+             RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL #said & [ CAT [ HEAD +vj,
+                                            VAL [ SUBJ < >,
+                                                  COMPS < > ] ],
+                                      COORD - ],
+                      RFINAL inner-rfinal,
+                      RQUOTE +,
+                      NON-LOCAL non-local-none ] ],
+           [ SYNSEM [ LOCAL [ CAT #cat & [ HEAD verb,
+                                           VAL [ SUBJ < >,
+                                                 COMPS < > ] ],
+                              COORD -,
+                              CONT.HOOK #hook ],
+                      NON-LOCAL [ SLASH.LIST < #said >,
+                                  QUE.LIST < >,
+                                  REL.LIST < > ] ] ] > ].
 
 ;;; The exact LEXID of each lexical type the lexicon uses (see LEXID above).
 adjpart-lex :+ [ SYNSEM.LEXID other-lexid ].
