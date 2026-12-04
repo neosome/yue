@@ -156,3 +156,10 @@ respell_tmt := one_one_tmt &
   [ +INPUT < [ +TRAIT anti_trait, +CLASS #class, +PRED #pred ] >,
     +OUTPUT < [ +TRAIT anti_trait, +CLASS #class, +PRED #pred,
                 +POS null_pos ] > ].
+
+;; 2026-12-04: the class of a word's first token, where a rule can see it
+;; when the word has a punctuation mark on it (n-n-compound-phrase).
+synsem :+ [ TCLASS token_class ].
+lex-item :+
+  [ SYNSEM.TCLASS #class,
+    TOKENS.+LIST.FIRST.+CLASS #class ].

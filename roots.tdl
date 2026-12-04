@@ -8,6 +8,8 @@
 
 root := sign &
   [ SYNSEM [ NON-LOCAL non-local-none,
+             RFINAL root-rfinal,
+             RCOMMA -,
              LOCAL [ COORD -,
                      CAT [ VAL [ SUBJ < >,
                                  COMPS < > ],
@@ -24,6 +26,8 @@ lex-root := word-or-lexrule.
 
 root-frag := sign &
   [ SYNSEM [ NON-LOCAL non-local-none,
+             RFINAL root-rfinal,
+             RCOMMA -,
              LOCAL [ COORD -,
                      CAT [ HEAD fragment-head,
                            VAL [ SUBJ < >,

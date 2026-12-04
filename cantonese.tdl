@@ -1014,14 +1014,18 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 	     LKEYS.KEYREL card-relation & #rel & [ LBL #lbl,
 						   ARG1 #arg1 ] ] ].
 
-numeral-lex :=  numeral-super-lex & non-local-none-lex-item &
+basic-numeral-lex :=  numeral-super-lex & non-local-none-lex-item &
 [ SYNSEM.LOCAL.CAT.VAL.SPEC <  [ LOCAL.CAT.HEAD [PRON + ] ] > ].
 
 ; 2026-11-26: the listed one-digit words, 兩 included: what num-pair-phrase joins
-unit-numeral-lex := numeral-lex.
+; 2026-12-04: the entries' own type, apart from the unit numerals, so that
+; its LEXID is not theirs.
+numeral-lex := basic-numeral-lex.
+
+unit-numeral-lex := basic-numeral-lex.
 ; a number the lexicon does not list (generic_num): its own type, so that
 ; a rule asking for a unit-numeral-lex does not take it
-generic-numeral-lex := numeral-lex.
+generic-numeral-lex := basic-numeral-lex.
 
 digit-numeral-lex := unit-numeral-lex &
 """
@@ -1030,7 +1034,7 @@ which stands where a digit does (十 幾, 幾 百).
 """
   [ SYNSEM.LOCAL.CAT.HEAD num-ple1 ].
 
-nosize-numeral-lex := numeral-lex &
+nosize-numeral-lex := basic-numeral-lex &
 """
 A quantity word a classifier can take but which is no part of a larger
 number: 好多, 幾多, 少少, 一啲, 半, 零.
@@ -1330,7 +1334,7 @@ the base adds it as it would the bare number.
                                COMPS < >,
                                SPEC #spec ] ],
                    COORD - ],
-    HEAD-DTR num-link-lex &
+    HEAD-DTR [ SYNSEM.LEXID num-link-lexid ] &
              [ SYNSEM.LOCAL.CAT [ HEAD #head,
                                   VAL.COMPS < #comp > ] ],
     NON-HEAD-DTR.SYNSEM #comp & [ LOCAL.CAT.VAL.SPEC #spec ],
@@ -1654,10 +1658,10 @@ neighbours (三 四, not 三 七) is not checked.
                                                 CONT.HOOK [ LTOP #top,
                                                             INDEX #thing ] ] ] > ] ],
                    COORD - ],
-    ARGS < unit-numeral-lex &
+    ARGS < [ SYNSEM.LEXID unit-numeral-lexid ] &
            [ SYNSEM.LOCAL.CAT [ HEAD num-le1,
                                 VAL.SPEC < [ LOCAL.CONT.HOOK.LTOP #h1 ] > ] ],
-           unit-numeral-lex &
+           [ SYNSEM.LEXID unit-numeral-lexid ] &
            [ SYNSEM.LOCAL.CAT [ HEAD cl-num & num-le1,
                                 VAL.SPEC < [ LOCAL [ CAT #scat,
                                                      CONT.HOOK.LTOP #h2 ] ] > ] ] >,
@@ -1724,12 +1728,12 @@ a bit").
   [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                          VAL #val & [ SPR < [ LOCAL.CAT.HEAD num-le12 ] > ] ],
                    COORD - ],
-    HEAD-DTR basic-classifier-lex &
+    HEAD-DTR [ SYNSEM.LEXID basic-classifier-lexid ] &
              [ SYNSEM.LOCAL [ CAT [ HEAD #head & count-cls,
                                     VAL #val ],
                               CONT.HOOK #hook & [ LTOP #ltop,
                                                   INDEX #count ] ] ],
-    NON-HEAD-DTR cl-add-lex &
+    NON-HEAD-DTR [ SYNSEM.LEXID cl-add-lexid ] &
                  [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
                                             INDEX #half ] ],
     C-CONT [ HOOK #hook,
@@ -1874,7 +1878,7 @@ A number of minutes with 分: 十 六 分.  At most two digits.
                                COMPS < >,
                                SPEC #spec ] ],
                    COORD - ],
-    HEAD-DTR minute-mark-lex & [ SYNSEM.LOCAL.CAT.HEAD #head ],
+    HEAD-DTR [ SYNSEM.LEXID minute-mark-lexid ] & [ SYNSEM.LOCAL.CAT.HEAD #head ],
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD num-le2,
                                     VAL [ SPR < >,
                                           COMPS < >,
@@ -1902,7 +1906,7 @@ before the hour (上晝 八 點); 點 as the decimal point (三 點 五).
   [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                          VAL #val ],
                    COORD - ],
-    HEAD-DTR hour-classifier-lex &
+    HEAD-DTR [ SYNSEM.LEXID hour-classifier-lexid ] &
              [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                                     VAL #val ],
                               CONT.HOOK #hook & [ LTOP #ltop,
@@ -2144,7 +2148,7 @@ not.  poss-juxt-phrase covers them.
 
 to-do: currently, the righ-head daughter must be kin, but we should allow role nouns, like 老師.
 """
-  [ NON-HEAD-DTR word & [SYNSEM.LOCAL [ CAT [ POSSESSUM nonpossessive,
+  [ NON-HEAD-DTR [ SYNSEM.LEXID entry-lexid ] & [SYNSEM.LOCAL [ CAT [ POSSESSUM nonpossessive,
                                       HEAD noun &
                                            [ POSSESSOR nonpossessive ],
                                       VAL.SPR < unexpressed &
@@ -2672,7 +2676,7 @@ See also "When lions eat die gazelles, they give them to their cubs."
 			 POSTHEAD #posthead
 			 ],
 	     NON-LOCAL #nonloc ],
-    HEAD-DTR word-or-lexrule,
+    HEAD-DTR [ SYNSEM.LEXID word-lexid ],
     HEAD-DTR.SYNSEM lex-synsem &
                 [ LIGHT +,
 		  LOCAL [ CAT [ HEAD #head & verb,
@@ -2688,7 +2692,7 @@ See also "When lions eat die gazelles, they give them to their cubs."
 			  CONT [ HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ] ],
                   NON-LOCAL #nonloc ],
-    NON-HEAD-DTR word-or-lexrule &
+    NON-HEAD-DTR [ SYNSEM.LEXID word-lexid ] &
       [ SYNSEM lex-synsem &
 	        [ LIGHT +,
 		  LOCAL [ CAT [ HEAD +vj,
@@ -2998,25 +3002,9 @@ clause-comp-verb-lex :+
 aspect-marker :+ [ SYNSEM.PUNCTUATED - ].
 sfp-withrel :+ [ SYNSEM.PUNCTUATED - ].
 
-punct-end-lex := sfp-norels &
-"""
-Sentence-final punctuation: attaches to a main clause that has found its
-subject and complements, and adds no relation.
-
-e.g. 佢 跑 。
-not: 佢 。 跑
-"""
-  [ SYNSEM [ PUNCTUATED +,
-             LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL [ SUBJ < >,
-                                                     COMPS < > ] ] > ] ].
-
-punct-ques-lex := punct-end-lex &
-"""
-The question mark makes the clause a question.
-
-e.g. 你 係 警察 嗎 ？
-"""
-  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].
+; 2026-12-04: the sentence-final marks were markers on the clause here
+; (punct-end-lex, punct-ques-lex).  They now attach to the last word:
+; see "Punctuation marks on the word" at the end of the file.
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -3114,7 +3102,7 @@ interrogative_pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 np-bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
 
-time-noun-lex := noun-lex &
+basic-time-noun-lex := noun-lex &
 """
 Nouns that name a time.  They are ordinary nouns (今日 係 星期日), and
 np-time-adv-phrase lets them modify a clause or a predicate.
@@ -3122,10 +3110,14 @@ Zhong: time-noun-lex (n_-_tm_le), e.g. 今天, 现在.
 """
   [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME + ] ].
 
+; 2026-12-04: the entries' own type, apart from the year, month and day
+; nouns, so that its LEXID is not theirs.
+time-noun-lex := basic-time-noun-lex.
+
 year-relation := noun-relation & carg-relation &
   [ PRED "yofc_rel" ].
 
-year-noun-lex := time-noun-lex &
+year-noun-lex := basic-time-noun-lex &
 """
 A year named by its number, numeral and 年 as one word: 一九九七年.  The
 number is the CARG, as in Zhong's generic_year_ne (there the predicate is
@@ -3148,7 +3140,7 @@ month-relation := noun-arg1-relation & carg-relation &
 weekday-relation := noun-relation & carg-relation &
   [ PRED "dofw_rel" ].
 
-month-noun-lex := time-noun-lex &
+month-noun-lex := basic-time-noun-lex &
 """
 A month as one word: 三月 "March".  Listed, as in Zhong, which also
 keeps 三月 apart from 三 個 月 "three months" (月 is not a classifier;
@@ -3176,7 +3168,7 @@ not look at it, and 呢 個 三月 "this March" lost its analysis.
 day-relation := noun-relation & carg-relation &
   [ PRED "dofm_rel" ].
 
-day-noun-lex := time-noun-lex &
+day-noun-lex := basic-time-noun-lex &
 """
 A day of the month, number and 號 or 日 as one word, joined by a token
 mapping rule after a month only (day_join_tmr).  The only entry is the
@@ -3274,9 +3266,9 @@ date-ym-phrase := date-phrase &
 <ex> 今日 係 2025 年 四月
 <nex> 今日 係 4 月 2025 年
 """
-  [ NON-HEAD-DTR year-noun-lex &
+  [ NON-HEAD-DTR [ SYNSEM.LEXID year-noun-lexid ] &
                  [ SYNSEM.LOCAL.CONT.HOOK.INDEX #year ],
-    HEAD-DTR month-noun-lex &
+    HEAD-DTR [ SYNSEM.LEXID month-noun-lexid ] &
              [ SYNSEM.LOCAL.CONT.HOOK.XARG #year ],
     C-CONT.RELS.LIST < [ ] > ].
 
@@ -3287,8 +3279,8 @@ date-md-phrase := date-of-phrase &
 <nex> 佢 去 4 月 26 號 日本
 <nex> 佢 2025 年 26 號 去 日本
 """
-  [ NON-HEAD-DTR month-noun-lex,
-    HEAD-DTR day-noun-lex ].
+  [ NON-HEAD-DTR [ SYNSEM.LEXID month-noun-lexid ],
+    HEAD-DTR [ SYNSEM.LEXID day-noun-lexid ] ].
 
 date-ymd-phrase := date-of-phrase &
 """
@@ -3296,9 +3288,9 @@ date-ymd-phrase := date-of-phrase &
 <ex> 2021 年 11 月 4 號 係 一 個 日子
 """
   [ NON-HEAD-DTR date-ym-phrase,
-    HEAD-DTR day-noun-lex ].
+    HEAD-DTR [ SYNSEM.LEXID day-noun-lexid ] ].
 
-weekday-noun-lex := time-noun-lex &
+weekday-noun-lex := basic-time-noun-lex &
 """
 A day of the week: 星期日 or 禮拜日 "Sunday", which Tang treats as the
 same (note after 5.33), so the two have one predicate and CARG, the
@@ -3502,7 +3494,7 @@ of the localizer, and the result is a noun like the localizer itself.
                          VAL #val,
                          POSSESSUM #possessum ],
                    COORD - ],
-    HEAD-DTR localizer-noun-lex &
+    HEAD-DTR [ SYNSEM.LEXID localizer-noun-lexid ] &
              [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
                                       VAL #val,
                                       POSSESSUM #possessum ],
@@ -3603,7 +3595,7 @@ frag-vmod-scop-rule.
     C-CONT [ HOOK #hook,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < word-or-lexrule &
+    ARGS < [ SYNSEM.LEXID word-lexid ] &
            [ SYNSEM [ LOCAL [ CAT [ HEAD adv & [ MOD < [ ] > ],
                                     VAL [ SUBJ < >,
                                           COMPS < > ] ],
@@ -3684,7 +3676,7 @@ noun it modifies.
              ICONS.LIST < > ],
     ; 2026-11-27: SPR OPT +, so not an adjective that needs its degree
     ; word (好 "good"), which otherwise stood before anything nominal
-    ARGS < pred-adj-lex &
+    ARGS < [ SYNSEM.LEXID pred-adj-lexid ] &
            [ SYNSEM.LOCAL [ CAT.VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #index ] >,
                                       SPR < [ OPT + ] > ],
                             CONT.HOOK #hook ] ] > ].
@@ -3823,7 +3815,7 @@ A name followed by a title.
                          VAL #val,
                          POSSESSUM #possessum ],
                    COORD - ],
-    HEAD-DTR noun-word &
+    HEAD-DTR [ SYNSEM.LEXID noun-wordid ] &
              [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                                     VAL #val,
                                     POSSESSUM #possessum ],
@@ -3845,7 +3837,7 @@ A name followed by a title.
              ICONS.LIST < > ] ].
 
 title-noun-np-phrase := title-np-phrase &
-  [ HEAD-DTR title-noun-lex ].
+  [ HEAD-DTR [ SYNSEM.LEXID title-noun-lexid ] ].
 
 title-kin-np-phrase := title-np-phrase &
 """
@@ -3929,12 +3921,12 @@ into one word (fam_join_tmr), which has 阿's relation in its entry
 """
   [ SYNSEM.LOCAL [ CAT #cat,
                    COORD - ],
-    HEAD-DTR noun-lex &
+    HEAD-DTR [ SYNSEM.LEXID noun-lexid ] &
              [ SYNSEM.LOCAL [ CAT #cat,
                               COORD -,
                               CONT.HOOK #hook & [ LTOP #ltop,
                                                   INDEX #person ] ] ],
-    NON-HEAD-DTR fam-prefix-lex &
+    NON-HEAD-DTR [ SYNSEM.LEXID fam-prefix-lexid ] &
                  [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
                                             XARG #person ] ],
     C-CONT [ HOOK #hook,
@@ -3949,7 +3941,7 @@ fam-kin-role-phrase := fam-noun-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD kin-or-role ].
 
 fam-title-phrase := fam-noun-phrase &
-  [ HEAD-DTR title-noun-lex ].
+  [ HEAD-DTR [ SYNSEM.LEXID title-noun-lexid ] ].
 
 fam-kin-noun-lex := noun-word &
 """
@@ -4140,7 +4132,12 @@ vp2-bottom-top-coord-rule := vp2-bottom-coord-rule &
 ; a transitive verb with nothing after it, as in the reporting frame 笑 住 講
 vp2-bottom-say-coord-rule := vp2-bottom-coord-rule &
   [ NONCONJ-DTR basic-head-opt-comp-phrase &
-                [ HEAD-DTR opt-obj-verb-lex ] ].
+                [ SYNSEM.HLEXID word-lexid ] ].
+; 2026-12-04: until now this rule named opt-obj-verb-lex on the daughter's
+; head daughter, which the parser did not hold it to: any verb that was a
+; word passed (學 中文 冇, 開 窗 得唔得), a verb with a marker did not.
+; HLEXID word-lexid says that; asking for opt-obj-verb-lexid loses those
+; clauses (tried the same day).
 
 s2-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT "2" ].
@@ -4243,7 +4240,7 @@ and attributive adjectives).
                               CONT.HOOK [ LTOP #ltop,
                                           INDEX #event ] ],
                       NON-LOCAL non-local-none ] ],
-           ge-rel-lex > ].
+           [ SYNSEM.LEXID ge-rel-lexid ] > ].
 
 obj-control-verb-lex := verb-lex & non-local-none-lex-item &
                         basic-icons-lex-item &
@@ -4349,7 +4346,7 @@ that follows.
                               CONT.HOOK [ LTOP #ltop,
                                           INDEX #event ] ],
                       NON-LOCAL non-local-none ] ],
-           gam-adv-lex > ].
+           [ SYNSEM.LEXID gam-adv-lexid ] > ].
 
 frag-clause-phrase := basic-binary-phrase &
 """
@@ -4551,13 +4548,13 @@ frag-mod-scop-phrase := frag-mod-phrase &
 ; The modifier is a single adverb or an adpositional phrase (a time noun
 ; phrase or a preposition with its object), not a subordinate clause.
 frag-mod-int-adv-phrase := frag-mod-int-phrase &
-  [ ARGS.FIRST word-or-lexrule & [ SYNSEM.LOCAL.CAT.HEAD adv ] ].
+  [ ARGS.FIRST [ SYNSEM.LEXID word-lexid ] & [ SYNSEM.LOCAL.CAT.HEAD adv ] ].
 
 frag-mod-int-adp-phrase := frag-mod-int-phrase &
   [ ARGS.FIRST.SYNSEM.LOCAL.CAT.HEAD adp ].
 
 frag-mod-scop-adv-phrase := frag-mod-scop-phrase &
-  [ ARGS.FIRST word-or-lexrule & [ SYNSEM.LOCAL.CAT.HEAD adv ] ].
+  [ ARGS.FIRST [ SYNSEM.LEXID word-lexid ] & [ SYNSEM.LOCAL.CAT.HEAD adv ] ].
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -4647,36 +4644,39 @@ vp3-mid-coord-rule := basic-vp-mid-coord-rule & monopoly-mid-coord-rule &
 vp3-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase &
   [ SYNSEM.LOCAL.COORD-STRAT "3" ].
 
-comma-mark-lex := empty-marker-lex
+mod-comma-phrase := phrase &
 """
-The comma after a fronted modifier.  See mod-comma-phrase.
-""".
-
-mod-comma-phrase := basic-binary-phrase &
-"""
-A fronted adverbial, connective or subordinate clause followed by a
-comma.  The result is the same modifier.
+A fronted adverbial, connective or subordinate clause that ends in a
+comma.  The result is the same modifier.  2026-12-04: the comma is on
+the modifier's last word (RCOMMA +); before, it was
+the second daughter of this rule.
 
 <ex> 但係 ， 佢 食 蘋果
 <ex> 今日 ， 佢 食 蘋果
 <ex> 如果 你 食 蘋果 ， 我 食 麵
 <nex> 佢 ， 食 蘋果 ， 貓
 """
-  [ SYNSEM [ LOCAL [ CAT #cat,
+  [ INFLECTED infl-satisfied,
+    SYNSEM [ LOCAL [ CAT #cat,
                      COORD -,
-                     CONT.HOOK #hook ],
-             NON-LOCAL #nonloc ],
-    C-CONT [ HOOK #hook,
-             RELS.LIST < >,
+                     CONT #cont ],
+             NON-LOCAL #nonloc,
+             RPUNCT -,
+             RFINAL #rfinal,
+             RCOMMA -,
+             LEXID phrase-lexid ],
+    C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT #cat & [ HEAD +rp & [ MOD < [ ] > ],
+    ARGS < [ INFLECTED infl-satisfied,
+             SYNSEM [ LOCAL [ CAT #cat & [ HEAD +rp & [ MOD < [ ] > ],
                                            VAL [ SUBJ < >,
                                                  COMPS < > ] ],
                               COORD -,
-                              CONT.HOOK #hook ],
-                      NON-LOCAL #nonloc ] ],
-           comma-mark-lex > ].
+                              CONT #cont ],
+                      NON-LOCAL #nonloc,
+                      RFINAL #rfinal & nonfinal-rfinal,
+                      RCOMMA + ] ] > ].
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -4709,7 +4709,7 @@ serial verb phrases; a directional complement analysis is left for later.
 <nex> 佢 飛 有 蘋果
 <nex> 佢 飛 係 媽媽 畀
 """
-  [ LCOORD-DTR verb-lex,
+  [ LCOORD-DTR [ SYNSEM.LEXID verb-lexid ],
     RCOORD-DTR vp2-bottom-hc-coord-rule &
                [ SYNSEM.LOCAL.CAT.HEAD.DIR + ] ].
 
@@ -4817,7 +4817,7 @@ voc-final-np-phrase).  A type of its own, so that no other rule picks
 the phrase up as a noun phrase.
 """.
 
-voc-np-phrase := basic-binary-phrase &
+voc-np-phrase := phrase &
 """
 A noun phrase and a comma, as a call to the one spoken to: a name, a kin
 term, a role or a title (張三, 爺爺, 主席, 小朋友).  Excluded ([ VOC - ]):
@@ -4837,28 +4837,34 @@ role-noun-lex or kin-noun-lex in the lexicon.
 <nex> 一 個 人 ， 你 食 蘋果
 <nex> 蘋果 ， 你 食 麵
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD vocative-head & [ MOD < > ],
+  [ INFLECTED infl-satisfied,
+    SYNSEM [ LOCAL [ CAT [ HEAD vocative-head & [ MOD < > ],
                            VAL [ SUBJ < >,
                                  COMPS < >,
                                  SPR < >,
                                  SPEC < > ] ],
                      COORD -,
-                     CONT.HOOK #hook ],
-             NON-LOCAL non-local-none ],
-    C-CONT [ HOOK #hook,
-             RELS.LIST < >,
+                     CONT #cont ],
+             NON-LOCAL non-local-none,
+             RPUNCT -,
+             RFINAL #rfinal,
+             RCOMMA -,
+             LEXID phrase-lexid ],
+    C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+    ARGS < [ INFLECTED infl-satisfied,
+             SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
                                                   PRON -,
                                                   VOC + ],
                                     VAL [ SPR < >,
                                           COMPS < > ] ],
                               COORD -,
-                              CONT.HOOK #hook ],
+                              CONT #cont ],
                       MODIFIED notmod,
-                      NON-LOCAL non-local-none ] ],
-           comma-mark-lex > ].
+                      NON-LOCAL non-local-none,
+                      RFINAL #rfinal & nonfinal-rfinal,
+                      RCOMMA + ] ] > ].
 
 voc-clause-phrase := basic-binary-phrase &
 """
@@ -4905,9 +4911,10 @@ Zhong: np-voc-adp-phrase.
                                           XARG #xarg ] ],
                       NON-LOCAL #nonloc ] ] > ].
 
-voc-final-np-phrase := basic-binary-phrase &
+voc-final-np-phrase := unary-phrase &
 """
-A comma and a noun phrase, as a call after the clause.  As voc-np-phrase,
+A noun phrase as a call after the clause (the comma is on the clause's
+last word).  As voc-np-phrase,
 but a second-person pronoun is possible here (繼續 啦 ， 你).  A
 third-person pronoun after the clause is a right-dislocated subject
 (去 咗 邊度 呀 ， 佢), which is a different construction: see
@@ -4930,8 +4937,7 @@ rdisloc-phrase.
              RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < comma-mark-lex,
-           [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
                                                   VOC + ],
                                     VAL [ SPR < >,
                                           COMPS < > ] ],
@@ -4940,7 +4946,7 @@ rdisloc-phrase.
                       MODIFIED notmod,
                       NON-LOCAL non-local-none ] ] > ].
 
-voc-final-clause-phrase := basic-binary-phrase &
+voc-final-clause-phrase := comma-first-binary-phrase &
 """
 A vocative after a clause: 冇 呀 ， 爺爺.  11 of the 65 vocatives in the
 UD Cantonese treebank; the clause nearly always ends in a sentence-final
@@ -5000,7 +5006,7 @@ common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 undoubled-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 possessed-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 localizer-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
-time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+basic-time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -5065,7 +5071,7 @@ basic-extracted-comp-phrase.
 <nex> 我 食 咗 蘋果 喇 ， 個 蘋果
 """
   [ SYNSEM.LOCAL.CAT.HEAD verb,
-    HEAD-DTR word-or-lexrule &
+    HEAD-DTR [ SYNSEM.LEXID word-lexid ] &
              [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD noun ] > ] ].
 
 rpunct-phrase := phrase &
@@ -5082,6 +5088,7 @@ become a wh-question (QUE is empty).
   [ INFLECTED infl-satisfied,
     SYNSEM phr-synsem &
            [ RPUNCT +,
+             RCOMMA -,
              L-PERIPH #lperiph,
              LOCAL [ CAT [ HEAD #head,
                            MC #mc,
@@ -5103,8 +5110,8 @@ become a wh-question (QUE is empty).
                                           SPEC #spec ] ],
                               COORD -,
                               CONT #cont ],
-                      NON-LOCAL.REL #rel ] ],
-           comma-mark-lex > ].
+                      NON-LOCAL.REL #rel,
+                      RCOMMA + ] ] > ].
 
 rpunct-comp-phrase := rpunct-phrase &
 """
@@ -5118,8 +5125,7 @@ rdisloc-gap-comp-phrase.  Nothing changes but the punctuation mark.
     ARGS < [ SYNSEM [ LOCAL.CAT [ HEAD verb,
                                   VAL.SUBJ < > ],
                       NON-LOCAL [ SLASH #slash & [ LIST < [ ] > ],
-                                  QUE.LIST < > ] ] ],
-           [ ] > ].
+                                  QUE.LIST < > ] ] ] > ].
 
 rpunct-subj-phrase := rpunct-phrase &
 """
@@ -5130,8 +5136,7 @@ serial verbs (去 餐廳 食 麵 呀 ， 佢).
 """
   [ SYNSEM.NON-LOCAL.SLASH.LIST < #subj >,
     ARGS < [ SYNSEM.LOCAL.CAT.VAL.SUBJ < [ LOCAL #subj &
-                                                 [ CAT.HEAD noun ] ] > ],
-           [ ] > ].
+                                                 [ CAT.HEAD noun ] ] > ] > ].
 
 rpunct-subj-decl-phrase := rpunct-subj-phrase &
 """
@@ -5140,7 +5145,7 @@ The predicate holds no question word.
 <ex> 去 咗 餐廳 呀 ， 佢
 <nex> 佢 去 咗 餐廳 呀 ， 佢
 """
-  [ ARGS < [ SYNSEM.NON-LOCAL.QUE.LIST < > ], [ ] > ].
+  [ ARGS < [ SYNSEM.NON-LOCAL.QUE.LIST < > ] > ].
 
 rpunct-subj-wh-phrase := rpunct-subj-phrase &
 """
@@ -5153,7 +5158,7 @@ question is formed here.
 <ex> 食 乜嘢 呀 ， 佢
 """
   [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques,
-    ARGS < [ SYNSEM.NON-LOCAL.QUE.LIST.FIRST ref-ind ], [ ] > ].
+    ARGS < [ SYNSEM.NON-LOCAL.QUE.LIST.FIRST ref-ind ] > ].
 
 rdisloc-phrase := nc-filler-phrase &
 """
@@ -5252,7 +5257,7 @@ proper-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 role-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 title-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
-time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
+basic-time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 localizer-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 clp-n-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
 np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.PRON - ].
@@ -5931,14 +5936,14 @@ objects (畀 學生 蘋果): the compound reading is extra there.
                          VAL #val,
                          POSSESSUM #possessum ],
                    COORD - ],
-    HEAD-DTR basic-common-noun-lex &
-             [ TOKENS.+LIST.FIRST.+CLASS plain_non_ne,
+    HEAD-DTR [ SYNSEM.LEXID basic-common-noun-lexid ] &
+             [ SYNSEM.TCLASS plain_non_ne,
                SYNSEM.LOCAL [ CAT [ HEAD #head,
                                     VAL #val & [ SPR < [ ] > ],
                                     POSSESSUM #possessum ],
                               CONT.HOOK #hook & [ LTOP #ltop,
                                                   INDEX #thing ] ] ],
-    NON-HEAD-DTR [ TOKENS.+LIST.FIRST.+CLASS plain_non_ne,
+    NON-HEAD-DTR [ SYNSEM.TCLASS plain_non_ne,
                    SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME - ],
                                       VAL [ SPR < [ ] >,
                                             SUBJ < >,
@@ -5965,14 +5970,14 @@ n-n-compound-common-phrase := n-n-compound-phrase &
 <ex> 佢 鍾意 蘋果 汁
 <ex> 圖書館 有 好多 法文 書
 """
-  [ NON-HEAD-DTR basic-common-noun-lex ].
+  [ NON-HEAD-DTR [ SYNSEM.LEXID basic-common-noun-lexid ] ].
 
 n-n-compound-name-phrase := n-n-compound-phrase &
 """
 <ex> 老細 唔 係 香港 人
 <ex> 香港 人 食 麵
 """
-  [ NON-HEAD-DTR proper-noun-lex ].
+  [ NON-HEAD-DTR [ SYNSEM.LEXID proper-noun-lexid ] ].
 
 unknown-noun-lex := noun-lex &
 """
@@ -6074,7 +6079,7 @@ the clause.  Not covered: the copied verb (彈 琴 彈 得
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; A fragment set off by a comma before a clause (2026-11-28)
 
-frag-comma-clause-phrase := ternary-phrase &
+frag-comma-clause-phrase := comma-first-binary-phrase &
 """
 frag-clause-phrase with a comma after the fragment: the fragment is a
 modifier of the clause (discourse_x_rel), not a second utterance.
@@ -6103,7 +6108,6 @@ modifier of the clause (discourse_x_rel), not a second utterance.
              ICONS.LIST < > ],
     ARGS < [ SYNSEM.LOCAL [ CAT.HEAD fragment-head,
                             CONT.HOOK.INDEX #fragment ] ],
-           comma-mark-lex,
            [ SYNSEM [ LOCAL [ COORD -,
                               CAT [ HEAD #head & +vj,
                                     VAL #val & [ SUBJ < >,
@@ -6123,7 +6127,7 @@ frag-marker-comma-clause-phrase := frag-comma-clause-phrase &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; An interjection or a call before a fragment (2026-11-28)
 
-frag-interj-comma-frag-phrase := ternary-phrase &
+frag-interj-comma-frag-phrase := comma-first-binary-phrase &
 """
 An interjection set off by a comma before an utterance that is itself a
 fragment.  The same relation as when the utterance is a clause
@@ -6149,7 +6153,6 @@ fragment.  The same relation as when the utterance is a clause
              ICONS.LIST < > ],
     ARGS < frag-interj-phrase &
            [ SYNSEM.LOCAL.CONT.HOOK.INDEX #fragment ],
-           comma-mark-lex,
            [ SYNSEM [ LOCAL [ COORD -,
                               CAT #cat & [ HEAD fragment-head ],
                               CONT.HOOK #hook ],
@@ -6292,24 +6295,193 @@ or a doubled noun (redup-noun-lex-rule).
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;; Quotation marks and the colon (2026-12-04)
+;;; Punctuation marks on the word: quotation marks, final marks, commas;
+;;; the colon (2026-12-04)
 ;;;
-;;; After the ERG (2025), where each punctuation mark is a token that
+;;; After the ERG (2025), where every punctuation mark is a token that
 ;;; attaches to the word beside it (pct-hd_c, hd-pct_c) and adds no
-;;; predicate.  A quotation is not a constituent: the opening mark is on
-;;; its first word and the closing mark on its last, so a quotation that
-;;; runs over several sentences needs no matching mark in each
-;;; (佢 話 「 我 食 蘋果 。 and then 你 食 麵 。 」).  The colon has a
-;;; predicate, as the ERG's does (_colon_p_namely).  Zhong gives each
-;;; mark a relation with the mark as CARG.
+;;; predicate.  The word with its mark is a phrase here, so a rule cannot
+;;; ask for a word by its lexical type: the rules that did (阿 before a
+;;; name, a localizer, a title, the parts of a date, 25 in all) now ask
+;;; for the word's class in SYNSEM.LEXID, which the mark rules copy.
+;;; What the word ends in is recorded in RFINAL (a final mark) and
+;;; RCOMMA (a comma) and passed up from the last daughter.  Quotation
+;;; marks leave no trace, so a quotation is not a constituent and needs
+;;; no matching mark (佢 話 「 我 食 蘋果 。 and then 你 食 麵 。 」).
+;;; The colon is a word with a predicate, as the ERG's is
+;;; (_colon_p_namely).  Zhong has every mark as a word with a relation.
 ;;;
-;;; Sentence-final marks still attach to the clause (punct-end-lex), so a
-;;; final mark inside the quotation closes the whole sentence: in 佢 話
-;;; 「 我 食 蘋果 。 」 the complement of 話 is 「 我 食 蘋果, and 。 with
-;;; its closing mark attaches above.
+;;; The same day the marks were first joined to the word in token
+;;; mapping, to keep the lexical types; Francis Bond chose rules, as in
+;;; the ERG, with the typed daughters rewritten.
+
+;;; LEXID: the class of a word, for rules that take a word of one class.
+;;; A lexical rule's output is derived-lexid, a phrase phrase-lexid, and a
+;;; word with a mark on it keeps the word's value.  Each lexical type that
+;;; the lexicon uses has an exact value, set at the end
+;;; of this file: the classes it belongs to
+;;; and no other (X-only-id), or other-lexid.  A NEW LEXICAL TYPE NEEDS A
+;;; LINE HERE: without one its words pass for any class.
+;;; scripts/check_lexid.py in the outer repository lists the types the
+;;; lexicon uses that have none.
+lexid := *top*.
+phrase-lexid := lexid.
+word-lexid := lexid.
+derived-lexid := word-lexid.
+entry-lexid := word-lexid.
+num-link-lexid := entry-lexid.
+unit-numeral-lexid := entry-lexid.
+basic-classifier-lexid := entry-lexid.
+cl-add-lexid := entry-lexid.
+minute-mark-lexid := entry-lexid.
+hour-classifier-lexid := entry-lexid.
+year-noun-lexid := noun-lexid.
+month-noun-lexid := noun-lexid.
+day-noun-lexid := noun-lexid.
+localizer-noun-lexid := noun-lexid.
+pred-adj-lexid := entry-lexid.
+noun-wordid := entry-lexid.
+title-noun-lexid := noun-lexid.
+noun-lexid := noun-wordid.
+fam-prefix-lexid := entry-lexid.
+opt-obj-verb-lexid := verb-lexid.
+ge-rel-lexid := entry-lexid.
+gam-adv-lexid := entry-lexid.
+verb-lexid := entry-lexid.
+basic-common-noun-lexid := noun-lexid.
+proper-noun-lexid := noun-lexid.
+
+other-lexid := entry-lexid.
+basic-classifier-lex-only-id := basic-classifier-lexid.
+basic-common-noun-lex-only-id := basic-common-noun-lexid.
+cl-add-lex-only-id := cl-add-lexid.
+day-noun-lex-only-id := day-noun-lexid.
+fam-prefix-lex-only-id := fam-prefix-lexid.
+gam-adv-lex-only-id := gam-adv-lexid.
+ge-rel-lex-only-id := ge-rel-lexid.
+hour-classifier-lex-only-id := hour-classifier-lexid.
+localizer-noun-lex-only-id := localizer-noun-lexid.
+minute-mark-lex-only-id := minute-mark-lexid.
+month-noun-lex-only-id := month-noun-lexid.
+noun-lex-only-id := noun-lexid.
+noun-word-only-id := noun-wordid.
+num-link-lex-only-id := num-link-lexid.
+opt-obj-verb-lex-only-id := opt-obj-verb-lexid.
+pred-adj-lex-only-id := pred-adj-lexid.
+proper-noun-lex-only-id := proper-noun-lexid.
+title-noun-lex-only-id := title-noun-lexid.
+unit-numeral-lex-only-id := unit-numeral-lexid.
+verb-lex-only-id := verb-lexid.
+year-noun-lex-only-id := year-noun-lexid.
+
+synsem :+ [ LEXID lexid,
+            HLEXID lexid ].
+; HLEXID: on a verb with its object left out, the LEXID of the verb
+; (vp2-bottom-say-coord-rule asks for a bare verb there).
+basic-head-opt-comp-phrase :+ [ SYNSEM.HLEXID #lexid,
+                                HEAD-DTR.SYNSEM.LEXID #lexid ].
+lex-item :+ [ SYNSEM.LEXID entry-lexid ].
+lex-rule :+ [ SYNSEM.LEXID derived-lexid ].
+basic-unary-phrase :+ [ SYNSEM.LEXID phrase-lexid ].
+basic-binary-phrase :+ [ SYNSEM.LEXID phrase-lexid ].
+basic-ternary-phrase :+ [ SYNSEM.LEXID phrase-lexid ].
 
 lquote-mark-lex := empty-marker-lex.
 rquote-mark-lex := empty-marker-lex.
+comma-mark-lex := empty-marker-lex.
+final-mark-lex := empty-marker-lex.
+stop-mark-lex := final-mark-lex.
+ques-mark-lex := final-mark-lex.
+
+;;; RFINAL: the sign ends in a sentence-final mark.  Words have none; a
+;;; phrase takes the value of its last daughter, and no other daughter
+;;; has one, so nothing follows a final mark, except a final mark inside
+;;; a closing quotation mark (inner-rfinal: 「 佢 跑 。 」 ， 我 話).  A
+;;; question mark is ques-rfinal until ques-final-phrase has made the utterance a
+;;; question (quesdone-rfinal); the roots do not take ques-rfinal, and no
+;;; rule takes a quesdone-rfinal daughter, so that rule applies once, at
+;;; the top.  After the ERG's PUNCT.RPUNCT.
+rfinal := *top*.
+root-rfinal := rfinal.
+raw-rfinal := rfinal.
+nonfinal-rfinal := rfinal.
+no-rfinal := root-rfinal & raw-rfinal & nonfinal-rfinal.
+inner-rfinal := raw-rfinal & nonfinal-rfinal.
+some-rfinal := raw-rfinal.
+stop-rfinal := some-rfinal & root-rfinal.
+ques-rfinal := some-rfinal.
+quesdone-rfinal := root-rfinal.
+
+synsem :+ [ RFINAL rfinal ].
+lex-item :+ [ SYNSEM.RFINAL no-rfinal ].
+lex-rule :+ [ SYNSEM.RFINAL #rfinal,
+              DTR.SYNSEM.RFINAL #rfinal ].
+basic-unary-phrase :+ [ SYNSEM.RFINAL #rfinal,
+                        ARGS < [ SYNSEM.RFINAL #rfinal & raw-rfinal ] > ].
+basic-binary-phrase :+ [ SYNSEM.RFINAL #rfinal,
+                         ARGS < [ SYNSEM.RFINAL nonfinal-rfinal ],
+                                [ SYNSEM.RFINAL #rfinal & raw-rfinal ] > ].
+basic-ternary-phrase :+ [ SYNSEM.RFINAL #rfinal,
+                          ARGS < [ SYNSEM.RFINAL nonfinal-rfinal ],
+                                 [ SYNSEM.RFINAL nonfinal-rfinal ],
+                                 [ SYNSEM.RFINAL #rfinal & raw-rfinal ] > ].
+rpunct-phrase :+ [ SYNSEM [ RFINAL #rfinal,
+                            LEXID phrase-lexid ],
+                   ARGS < [ SYNSEM.RFINAL #rfinal & nonfinal-rfinal ] > ].
+
+;;; RCOMMA: the sign ends in a comma (on its last word).  Passed up from
+;;; the last daughter like RFINAL.  No other daughter has one, except
+;;; the first daughter of a comma-first-binary-phrase; the rules that
+;;; take a sign with a comma and give one without are mod-comma-phrase,
+;;; voc-np-phrase and rpunct-phrase.  The comma between conjuncts is
+;;; still a word of its own (，_conj).
+synsem :+ [ RCOMMA bool ].
+lex-item :+ [ SYNSEM.RCOMMA - ].
+lex-rule :+ [ SYNSEM.RCOMMA #rcomma,
+              DTR.SYNSEM.RCOMMA #rcomma ].
+basic-unary-phrase :+ [ SYNSEM.RCOMMA #rcomma,
+                        ARGS < [ SYNSEM.RCOMMA #rcomma ] > ].
+basic-binary-phrase :+ [ SYNSEM.RCOMMA #rcomma,
+                         ARGS < [ SYNSEM.RCOMMA - ],
+                                [ SYNSEM.RCOMMA #rcomma ] > ].
+basic-ternary-phrase :+ [ SYNSEM.RCOMMA #rcomma,
+                          ARGS < [ SYNSEM.RCOMMA - ],
+                                 [ SYNSEM.RCOMMA - ],
+                                 [ SYNSEM.RCOMMA #rcomma ] > ].
+
+comma-first-binary-phrase := phrase &
+"""
+Two daughters, the first ending in a comma: a fragment or a clause set
+off from what follows.  As the Matrix's basic-binary-phrase (which here
+does not let its first daughter end in a comma), with the right-edge
+features from the second daughter.
+"""
+  [ INFLECTED infl-satisfied,
+    SYNSEM [ LOCAL.CONT [ RELS.APPEND < #r1, #r2, #r3 >,
+                          HCONS.APPEND < #h1, #h2, #h3 >,
+                          ICONS.APPEND < #i1, #i2, #i3 > ],
+             RPUNCT #rpunct,
+             RFINAL #rfinal,
+             RCOMMA #rcomma,
+             LEXID phrase-lexid ],
+    C-CONT [ RELS #r1,
+             HCONS #h1,
+             ICONS #i1 ],
+    ARGS < sign & [ INFLECTED infl-satisfied,
+                    SYNSEM [ LOCAL local & [ COORD -,
+                                             CONT [ RELS #r2,
+                                                    HCONS #h2,
+                                                    ICONS #i2 ] ],
+                             RFINAL nonfinal-rfinal,
+                             RCOMMA + ] ],
+           sign & [ INFLECTED infl-satisfied,
+                    SYNSEM [ LOCAL local & [ COORD -,
+                                             CONT [ RELS #r3,
+                                                    HCONS #h3,
+                                                    ICONS #i3 ] ],
+                             RPUNCT #rpunct,
+                             RFINAL #rfinal & raw-rfinal,
+                             RCOMMA #rcomma ] ] > ].
 
 punct-word-phrase := phrase &
 """
@@ -6319,6 +6491,11 @@ A word with a punctuation mark beside it.  The mark adds nothing.
     C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
+
+rmark-word-phrase := punct-word-phrase
+"""
+A word with a mark after it.
+""".
 
 lquote-word-phrase := punct-word-phrase &
 """
@@ -6337,28 +6514,173 @@ word.  ERG: pct-hd_c with dqleft_pct.
 lquote-word-word-phrase := lquote-word-phrase &
   [ ARGS < [ ], word-or-lexrule > ].
 
-lquote-word-rquote-phrase := lquote-word-phrase &
+lquote-word-rmark-phrase := lquote-word-phrase &
 """
-A word with both marks: the closing mark attaches first, as in the ERG.
+A word with marks on both sides: the marks after it attach first, as in
+the ERG.
 
 <ex> 佢 講 「 早晨 」
+<ex> 「 早晨 」
 """
-  [ ARGS < [ ], rquote-word-phrase > ].
+  [ ARGS < [ ], rmark-word-phrase > ].
 
-rquote-word-phrase := punct-word-phrase &
+rquote-phrase := rmark-word-phrase
 """
-A word and a closing quotation mark after it: the result is that word.
-The word can be a sentence-final mark.  ERG: hd-pct_c with dqright_pct.
+A word and a closing quotation mark after it.  ERG: hd-pct_c with
+dqright_pct.
+""".
+
+rquote-word-phrase := rquote-phrase &
+"""
+The result is the word as it was, with whatever final mark or comma it
+already had.
 
 <ex> 佢 跑 」
-<ex> 佢 跑 。 」
-<ex> 佢 話 ： 「 我 食 蘋果 。 」
 <nex> 」 佢 跑
 """
   [ SYNSEM #synsem,
-    ARGS < word-or-lexrule & [ SYNSEM #synsem,
-                               INFLECTED infl-satisfied ],
+    ARGS < [ SYNSEM #synsem,
+             INFLECTED infl-satisfied ],
            rquote-mark-lex > ].
+
+rquote-word-word-phrase := rquote-word-phrase &
+  [ ARGS < word-or-lexrule, [ ] > ].
+
+rquote-word-edge-phrase := rquote-word-phrase &
+  [ ARGS < copy-mark-phrase, [ ] > ].
+
+copy-mark-phrase := rmark-word-phrase &
+"""
+A word and a mark after it that changes what the word ends in (RFINAL,
+RCOMMA).  Everything else is the word's, LKEYS too: loc-np-phrase reads
+its head daughter's key relation (喺 個 衫櫃 度 ， ...).
+"""
+  [ SYNSEM lex-synsem &
+           [ LOCAL #local,
+             LKEYS #lkeys,
+             NON-LOCAL #nonloc,
+             MODIFIED #modif,
+             L-QUE #lque,
+             L-PERIPH #lperiph,
+             R-PERIPH #rperiph,
+             OPT #opt,
+             OPT-CS #optcs,
+             PUNCTUATED #punct,
+             RPUNCT #rpunct,
+             LEXID #lexid,
+             TCLASS #tclass ],
+    ARGS < [ INFLECTED infl-satisfied,
+             SYNSEM [ LOCAL #local,
+                      LKEYS #lkeys,
+                      NON-LOCAL #nonloc,
+                      MODIFIED #modif,
+                      L-QUE #lque,
+                      L-PERIPH #lperiph,
+                      R-PERIPH #rperiph,
+                      OPT #opt,
+                      OPT-CS #optcs,
+                      PUNCTUATED #punct,
+                      RPUNCT #rpunct,
+                      LEXID #lexid,
+                      TCLASS #tclass ] ],
+           [ ] > ].
+
+rquote-inner-phrase := rquote-phrase & copy-mark-phrase &
+"""
+A closing quotation mark after a final mark, when more follows: the
+final mark is inside the quotation and does not end the sentence
+(RFINAL inner-rfinal).  At the end of the sentence rquote-word-phrase
+is used and the final mark counts.  The sentence force of a quoted
+question is not set this way.
+
+<ex> 「 佢 跑 」 ， 我 話
+"""
+  [ SYNSEM [ RFINAL inner-rfinal,
+             RCOMMA - ],
+    ARGS < final-punct-phrase, rquote-mark-lex > ].
+
+comma-punct-phrase := copy-mark-phrase &
+"""
+A word and a comma after it.  ERG: hd-pct_c with comma_pct.  What the
+comma sets off is decided by the rule that takes the phrase ending in
+it.
+
+<ex> 今日 ， 佢 食 蘋果
+<nex> 佢 ， 食 蘋果 ， 貓
+"""
+  [ SYNSEM [ RFINAL #rfinal,
+             RCOMMA + ],
+    ARGS < [ SYNSEM [ RFINAL #rfinal & nonfinal-rfinal,
+                      RCOMMA - ] ],
+           comma-mark-lex > ].
+
+comma-punct-word-phrase := comma-punct-phrase &
+  [ ARGS < word-or-lexrule, [ ] > ].
+comma-punct-rquote-phrase := comma-punct-phrase &
+  [ ARGS < rquote-phrase, [ ] > ].
+
+final-punct-phrase := copy-mark-phrase &
+"""
+A word and a sentence-final mark after it: the result is that word,
+marked as ending the sentence (RFINAL).  ERG: hd-pct_c with period_pct,
+bang_pct, qmark_pct.  The mark follows a word or a word with a closing
+quotation mark, not another final mark.  The examples are in
+tests/yue-punct-items.txt of the outer repository, since the harvester
+of these docstrings drops final marks: 佢 跑 。 and 佢 講 「 早晨 」 。
+parse; a mark at the start, in the middle, doubled, or before a
+particle does not.
+"""
+  [ SYNSEM [ RFINAL some-rfinal,
+             RCOMMA - ],
+    ARGS < [ SYNSEM [ RFINAL no-rfinal,
+                      RCOMMA - ] ],
+           final-mark-lex > ].
+
+stop-punct-phrase := final-punct-phrase &
+  [ SYNSEM.RFINAL stop-rfinal,
+    ARGS < [ ], stop-mark-lex > ].
+
+ques-punct-phrase := final-punct-phrase &
+  [ SYNSEM.RFINAL ques-rfinal,
+    ARGS < [ ], ques-mark-lex > ].
+
+stop-punct-word-phrase := stop-punct-phrase &
+  [ ARGS < word-or-lexrule, [ ] > ].
+stop-punct-rquote-phrase := stop-punct-phrase &
+  [ ARGS < rquote-word-word-phrase, [ ] > ].
+ques-punct-word-phrase := ques-punct-phrase &
+  [ ARGS < word-or-lexrule, [ ] > ].
+ques-punct-rquote-phrase := ques-punct-phrase &
+  [ ARGS < rquote-word-word-phrase, [ ] > ].
+
+ques-final-phrase := phrase &
+"""
+An utterance that ends in a question mark is a question.  The mark is on
+the last word (ques-punct-phrase); this rule, at the top, sets the
+sentence force.  Before 2026-12-04 the question mark was a marker on the
+clause and set it there.  Examples in tests/yue-punct-items.txt:
+你 係 警察 嗎 ？ and 佢 食 蘋果 ？.
+"""
+  [ INFLECTED infl-satisfied,
+    SYNSEM phr-synsem &
+           [ LOCAL [ CAT #cat,
+                     COORD -,
+                     CONT #cont ],
+             NON-LOCAL #nonloc,
+             RPUNCT -,
+             RCOMMA -,
+             LEXID phrase-lexid,
+             RFINAL quesdone-rfinal ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ INFLECTED infl-satisfied,
+             SYNSEM [ LOCAL [ CAT #cat & [ VAL [ SUBJ < >,
+                                                 COMPS < > ] ],
+                              COORD -,
+                              CONT #cont & [ HOOK.INDEX.SF ques ] ],
+                      NON-LOCAL #nonloc & non-local-none,
+                      RFINAL ques-rfinal ] ] > ].
 
 colon-marker-lex := verbal-marker & norm-sem-lex-item &
 """
@@ -6419,3 +6741,116 @@ colon-label-clause-lex := colon-label-lex &
 
 colon-label-frag-lex := colon-label-lex &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD fragment-head ] > ].
+
+;;; The exact LEXID of each lexical type the lexicon uses (see LEXID above).
+adjpart-lex :+ [ SYNSEM.LEXID other-lexid ].
+approx-link-lex :+ [ SYNSEM.LEXID other-lexid ].
+cleft-verb-lex :+ [ SYNSEM.LEXID other-lexid ].
+clock-minute-lex :+ [ SYNSEM.LEXID other-lexid ].
+colon-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+comma-mark-lex :+ [ SYNSEM.LEXID other-lexid ].
+conj-lex :+ [ SYNSEM.LEXID other-lexid ].
+conn-adv-lex :+ [ SYNSEM.LEXID other-lexid ].
+cont-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+contracted-ten-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+deg-adv-lex :+ [ SYNSEM.LEXID other-lexid ].
+demonstrative-determiner-lex :+ [ SYNSEM.LEXID other-lexid ].
+exp-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+frac-link-lex :+ [ SYNSEM.LEXID other-lexid ].
+generic-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+hab-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+hundred-million-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+hundred-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+inner-aspect-event-lex :+ [ SYNSEM.LEXID other-lexid ].
+inner-aspect-ind-lex :+ [ SYNSEM.LEXID other-lexid ].
+int-adv-vp-pre-lex :+ [ SYNSEM.LEXID other-lexid ].
+interj-lex :+ [ SYNSEM.LEXID other-lexid ].
+interrogative_pronoun-noun-lex :+ [ SYNSEM.LEXID other-lexid ].
+lquote-mark-lex :+ [ SYNSEM.LEXID other-lexid ].
+manner-de-lex :+ [ SYNSEM.LEXID other-lexid ].
+myriad-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+neg-adv-adj-lex :+ [ SYNSEM.LEXID other-lexid ].
+neg-adv-verb-lex :+ [ SYNSEM.LEXID other-lexid ].
+neg-cleft-verb-lex :+ [ SYNSEM.LEXID other-lexid ].
+neg-link-lex :+ [ SYNSEM.LEXID other-lexid ].
+neg-spec-adv-lex :+ [ SYNSEM.LEXID other-lexid ].
+nosize-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+oclock-classifier-lex :+ [ SYNSEM.LEXID other-lexid ].
+ord-link-lex :+ [ SYNSEM.LEXID other-lexid ].
+pfv-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+possessor-adp-N-lex :+ [ SYNSEM.LEXID other-lexid ].
+possessor-adp-NP-lex :+ [ SYNSEM.LEXID other-lexid ].
+prep-lex :+ [ SYNSEM.LEXID other-lexid ].
+prog-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+ques-mark-lex :+ [ SYNSEM.LEXID other-lexid ].
+rquote-mark-lex :+ [ SYNSEM.LEXID other-lexid ].
+scop-adv-vp-pre-lex :+ [ SYNSEM.LEXID other-lexid ].
+sfp-lex :+ [ SYNSEM.LEXID other-lexid ].
+sfp-q-lex :+ [ SYNSEM.LEXID other-lexid ].
+sfp-q-withrel-lex :+ [ SYNSEM.LEXID other-lexid ].
+stop-mark-lex :+ [ SYNSEM.LEXID other-lexid ].
+subord-conj-lex :+ [ SYNSEM.LEXID other-lexid ].
+ten-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+ten-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+thousand-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+trillion-numeral-lex :+ [ SYNSEM.LEXID other-lexid ].
+vpart-lex :+ [ SYNSEM.LEXID other-lexid ].
+wh-manner-adv-lex :+ [ SYNSEM.LEXID other-lexid ].
+wh-reason-adv-lex :+ [ SYNSEM.LEXID other-lexid ].
+wh-time-noun-lex :+ [ SYNSEM.LEXID other-lexid ].
+classifier-lex :+ [ SYNSEM.LEXID basic-classifier-lex-only-id ].
+event-classifier-lex :+ [ SYNSEM.LEXID basic-classifier-lex-only-id ].
+person-classifier-lex :+ [ SYNSEM.LEXID basic-classifier-lex-only-id ].
+time-classifier-lex :+ [ SYNSEM.LEXID basic-classifier-lex-only-id ].
+common-noun-lex :+ [ SYNSEM.LEXID basic-common-noun-lex-only-id ].
+possessed-noun-lex :+ [ SYNSEM.LEXID basic-common-noun-lex-only-id ].
+undoubled-noun-lex :+ [ SYNSEM.LEXID basic-common-noun-lex-only-id ].
+cl-add-lex :+ [ SYNSEM.LEXID cl-add-lex-only-id ].
+day-noun-lex :+ [ SYNSEM.LEXID day-noun-lex-only-id ].
+fam-prefix-lex :+ [ SYNSEM.LEXID fam-prefix-lex-only-id ].
+gam-adv-lex :+ [ SYNSEM.LEXID gam-adv-lex-only-id ].
+ge-rel-lex :+ [ SYNSEM.LEXID ge-rel-lex-only-id ].
+hour-classifier-lex :+ [ SYNSEM.LEXID hour-classifier-lex-only-id ].
+localizer-noun-lex :+ [ SYNSEM.LEXID localizer-noun-lex-only-id ].
+minute-mark-lex :+ [ SYNSEM.LEXID minute-mark-lex-only-id ].
+month-noun-lex :+ [ SYNSEM.LEXID month-noun-lex-only-id ].
+fam-name-noun-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+kin-noun-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+kin-title-noun-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+pronoun-noun-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+role-noun-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+time-noun-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+unknown-name-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+unknown-noun-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+weekday-noun-lex :+ [ SYNSEM.LEXID noun-lex-only-id ].
+fam-plain-kin-noun-lex :+ [ SYNSEM.LEXID noun-word-only-id ].
+fam-title-kin-noun-lex :+ [ SYNSEM.LEXID noun-word-only-id ].
+daap-link-min-lex :+ [ SYNSEM.LEXID num-link-lex-only-id ].
+daap-link-step-lex :+ [ SYNSEM.LEXID num-link-lex-only-id ].
+zero-link-1-lex :+ [ SYNSEM.LEXID num-link-lex-only-id ].
+zero-link-12-lex :+ [ SYNSEM.LEXID num-link-lex-only-id ].
+zero-link-2-lex :+ [ SYNSEM.LEXID num-link-lex-only-id ].
+zero-link-3-lex :+ [ SYNSEM.LEXID num-link-lex-only-id ].
+zero-link-4-lex :+ [ SYNSEM.LEXID num-link-lex-only-id ].
+zero-link-8-lex :+ [ SYNSEM.LEXID num-link-lex-only-id ].
+dir-verb-lex :+ [ SYNSEM.LEXID opt-obj-verb-lex-only-id ].
+simple_transitive-verb-lex :+ [ SYNSEM.LEXID opt-obj-verb-lex-only-id ].
+pred-adj-optspr-lex :+ [ SYNSEM.LEXID pred-adj-lex-only-id ].
+pred-adj-spr-lex :+ [ SYNSEM.LEXID pred-adj-lex-only-id ].
+proper-noun-lex :+ [ SYNSEM.LEXID proper-noun-lex-only-id ].
+title-noun-lex :+ [ SYNSEM.LEXID title-noun-lex-only-id ].
+unit-numeral-lex :+ [ SYNSEM.LEXID unit-numeral-lex-only-id ].
+aux-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+clause-comp-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+colon-label-clause-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+colon-label-frag-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+ditrans-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+exist-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+loc-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+obj-control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+simple_intransitive-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+strict_transitive-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+unknown-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+year-noun-lex :+ [ SYNSEM.LEXID year-noun-lex-only-id ].

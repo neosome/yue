@@ -1148,33 +1148,6 @@ Sentence final particle for polar questions
 
 ;;; Punctuation
 
-period-punct := punct-end-lex &
-  [ STEM < "。" > ].
-
-period-hw-punct := punct-end-lex &
-  [ STEM < "." > ].
-
-excl-punct := punct-end-lex &
-  [ STEM < "！" > ].
-
-excl-hw-punct := punct-end-lex &
-  [ STEM < "!" > ].
-
-ques-punct := punct-ques-lex &
-  [ STEM < "？" > ].
-
-ques-hw-punct := punct-ques-lex &
-  [ STEM < "?" > ].
-
-ellipsis-punct := punct-end-lex &
-  [ STEM < "……" > ].
-
-lquote-punct := lquote-mark-lex &
-  [ STEM < "「" > ].
-
-rquote-punct := rquote-mark-lex &
-  [ STEM < "」" > ].
-
 colon-punct := colon-marker-lex &
   [ STEM < "：" >,
     SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
@@ -1186,6 +1159,33 @@ colon-label := colon-label-clause-lex &
 colon-label-frag := colon-label-frag-lex &
   [ STEM < "：" >,
     SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
+
+period-punct := stop-mark-lex &
+  [ STEM < "。" > ].
+
+period-hw-punct := stop-mark-lex &
+  [ STEM < "." > ].
+
+excl-punct := stop-mark-lex &
+  [ STEM < "！" > ].
+
+excl-hw-punct := stop-mark-lex &
+  [ STEM < "!" > ].
+
+ellipsis-punct := stop-mark-lex &
+  [ STEM < "……" > ].
+
+ques-punct := ques-mark-lex &
+  [ STEM < "？" > ].
+
+ques-hw-punct := ques-mark-lex &
+  [ STEM < "?" > ].
+
+lquote-punct := lquote-mark-lex &
+  [ STEM < "「" > ].
+
+rquote-punct := rquote-mark-lex &
+  [ STEM < "」" > ].
 
 ;;; Verbs of saying with a noun phrase object (問 媽媽, 答 佢, 講 故事)
 
@@ -4425,13 +4425,13 @@ unk6_a := pred-adj-optspr-lex &
 
 ;;; Commas and class-specific placeholders for unknown words (2026-11)
 
+，_mark := comma-mark-lex &
+  [ STEM < "，" > ].
+
 ，_conj := conj-lex &
   [ STEM < "，" >,
     SYNSEM.LKEYS.KEYREL.PRED implicit_conj_rel,
     CFORM "3" ].
-
-，_mark := comma-mark-lex &
-  [ STEM < "，" > ].
 
 阿_fam := fam-prefix-lex &
 """ /aa3/ familiar prefix """

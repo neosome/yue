@@ -220,5 +220,14 @@ voc-frag-interj := voc-frag-interj-phrase.
 voc-bare-frag := voc-bare-frag-phrase.
 
 lquote-word := lquote-word-word-phrase.
-lquote-word-rquote := lquote-word-rquote-phrase.
-rquote-word := rquote-word-phrase.
+lquote-word-rmark := lquote-word-rmark-phrase.
+rquote-word := rquote-word-word-phrase.
+rquote-word-edge := rquote-word-edge-phrase.
+rquote-inner := rquote-inner-phrase.
+comma-punct-word := comma-punct-word-phrase.
+comma-punct-rquote := comma-punct-rquote-phrase.
+stop-punct-word := stop-punct-word-phrase.
+stop-punct-rquote := stop-punct-rquote-phrase.
+ques-punct-word := ques-punct-word-phrase.
+ques-punct-rquote := ques-punct-rquote-phrase.
+ques-final := ques-final-phrase.
