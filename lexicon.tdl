@@ -1273,6 +1273,11 @@ ques-hw-punct := punct-ques-lex &
   [ STEM < "跟住" >,
     SYNSEM.LKEYS.KEYREL.PRED "_跟住_a_rel" ].
 
+跟住_adv := int-adv-vp-pre-lex &
+""" /gan1 zyu6/ """
+  [ STEM < "跟住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_跟住_a_rel" ].
+
 於是_conn := conn-adv-lex &
 """ /jyu1 si6/ """
   [ STEM < "於是" >,
