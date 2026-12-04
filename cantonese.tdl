@@ -317,6 +317,9 @@ basic-common-noun-lex := noun-lex &
 common-noun-lex := basic-common-noun-lex &
 [ SYNSEM.LOCAL.CAT.HEAD plain-common ].
 
+animal-noun-lex := basic-common-noun-lex &
+[ SYNSEM.LOCAL.CAT.HEAD plain-common ].
+
 undoubled-noun-lex := basic-common-noun-lex &
 """
 A common noun that is not doubled for the fond or childish sense
@@ -4847,6 +4850,7 @@ role-noun-lex or kin-noun-lex in the lexicon.
                                           COMPS < > ] ],
                               COORD -,
                               CONT.HOOK #hook ],
+                      MODIFIED notmod,
                       NON-LOCAL non-local-none ] ],
            comma-mark-lex > ].
 
@@ -4927,6 +4931,7 @@ rdisloc-phrase.
                                           COMPS < > ] ],
                               COORD -,
                               CONT.HOOK #hook & [ INDEX.PNG.PER 2nd ] ],
+                      MODIFIED notmod,
                       NON-LOCAL non-local-none ] ] > ].
 
 voc-final-clause-phrase := basic-binary-phrase &
@@ -4985,7 +4990,9 @@ np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 loc-np-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 clp-n-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 
-basic-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+undoubled-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
+possessed-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 localizer-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.VOC - ].
 
@@ -6209,13 +6216,14 @@ is the doubled classifier only: the noun 人 is an undoubled-noun-lex.
 <ex> 我 鍾意 隻 貓 貓
 <nex> 大佬 大佬 食 蘋果 貓
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD #head & noun,
+  [ SYNSEM.LOCAL.CAT [ HEAD plain-common & [ MOD #mod, POSSESSOR #poss, INIT #init,
+                                            TIME -, PRON - ],
                        VAL #val,
                        MKG #mkg,
                        HC-LIGHT #light,
                        POSTHEAD #posthead ],
     DTR common-noun-lex &
-        [ SYNSEM.LOCAL [ CAT [ HEAD #head,
+        [ SYNSEM.LOCAL [ CAT [ HEAD [ MOD #mod, POSSESSOR #poss, INIT #init ],
                                VAL #val,
                                MKG #mkg,
                                HC-LIGHT #light,
@@ -6228,3 +6236,50 @@ is the doubled classifier only: the noun 人 is an undoubled-noun-lex.
                            ARG1 #index ] >,
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; A call with no comma (2026-12-04)
+
+voc-bare-frag-phrase := basic-binary-phrase &
+"""
+A call with no comma before an interjection: a greeting or the like.
+The one called is as in voc-np-phrase (a name, kin term, role or title)
+or a doubled noun (redup-noun-lex-rule).
+
+<ex> 媽媽 早晨
+<ex> 貓 貓 早晨
+<nex> 蘋果 哎吔
+<nex> 早晨 媽媽 貓
+"""
+  [ SYNSEM [ LOCAL [ CAT #cat,
+                     COORD - ],
+             NON-LOCAL #nonloc,
+             PUNCTUATED + ],
+    C-CONT [ HOOK #hook & [ LTOP #ltop,
+                            INDEX #event ],
+             RELS.LIST < arg12-ev-relation &
+                         [ PRED "addressee_rel",
+                           LBL #ltop,
+                           ARG1 #person,
+                           ARG2 #event ] >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+                                                  PRON -,
+                                                  VOC + ],
+                                    VAL [ SPR < >,
+                                          COMPS < > ] ],
+                              COORD -,
+                              CONT.HOOK.INDEX #person ],
+                      MODIFIED notmod,
+                      NON-LOCAL non-local-none ] ],
+           frag-interj-phrase &
+           [ SYNSEM [ LOCAL [ COORD -,
+                              CAT #cat,
+                              CONT.HOOK #hook ],
+                      NON-LOCAL #nonloc ] ] > ].
+
+; 2026-12-04: a clause with a call on it is not a left conjunct (the call
+; attaches outside the coordination): 有 貓 ， 老鼠 ， 雀仔 is a list.
+; the mark stays on a called clause when a modifier attaches to it
