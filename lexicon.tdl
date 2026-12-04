@@ -3348,10 +3348,6 @@ sir_title := title-noun-lex &
   [ STEM < "梗係" >,
     SYNSEM.LKEYS.KEYREL.PRED "_梗係_x_rel" ].
 
-死啦_int := interj-lex &
-  [ STEM < "死啦" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_死啦_x_rel" ].
-
 弊_int := interj-lex &
   [ STEM < "弊" >,
     SYNSEM.LKEYS.KEYREL.PRED "_弊_x_rel" ].
@@ -4774,10 +4770,6 @@ unk6a_only := pred-adj-optspr-lex &
   [ STEM < "哦哦" >,
     SYNSEM.LKEYS.KEYREL.PRED "_哦哦_x_rel" ].
 
-弊喇_int := interj-lex &
-  [ STEM < "弊喇" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_弊喇_x_rel" ].
-
 哎呀_int := interj-lex &
   [ STEM < "哎呀" >,
     SYNSEM.LKEYS.KEYREL.PRED "_哎呀_x_rel" ].
@@ -5000,12 +4992,6 @@ unk6a_only := pred-adj-optspr-lex &
 """ /mau5/ """
   [ STEM < "某" >,
     SYNSEM.LKEYS.KEYREL.PRED "_某_q_rel" ].
-
-; every year; HKCanCor: r 3
-每年_tm := time-noun-lex &
-""" /mui5 nin4/ """
-  [ STEM < "每年" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_每年_n_rel" ].
 
 ; 2026-11-23: added from 2026-11-23-open-class.tsv by add_yue_words.py
 
@@ -5230,12 +5216,6 @@ unk6a_only := pred-adj-optspr-lex &
 """ /hei3 fan1/ """
   [ STEM < "氣氛" >,
     SYNSEM.LKEYS.KEYREL.PRED "_氣氛_n_rel" ].
-
-; 9 units; HKCanCor: v 5; CC-Canto: (noun) 1. trend; (adjective) trendy; object after 2 of 5; by hand: was vo, verb-object compound or intransitive
-流行_vi := simple_intransitive-verb-lex &
-""" /lau4 hang4/ """
-  [ STEM < "流行" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_流行_v_rel" ].
 
 ; 8 units; HKCanCor: n 10; CC-Canto: (noun) supermarket
 市場_n := common-noun-lex &
@@ -8239,3 +8219,167 @@ check_vo := simple_transitive-verb-lex &
 運動_n := common-noun-lex &
   [ STEM < "運動" >,
     SYNSEM.LKEYS.KEYREL.PRED "_運動_n_rel" ].
+
+; 2026-12-01: word classes from the second author's notes on the vocabulary
+; questions V1, V3, V5 and V8 (Notes/2026-12-01-joanna-answers.md in yue-cmn)
+
+勝利_n := common-noun-lex &
+  [ STEM < "勝利" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_勝利_n_rel" ].
+
+審美_n := common-noun-lex &
+  [ STEM < "審美" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_審美_n_rel" ].
+
+來回_n := common-noun-lex &
+  [ STEM < "來回" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_來回_n_rel" ].
+
+租_n := common-noun-lex &
+  [ STEM < "租" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_租_n_rel" ].
+
+迷_n := common-noun-lex &
+  [ STEM < "迷" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_迷_n_rel" ].
+
+創新_n := common-noun-lex &
+  [ STEM < "創新" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_創新_n_rel" ].
+
+溫暖_n := common-noun-lex &
+  [ STEM < "溫暖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_溫暖_n_rel" ].
+
+繩_n := common-noun-lex &
+  [ STEM < "繩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_繩_n_rel" ].
+
+尾指_n := common-noun-lex &
+  [ STEM < "尾指" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_尾指_n_rel" ].
+
+翼_n := common-noun-lex &
+  [ STEM < "翼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_翼_n_rel" ].
+
+人情_n := common-noun-lex &
+  [ STEM < "人情" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_人情_n_rel" ].
+
+鬼_n := common-noun-lex &
+  [ STEM < "鬼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_鬼_n_rel" ].
+
+頸_n := common-noun-lex &
+  [ STEM < "頸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_頸_n_rel" ].
+
+面子_n := common-noun-lex &
+  [ STEM < "面子" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_面子_n_rel" ].
+
+類_n := common-noun-lex &
+  [ STEM < "類" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_類_n_rel" ].
+
+相_n := common-noun-lex &
+  [ STEM < "相" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_相_n_rel" ].
+
+夜_n := common-noun-lex &
+  [ STEM < "夜" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_夜_n_rel" ].
+
+嘢食_n := common-noun-lex &
+  [ STEM < "嘢食" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_嘢食_n_rel" ].
+
+租_vt := simple_transitive-verb-lex &
+  [ STEM < "租" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_租_v_rel" ].
+
+迷_vt := simple_transitive-verb-lex &
+  [ STEM < "迷" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_迷_v_rel" ].
+
+創新_a := pred-adj-optspr-lex &
+  [ STEM < "創新" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_創新_a_rel" ].
+
+溫暖_a := pred-adj-optspr-lex &
+  [ STEM < "溫暖" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_溫暖_a_rel" ].
+
+濕_a := pred-adj-optspr-lex &
+  [ STEM < "濕" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_濕_a_rel" ].
+
+流行_a := pred-adj-optspr-lex &
+  [ STEM < "流行" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_流行_a_rel" ].
+
+失意_a := pred-adj-optspr-lex &
+  [ STEM < "失意" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_失意_a_rel" ].
+
+乾淨_a := pred-adj-optspr-lex &
+  [ STEM < "乾淨" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_乾淨_a_rel" ].
+
+唔好意思_a := pred-adj-optspr-lex &
+  [ STEM < "唔好意思" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔好意思_a_rel" ].
+
+一年一度_a := pred-adj-optspr-lex &
+  [ STEM < "一年一度" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一年一度_a_rel" ].
+
+明明_adv := int-adv-vp-pre-lex &
+  [ STEM < "明明" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_明明_a_rel" ].
+
+提早_adv := int-adv-vp-pre-lex &
+  [ STEM < "提早" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_提早_a_rel" ].
+
+陣間_adv := int-adv-vp-pre-lex &
+  [ STEM < "陣間" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_陣間_a_rel" ].
+
+一陣間_adv := int-adv-vp-pre-lex &
+  [ STEM < "一陣間" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一陣間_a_rel" ].
+
+多少_adv := int-adv-vp-pre-lex &
+  [ STEM < "多少" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_多少_a_rel" ].
+
+照樣_adv := int-adv-vp-pre-lex &
+  [ STEM < "照樣" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_照樣_a_rel" ].
+
+眨下眼_adv := int-adv-vp-pre-lex &
+  [ STEM < "眨下眼" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_眨下眼_a_rel" ].
+
+現在_tm := time-noun-lex &
+  [ STEM < "現在" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_現在_n_rel" ].
+
+樓上_loc := localizer-noun-lex &
+  [ STEM < "樓上" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_樓上_n_rel" ].
+
+樓下_loc := localizer-noun-lex &
+  [ STEM < "樓下" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_樓下_n_rel" ].
+
+死_int := interj-lex &
+  [ STEM < "死" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_死_x_rel" ].
+
+遞_vt := simple_transitive-verb-lex &
+""" pass, hand: 遞 咗 枝 煙 畀 李四 (the thing passed as the only object).  2026-12-01: this parsed only with 枝 煙 as a compound, while 枝 was also a noun """
+  [ STEM < "遞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_遞_v_rel" ].

@@ -432,10 +432,6 @@
   [ STEM < "死" >,
     SYNSEM.LKEYS.KEYREL.PRED "_死_a_rel" ].
 
-相_n := unknown-noun-lex &  ; guess:n guess-upos; photograph
-  [ STEM < "相" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_相_n_rel" ].
-
 種_vt := simple_transitive-verb-lex &  ; 种 v_np_le used; type
   [ STEM < "種" >,
     SYNSEM.LKEYS.KEYREL.PRED "_種_v_rel" ].
@@ -1096,10 +1092,6 @@
   [ STEM < "后羿" >,
     SYNSEM.LKEYS.KEYREL.PRED "_后羿_n_rel" ].
 
-嘢食_n := unknown-noun-lex &  ; guess:n guess-eng; food
-  [ STEM < "嘢食" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_嘢食_n_rel" ].
-
 國籍_n := common-noun-lex &  ; dict:n wn
   [ STEM < "國籍" >,
     SYNSEM.LKEYS.KEYREL.PRED "_國籍_n_rel" ].
@@ -1655,10 +1647,6 @@ Putti_pn := proper-noun-lex &  ; Putti n_-_pn_le name; Putti
 枝_cl := classifier-lex &  ; 枝 c_-_le used; (measure)
   [ STEM < "枝" >,
     SYNSEM.LKEYS.KEYREL.PRED "_枝_x_rel" ].
-
-枝_n := common-noun-lex &  ; 枝 n_-_le used; (measure)
-  [ STEM < "枝" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_枝_n_rel" ].
 
 椰子_n := common-noun-lex &  ; 椰子 n_-_le used; coconut
   [ STEM < "椰子" >,
@@ -2688,10 +2676,6 @@ Eason_pn := unknown-name-lex &  ; guess:pn guess-upos
   [ STEM < "實在" >,
     SYNSEM.LKEYS.KEYREL.PRED "_實在_a_rel" ].
 
-審美_a := pred-adj-optspr-lex &  ; dict:a cccanto
-  [ STEM < "審美" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_審美_a_rel" ].
-
 射_vt := simple_transitive-verb-lex &  ; 射 guess:v guess-cmn; shoot
   [ STEM < "射" >,
     SYNSEM.LKEYS.KEYREL.PRED "_射_v_rel" ].
@@ -2948,10 +2932,6 @@ Eason_pn := unknown-name-lex &  ; guess:pn guess-upos
   [ STEM < "骨頭" >,
     SYNSEM.LKEYS.KEYREL.PRED "_骨頭_n_rel" ].
 
-鬼_n := unknown-noun-lex &  ; guess:n guess-upos
-  [ STEM < "鬼" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_鬼_n_rel" ].
-
 黃_n := common-noun-lex &  ; 黄 n_-_le pos; yellow
   [ STEM < "黃" >,
     SYNSEM.LKEYS.KEYREL.PRED "_黃_n_rel" ].
@@ -3087,10 +3067,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 外國_n := common-noun-lex &  ; 外国 n_-_le used; foreign country
   [ STEM < "外國" >,
     SYNSEM.LKEYS.KEYREL.PRED "_外國_n_rel" ].
-
-夜_n := unknown-noun-lex &  ; guess:n guess-eng; night
-  [ STEM < "夜" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_夜_n_rel" ].
 
 大嗌_n := common-noun-lex &  ; dict:n wn; shout
   [ STEM < "大嗌" >,
@@ -3283,10 +3259,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 洗手_vt := simple_transitive-verb-lex &  ; dict:v cccanto; wash hands
   [ STEM < "洗手" >,
     SYNSEM.LKEYS.KEYREL.PRED "_洗手_v_rel" ].
-
-濕_vt := simple_transitive-verb-lex &  ; 弄湿 guess:v guess-cmn; wet
-  [ STEM < "濕" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_濕_v_rel" ].
 
 炎帝_pn := proper-noun-lex &  ; 炎帝 n_-_pn_le name; Yan Emperor
   [ STEM < "炎帝" >,
@@ -4155,10 +4127,6 @@ An鴨_pn := proper-noun-lex &  ; An鸭 n_-_pn_le name; An Duck
 經過_vt := simple_transitive-verb-lex &  ; 经过 v_np_le pos; experence
   [ STEM < "經過" >,
     SYNSEM.LKEYS.KEYREL.PRED "_經過_v_rel" ].
-
-繩_n := unknown-noun-lex &  ; guess:n guess-eng; string
-  [ STEM < "繩" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_繩_n_rel" ].
 
 美國_pn := proper-noun-lex &  ; 美国 n_-_l_pn_le used
   [ STEM < "美國" >,
@@ -5068,10 +5036,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
   [ STEM < "正正" >,
     SYNSEM.LKEYS.KEYREL.PRED "_正正_a_rel" ].
 
-每個_n := unknown-noun-lex &  ; guess:n guess-default; every
-  [ STEM < "每個" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_每個_n_rel" ].
-
 比較_deg := deg-adv-lex &  ; 比较 adv_-_deg-pre_le used; comparatively
   [ STEM < "比較" >,
     SYNSEM.LKEYS.KEYREL.PRED "_比較_x_deg_rel" ].
@@ -5111,10 +5075,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
 温泉_n := common-noun-lex &  ; 温泉 n_-_le single; hot spring
   [ STEM < "温泉" >,
     SYNSEM.LKEYS.KEYREL.PRED "_温泉_n_rel" ].
-
-準備好_vt := simple_transitive-verb-lex &  ; 准备好 v_np_le used; well prepared
-  [ STEM < "準備好" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_準備好_v_rel" ].
 
 滋滋_n := unknown-noun-lex &  ; guess:n guess-default; Buzz Buzz!
   [ STEM < "滋滋" >,
@@ -5507,10 +5467,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
 跳飛機_n := unknown-noun-lex &  ; guess:n guess-eng; hopscotch
   [ STEM < "跳飛機" >,
     SYNSEM.LKEYS.KEYREL.PRED "_跳飛機_n_rel" ].
-
-迷_a := pred-adj-optspr-lex &  ; guess:a guess-eng; attracted
-  [ STEM < "迷" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_迷_a_rel" ].
 
 進程_n := common-noun-lex &  ; dict:n wn
   [ STEM < "進程" >,
@@ -7576,10 +7532,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "習慣" >,
     SYNSEM.LKEYS.KEYREL.PRED "_習慣_n_rel" ].
 
-翼_n := unknown-noun-lex &  ; 翅膀 guess:n guess-cmn; wing
-  [ STEM < "翼" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_翼_n_rel" ].
-
 老人家_n := common-noun-lex &  ; 老人家 n_-_le used; elderly
   [ STEM < "老人家" >,
     SYNSEM.LKEYS.KEYREL.PRED "_老人家_n_rel" ].
@@ -8076,10 +8028,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "陌生人" >,
     SYNSEM.LKEYS.KEYREL.PRED "_陌生人_n_rel" ].
 
-陣間_n := unknown-noun-lex &  ; guess:n guess-upos
-  [ STEM < "陣間" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_陣間_n_rel" ].
-
 除_vt := simple_transitive-verb-lex &  ; 脱 v_np_le aligned-single; take off
   [ STEM < "除" >,
     SYNSEM.LKEYS.KEYREL.PRED "_除_v_rel" ].
@@ -8139,10 +8087,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 頂帽_n := common-noun-lex &  ; 帽子 n_-_le aligned-used
   [ STEM < "頂帽" >,
     SYNSEM.LKEYS.KEYREL.PRED "_頂帽_n_rel" ].
-
-頸_n := unknown-noun-lex &  ; guess:n guess-eng; neck
-  [ STEM < "頸" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_頸_n_rel" ].
 
 願意_vc := control-verb-lex &  ; 愿意 v_vp_sequi_le used
   [ STEM < "願意" >,
@@ -8427,10 +8371,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 一家大細_n := unknown-noun-lex &  ; guess:n guess-default; the whole family
   [ STEM < "一家大細" >,
     SYNSEM.LKEYS.KEYREL.PRED "_一家大細_n_rel" ].
-
-一年一度_n := unknown-noun-lex &  ; guess:n guess-default; annual
-  [ STEM < "一年一度" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一年一度_n_rel" ].
 
 一度_n := unknown-noun-lex &  ; 地方 guess:n guess-cmn; one place
   [ STEM < "一度" >,
@@ -8808,10 +8748,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "人世間" >,
     SYNSEM.LKEYS.KEYREL.PRED "_人世間_n_rel" ].
 
-人情_n := unknown-noun-lex &  ; guess:n guess-upos
-  [ STEM < "人情" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_人情_n_rel" ].
-
 人盡皆知_a := pred-adj-optspr-lex &  ; dict:a wn; everyone knows
   [ STEM < "人盡皆知" >,
     SYNSEM.LKEYS.KEYREL.PRED "_人盡皆知_a_rel" ].
@@ -8895,10 +8831,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 你眼望我眼_n := unknown-noun-lex &  ; guess:n guess-default; looking at each other
   [ STEM < "你眼望我眼" >,
     SYNSEM.LKEYS.KEYREL.PRED "_你眼望我眼_n_rel" ].
-
-來回_n := unknown-noun-lex &  ; guess:n guess-default; back and forth
-  [ STEM < "來回" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_來回_n_rel" ].
 
 例子_n := common-noun-lex &  ; 例子 n_-_le used
   [ STEM < "例子" >,
@@ -9435,10 +9367,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 勝_vt := simple_transitive-verb-lex &  ; 胜 v_np_le used; win
   [ STEM < "勝" >,
     SYNSEM.LKEYS.KEYREL.PRED "_勝_v_rel" ].
-
-勝利_a := pred-adj-optspr-lex &  ; 胜利 a_-_pred_le single
-  [ STEM < "勝利" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_勝利_a_rel" ].
 
 勞作_n := unknown-noun-lex &  ; guess:n guess-eng; craft
   [ STEM < "勞作" >,
@@ -10104,10 +10032,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "多好" >,
     SYNSEM.LKEYS.KEYREL.PRED "_多好_n_rel" ].
 
-多少_n := unknown-noun-lex &  ; guess:n guess-default; more or less
-  [ STEM < "多少" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_多少_n_rel" ].
-
 多數_pr := pronoun-noun-lex &  ; 多数 n_-_indef-pr_le used
   [ STEM < "多數" >,
     SYNSEM.LKEYS.KEYREL.PRED "_多數_n_rel" ].
@@ -10239,10 +10163,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 太陽眼鏡_n := unknown-noun-lex &  ; guess:n guess-eng; sunglasses
   [ STEM < "太陽眼鏡" >,
     SYNSEM.LKEYS.KEYREL.PRED "_太陽眼鏡_n_rel" ].
-
-失意_vi := simple_intransitive-verb-lex &  ; 失意 v_-_le single; disheartened
-  [ STEM < "失意" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_失意_v_rel" ].
 
 失業_a := pred-adj-optspr-lex &  ; 失业 a_-_pred_le single
   [ STEM < "失業" >,
@@ -10591,10 +10511,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 尺寸_n := common-noun-lex &  ; dict:n wn
   [ STEM < "尺寸" >,
     SYNSEM.LKEYS.KEYREL.PRED "_尺寸_n_rel" ].
-
-尾指_n := unknown-noun-lex &  ; guess:n guess-eng; little finger
-  [ STEM < "尾指" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_尾指_n_rel" ].
 
 局內人_n := unknown-noun-lex &  ; 局 guess:n guess-cmn; insiders
   [ STEM < "局內人" >,
@@ -11392,10 +11308,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "提及" >,
     SYNSEM.LKEYS.KEYREL.PRED "_提及_v_rel" ].
 
-提早_n := unknown-noun-lex &  ; guess:n guess-eng; in advance
-  [ STEM < "提早" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_提早_n_rel" ].
-
 提議_vt := simple_transitive-verb-lex &  ; 提议 v_np_le used; propose
   [ STEM < "提議" >,
     SYNSEM.LKEYS.KEYREL.PRED "_提議_v_rel" ].
@@ -12112,14 +12024,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "樂於助人" >,
     SYNSEM.LKEYS.KEYREL.PRED "_樂於助人_n_rel" ].
 
-樓上_n := unknown-noun-lex &  ; guess:n guess-eng; upstairs
-  [ STEM < "樓上" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_樓上_n_rel" ].
-
-樓下_n := unknown-noun-lex &  ; guess:n guess-eng; downstairs
-  [ STEM < "樓下" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_樓下_n_rel" ].
-
 標楷_pn := proper-noun-lex &  ; 标楷 n_-_pn_le name; BiauKai
   [ STEM < "標楷" >,
     SYNSEM.LKEYS.KEYREL.PRED "_標楷_n_rel" ].
@@ -12604,10 +12508,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "溝通" >,
     SYNSEM.LKEYS.KEYREL.PRED "_溝通_v_rel" ].
 
-溫暖_vt := simple_transitive-verb-lex &  ; 温暖 v_np_le single
-  [ STEM < "溫暖" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_溫暖_v_rel" ].
-
 溫柔_a := pred-adj-optspr-lex &  ; dict:a wn
   [ STEM < "溫柔" >,
     SYNSEM.LKEYS.KEYREL.PRED "_溫柔_a_rel" ].
@@ -12763,10 +12663,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 照明_vt := simple_transitive-verb-lex &  ; guess:v guess-eng; illuminate
   [ STEM < "照明" >,
     SYNSEM.LKEYS.KEYREL.PRED "_照明_v_rel" ].
-
-照樣_n := unknown-noun-lex &  ; guess:n guess-default; in the same way
-  [ STEM < "照樣" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_照樣_n_rel" ].
 
 照顧自己_vt := simple_transitive-verb-lex &  ; 照顾 guess:v guess-cmn
   [ STEM < "照顧自己" >,
@@ -12983,10 +12879,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 班次_n := common-noun-lex &  ; dict:n cccanto; schedule
   [ STEM < "班次" >,
     SYNSEM.LKEYS.KEYREL.PRED "_班次_n_rel" ].
-
-現在_n := unknown-noun-lex &  ; guess:n guess-upos
-  [ STEM < "現在" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_現在_n_rel" ].
 
 球隊_n := common-noun-lex &  ; 球队 n_-_le used
   [ STEM < "球隊" >,
@@ -13284,10 +13176,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "眨下" >,
     SYNSEM.LKEYS.KEYREL.PRED "_眨下_n_rel" ].
 
-眨下眼_n := unknown-noun-lex &  ; guess:n guess-default; in the blink of an eye
-  [ STEM < "眨下眼" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_眨下眼_n_rel" ].
-
 眨眼_vt := simple_transitive-verb-lex &  ; dict:v wn; blink
   [ STEM < "眨眼" >,
     SYNSEM.LKEYS.KEYREL.PRED "_眨眼_v_rel" ].
@@ -13471,10 +13359,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 秘魯_pn := proper-noun-lex &  ; 秘鲁 n_-_l_pn_le single
   [ STEM < "秘魯" >,
     SYNSEM.LKEYS.KEYREL.PRED "_秘魯_n_rel" ].
-
-租_n := unknown-noun-lex &  ; guess:n guess-upos
-  [ STEM < "租" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_租_n_rel" ].
 
 移民_vt := simple_transitive-verb-lex &  ; 移民 v_np_le pos
   [ STEM < "移民" >,
@@ -15580,10 +15464,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "非建制派" >,
     SYNSEM.LKEYS.KEYREL.PRED "_非建制派_a_rel" ].
 
-面子_n := unknown-noun-lex &  ; guess:n guess-eng; face
-  [ STEM < "面子" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_面子_n_rel" ].
-
 面對_vt := simple_transitive-verb-lex &  ; dict:v wn; to confront
   [ STEM < "面對" >,
     SYNSEM.LKEYS.KEYREL.PRED "_面對_v_rel" ].
@@ -15651,10 +15531,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 顏料_n := common-noun-lex &  ; dict:n wn; pigment
   [ STEM < "顏料" >,
     SYNSEM.LKEYS.KEYREL.PRED "_顏料_n_rel" ].
-
-類_n := unknown-noun-lex &  ; 鸟类 guess:n guess-cmn; kind
-  [ STEM < "類" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_類_n_rel" ].
 
 風格_n := common-noun-lex &  ; 风格 n_-_le single
   [ STEM < "風格" >,
