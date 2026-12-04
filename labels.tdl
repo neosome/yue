@@ -47,6 +47,11 @@ intj-label := label &
   [ SYNSEM.LOCAL.CAT.HEAD interj,
     LABEL-NAME "Intj" ].
 
+; a noun phrase used as a call (爺爺 ， ...)
+voc-label := label &
+  [ SYNSEM.LOCAL.CAT.HEAD vocative-head,
+    LABEL-NAME "Voc" ].
+
 ; 嘅 before a noun (嘅_rel); it must come before asp-marker-label
 ge-marker-label := label &
   [ STEM < "嘅" >,
