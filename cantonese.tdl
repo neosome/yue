@@ -3556,6 +3556,11 @@ A fragment followed by a sentence-final particle.
 <ex> 媽媽 呀
 <ex> 點解 呀
 <nex> 呀 媽媽
+<nex> 媽媽 咗
+
+2026-12-04: the particle is picked by what it takes (a phrase; aspect
+markers and verbal particles take a word), not by its lexical type, so
+that a final mark with a closing quotation mark on it also fits.
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head & [ MOD < > ],
                            VAL [ SUBJ < >,
@@ -3572,8 +3577,9 @@ A fragment followed by a sentence-final particle.
     ARGS < [ SYNSEM [ LOCAL [ CAT.HEAD #head & fragment-head,
                               CONT.HOOK #fhook ],
                       PUNCTUATED - ] ],
-           sentence-marker &
-           [ SYNSEM [ LOCAL [ CAT.VAL.COMPS < [ LOCAL.CONT.HOOK #fhook ] >,
+           [ SYNSEM [ LOCAL [ CAT [ HEAD marker,
+                                    VAL.COMPS < phr-synsem &
+                                                [ LOCAL.CONT.HOOK #fhook ] > ],
                               CONT.HOOK #mhook ],
                       PUNCTUATED #punct ] ] > ].
 
@@ -6288,59 +6294,94 @@ or a doubled noun (redup-noun-lex-rule).
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Quotation marks and the colon (2026-12-04)
 ;;;
-;;; The marks are words with no relation, as the ERG's quotation marks
-;;; and colon add no predicate (there they are affixes on the token;
-;;; here punctuation marks are tokens).  Zhong gives each mark a relation
-;;; with the mark as CARG.  Direct speech is the clause complement of the
-;;; verb of saying, as in the ERG.
+;;; After the ERG (2025), where each punctuation mark is a token that
+;;; attaches to the word beside it (pct-hd_c, hd-pct_c) and adds no
+;;; predicate.  A quotation is not a constituent: the opening mark is on
+;;; its first word and the closing mark on its last, so a quotation that
+;;; runs over several sentences needs no matching mark in each
+;;; (佢 話 「 我 食 蘋果 。 and then 你 食 麵 。 」).  The colon has a
+;;; predicate, as the ERG's does (_colon_p_namely).  Zhong gives each
+;;; mark a relation with the mark as CARG.
+;;;
+;;; Sentence-final marks still attach to the clause (punct-end-lex), so a
+;;; final mark inside the quotation closes the whole sentence: in 佢 話
+;;; 「 我 食 蘋果 。 」 the complement of 話 is 「 我 食 蘋果, and 。 with
+;;; its closing mark attaches above.
 
 lquote-mark-lex := empty-marker-lex.
 rquote-mark-lex := empty-marker-lex.
-colon-mark-lex := empty-marker-lex.
 
-quote-phrase := basic-ternary-phrase &
+punct-word-phrase := phrase &
 """
-A quoted word, phrase or sentence: the marks add nothing, and the result
-is what was quoted, not yet punctuated (the quotation's own final mark
-is inside).
-
-<ex> 「 佢 跑 。 」
-<ex> 佢 話 「 我 食 蘋果 。 」
-<nex> 「 佢 跑 。
-<nex> 佢 跑 。 」
+A word with a punctuation mark beside it.  The mark adds nothing.
 """
-  [ SYNSEM [ LOCAL [ CAT #cat,
-                     COORD - ],
-             NON-LOCAL #nonloc,
-             PUNCTUATED - ],
-    C-CONT [ HOOK #hook,
-             RELS.LIST < >,
+  [ INFLECTED infl-satisfied,
+    C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
-             ICONS.LIST < > ],
+             ICONS.LIST < > ] ].
+
+lquote-word-phrase := punct-word-phrase &
+"""
+An opening quotation mark and the word after it: the result is that
+word.  ERG: pct-hd_c with dqleft_pct.
+
+<ex> 「 佢 跑
+<ex> 佢 話 「 我 食 蘋果
+<nex> 佢 跑 「
+"""
+  [ SYNSEM #synsem,
     ARGS < lquote-mark-lex,
-           [ SYNSEM [ LOCAL [ CAT #cat,
-                              COORD -,
-                              CONT.HOOK #hook ],
-                      NON-LOCAL #nonloc & non-local-none ] ],
+           [ SYNSEM #synsem,
+             INFLECTED infl-satisfied ] > ].
+
+lquote-word-word-phrase := lquote-word-phrase &
+  [ ARGS < [ ], word-or-lexrule > ].
+
+lquote-word-rquote-phrase := lquote-word-phrase &
+"""
+A word with both marks: the closing mark attaches first, as in the ERG.
+
+<ex> 佢 講 「 早晨 」
+"""
+  [ ARGS < [ ], rquote-word-phrase > ].
+
+rquote-word-phrase := punct-word-phrase &
+"""
+A word and a closing quotation mark after it: the result is that word.
+The word can be a sentence-final mark.  ERG: hd-pct_c with dqright_pct.
+
+<ex> 佢 跑 」
+<ex> 佢 跑 。 」
+<ex> 佢 話 ： 「 我 食 蘋果 。 」
+<nex> 」 佢 跑
+"""
+  [ SYNSEM #synsem,
+    ARGS < word-or-lexrule & [ SYNSEM #synsem,
+                               INFLECTED infl-satisfied ],
            rquote-mark-lex > ].
 
-colon-quote-phrase := basic-binary-phrase &
+colon-marker-lex := verbal-marker & norm-sem-lex-item &
 """
-A colon before a quotation: 話 ： 「 ... 」.
+The colon after a verb, before what is said or listed: 話 ： 「 ... 」.
+It adds a relation on the verb's event.  ERG: colon_namely_pp
+(pp_-_i-cln_le), a modifier of the verb with _colon_p_namely.  The
+ERG's other colons (before a noun phrase, between two clauses, as a
+copula) are not covered.  Of 940 colons in the corpus, 643 are before
+an opening quotation mark, most after 話, 講, 問, 答.
 
+<ex> 佢 話 ： 我 食 蘋果
 <ex> 佢 話 ： 「 我 食 蘋果 。 」
-<nex> 佢 話 ： 我 食 蘋果 貓
+<nex> 佢 ： 話 我 食 蘋果
+<nex> ： 佢 話 我 食 蘋果
 """
-  [ SYNSEM [ LOCAL [ CAT #cat,
-                     COORD - ],
-             NON-LOCAL #nonloc,
-             PUNCTUATED - ],
-    C-CONT [ HOOK #hook,
-             RELS.LIST < >,
-             HCONS.LIST < >,
-             ICONS.LIST < > ],
-    ARGS < colon-mark-lex,
-           quote-phrase &
-           [ SYNSEM [ LOCAL [ CAT #cat,
-                              CONT.HOOK #hook ],
-                      NON-LOCAL #nonloc ] ] > ].
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT.VAL [ COMPS < lex-synsem &
+                                       [ MODIFIED notmod,
+                                         LOCAL [ CAT [ HEAD verb,
+                                                       VAL.SPEC #spec ],
+                                                 CONT.HOOK [ LTOP #lbl,
+                                                             INDEX #arg1 ] ] ] >,
+                               SPEC #spec ],
+                     CONT.RELS.LIST < [ LBL #lbl,
+                                        ARG1 #arg1 ] > ],
+             LKEYS.KEYREL arg1-ev-relation ] ].

@@ -219,5 +219,6 @@ voc-frag-interj := voc-frag-interj-phrase.
 
 voc-bare-frag := voc-bare-frag-phrase.
 
-quote := quote-phrase.
-colon-quote := colon-quote-phrase.
+lquote-word := lquote-word-word-phrase.
+lquote-word-rquote := lquote-word-rquote-phrase.
+rquote-word := rquote-word-phrase.
