@@ -8117,9 +8117,18 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "填平" >,
     SYNSEM.LKEYS.KEYREL.PRED "_填平_v_rel" ].
 
-唔見_vt := simple_transitive-verb-lex &
+; 2026-12-04 (Francis Bond): 貓貓 唔見 咗 "the cat has gone missing" has the
+; cat as ARG1 of the intransitive verb; the transitive "lose" has its own
+; predicate, as the ERG's _break_v_1 and _break_v_cause.  Its object is
+; not dropped: with a dropped object 貓貓 唔見 咗 was also "the cat lost
+; something", and that was the reading stored for both corpus clauses.
+唔見_vi := simple_intransitive-verb-lex &
   [ STEM < "唔見" >,
     SYNSEM.LKEYS.KEYREL.PRED "_唔見_v_rel" ].
+
+唔見_vt := strict_transitive-verb-lex &
+  [ STEM < "唔見" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_唔見_v_cause_rel" ].
 
 倒_vt := simple_transitive-verb-lex &
   [ STEM < "倒" >,
