@@ -4821,6 +4821,51 @@ takes those predicates.
   [ SYNSEM.LOCAL [ CAT.VAL.COMPS < [ ], [ LOCAL.CONT.HOOK.LTOP #ltop ] >,
                    CONT.HOOK.LTOP #ltop ] ].
 
+focus-clause-verb-lex := basic-verb-lex-super & single-rel-lex-item &
+                         norm-ltop-lex-item & no-icons-lex-item &
+                         non-mod-lex-item & basic-non-wh-word-lex &
+                         non-local-none-lex-item &
+"""
+係 (also 係咪, and 係唔係 by the A-not-A rule) before a whole clause: "it
+is (the case) that ...", 係唔係 你 肚餓 ， 食 咗 貓貓 啊 "is it that you
+were hungry and ate the cat?" (2026-12-04, from the story hbl256).  The
+clause is the one argument of the predicate of emphatic 係 (係_aux, which
+takes a verb phrase and raises its subject), under a qeq.  There is no
+subject.  Beside the cleft (cleft-verb-lex), which puts the noun phrase
+after 係 in focus: 係 你 食 咗 貓貓 has both, focus on 你 and on the
+whole clause.  No aspect marker, as on the auxiliaries.  The clause has
+its subject, or is a coordination ([ SDROP - ]): with no subject, 係 食
+咗 蘋果 is emphatic 係.
+
+<ex> 係唔係 你 肚餓 ， 食 咗 貓貓 啊
+<ex> 係 你 肚餓
+<ex> 佢 係 食 咗 蘋果
+<ex> 係 食 咗 蘋果
+<ex> 都 係 食 咗 蘋果
+<nex> 你 肚餓 係
+<nex> 係 咗 你 肚餓
+"""
+  [ ARG-ST < #clause &
+             [ OPT -,
+               SDROP -,
+               LOCAL [ CAT [ HEAD +vj,
+                             VAL [ SUBJ < >,
+                                   COMPS < > ] ],
+                       CONT.HOOK.LTOP #larg ] ] >,
+    SYNSEM [ LOCAL [ CAT [ HEAD [ INIT +,
+                                  SERIAL -,
+                                  DIR - ],
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 COMPS < #clause > ] ],
+                     CONT [ HOOK.INDEX #event & [ E.ASPECT no-aspect ],
+                            HCONS.LIST < qeq &
+                                         [ HARG #harg,
+                                           LARG #larg ] > ] ],
+             LKEYS.KEYREL arg1-ev-relation &
+                          [ ARG0 #event,
+                            ARG1 #harg ] ] ].
+
 neg-cleft-verb-lex := cleft-verb-super & single-rel-lex-item &
                       norm-ltop-lex-item &
 """
@@ -6522,6 +6567,15 @@ lex-item :+ [ SYNSEM.MKD - ].
 head-marker-phrase :+ [ SYNSEM.MKD + ].
 basic-head-opt-comp-phrase :+ [ HEAD-DTR.SYNSEM.MKD - ].
 
+;;; SDROP: + on a clause whose subject was dropped at its top
+;;; (2026-12-04).  係_vs (focus-clause-verb-lex) does not take one: 係 食
+;;; 咗 蘋果 is emphatic 係 (係_aux) with its own subject dropped, and with
+;;; both it had two derivations and one MRS.  Not passed up by the rules
+;;; that build on such a clause, where the two derivations remain.
+synsem :+ [ SDROP bool ].
+basic-head-opt-subj-phrase :+ [ SYNSEM.SDROP + ].
+adj-opt-subj-phrase :+ [ SYNSEM.SDROP + ].
+
 ;;; RQUOTE: the sign ends in a closing quotation mark (2026-12-04), so
 ;;; that what is said can be told from any clause before a comma (the
 ;;; said-first rules).  Passed up from the last daughter.
@@ -6976,6 +7030,8 @@ in tests/yue-punct-items.txt: 「 我 食 蘋果 。 」 佢 話.
 ; ？ 」 the question is the quoted clause and not the whole sentence.
 clause-comp-verb-lex :+
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ RFINAL settled-rfinal ] > ].
+focus-clause-verb-lex :+
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ RFINAL settled-rfinal ] > ].
 colon-label-lex :+
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ RFINAL settled-rfinal ] > ].
 vp-comp-verb :+
@@ -6987,6 +7043,7 @@ basic-obj-control-verb-lex :+
 adjpart-lex :+ [ SYNSEM.LEXID other-lexid ].
 approx-link-lex :+ [ SYNSEM.LEXID other-lexid ].
 cleft-verb-lex :+ [ SYNSEM.LEXID other-lexid ].
+focus-clause-verb-lex :+ [ SYNSEM.LEXID other-lexid ].
 clock-minute-lex :+ [ SYNSEM.LEXID other-lexid ].
 colon-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
 comma-mark-lex :+ [ SYNSEM.LEXID other-lexid ].

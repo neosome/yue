@@ -8490,3 +8490,14 @@ check_vo := simple_transitive-verb-lex &
 """ /miu1/ miaow, as a cry; the generated 喵_n is the noun """
   [ STEM < "喵" >,
     SYNSEM.LKEYS.KEYREL.PRED "_喵_x_rel" ].
+
+係_vs := focus-clause-verb-lex &
+""" /hai6/ it is that ...: 係唔係 你 肚餓 ， 食 咗 貓貓 啊 """
+  [ STEM < "係" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_係_v_focus_rel" ].
+
+係咪_vs := focus-clause-verb-lex &
+""" /hai6 mai6/ is it that ...: 係咪 你 食 咗 貓貓 """
+  [ STEM < "係咪" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_係_v_focus_rel" ].
+
