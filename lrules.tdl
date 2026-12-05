@@ -1,1 +1,9 @@
 ;;; -*- Mode: TDL; Coding: utf-8 -*-
+
+dir-comp-intrans-lr := dir-comp-intrans-lex-rule.
+
+dir-comp-trans-bare-lr := dir-comp-trans-bare-lex-rule.
+
+dir-comp-trans-dir-lr := dir-comp-trans-dir-lex-rule.
+
+dir-comp-trans-loc-lr := dir-comp-trans-loc-lex-rule.

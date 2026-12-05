@@ -33,8 +33,8 @@ POLAR is used to show polar questions, made by A-not-A or -maa3/me1/aa4 or ding6
 
 SERIAL is - on verbs that cannot be the first verb of a serial verb
        phrase (see vp2-top-coord-rule)
-DIR is + on directional verbs, which can follow a bare motion verb
-    (see vp2-top-dir-coord-rule)
+DIR is + on directional verbs, which can be the directional complement
+    of a verb (see dir-comp-lex-rule)
 VOC is - on noun phrases that cannot be a call (see voc-np-phrase)
 ASPHOST is - on verbs that take no aspect marker and have no event of
         their own to say so with (the cleft verbs, see cleft-verb-super)
@@ -440,7 +440,8 @@ transitive-verb-lex := verb-lex & transitive-lex-item &
     SYNSEM.LOCAL.CAT [ VAL.COMPS < #comps >,
                        HEAD.INIT + ] ].
 
-simple_intransitive-verb-lex := intransitive-verb-lex.
+simple_intransitive-verb-lex := intransitive-verb-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 
 opt-obj-verb-lex := transitive-verb-lex &
 """
@@ -459,16 +460,12 @@ strict_transitive-verb-lex := transitive-verb-lex &
 loc-verb-lex := transitive-verb-lex &
 """
 喺 "be at" (2026-11-28).  Its place cannot be dropped.  It is [ DIR + ],
-as the directional verbs are, so that it can follow a bare verb
-(vp2-top-dir-coord-rule): 坐 喺 梳化 "sit on the sofa", 住 喺 香港 "live
-in Hong Kong", 瞓 喺 草 度.  The two verbs are two events joined by
-serial_rel, and they share the subject: who sits is who is on the sofa.
-The first verb is a bare intransitive verb; it is not limited to verbs
-of posture (坐, 瞓, 企, 住), which are the ones found before 喺 in the
-corpus.  Not covered: a verb of putting whose object is elsewhere (將 啲
-嘢 放 喺 個 盒 度), where the thing put is in the box, not the one who
-puts it.  This needs an analysis in which the place is a complement of
-the first verb.
+as the directional verbs are, so that it can be the complement of a verb
+(dir-comp-lex-rule, 2026-12-05): 坐 喺 梳化 "sit on the sofa", 住 喺 香港
+"live in Hong Kong", 瞓 喺 草 度.  Who sits is who is on the sofa; with
+a verb of putting, the thing put is what is there (放 蘋果 喺 餐廳).  The
+first verb is one of those that take a directional (dir-host-lex).  Not
+covered: the thing put before the verb with 將 (將 啲 嘢 放 喺 個 盒 度).
 
 <ex> 佢 坐 喺 餐廳
 <ex> 佢 住 喺 日本
@@ -4707,33 +4704,205 @@ the second daughter of this rule.
 
 dir-verb-lex := opt-obj-verb-lex &
 """
-Directional verbs (上, 落, 入, 出, 過, 返, 到, 去, 嚟) with the place as
-object, which can be dropped.  [ DIR + ] lets them follow a bare motion
-verb (vp2-top-dir-coord-rule).  Zhong has no class of directional verbs
-yet (its general resultative rules are switched off until there is one).
+Directional verbs (上, 落, 入, 出, 過, 返, 到, 去, 嚟, and their compounds
+with 嚟 and 去: 出嚟, 入去) with the place as object, which can be
+dropped.  [ DIR + ] lets them be the directional
+complement of a verb (dir-comp-lex-rule).  Zhong has no class of
+directional verbs.
 
 <ex> 佢 上 天空
 <ex> 佢 搭 車 去
+<ex> 佢 出嚟
+<ex> 佢 入去 餐廳
 """
   [ SYNSEM.LOCAL.CAT.HEAD.DIR + ].
 
-vp2-top-dir-coord-rule := vp2-top-coord-rule &
-"""
-A bare intransitive verb followed by a directional verb and its place:
-飛 上 天空 'fly up into the sky'.  The other serial rules need the first
-verb to have a complement or a marker; this one is limited to
-directional verbs.  The two verbs are two events joined as in the other
-serial verb phrases; a directional complement analysis is left for later.
+; Verbs that take a clause, a verb phrase or two objects are not
+; directional, so they are not directional complements.
+clause-comp-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+vp-comp-verb :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+basic-obj-control-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+ditrans-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+inner-aspect-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 
+motion-verb-lex := intransitive-verb-lex &
+"""
+Intransitive verbs that take a directional complement
+(dir-comp-intrans-lex-rule): verbs of moving (行, 飛, 跌) and of posture
+before 喺 (坐, 瞓, 企).  The rule finds them by their LEXID
+(dir-host-lexid).  The list is from the verbs found before a directional
+verb in the corpus, chosen by Francis Bond and Claude from the strings;
+not yet checked by a speaker.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+
+move-verb-lex := opt-obj-verb-lex &
+"""
+Transitive verbs that take a directional complement
+(dir-comp-trans-lex-rule): verbs of moving or producing something (攞,
+放, 搬, 整, 講).  See motion-verb-lex.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+
+dir-vpart-lex := vpart-lex &
+"""
+The compound directionals as particles, after a verb that takes no
+directional complement, where they are aspectual or figurative: 食 落去
+'go on eating', 睇 落去 'looking at it'.  After a verb that does take
+one (dir-host-lexid) the directional is the verb, not the particle.
+
+<ex> 佢 食 落去
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ HLEXID nonhost-verb-lexid ] > ].
+
+dir-comp-lex-rule := val-change-with-ccont-lex-rule &
+                     xarg-change-only-ccont-lex-rule &
+                     same-non-local-lex-rule &
+                     same-subj-lex-rule & same-spr-lex-rule &
+                     same-spec-lex-rule & const-lex-rule &
+"""
+A verb takes a directional verb as one more complement, its last: 行
+入去 'walk in', 攞 蘋果 出嚟 'take the apple out'.  The directional verb
+(HEAD.DIR +) comes alone or with its place (入 房), and its subject is
+what moves: the subject of an intransitive verb, the object of a
+transitive one (dir-comp-intrans-lex-rule, dir-comp-trans-lex-rule and
+its subtypes).  Its label is a scopal argument of
+the main verb, the last one, so that something can scope over the
+directional alone (攞 唔 出嚟 'cannot get it out'; not yet covered).
+
+The ERG does the same for a transitive verb (put the book in the box:
+_put_v_1 with ARG3 a handle, and the book as ARG1 of _in_p_loc).  For
+an intransitive verb the ERG has a modifier on the verb's event (walk
+in: _in_p_dir with the event as ARG1); here the two are alike, since
+the directional is a verb with a subject of its own.  Zhong and
+ChinGram have no directional complements.
+
+Not covered: the object after the directional (攞 出嚟 一 本 書), a
+directional split by the object (攞 出 本 書 嚟), a mover that is both
+subject and object (帶 書 嚟).
+"""
+  [ DTR.SYNSEM [ LEXID dir-host-lexid,
+                 LOCAL [ CAT.HEAD verb & [ DIR - ],
+                         CONT.HOOK.XARG #xarg ] ],
+    C-CONT [ HOOK.XARG #xarg,
+             RELS.LIST < >,
+             HCONS.LIST < qeq >,
+             ICONS.LIST < > ] ].
+
+dir-comp-intrans-lex-rule := dir-comp-lex-rule &
+"""
+The one who moves is the subject.  Until 2026-12-05 these were two
+events joined by the serial verb rule (vp2-top-dir-coord-rule).
+
+<ex> 佢 行 入去
+<ex> 佢 行 入 餐廳
 <ex> 佢 飛 上 天空
 <ex> 佢 跑 去 餐廳
+<ex> 佢 坐 喺 梳化
 <nex> 佢 飛 食 蘋果
 <nex> 佢 飛 有 蘋果
-<nex> 佢 飛 係 媽媽 畀
+<nex> 佢 食 喺 餐廳
 """
-  [ LCOORD-DTR [ SYNSEM.LEXID verb-lexid ],
-    RCOORD-DTR vp2-bottom-hc-coord-rule &
-               [ SYNSEM.LOCAL.CAT.HEAD.DIR + ] ].
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS
+      < lex-synsem &
+        [ OPT -,
+          LEXID entry-lexid,
+          LOCAL [ CAT [ HEAD verb & [ DIR + ],
+                        VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #mover ] >,
+                              COMPS #place & 0-1-list ] ],
+                  CONT.HOOK.LTOP #dl ] ] . #place >,
+    DTR.SYNSEM [ LOCAL.CAT.VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #mover ] >,
+                                 COMPS < > ],
+                 LKEYS.KEYREL.ARG2 #h ],
+    C-CONT.HCONS.LIST < [ HARG #h, LARG #dl ] > ].
+
+dir-comp-trans-lex-rule := dir-comp-lex-rule &
+"""
+A transitive verb with a directional complement after its object: what
+moves is the object.  The subtypes differ in the place of the
+directional and in whether the object can be left out.
+
+The same strings have a serial verb reading in which the subject moves
+(搭 車 去 'go by car', 買 啲 蘋果 返去 'buy some apples and go back'), with
+any verb, so there is no negative example with a verb that is not on
+the list.
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS
+      [ FIRST [ LOCAL #objloc,
+                NON-LOCAL #objnonloc ],
+        REST.FIRST lex-synsem &
+          [ OPT -,
+            LEXID entry-lexid,
+            LOCAL [ CAT [ HEAD verb & [ DIR + ],
+                          VAL.SUBJ < [ LOCAL.CONT.HOOK.INDEX #mover ] > ],
+                    CONT.HOOK.LTOP #dl ] ] ],
+    DTR.SYNSEM [ LOCAL.CAT.VAL.COMPS
+                   < [ LOCAL #objloc &
+                             [ CAT.HEAD noun,
+                               CONT.HOOK.INDEX #mover ],
+                       NON-LOCAL #objnonloc ] >,
+                 LKEYS.KEYREL.ARG3 #h ],
+    C-CONT.HCONS.LIST < [ HARG #h, LARG #dl ] > ].
+
+dir-comp-trans-bare-lex-rule := dir-comp-trans-lex-rule &
+"""
+The directional has no place of its own.  The object is the verb's own
+complement and can be left out.
+
+<ex> 佢 攞 蘋果 出嚟
+<ex> 佢 攞 咗 蘋果 出嚟
+<ex> 佢 攞 出嚟
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < #obj,
+                                 [ LOCAL.CAT.VAL.COMPS olist ] >,
+    DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < #obj > ].
+
+dir-comp-trans-place-lex-rule := dir-comp-trans-lex-rule &
+"""
+The directional with its place, which becomes the last complement of
+the main verb and cannot be left out.
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS
+      < [ ],
+        [ LOCAL.CAT.VAL.COMPS < [ LOCAL #placeloc,
+                                  NON-LOCAL #placenonloc ] > ],
+        [ OPT -,
+          LOCAL #placeloc,
+          NON-LOCAL #placenonloc ] > ].
+
+dir-comp-trans-dir-lex-rule := dir-comp-trans-place-lex-rule &
+"""
+A directional verb with its place: 攞 本 書 入 房.  The object cannot be
+left out here.  When it is, a noun phrase after the directional is the
+object and the directional is a particle (買 返 一 個 西瓜 'buy back a
+watermelon', 買 到 架 車 'manage to buy the car'), not a place returned to
+or reached: in a sample of the corpus parses of 2026-12-05 every
+transitive verb with 到 and a "place" was of that kind.  The directional
+verbs are told from 喺 by their place, which can be left out
+(dir-verb-lex).
+
+<ex> 佢 攞 蘋果 入 餐廳
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS
+      < [ OPT - ],
+        [ LOCAL.CAT.VAL.COMPS < [ OPT + ] > ],
+        [ ] > ].
+
+dir-comp-trans-loc-lex-rule := dir-comp-trans-place-lex-rule &
+"""
+喺 and its place after a verb of putting: 放 蘋果 喺 餐廳 'put the apple
+in the restaurant'.  What is there is the object, which can be left out
+or come before the verb with 將 (放 喺 枱 上面, 將 佢哋 放 喺 褲袋).  喺 is
+the directional whose place cannot be left out (loc-verb-lex).
+
+<ex> 佢 放 蘋果 喺 餐廳
+<ex> 佢 放 喺 餐廳
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS
+      < #obj,
+        [ LOCAL.CAT.VAL.COMPS < [ OPT - ] > ],
+        [ ] >,
+    DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < #obj > ].
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -6425,6 +6594,8 @@ title-noun-lexid := noun-lexid.
 noun-lexid := noun-wordid.
 fam-prefix-lexid := entry-lexid.
 opt-obj-verb-lexid := verb-lexid.
+dir-host-lexid := verb-lexid.
+nonhost-verb-lexid := verb-lexid.
 ge-rel-lexid := entry-lexid.
 gam-adv-lexid := entry-lexid.
 verb-lexid := entry-lexid.
@@ -6446,21 +6617,25 @@ month-noun-lex-only-id := month-noun-lexid.
 noun-lex-only-id := noun-lexid.
 noun-word-only-id := noun-wordid.
 num-link-lex-only-id := num-link-lexid.
-opt-obj-verb-lex-only-id := opt-obj-verb-lexid.
+opt-obj-verb-lex-only-id := opt-obj-verb-lexid & nonhost-verb-lexid.
 pred-adj-lex-only-id := pred-adj-lexid.
 proper-noun-lex-only-id := proper-noun-lexid.
 title-noun-lex-only-id := title-noun-lexid.
 unit-numeral-lex-only-id := unit-numeral-lexid.
-verb-lex-only-id := verb-lexid.
+verb-lex-only-id := nonhost-verb-lexid.
+motion-verb-lex-only-id := dir-host-lexid.
+move-verb-lex-only-id := dir-host-lexid & opt-obj-verb-lexid.
 year-noun-lex-only-id := year-noun-lexid.
 
 synsem :+ [ LEXID lexid,
             HLEXID lexid ].
 ; HLEXID: on a verb with its object left out, the LEXID of the verb
-; (vp2-bottom-say-coord-rule asks for a bare verb there).
+; (vp2-bottom-say-coord-rule asks for a bare verb there); on a word, its
+; own LEXID (2026-12-05, for dir-vpart-lex).
 basic-head-opt-comp-phrase :+ [ SYNSEM.HLEXID #lexid,
                                 HEAD-DTR.SYNSEM.LEXID #lexid ].
-lex-item :+ [ SYNSEM.LEXID entry-lexid ].
+lex-item :+ [ SYNSEM [ LEXID entry-lexid & #lexid,
+                       HLEXID #lexid ] ].
 lex-rule :+ [ SYNSEM.LEXID derived-lexid ].
 basic-unary-phrase :+ [ SYNSEM.LEXID phrase-lexid ].
 basic-binary-phrase :+ [ SYNSEM.LEXID phrase-lexid ].
@@ -7188,6 +7363,8 @@ control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 ditrans-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 exist-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 loc-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+motion-verb-lex :+ [ SYNSEM.LEXID motion-verb-lex-only-id ].
+move-verb-lex :+ [ SYNSEM.LEXID move-verb-lex-only-id ].
 obj-control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 obj-control-optobj-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 simple_intransitive-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].

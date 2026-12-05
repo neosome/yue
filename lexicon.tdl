@@ -441,17 +441,17 @@ sei2 := simple_intransitive-verb-lex &
   [ STEM < "吠" >,
     SYNSEM.LKEYS.KEYREL.PRED "_吠_v_rel" ].
 
-跌 := simple_intransitive-verb-lex &
+跌 := motion-verb-lex &
 """ /dit3/ """
   [ STEM < "跌" >,
     SYNSEM.LKEYS.KEYREL.PRED "_跌_v_rel" ].  
  
-喊 := simple_intransitive-verb-lex &
+喊 := motion-verb-lex &
 """ /haam3/ """
   [ STEM < "喊" >,
     SYNSEM.LKEYS.KEYREL.PRED "_喊_v_rel" ].
 
-跑 := simple_intransitive-verb-lex &
+跑 := motion-verb-lex &
 """ /paau2/ """
   [ STEM < "跑" >,
     SYNSEM.LKEYS.KEYREL.PRED "_跑_v_rel" ].   
@@ -466,7 +466,7 @@ sei2 := simple_intransitive-verb-lex &
   [ STEM < "瞓覺" >,
     SYNSEM.LKEYS.KEYREL.PRED "_瞓覺_v_rel" ].  
     
-瞓 := simple_intransitive-verb-lex &
+瞓 := motion-verb-lex &
 """ /fan3/ """
   [ STEM < "瞓" >,
     SYNSEM.LKEYS.KEYREL.PRED "_瞓_v_rel" ].  
@@ -486,7 +486,7 @@ sei2 := simple_intransitive-verb-lex &
   [ STEM < "去" >,
     SYNSEM.LKEYS.KEYREL.PRED "_去_v_rel" ].
 
-望 := simple_transitive-verb-lex &
+望 := move-verb-lex &
 """ /mong6/ """
   [ STEM < "望" >,
     SYNSEM.LKEYS.KEYREL.PRED "_望_v_rel" ].
@@ -504,12 +504,12 @@ sei2 := simple_intransitive-verb-lex &
   [ STEM < "油" >,
     SYNSEM.LKEYS.KEYREL.PRED "_油_v_rel" ].
 
-整 := simple_transitive-verb-lex &
+整 := move-verb-lex &
 """ /zing2/ """
   [ STEM < "整" >,
     SYNSEM.LKEYS.KEYREL.PRED "_整_v_rel" ].
     
-拎 := simple_transitive-verb-lex &
+拎 := move-verb-lex &
 """ /ling1/ """
   [ STEM < "拎" >,
     SYNSEM.LKEYS.KEYREL.PRED "_拎_v_rel" ].
@@ -519,7 +519,7 @@ sei2 := simple_intransitive-verb-lex &
   [ STEM < "踢" >,
     SYNSEM.LKEYS.KEYREL.PRED "_踢_v_rel" ].
 
-買 := simple_transitive-verb-lex &
+買 := move-verb-lex &
 """ /maai5/ """
   [ STEM < "買" >,
     SYNSEM.LKEYS.KEYREL.PRED "_買_v_rel" ]. 
@@ -1255,7 +1255,7 @@ rquote-inner-punct := rquote-mark-lex &
   [ STEM < "答" >,
     SYNSEM.LKEYS.KEYREL.PRED "_答_v_2_rel" ].
 
-講_vt := simple_transitive-verb-lex &
+講_vt := move-verb-lex &
 """ /gong2/ """
   [ STEM < "講" >,
     SYNSEM.LKEYS.KEYREL.PRED "_講_v_2_rel" ].
@@ -1293,12 +1293,12 @@ rquote-inner-punct := rquote-mark-lex &
   [ STEM < "喺度" >,
     SYNSEM.LKEYS.KEYREL.PRED "_喺度_a_rel" ].
 
-送_vt := simple_transitive-verb-lex &
+送_vt := move-verb-lex &
 """ /sung3/ """
   [ STEM < "送" >,
     SYNSEM.LKEYS.KEYREL.PRED "_送_v_rel" ].
 
-攞_vt := simple_transitive-verb-lex &
+攞_vt := move-verb-lex &
 """ /lo2/ """
   [ STEM < "攞" >,
     SYNSEM.LKEYS.KEYREL.PRED "_攞_v_rel" ].
@@ -1308,7 +1308,7 @@ rquote-inner-punct := rquote-mark-lex &
   [ STEM < "搭" >,
     SYNSEM.LKEYS.KEYREL.PRED "_搭_v_rel" ].
 
-企_vi := simple_intransitive-verb-lex &
+企_vi := motion-verb-lex &
 """ /kei5/ """
   [ STEM < "企" >,
     SYNSEM.LKEYS.KEYREL.PRED "_企_v_rel" ].
@@ -2903,52 +2903,52 @@ sir_title := title-noun-lex &
   [ STEM < "逼" >,
     SYNSEM.LKEYS.KEYREL.PRED "_逼_v_3_rel" ].
 
-出嚟_vpart := vpart-lex &
+出嚟_vpart := dir-vpart-lex &
 """ /ceot1 lai4/ """
   [ STEM < "出嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_出嚟_x_rel" ].
 
-返嚟_vpart := vpart-lex &
+返嚟_vpart := dir-vpart-lex &
 """ /faan1 lai4/ """
   [ STEM < "返嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_返嚟_x_rel" ].
 
-落去_vpart := vpart-lex &
+落去_vpart := dir-vpart-lex &
 """ /lok6 heoi3/ """
   [ STEM < "落去" >,
     SYNSEM.LKEYS.KEYREL.PRED "_落去_x_rel" ].
 
-入去_vpart := vpart-lex &
+入去_vpart := dir-vpart-lex &
 """ /jap6 heoi3/ """
   [ STEM < "入去" >,
     SYNSEM.LKEYS.KEYREL.PRED "_入去_x_rel" ].
 
-出去_vpart := vpart-lex &
+出去_vpart := dir-vpart-lex &
 """ /ceot1 heoi3/ """
   [ STEM < "出去" >,
     SYNSEM.LKEYS.KEYREL.PRED "_出去_x_rel" ].
 
-上去_vpart := vpart-lex &
+上去_vpart := dir-vpart-lex &
 """ /soeng5 heoi3/ """
   [ STEM < "上去" >,
     SYNSEM.LKEYS.KEYREL.PRED "_上去_x_rel" ].
 
-上嚟_vpart := vpart-lex &
+上嚟_vpart := dir-vpart-lex &
 """ /soeng5 lai4/ """
   [ STEM < "上嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_上嚟_x_rel" ].
 
-過嚟_vpart := vpart-lex &
+過嚟_vpart := dir-vpart-lex &
 """ /gwo3 lai4/ """
   [ STEM < "過嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_過嚟_x_rel" ].
 
-過去_vpart := vpart-lex &
+過去_vpart := dir-vpart-lex &
 """ /gwo3 heoi3/ """
   [ STEM < "過去" >,
     SYNSEM.LKEYS.KEYREL.PRED "_過去_x_rel" ].
 
-返去_vpart := vpart-lex &
+返去_vpart := dir-vpart-lex &
 """ /faan1 heoi3/ """
   [ STEM < "返去" >,
     SYNSEM.LKEYS.KEYREL.PRED "_返去_x_rel" ].
@@ -2958,12 +2958,12 @@ sir_title := title-noun-lex &
   [ STEM < "起身" >,
     SYNSEM.LKEYS.KEYREL.PRED "_起身_x_rel" ].
 
-入嚟_vpart := vpart-lex &
+入嚟_vpart := dir-vpart-lex &
 """ /jap6 lai4/ """
   [ STEM < "入嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_入嚟_x_rel" ].
 
-落嚟_vpart := vpart-lex &
+落嚟_vpart := dir-vpart-lex &
 """ /lok6 lai4/ """
   [ STEM < "落嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_落嚟_x_rel" ].
@@ -4394,7 +4394,7 @@ how-question a second reading that was not a question.
   [ STEM < "話" >,
     SYNSEM.LKEYS.KEYREL.PRED "_話_v_2_rel" ].
 
-諗_vt3 := simple_transitive-verb-lex &
+諗_vt3 := move-verb-lex &
 """ /nam2/ """
   [ STEM < "諗" >,
     SYNSEM.LKEYS.KEYREL.PRED "_諗_v_2_rel" ].
@@ -6662,7 +6662,7 @@ check_vo := simple_transitive-verb-lex &
 ;; Transitive verbs (the object can be left out)
 
 ; wan2 'to find; to look for'
-搵_vt := simple_transitive-verb-lex &
+搵_vt := move-verb-lex &
   [ STEM < "搵" >,
     SYNSEM.LKEYS.KEYREL.PRED "_搵_v_rel" ].
 
@@ -8052,7 +8052,7 @@ check_vo := simple_transitive-verb-lex &
 ; entry (架 車 塞 住 咗 條 路, 間 房 好 唔 整齊, 呢 種 物料 唔 夠 彈力,
 ; 我 第一 次 食 榴槤, 呢 個 杯 墊 好 靚, 班 火車 遲 咗)
 
-塞_vo := simple_transitive-verb-lex &
+塞_vo := move-verb-lex &
 """ /sak1/ block, stuff: 架 車 塞 住 條 路 """
   [ STEM < "塞" >,
     SYNSEM.LKEYS.KEYREL.PRED "_塞_v_rel" ].
@@ -8083,7 +8083,7 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "遲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_遲_a_rel" ].
 
-住_vi := simple_intransitive-verb-lex &
+住_vi := motion-verb-lex &
 """ /zyu6/ live, stay: 佢 喺 香港 住, 佢 同 朋友 住.  The word had only its entry as the aspect marker.  Intransitive on purpose (2026-11-28): with an object, a verb before the marker 住 was also a serial verb phrase with "live" (摸 住 頭髮), and clauses with continuous aspect in the stored reading fell from 141 to 114.  As it is, 24 corpus clauses use the entry, about 17 of them for "live" (read by Claude Fable 5.2); the others are 住 after a verb at the end of a phrase (睇 住 呀, 扶 住 張 櫈).  Not covered for that reason: the place as object (佢 住 香港, 呢度 住 咗 好多 動物); and the place after the verb with 喺 (佢 住 喺 香港), which no verb takes yet. """
   [ STEM < "住" >,
     SYNSEM.LKEYS.KEYREL.PRED "_住_v_rel" ].
@@ -8130,7 +8130,7 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "考試" >,
     SYNSEM.LKEYS.KEYREL.PRED "_考試_v_rel" ].
 
-生存_vi := simple_intransitive-verb-lex &
+生存_vi := motion-verb-lex &
   [ STEM < "生存" >,
     SYNSEM.LKEYS.KEYREL.PRED "_生存_v_rel" ].
 
@@ -8183,11 +8183,11 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "唔見" >,
     SYNSEM.LKEYS.KEYREL.PRED "_唔見_v_cause_rel" ].
 
-倒_vt := simple_transitive-verb-lex &
+倒_vt := move-verb-lex &
   [ STEM < "倒" >,
     SYNSEM.LKEYS.KEYREL.PRED "_倒_v_rel" ].
 
-派_vt := simple_transitive-verb-lex &
+派_vt := move-verb-lex &
   [ STEM < "派" >,
     SYNSEM.LKEYS.KEYREL.PRED "_派_v_rel" ].
 
@@ -8498,3 +8498,189 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "係咪" >,
     SYNSEM.LKEYS.KEYREL.PRED "_係_v_focus_rel" ].
 
+
+返去_vdir := dir-verb-lex &
+""" /faan1 heoi3/ """
+  [ STEM < "返去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返去_v_rel" ].
+
+返嚟_vdir := dir-verb-lex &
+""" /faan1 lai4/ """
+  [ STEM < "返嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_返嚟_v_rel" ].
+
+出去_vdir := dir-verb-lex &
+""" /ceot1 heoi3/ """
+  [ STEM < "出去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出去_v_rel" ].
+
+出嚟_vdir := dir-verb-lex &
+""" /ceot1 lai4/ """
+  [ STEM < "出嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_出嚟_v_rel" ].
+
+入去_vdir := dir-verb-lex &
+""" /jap6 heoi3/ """
+  [ STEM < "入去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入去_v_rel" ].
+
+入嚟_vdir := dir-verb-lex &
+""" /jap6 lai4/ """
+  [ STEM < "入嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_入嚟_v_rel" ].
+
+過去_vdir := dir-verb-lex &
+""" /gwo3 heoi3/ """
+  [ STEM < "過去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_過去_v_rel" ].
+
+過嚟_vdir := dir-verb-lex &
+""" /gwo3 lai4/ """
+  [ STEM < "過嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_過嚟_v_rel" ].
+
+上去_vdir := dir-verb-lex &
+""" /soeng5 heoi3/ """
+  [ STEM < "上去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上去_v_rel" ].
+
+上嚟_vdir := dir-verb-lex &
+""" /soeng5 lai4/ """
+  [ STEM < "上嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上嚟_v_rel" ].
+
+落去_vdir := dir-verb-lex &
+""" /lok6 heoi3/ """
+  [ STEM < "落去" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_落去_v_rel" ].
+
+落嚟_vdir := dir-verb-lex &
+""" /lok6 lai4/ """
+  [ STEM < "落嚟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_落嚟_v_rel" ].
+
+;;; Verbs that take a directional complement (2026-12-05), moved here
+;;; from lexicon-auto.tdl with the type changed; see dir-host-lex.
+
+行_vi := motion-verb-lex &
+  [ STEM < "行" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_行_v_rel" ].
+
+走_vi := motion-verb-lex &
+  [ STEM < "走" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_走_v_rel" ].
+
+飛_vi := motion-verb-lex &
+  [ STEM < "飛" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_飛_v_rel" ].
+
+跳_vi := motion-verb-lex &
+  [ STEM < "跳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_跳_v_rel" ].
+
+爬_vi := motion-verb-lex &
+  [ STEM < "爬" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_爬_v_rel" ].
+
+滑_vi := motion-verb-lex &
+  [ STEM < "滑" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_滑_v_rel" ].
+
+郁_vi := motion-verb-lex &
+  [ STEM < "郁" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_郁_v_rel" ].
+
+轉_vi := motion-verb-lex &
+  [ STEM < "轉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_轉_v_rel" ].
+
+坐_vi := motion-verb-lex &
+  [ STEM < "坐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_坐_v_rel" ].
+
+笑_vi := motion-verb-lex &
+  [ STEM < "笑" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_笑_v_rel" ].
+
+帶_vt := move-verb-lex &
+  [ STEM < "帶" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_帶_v_rel" ].
+
+放_vt := move-verb-lex &
+  [ STEM < "放" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_放_v_rel" ].
+
+搬_vt := move-verb-lex &
+  [ STEM < "搬" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_搬_v_rel" ].
+
+推_vt := move-verb-lex &
+  [ STEM < "推" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_推_v_rel" ].
+
+拉_vt := move-verb-lex &
+  [ STEM < "拉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_拉_v_rel" ].
+
+傳_vt := move-verb-lex &
+  [ STEM < "傳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_傳_v_rel" ].
+
+射_vt := move-verb-lex &
+  [ STEM < "射" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_射_v_rel" ].
+
+伸_vt := move-verb-lex &
+  [ STEM < "伸" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_伸_v_rel" ].
+
+擺_vt := move-verb-lex &
+  [ STEM < "擺" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_擺_v_rel" ].
+
+吐_vt := move-verb-lex &
+  [ STEM < "吐" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_吐_v_rel" ].
+
+揾_vt := move-verb-lex &
+  [ STEM < "揾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_揾_v_rel" ].
+
+生_vt := move-verb-lex &
+  [ STEM < "生" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_生_v_rel" ].
+
+寫_vt := move-verb-lex &
+  [ STEM < "寫" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_寫_v_rel" ].
+
+讀_vt := move-verb-lex &
+  [ STEM < "讀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_讀_v_rel" ].
+
+打_vt := move-verb-lex &
+  [ STEM < "打" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_打_v_rel" ].
+
+踩_vt := move-verb-lex &
+  [ STEM < "踩" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_踩_v_rel" ].
+
+游_vi := motion-verb-lex &
+""" /jau4/ """
+  [ STEM < "游" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_游_v_rel" ].
+
+衝_vi := motion-verb-lex &
+""" /cung1/ """
+  [ STEM < "衝" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_衝_v_rel" ].
+
+趕_vi := motion-verb-lex &
+""" /gon2/ """
+  [ STEM < "趕" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_趕_v_rel" ].
+
+生活_vi := motion-verb-lex &
+  [ STEM < "生活" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_生活_v_rel" ].
