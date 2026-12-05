@@ -36,6 +36,8 @@ SERIAL is - on verbs that cannot be the first verb of a serial verb
 DIR is + on directional verbs, which can follow a bare motion verb
     (see vp2-top-dir-coord-rule)
 VOC is - on noun phrases that cannot be a call (see voc-np-phrase)
+ASPHOST is - on verbs that take no aspect marker and have no event of
+        their own to say so with (the cleft verbs, see cleft-verb-super)
 """
 [ PRON bool,
   POSSESSOR poss,
@@ -43,7 +45,8 @@ VOC is - on noun phrases that cannot be a call (see voc-np-phrase)
   POLAR bool,
   SERIAL bool,
   DIR bool,
-  VOC bool].
+  VOC bool,
+  ASPHOST bool ].
 
 png :+ [ PER person ].
 
@@ -718,7 +721,8 @@ It was AUX- in zhong.
 aspect-marker := verbal-marker & raise-sem-lex-item & 
   [ SYNSEM.LOCAL.CAT.VAL [ COMPS < lex-synsem &
 				   [ MODIFIED notmod,
-				     LOCAL.CAT.VAL.SPEC #spec ] >,
+				     LOCAL.CAT [ HEAD.ASPHOST +,
+						 VAL.SPEC #spec ] ] >,
 			   SPEC #spec ] ].
 
 pfv-marker-lex := aspect-marker &
@@ -4750,6 +4754,16 @@ clause's INDEX is not the event of "give", and the focus is on that
 event).  Before, its INDEX was the predicate's.  With its own event it
 can say no-aspect, as the copula does (copula-verb-lex), so no aspect
 marker goes on it, and the predicate keeps its own (係 媽媽 食 咗 蘋果).
+
+2026-12-04: the INDEX is the predicate's event again.  The event with
+no predicate was the argument of whatever took the cleft clause by its
+INDEX: a coordination (係唔係 你 肚餓 ， 食 咗 貓貓: the first conjunct
+was an event of nothing), a sentence particle, an adverb.  The ERG has
+the same gap; here the cleft verb has no predicate, so the clause is its
+predicate's.  No aspect marker goes on the cleft verb because it is
+[ ASPHOST - ], which the aspect markers refuse.
+
+<nex> 係 咗 媽媽 畀
 """
   [ ARG-ST < #np &
              [ OPT -,
@@ -4766,11 +4780,12 @@ marker goes on it, and the predicate keeps its own (係 媽媽 食 咗 蘋果).
                                    XARG #focus ] ] ] >,
     SYNSEM.LOCAL [ CAT [ HEAD [ INIT +,
                                 SERIAL -,
-                                DIR - ],
+                                DIR -,
+                                ASPHOST - ],
                          VAL [ SUBJ < >,
                                SPR < >,
                                COMPS < #np, #vp > ] ],
-                   CONT [ HOOK [ INDEX event & [ E.ASPECT no-aspect ],
+                   CONT [ HOOK [ INDEX #clause,
                                  XARG #focus ],
                           ICONS.LIST < focus &
                                        [ IARG1 #clause,
@@ -4782,14 +4797,15 @@ cleft-verb-lex := cleft-verb-super & no-rels-hcons-lex-item &
 in focus: 係 媽媽 畀 'it was mother who gave it'.  係 takes the noun
 phrase and the predicate as two complements, adds no predicate of its
 own and marks the noun phrase as the focus of the clause in ICONS.  The
-MRS is that of 媽媽 畀 with the focus added and, since 2026-11-28, an
-INDEX that is the cleft verb's own event (see cleft-verb-super).
+MRS is that of 媽媽 畀 with the focus added (see cleft-verb-super for
+the INDEX).
 
 After Zhong's shi-subj-dep-lex (是 他 完成 任务 的), which requires the
 final 的; here 嘅 is not required.  Not covered: focus on an adverbial
 or an auxiliary (Zhong's other shi-...-dep-lex types).  The semantics
-has the shape of the ERG's it-cleft: no predicate for the cleft verb, an
-event of its own as INDEX, and the focus in ICONS.
+has the shape of the ERG's it-cleft: no predicate for the cleft verb and
+the focus in ICONS; the INDEX is the predicate's event, where the ERG
+has an event of its own.
 
 Known problem (corpus run of 2026-11-21, 25 parses read): about half
 the uses are copular sentences that the copula cannot yet parse, with a
