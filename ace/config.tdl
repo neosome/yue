@@ -5,6 +5,7 @@ variable-property-mapping := "../semi.vpm".
 preprocessor              := "../repp/vanilla.rpp".
 ;generation-ignore-signs   := "generation.ignore".
 generation-trigger-rules  := "../trigger.mtr".
+generation-ignore-signs   := "../generation.ignore".
 version                   := "../Version.lsp".
 parse-node-labels         := "../labels.tdl".
 

@@ -1187,6 +1187,62 @@ lquote-punct := lquote-mark-lex &
 rquote-punct := rquote-mark-lex &
   [ STEM < "」" > ].
 
+;;; Variant forms of the marks above (2026-12-05), as found in the corpus
+;;; sentences with a quotation mark or colon (out/yue-punct-items.tsv).
+;;; Same types as the usual forms.  The entries named -robust are parsed
+;;; but not generated: they are listed in generation.ignore (as Zhong's
+;;; -robust punctuation is; the ERG's list is lkb/nogen-lex.set).  A new
+;;; -robust entry must be added to that file.
+;;; Half-width and Big5 small or vertical forms:
+
+colon-hw-punct-robust := colon-marker-lex &
+  [ STEM < ":" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
+
+colon-pf-punct-robust := colon-marker-lex &
+  [ STEM < "︰" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
+
+colon-small-punct-robust := colon-marker-lex &
+  [ STEM < "﹕" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
+
+excl-small-punct-robust := stop-mark-lex &
+  [ STEM < "﹗" > ].
+
+;;; Ellipsis written once, with the midline character, or as full stops:
+
+ellipsis-1-punct-robust := stop-mark-lex &
+  [ STEM < "…" > ].
+
+ellipsis-mid-1-punct-robust := stop-mark-lex &
+  [ STEM < "⋯" > ].
+
+ellipsis-mid-punct-robust := stop-mark-lex &
+  [ STEM < "⋯⋯" > ].
+
+ellipsis-dots-punct-robust := stop-mark-lex &
+  [ STEM < "......" > ].
+
+;;; Curly quotation marks.  No entries for the single ones: the only one
+;;; in the corpus is an apostrophe.
+
+lquote-curly-punct-robust := lquote-mark-lex &
+  [ STEM < "“" > ].
+
+rquote-curly-punct-robust := rquote-mark-lex &
+  [ STEM < "”" > ].
+
+;;; The inner quotation marks are standard, not variants.  They are in
+;;; generation.ignore all the same, until quotation inside quotation has
+;;; an analysis that tells them from the outer marks.
+
+lquote-inner-punct := lquote-mark-lex &
+  [ STEM < "『" > ].
+
+rquote-inner-punct := rquote-mark-lex &
+  [ STEM < "』" > ].
+
 ;;; Verbs of saying with a noun phrase object (問 媽媽, 答 佢, 講 故事)
 
 問_vt := simple_transitive-verb-lex &
