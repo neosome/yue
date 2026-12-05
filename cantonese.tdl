@@ -6511,13 +6511,18 @@ settled-rfinal := rfinal.
 no-rfinal := root-rfinal & raw-rfinal & nonfinal-rfinal &
              no-or-inner-rfinal & settled-rfinal.
 inner-rfinal := raw-rfinal & no-or-inner-rfinal.
-inner-stop-rfinal := inner-rfinal & nonfinal-rfinal & root-rfinal &
-                     settled-rfinal.
+inner-stop-rfinal := inner-rfinal & nonfinal-rfinal & settled-rfinal &
+                     stoppable-rfinal.
 inner-ques-rfinal := inner-rfinal.
 inner-quesdone-rfinal := inner-rfinal & nonfinal-rfinal & root-rfinal &
                          settled-rfinal.
 some-rfinal := raw-rfinal.
-stop-rfinal := some-rfinal & root-rfinal & settled-rfinal.
+; 2026-12-04: an utterance that ends in a full stop, in or out of a
+; closing quotation mark, is a statement (stop-final-phrase), so these
+; two are no longer what the roots take; stopdone-rfinal is.
+stoppable-rfinal := rfinal.
+stop-rfinal := some-rfinal & settled-rfinal & stoppable-rfinal.
+stopdone-rfinal := root-rfinal & settled-rfinal.
 ques-rfinal := some-rfinal & settled-rfinal.
 quesdone-rfinal := root-rfinal & settled-rfinal.
 
@@ -6843,6 +6848,42 @@ clause and set it there.  Examples in tests/yue-punct-items.txt:
                       NON-LOCAL #nonloc & non-local-none,
                       RQUOTE #rquote,
                       RFINAL ques-rfinal ] ] > ].
+
+stop-final-phrase := phrase &
+"""
+An utterance that ends in a full stop, an exclamation mark or an
+ellipsis is a statement (SF prop), as ques-final-phrase makes one that
+ends in a question mark a question (2026-12-04; before, the sentence
+force was left as prop-or-ques).  At the top only: nothing takes a
+stopdone-rfinal daughter.  The mark can be inside a closing quotation
+mark (門 話 ： 「 你 冇 鎖匙 。 」): the statement is then the whole
+utterance, and the quoted clause is left as it was.  A quoted statement
+before its frame (「 我 食 蘋果 。 」 佢 話) is not marked; a rule for it
+would apply at each conjunct of a quotation, as ques-inner-phrase does.
+Examples in tests/yue-punct-items.txt.
+"""
+  [ INFLECTED infl-satisfied,
+    SYNSEM phr-synsem &
+           [ LOCAL [ CAT #cat,
+                     COORD -,
+                     CONT #cont ],
+             NON-LOCAL #nonloc,
+             RPUNCT -,
+             RCOMMA -,
+             RQUOTE #rquote,
+             LEXID phrase-lexid,
+             RFINAL stopdone-rfinal ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ INFLECTED infl-satisfied,
+             SYNSEM [ LOCAL [ CAT #cat & [ VAL [ SUBJ < >,
+                                                 COMPS < > ] ],
+                              COORD -,
+                              CONT #cont & [ HOOK.INDEX.SF prop ] ],
+                      NON-LOCAL #nonloc & non-local-none,
+                      RQUOTE #rquote,
+                      RFINAL stoppable-rfinal ] ] > ].
 
 colon-marker-lex := verbal-marker & norm-sem-lex-item &
 """
