@@ -4063,14 +4063,11 @@ how-question a second reading that was not a question.
   [ STEM < "究竟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_究竟_a_rel" ].
 
-都_adv4 := int-adv-vp-pre-lex &
-""" /dou1/ """
-  [ STEM < "都" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_都_a_rel" ].
 
-亦_adv4 := int-adv-vp-pre-lex &
-  [ STEM < "亦" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_亦_a_rel" ].
+
+; 2026-12-04: 都_adv4 and 亦_adv4 removed.  They had the predicate of the
+; scopal entries 都_adv and 亦_adv and attached in the same places, so
+; every 都 doubled the readings.
 
 正式_adv4 := int-adv-vp-pre-lex &
 """ /zing3 sik1/ """
