@@ -3976,11 +3976,14 @@ adv-bottom-coord-phrase := bottom-coord-phrase &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; VP Coordination rules
 
+; 2026-12-07 (yue): the left conjunct may be adjectival (+vj), as for
+; clauses; the rules of strategies 1 and 2 ask for a verb again
+; (cantonese.tdl).  Likewise the conjunct of vp-bottom-coord-phrase.
 vp-coord-phrase := event-coord-phrase &
   [ SYNSEM [ LOCAL.CAT [ HEAD verb,
                        VAL.SUBJ < [ ] > ],
               NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ],
-    LCOORD-DTR.SYNSEM [ LOCAL.CAT.HEAD verb, NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ],
+    LCOORD-DTR.SYNSEM [ LOCAL.CAT.HEAD +vj, NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ],
     RCOORD-DTR.SYNSEM [ LOCAL.CAT.HEAD verb, NON-LOCAL [ SLASH #slash, QUE #que, REL #rel ] ] ].
 
 basic-vp-top-coord-rule := vp-coord-phrase &
@@ -3995,7 +3998,7 @@ basic-vp-mid-coord-rule := vp-coord-phrase &
 vp-bottom-coord-phrase := bottom-coord-phrase &
   [ SYNSEM.LOCAL.CAT [ HEAD verb,
                        VAL.SUBJ < [ ] > ],
-    NONCONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD verb,
+    NONCONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD +vj,
                                    VAL.SUBJ < [ ] > ]].
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

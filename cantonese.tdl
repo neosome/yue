@@ -2319,6 +2319,7 @@ np1-bottom-coord-rule := np-conj-bottom-coord-rule &
 
 vp1-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD verb,
     LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat,
     RCOORD-DTR vp-conj-bottom-coord-rule ].
 
@@ -2326,11 +2327,12 @@ vp1-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
 ; in a comma, as for strategy 3 (see comma-conjunct-phrase).
 vp1-top-comma-coord-rule := basic-vp-top-coord-rule & top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
-    LCOORD-DTR comma-conjunct-phrase,
+    LCOORD-DTR comma-conjunct-phrase & [ SYNSEM.LOCAL.CAT.HEAD verb ],
     RCOORD-DTR vp1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 vp1-mid-coord-rule := basic-vp-mid-coord-rule & mid-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT conj-strat ].
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
 
 vp1-mid-last-coord-rule := vp1-mid-coord-rule & monopoly-mid-coord-rule &
   [ LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat,
@@ -2340,7 +2342,8 @@ vp1-mid-last-coord-rule := vp1-mid-coord-rule & monopoly-mid-coord-rule &
 ; (vp1) or the list comma (vpl).  After the list comma the last member is
 ; not itself a coordination with a conjunction or a comma (A 、 B 同 C is
 ; one list of three).
-vp-conj-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase.
+vp-conj-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase &
+  [ NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
 
 vpl-bottom-coord-rule := vp-conj-bottom-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT strat-list,
@@ -4716,6 +4719,14 @@ verbal-marker :+ [ SYNSEM.LOCAL.CONT.HCONS.LIST < > ].
 ;;; a mark with no meaning (mod-comma-phrase).
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+; 2026-12-07: a verb phrase and an adjectival predicate under one subject,
+; joined by a comma: 我 聽到 ， 有啲 唔 開心 (the unhappy one is 我).
+; vp-coord-phrase and vp-bottom-coord-phrase (matrix.tdl) now let a
+; conjunct be adjectival, as the clause rules do; serial verbs
+; (strategy 2) and conjunction words (strategy 1) keep to verbs.
+vp2-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
+vp2-bottom-coord-rule :+ [ NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
+
 comma-conjunct-phrase := phrase &
 """
 A clause or verb phrase that ends in a comma, as a conjunct that is not
@@ -4805,16 +4816,34 @@ s3-bottom-coord-rule := conj-first-bottom-coord-rule & s-bottom-coord-phrase &
 ; The same for verb phrases.
 vp3-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT strat-3,
-    LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat,
+    LCOORD-DTR.SYNSEM.LOCAL [ COORD-STRAT no-comma-strat,
+                              CAT.HEAD verb ],
     RCOORD-DTR vp3-bottom-coord-rule ].
+
+vp3-top-adj-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
+"""
+An adjectival predicate and a verb phrase under one subject.  One of the
+two conjuncts is a verb phrase: two adjectives are coordinated by the
+adjective and clause rules.  An adjectival conjunct is the first of two
+or the last of any number (vp3-bottom-adj-coord-rule).
+
+<ex> 佢 好 靚 ， 食 麵
+<ex> 我 食 麵 ， 好 開心
+<ex> 我 食 麵 ， 開心
+"""
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3,
+    LCOORD-DTR.SYNSEM.LOCAL [ COORD-STRAT no-comma-strat,
+                              CAT.HEAD adj ],
+    RCOORD-DTR vp3-bottom-verb-coord-rule ].
 
 vp3-top-comma-coord-rule := basic-vp-top-coord-rule & top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT strat-3,
-    LCOORD-DTR comma-conjunct-phrase,
+    LCOORD-DTR comma-conjunct-phrase & [ SYNSEM.LOCAL.CAT.HEAD verb ],
     RCOORD-DTR vp3-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 vp3-mid-coord-rule := basic-vp-mid-coord-rule & mid-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-3 ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3,
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
 
 vp3-mid-last-coord-rule := vp3-mid-coord-rule & monopoly-mid-coord-rule &
   [ LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat,
@@ -4827,6 +4856,10 @@ vp3-mid-comma-coord-rule := vp3-mid-coord-rule &
 vp3-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase &
   [ SYNSEM.LOCAL.COORD-STRAT strat-3,
     NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat ].
+vp3-bottom-verb-coord-rule := vp3-bottom-coord-rule &
+  [ NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
+vp3-bottom-adj-coord-rule := vp3-bottom-coord-rule &
+  [ NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD adj ].
 
 mod-comma-phrase := phrase &
 """
@@ -5767,11 +5800,14 @@ and 肥).
     ARGS < #ldtr, #rdtr > ].
 
 ; 2026-11-21: what each kind of coordination does with SPR, now that
-; coord-phrase leaves it open.  Verb phrases: shared, as in the Matrix.
+; coord-phrase leaves it open.  Verb phrases: none on the coordination,
+; and none still needed on a conjunct.  (2026-12-07: was shared, as in
+; the Matrix; an adjectival conjunct that has not taken its optional
+; degree word still has it on SPR, 我 聽到 ， 開心.)
 vp-coord-phrase :+
-  [ SYNSEM.LOCAL.CAT.VAL.SPR #spr,
-    LCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR #spr,
-    RCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR #spr ].
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < >,
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR olist,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR olist ].
 
 ; Noun phrases: none.  The Matrix says so on the mother; the conjuncts
 ; had it through the shared VAL.

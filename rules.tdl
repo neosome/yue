@@ -200,7 +200,9 @@ vp3-mid-last-coord := vp3-mid-last-coord-rule.
 vp3-mid-comma-coord := vp3-mid-comma-coord-rule.
 s3-bottom-coord := s3-bottom-coord-rule.
 vp3-top-coord := vp3-top-coord-rule.
-vp3-bottom-coord := vp3-bottom-coord-rule.
+vp3-top-adj-coord := vp3-top-adj-coord-rule.
+vp3-bottom-coord := vp3-bottom-verb-coord-rule.
+vp3-bottom-adj-coord := vp3-bottom-adj-coord-rule.
 mod-comma := mod-comma-phrase.
 
 voc-np := voc-np-phrase.
