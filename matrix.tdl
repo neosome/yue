@@ -213,11 +213,19 @@ mod-local := avm.
 ; that a rule can ask for "any strategy but the comma one" (see
 ; comma-conjunct-phrase in cantonese.tdl).
 coord-strat := *top*.
+; no-list-strat: any but the list comma's; conj-strat: the two whose
+; conjunction stands before the last member (strategy 1 and the list
+; comma); plain-strat: no conjunction word or comma.
 no-comma-strat := coord-strat.
-strat-1 := no-comma-strat.
-strat-2 := no-comma-strat.
-strat-none := no-comma-strat.
-strat-3 := coord-strat.
+no-list-strat := coord-strat.
+member-strat := no-comma-strat & no-list-strat.
+conj-strat := no-comma-strat.
+plain-strat := member-strat.
+strat-1 := member-strat & conj-strat.
+strat-2 := plain-strat.
+strat-none := plain-strat.
+strat-3 := no-list-strat.
+strat-list := conj-strat.
 strat-comma-conjunct := coord-strat.
 
 local-min := mod-local &

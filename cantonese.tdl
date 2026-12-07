@@ -2279,54 +2279,80 @@ bare-clp-phrase := head-only & unary-nonloc-phrase &
 ;;; Coordination Strategy 1
 
 np1-top-coord-rule := basic-np-top-coord-rule & monopoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
-    RCOORD-DTR np1-bottom-coord-rule ].
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
+    LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat,
+    RCOORD-DTR np-conj-bottom-coord-rule ].
 
 ; 2026-12-07: three or more: each conjunct before the last but one ends
 ; in a comma, as for strategy 3 (see comma-conjunct-phrase).
 np1-top-comma-coord-rule := basic-np-top-coord-rule & top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
     LCOORD-DTR comma-conjunct-phrase,
     RCOORD-DTR np1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 np1-mid-coord-rule := basic-np-mid-coord-rule & mid-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat ].
 
 np1-mid-last-coord-rule := np1-mid-coord-rule & monopoly-mid-coord-rule &
-  [ RCOORD-DTR np1-bottom-coord-rule ].
+  [ LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat,
+    RCOORD-DTR np-conj-bottom-coord-rule ].
+
+; 2026-12-07: the two bottom rules of np lists: a conjunction word
+; (np1) or the list comma (npl).  After the list comma the last member is
+; not itself a coordination with a conjunction or a comma (A 、 B 同 C is
+; one list of three).
+np-conj-bottom-coord-rule := conj-first-bottom-coord-rule & np-bottom-coord-phrase.
+
+npl-bottom-coord-rule := np-conj-bottom-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-list,
+    NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT plain-strat ].
 
 np1-mid-comma-coord-rule := np1-mid-coord-rule &
   [ LCOORD-DTR comma-conjunct-phrase,
     RCOORD-DTR np1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
-np1-bottom-coord-rule := conj-first-bottom-coord-rule & np-bottom-coord-phrase &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+np1-bottom-coord-rule := np-conj-bottom-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat ].
 
 ;;; Coordination Strategy 1
 
 vp1-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
-    RCOORD-DTR vp1-bottom-coord-rule ].
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
+    LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat,
+    RCOORD-DTR vp-conj-bottom-coord-rule ].
 
 ; 2026-12-07: three or more: each conjunct before the last but one ends
 ; in a comma, as for strategy 3 (see comma-conjunct-phrase).
 vp1-top-comma-coord-rule := basic-vp-top-coord-rule & top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
     LCOORD-DTR comma-conjunct-phrase,
     RCOORD-DTR vp1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 vp1-mid-coord-rule := basic-vp-mid-coord-rule & mid-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat ].
 
 vp1-mid-last-coord-rule := vp1-mid-coord-rule & monopoly-mid-coord-rule &
-  [ RCOORD-DTR vp1-bottom-coord-rule ].
+  [ LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat,
+    RCOORD-DTR vp-conj-bottom-coord-rule ].
+
+; 2026-12-07: the two bottom rules of vp lists: a conjunction word
+; (vp1) or the list comma (vpl).  After the list comma the last member is
+; not itself a coordination with a conjunction or a comma (A 、 B 同 C is
+; one list of three).
+vp-conj-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase.
+
+vpl-bottom-coord-rule := vp-conj-bottom-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-list,
+    NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT plain-strat ].
 
 vp1-mid-comma-coord-rule := vp1-mid-coord-rule &
   [ LCOORD-DTR comma-conjunct-phrase,
     RCOORD-DTR vp1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
-vp1-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+vp1-bottom-coord-rule := vp-conj-bottom-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat ].
 
 ;;; In-situ questions (instances for each clause shape, 2026-11-21)
 
@@ -4714,6 +4740,14 @@ as in the ERG; before, it also had A ， [ B ， C ] and [ A ， B ] ， C.
 Lists that end in a conjunction (strategy 1) use the same phrase:
 
 <ex> 我 食 蘋果 ， 麵 同埋 飯
+
+2026-12-07: the list comma (、) before the last member is the
+conjunction of the list (、_conj, strat-list; the bottom rules npl, vpl
+and adjl); the earlier ones are marks, as with ，.
+
+<ex> 我 食 蘋果 、 麵 、 飯
+<ex> 佢 靚 、 肥
+<ex> 佢 食 麵 、 飲 水
 """
   [ INFLECTED infl-satisfied,
     SYNSEM [ LOCAL [ CAT #cat,
@@ -4733,7 +4767,7 @@ Lists that end in a conjunction (strategy 1) use the same phrase:
              SYNSEM [ LOCAL [ CAT #cat & [ HEAD +nvj,
                                            VAL.COMPS < > ],
                               COORD -,
-                              COORD-STRAT no-comma-strat,
+                              COORD-STRAT member-strat,
                               CONT #cont ],
                       NON-LOCAL #nonloc,
                       RFINAL #rfinal & nonfinal-rfinal,
@@ -5783,13 +5817,14 @@ Two adjectives and a conjunction (同, 同埋): see adj-coord-phrase.
 <nex> 佢 靚 同埋
 <nex> 佢 同埋 靚 肥
 """
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
-    RCOORD-DTR adj1-bottom-coord-rule ].
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
+    LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat,
+    RCOORD-DTR adj-conj-bottom-coord-rule ].
 
 ; 2026-12-07: three or more: each conjunct before the last but one ends
 ; in a comma, as for strategy 3 (see comma-conjunct-phrase).
 adj1-top-comma-coord-rule := basic-adj-top-coord-rule & top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat,
     LCOORD-DTR comma-conjunct-phrase,
     RCOORD-DTR adj1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
@@ -5803,23 +5838,35 @@ own: three or more adjectives with one conjunction before the last.
 <nex> 佢 靚 肥 同埋 高
 <nex> 佢 靚 肥 高
 """
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+  [ SYNSEM.LOCAL.COORD-STRAT conj-strat ].
 
 adj1-mid-last-coord-rule := adj1-mid-coord-rule & monopoly-mid-coord-rule &
-  [ RCOORD-DTR adj1-bottom-coord-rule ].
+  [ LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat,
+    RCOORD-DTR adj-conj-bottom-coord-rule ].
+
+; 2026-12-07: the two bottom rules of adj lists: a conjunction word
+; (adj1) or the list comma (adjl).  After the list comma the last member is
+; not itself a coordination with a conjunction or a comma (A 、 B 同 C is
+; one list of three).
+adj-conj-bottom-coord-rule := conj-first-bottom-coord-rule & adj-bottom-coord-phrase.
+
+adjl-bottom-coord-rule := adj-conj-bottom-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-list,
+    NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT plain-strat ].
 
 adj1-mid-comma-coord-rule := adj1-mid-coord-rule &
   [ LCOORD-DTR comma-conjunct-phrase,
     RCOORD-DTR adj1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
-adj1-bottom-coord-rule := conj-first-bottom-coord-rule & adj-bottom-coord-phrase &
+adj1-bottom-coord-rule := adj-conj-bottom-coord-rule &
 """
 The conjunction and the last adjective.  The conjunctions are those of
 noun and verb-phrase coordination, 'or' (定, 定係) among them.
 
 <ex> 佢 啱 定係 錯
 """
-  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT no-list-strat ].
 
 
 ;;; Decomposed question words (2026-11-21)
@@ -6930,6 +6977,16 @@ basic-head-opt-comp-phrase :+ [ HEAD-DTR.SYNSEM.MKD - ].
 ;;; that build on such a clause, where the two derivations remain.
 synsem :+ [ SDROP bool ].
 basic-head-opt-subj-phrase :+ [ SYNSEM.SDROP + ].
+; 2026-12-07: for verbs, and for an adjective that still needs its degree
+; word (就 好 喇 in 你 知 就 好 喇).  Any other adjectival predicate
+; without a subject is adj-opt-subj-phrase; with a degree word or 唔
+; before the adjective both rules applied, with one MRS (我 聽到 ， 有啲
+; 唔 開心).
+decl-head-opt-subj-verb-phrase := decl-head-opt-subj-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
+decl-head-opt-subj-adj-phrase := decl-head-opt-subj-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD adj,
+                                VAL.SPR < [ OPT - ] > ] ].
 adj-opt-subj-phrase :+ [ SYNSEM.SDROP + ].
 
 ;;; RQUOTE: the sign ends in a closing quotation mark (2026-12-04), so
@@ -7137,8 +7194,12 @@ list-comma-punct-word-phrase := comma-punct-phrase &
 A word and a list comma after it (、).
 
 <ex> 我 食 蘋果 、 麵 同埋 飯
-<nex> 今日 、 佢 食 蘋果
-<nex> 佢 食 蘋果 、 我 食 麵
+<nex> 但係 、 佢 食 蘋果
+
+It does not set off a fronted phrase or join clauses.  There is no
+negative example with a noun before the mark: 今日 、 佢 食 蘋果 parses
+as a list of two noun phrases (今日 、 佢) that is the subject, and
+佢 食 蘋果 、 我 食 麵 with the list 蘋果 、 我 as the object.
 """
   [ SYNSEM.RCOMMA list-comma,
     ARGS < word-or-lexrule, list-comma-mark-lex > ].

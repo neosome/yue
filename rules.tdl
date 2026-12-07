@@ -1,5 +1,6 @@
 ;;; -*- Mode: TDL; Coding: utf-8 -*-
-decl-head-opt-subj := decl-head-opt-subj-phrase.
+decl-head-opt-subj := decl-head-opt-subj-verb-phrase.
+decl-head-opt-subj-adj := decl-head-opt-subj-adj-phrase.
 
 basic-head-opt-comp := basic-head-opt-comp-phrase.
 
@@ -64,6 +65,7 @@ np1-mid-last-coord := np1-mid-last-coord-rule.
 np1-mid-comma-coord := np1-mid-comma-coord-rule.
 
 np1-bottom-coord := np1-bottom-coord-rule.
+npl-bottom-coord := npl-bottom-coord-rule.
 
 vp1-top-coord := vp1-top-coord-rule.
 
@@ -72,12 +74,14 @@ vp1-mid-last-coord := vp1-mid-last-coord-rule.
 vp1-mid-comma-coord := vp1-mid-comma-coord-rule.
 
 vp1-bottom-coord := vp1-bottom-coord-rule.
+vpl-bottom-coord := vpl-bottom-coord-rule.
 
 adj1-top-coord := adj1-top-coord-rule.
 adj1-top-comma-coord := adj1-top-comma-coord-rule.
 adj1-mid-last-coord := adj1-mid-last-coord-rule.
 adj1-mid-comma-coord := adj1-mid-comma-coord-rule.
 adj1-bottom-coord := adj1-bottom-coord-rule.
+adjl-bottom-coord := adjl-bottom-coord-rule.
 
 in-situ-ques-sh := insitu-int-sh-cl.
 in-situ-ques-os := insitu-int-os-cl.

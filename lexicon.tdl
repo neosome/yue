@@ -1117,6 +1117,11 @@ Sentence final particle for polar questions
   [ STEM < "鍾意" >,
     SYNSEM.LKEYS.KEYREL.PRED "_鍾意_v_rel" ].
 
+識得_vc := control-verb-lex &
+""" /sik1 dak1/ know how to: 人類 識得 諗 嘢 同 講嘢.  The transitive entry is generated (識得_vt). """
+  [ STEM < "識得" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_識得_v_rel" ].
+
 識_vc := control-verb-lex &
 """ /sik1/ """
   [ STEM < "識" >,
@@ -4483,6 +4488,12 @@ unk6_a := pred-adj-optspr-lex &
 
 、_mark := list-comma-mark-lex &
   [ STEM < "、" > ].
+
+、_conj := conj-lex &
+""" the list comma before the last member of a list with no conjunction word: 和平 、 自由 、 開心 """
+  [ STEM < "、" >,
+    SYNSEM.LKEYS.KEYREL.PRED implicit_conj_rel,
+    CFORM strat-list ].
 
 ，_conj := conj-lex &
   [ STEM < "，" >,
