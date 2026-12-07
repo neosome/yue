@@ -251,7 +251,8 @@ stop-punct-rquote := stop-punct-rquote-phrase.
 ques-punct-word := ques-punct-word-phrase.
 ques-punct-rquote := ques-punct-rquote-phrase.
 ques-final := ques-final-phrase.
-stop-final := stop-final-phrase.
+stop-final := stop-final-prop-phrase.
+stop-final-wh := stop-final-wh-phrase.
 
 said-gap-comp := said-gap-comp-phrase.
 said-first-comma := said-first-comma-phrase.

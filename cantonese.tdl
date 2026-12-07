@@ -7005,6 +7005,11 @@ synsem :+ [ MKD bool ].
 lex-item :+ [ SYNSEM.MKD - ].
 head-marker-phrase :+ [ SYNSEM.MKD + ].
 basic-head-opt-comp-phrase :+ [ HEAD-DTR.SYNSEM.MKD - ].
+; 2026-12-07: a coordination that drops its object is still a
+; coordination for the markers that take a word (佢 食 同 飲 咗 had 咗
+; on 食 同 飲 through this rule).
+basic-head-opt-comp-phrase :+ [ SYNSEM.LOCAL.COORD-STRAT #strat,
+                                HEAD-DTR.SYNSEM.LOCAL.COORD-STRAT #strat ].
 
 ;;; SDROP: + on a clause whose subject was dropped at its top
 ;;; (2026-12-04).  係_vs (focus-clause-verb-lex) does not take one: 係 食
@@ -7319,6 +7324,13 @@ utterance, and the quoted clause is left as it was.  A quoted statement
 before its frame (「 我 食 蘋果 。 」 佢 話) is not marked; a rule for it
 would apply at each conjunct of a quotation, as ques-inner-phrase does.
 Examples in tests/yue-punct-items.txt.
+
+2026-12-07: two instances.  stop-final-prop-phrase is the statement.
+stop-final-wh-phrase is a clause with a question word that ends in a
+full stop or an ellipsis: it stays a question (佢 食 乜嘢 。 had no
+analysis).
+
+<ex> 佢 食 乜嘢 。
 """
   [ INFLECTED infl-satisfied,
     SYNSEM phr-synsem &
@@ -7338,10 +7350,18 @@ Examples in tests/yue-punct-items.txt.
              SYNSEM [ LOCAL [ CAT #cat & [ VAL [ SUBJ < >,
                                                  COMPS < > ] ],
                               COORD -,
-                              CONT #cont & [ HOOK.INDEX.SF prop ] ],
+                              CONT #cont ],
                       NON-LOCAL #nonloc & non-local-none,
                       RQUOTE #rquote,
                       RFINAL stoppable-rfinal ] ] > ].
+
+stop-final-prop-phrase := stop-final-phrase &
+  [ ARGS < [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SF prop ] > ].
+
+; The daughter is the question clause itself (insitu-int-cl): other
+; clauses do not say that they have no question word.
+stop-final-wh-phrase := stop-final-phrase &
+  [ ARGS < insitu-int-cl & [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ] > ].
 
 colon-marker-lex := verbal-marker & norm-sem-lex-item &
 """

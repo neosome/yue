@@ -3902,7 +3902,9 @@ basic-np-top-coord-rule := np-coord-phrase &
 
 basic-np-mid-coord-rule := np-coord-phrase &
   [ SYNSEM.LOCAL.COORD-REL #crel,
-    C-CONT [ RELS.LIST < [ ARG0 #carg, RSTR #lbl ], #crel >,
+    ; 2026-12-07 (yue): the quantifier had no predicate (predsort in the
+    ; MRS of 我 食 蘋果 ， 橙 同 香蕉); exist_q_rel, as in the top rule.
+    C-CONT [ RELS.LIST < [ PRED "exist_q_rel", ARG0 #carg, RSTR #lbl ], #crel >,
 	     HCONS.LIST < > ],
     RCOORD-DTR.SYNSEM.LOCAL.COORD-REL [ LBL #lbl,
                                         ARG0 #carg ]].
