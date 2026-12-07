@@ -4216,6 +4216,17 @@ Particles after an adjective: comparative 啲 (快 啲, 高 啲).
                                                              INDEX #arg1 ] ] ] >,
                                SPEC #spec ] ] ] ].
 
+; 2026-12-07: a marker that takes a word does not take a coordination.  A
+; coordination of words is still lex-synsem (coord-phrase gives its
+; SYNSEM no type), so 咗, 晒, 出去 ... attached to a whole coordination:
+; 你 冇 鎖匙 ， 唔 俾 出去 had 出去 as a particle on the two clauses
+; together.  A finished coordination has a strategy; these hosts have
+; none.  The colon (colon-marker-lex) is left out: it follows a whole
+; verb phrase (就 拎 過嚟 考 考 嘉善 ：).
+aspect-marker :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.COORD-STRAT strat-none ] > ].
+vpart-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.COORD-STRAT strat-none ] > ].
+adjpart-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.COORD-STRAT strat-none ] > ].
+
 ge-rel-lex := empty-marker-lex
 """
 嘅 after an adjective or verb phrase that modifies a noun; it has no
