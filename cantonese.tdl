@@ -4873,8 +4873,13 @@ directional complement, where they are aspectual or figurative: 食 落去
 one (dir-host-lexid) the directional is the verb, not the particle.
 
 <ex> 佢 食 落去
+
+2026-12-07: not after a verb that takes a verb phrase or a clause (要,
+想, 可以, 話: part-host-lexid leaves them out).  我 要 出去 揾 佢 had
+出去 as a particle on 要.  No negative example: 佢 要 落去 parses
+with 落去 as the verb ("must go down").
 """
-  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ HLEXID nonhost-verb-lexid ] > ].
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ HLEXID part-host-lexid ] > ].
 
 dir-comp-lex-rule := val-change-with-ccont-lex-rule &
                      xarg-change-only-ccont-lex-rule &
@@ -6734,6 +6739,7 @@ fam-prefix-lexid := entry-lexid.
 opt-obj-verb-lexid := verb-lexid.
 dir-host-lexid := verb-lexid.
 nonhost-verb-lexid := verb-lexid.
+part-host-lexid := nonhost-verb-lexid.
 ge-rel-lexid := entry-lexid.
 gam-adv-lexid := entry-lexid.
 verb-lexid := entry-lexid.
@@ -6755,12 +6761,13 @@ month-noun-lex-only-id := month-noun-lexid.
 noun-lex-only-id := noun-lexid.
 noun-word-only-id := noun-wordid.
 num-link-lex-only-id := num-link-lexid.
-opt-obj-verb-lex-only-id := opt-obj-verb-lexid & nonhost-verb-lexid.
+opt-obj-verb-lex-only-id := opt-obj-verb-lexid & part-host-lexid.
 pred-adj-lex-only-id := pred-adj-lexid.
 proper-noun-lex-only-id := proper-noun-lexid.
 title-noun-lex-only-id := title-noun-lexid.
 unit-numeral-lex-only-id := unit-numeral-lexid.
 verb-lex-only-id := nonhost-verb-lexid.
+plain-verb-lex-only-id := part-host-lexid.
 motion-verb-lex-only-id := dir-host-lexid.
 move-verb-lex-only-id := dir-host-lexid & opt-obj-verb-lexid.
 year-noun-lex-only-id := year-noun-lexid.
@@ -7528,14 +7535,14 @@ clause-comp-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 colon-label-clause-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 colon-label-frag-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-ditrans-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-exist-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-loc-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+ditrans-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
+exist-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
+loc-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
 motion-verb-lex :+ [ SYNSEM.LEXID motion-verb-lex-only-id ].
 move-verb-lex :+ [ SYNSEM.LEXID move-verb-lex-only-id ].
 obj-control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 obj-control-optobj-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-simple_intransitive-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-strict_transitive-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-unknown-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+simple_intransitive-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
+strict_transitive-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
+unknown-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
 year-noun-lex :+ [ SYNSEM.LEXID year-noun-lex-only-id ].
