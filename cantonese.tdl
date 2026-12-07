@@ -2279,24 +2279,54 @@ bare-clp-phrase := head-only & unary-nonloc-phrase &
 ;;; Coordination Strategy 1
 
 np1-top-coord-rule := basic-np-top-coord-rule & monopoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    RCOORD-DTR np1-bottom-coord-rule ].
 
-np1-mid-coord-rule := basic-np-mid-coord-rule & monopoly-mid-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+; 2026-12-07: three or more: each conjunct before the last but one ends
+; in a comma, as for strategy 3 (see comma-conjunct-phrase).
+np1-top-comma-coord-rule := basic-np-top-coord-rule & top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR np1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
+
+np1-mid-coord-rule := basic-np-mid-coord-rule & mid-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+
+np1-mid-last-coord-rule := np1-mid-coord-rule & monopoly-mid-coord-rule &
+  [ RCOORD-DTR np1-bottom-coord-rule ].
+
+np1-mid-comma-coord-rule := np1-mid-coord-rule &
+  [ LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR np1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 np1-bottom-coord-rule := conj-first-bottom-coord-rule & np-bottom-coord-phrase &
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
 
 ;;; Coordination Strategy 1
 
 vp1-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    RCOORD-DTR vp1-bottom-coord-rule ].
 
-vp1-mid-coord-rule := basic-vp-mid-coord-rule & monopoly-mid-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+; 2026-12-07: three or more: each conjunct before the last but one ends
+; in a comma, as for strategy 3 (see comma-conjunct-phrase).
+vp1-top-comma-coord-rule := basic-vp-top-coord-rule & top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR vp1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
+
+vp1-mid-coord-rule := basic-vp-mid-coord-rule & mid-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+
+vp1-mid-last-coord-rule := vp1-mid-coord-rule & monopoly-mid-coord-rule &
+  [ RCOORD-DTR vp1-bottom-coord-rule ].
+
+vp1-mid-comma-coord-rule := vp1-mid-coord-rule &
+  [ LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR vp1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 vp1-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase &
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
 
 ;;; In-situ questions (instances for each clause shape, 2026-11-21)
 
@@ -3658,8 +3688,13 @@ noun it modifies.
 
 <ex> 大 貓 食 蘋果
 <nex> 貓 大 食 蘋果
+
+2026-12-07: [ MC - ], so that it is not an utterance by itself.  A bare
+adjective as an utterance (靚) is adj-opt-subj-phrase; both applied,
+with one MRS.
 """
-  [ SYNSEM [ LOCAL.CAT [ HEAD adj &
+  [ SYNSEM [ LOCAL.CAT [ MC -,
+                         HEAD adj &
                          [ MOD < [ LOCAL intersective-mod &
                                    [ CAT [ HEAD noun,
                                            VAL.SPR < [ ] > ],
@@ -4028,7 +4063,7 @@ something else, not a second event.  有 人 ... is a pivot (有_voc).
 """
   ; 2026-11-28: the relation is serial_rel (vp2-bottom-coord-rule), not
   ; a conjunction's predicate
-  [ SYNSEM.LOCAL.COORD-STRAT "2",
+  [ SYNSEM.LOCAL.COORD-STRAT strat-2,
     LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SERIAL + ].
 
 serial-shared-obj-phrase := ternary-phrase &
@@ -4109,7 +4144,7 @@ vp2-top-mk-coord-rule := vp2-top-coord-rule &
   [ LCOORD-DTR head-marker-phrase ].
 
 vp2-bottom-coord-rule := unary-bottom-coord-rule & vp-bottom-coord-phrase &
-  [ SYNSEM.LOCAL [ COORD-STRAT "2",
+  [ SYNSEM.LOCAL [ COORD-STRAT strat-2,
                    COORD-REL.PRED serial_rel,
                    CAT.HEAD.DIR #dir ],
     NONCONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD.DIR #dir,
@@ -4141,10 +4176,10 @@ vp2-bottom-say-coord-rule := vp2-bottom-coord-rule &
 ; clauses (tried the same day).
 
 s2-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "2" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-2 ].
 
 s2-bottom-coord-rule := unary-bottom-coord-rule & s-bottom-coord-phrase &
-  [ SYNSEM.LOCAL [ COORD-STRAT "2",
+  [ SYNSEM.LOCAL [ COORD-STRAT strat-2,
                    COORD-REL.PRED and_c_rel ] ].
 
 s2-bottom-subj-coord-rule := s2-bottom-coord-rule &
@@ -4644,23 +4679,109 @@ verbal-marker :+ [ SYNSEM.LOCAL.CONT.HCONS.LIST < > ].
 ;;; a mark with no meaning (mod-comma-phrase).
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-s3-top-coord-rule := basic-s-top-coord-rule & monopoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+comma-conjunct-phrase := phrase &
+"""
+A clause or verb phrase that ends in a comma, as a conjunct that is not
+the last but one: the A and B of A ， B ， C ， D.  Only the comma rules
+of strategy 3 take it (s3-top-comma, s3-mid-comma and the vp3 ones): it
+is [ COORD + ] with a strategy of its own, so no other rule does.
 
-s3-mid-coord-rule := basic-s-mid-coord-rule & monopoly-mid-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+2026-12-07: before, the middle rules took a conjunct with no comma of
+its own (A B ， C), which is juxtaposition: 我 鍾意 食 衫 ， 唔 食 貓貓
+had 我 鍾意 as one clause and 食 衫 as the next.  Now each conjunct
+before the last but one must end in a comma, and the last but one is
+joined to the last by the comma that is the conjunction (，_conj).
+
+<ex> 佢 食 蘋果 ， 我 食 麵 ， 你 食 飯
+<ex> 佢 食 蘋果 ， 我 食 麵 ， 你 食 飯 ， 貓 食 魚
+<ex> 佢 食 蘋果 ， 食 麵 ， 食 飯
+<nex> 佢 食 蘋果 我 食 麵 ， 你 食 飯
+
+A coordination by comma is not a conjunct of another one (COORD-STRAT
+no-comma-strat on the conjuncts), so A ， B ， C has the one analysis,
+as in the ERG; before, it also had A ， [ B ， C ] and [ A ， B ] ， C.
+Lists that end in a conjunction (strategy 1) use the same phrase:
+
+<ex> 我 食 蘋果 ， 麵 同埋 飯
+"""
+  [ INFLECTED infl-satisfied,
+    SYNSEM [ LOCAL [ CAT #cat,
+                     COORD +,
+                     COORD-STRAT strat-comma-conjunct,
+                     CONT #cont ],
+             NON-LOCAL #nonloc,
+             RPUNCT -,
+             RFINAL #rfinal,
+             RCOMMA -,
+             RQUOTE -,
+             LEXID phrase-lexid ],
+    C-CONT [ RELS.LIST < >,
+             HCONS.LIST < >,
+             ICONS.LIST < > ],
+    ARGS < [ INFLECTED infl-satisfied,
+             SYNSEM [ LOCAL [ CAT #cat & [ HEAD +nvj,
+                                           VAL.COMPS < > ],
+                              COORD -,
+                              COORD-STRAT no-comma-strat,
+                              CONT #cont ],
+                      NON-LOCAL #nonloc,
+                      RFINAL #rfinal & nonfinal-rfinal,
+                      RCOMMA + ] ] > ].
+
+; Two conjuncts: A ， B.  The comma is the conjunction.
+s3-top-coord-rule := basic-s-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3,
+    LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat,
+    RCOORD-DTR s3-bottom-coord-rule ].
+
+; Three or more: the first conjunct ends in a comma.
+s3-top-comma-coord-rule := basic-s-top-coord-rule & top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3,
+    LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR s3-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
+
+s3-mid-coord-rule := basic-s-mid-coord-rule & mid-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3 ].
+
+; The last but one conjunct and the last: B ， C in A ， B ， C.
+s3-mid-last-coord-rule := s3-mid-coord-rule & monopoly-mid-coord-rule &
+  [ LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat,
+    RCOORD-DTR s3-bottom-coord-rule ].
+
+; A conjunct further in, which ends in a comma: B in A ， B ， C ， D.
+s3-mid-comma-coord-rule := s3-mid-coord-rule &
+  [ LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR s3-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 s3-bottom-coord-rule := conj-first-bottom-coord-rule & s-bottom-coord-phrase &
-  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3,
+    NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat ].
 
+; The same for verb phrases.
 vp3-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3,
+    LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat,
+    RCOORD-DTR vp3-bottom-coord-rule ].
 
-vp3-mid-coord-rule := basic-vp-mid-coord-rule & monopoly-mid-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+vp3-top-comma-coord-rule := basic-vp-top-coord-rule & top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3,
+    LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR vp3-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
+
+vp3-mid-coord-rule := basic-vp-mid-coord-rule & mid-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3 ].
+
+vp3-mid-last-coord-rule := vp3-mid-coord-rule & monopoly-mid-coord-rule &
+  [ LCOORD-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat,
+    RCOORD-DTR vp3-bottom-coord-rule ].
+
+vp3-mid-comma-coord-rule := vp3-mid-coord-rule &
+  [ LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR vp3-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 vp3-bottom-coord-rule := conj-first-bottom-coord-rule & vp-bottom-coord-phrase &
-  [ SYNSEM.LOCAL.COORD-STRAT "3" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-3,
+    NONCONJ-DTR.SYNSEM.LOCAL.COORD-STRAT no-comma-strat ].
 
 mod-comma-phrase := phrase &
 """
@@ -4695,7 +4816,7 @@ the second daughter of this rule.
                               CONT #cont ],
                       NON-LOCAL #nonloc,
                       RFINAL #rfinal & nonfinal-rfinal,
-                      RCOMMA + ] ] > ].
+                      RCOMMA clause-comma ] ] > ].
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -5113,7 +5234,7 @@ role-noun-lex or kin-noun-lex in the lexicon.
                       MODIFIED notmod,
                       NON-LOCAL non-local-none,
                       RFINAL #rfinal & nonfinal-rfinal,
-                      RCOMMA + ] ] > ].
+                      RCOMMA clause-comma ] ] > ].
 
 voc-clause-phrase := basic-binary-phrase &
 """
@@ -5360,7 +5481,7 @@ become a wh-question (QUE is empty).
                               COORD -,
                               CONT #cont ],
                       NON-LOCAL.REL #rel,
-                      RCOMMA + ] ] > ].
+                      RCOMMA clause-comma ] ] > ].
 
 rpunct-comp-phrase := rpunct-phrase &
 """
@@ -5646,17 +5767,34 @@ Two adjectives and a conjunction (同, 同埋): see adj-coord-phrase.
 <nex> 佢 靚 同埋
 <nex> 佢 同埋 靚 肥
 """
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    RCOORD-DTR adj1-bottom-coord-rule ].
 
-adj1-mid-coord-rule := basic-adj-mid-coord-rule & monopoly-mid-coord-rule &
+; 2026-12-07: three or more: each conjunct before the last but one ends
+; in a comma, as for strategy 3 (see comma-conjunct-phrase).
+adj1-top-comma-coord-rule := basic-adj-top-coord-rule & top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1,
+    LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR adj1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
+
+adj1-mid-coord-rule := basic-adj-mid-coord-rule & mid-coord-rule &
 """
 A further adjective before the last two, with no conjunction of its
 own: three or more adjectives with one conjunction before the last.
+2026-12-07: the adjectives before the last but one end in a comma.
 
-<ex> 佢 靚 肥 同埋 高
+<ex> 佢 靚 ， 肥 同埋 高
+<nex> 佢 靚 肥 同埋 高
 <nex> 佢 靚 肥 高
 """
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
+
+adj1-mid-last-coord-rule := adj1-mid-coord-rule & monopoly-mid-coord-rule &
+  [ RCOORD-DTR adj1-bottom-coord-rule ].
+
+adj1-mid-comma-coord-rule := adj1-mid-coord-rule &
+  [ LCOORD-DTR comma-conjunct-phrase,
+    RCOORD-DTR adj1-mid-coord-rule & [ SYNSEM.LOCAL.COORD + ] ].
 
 adj1-bottom-coord-rule := conj-first-bottom-coord-rule & adj-bottom-coord-phrase &
 """
@@ -5665,7 +5803,7 @@ noun and verb-phrase coordination, 'or' (定, 定係) among them.
 
 <ex> 佢 啱 定係 錯
 """
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT strat-1 ].
 
 
 ;;; Decomposed question words (2026-11-21)
@@ -6310,7 +6448,7 @@ the clause.  Not covered: the copied verb (彈 琴 彈 得
                                            OPT - ],
                                          lex-synsem &
                                          [ MODIFIED notmod,
-                                           LOCAL [ COORD-STRAT "none",
+                                           LOCAL [ COORD-STRAT strat-none,
                                                    CAT [ HEAD verb,
                                                          VAL [ COMPS < >,
                                                                SPEC #spec ] ],
@@ -6661,6 +6799,10 @@ A punctuation mark: no relation, no valence, and its own head type
 lquote-mark-lex := punct-mark-lex.
 rquote-mark-lex := punct-mark-lex.
 comma-mark-lex := punct-mark-lex.
+; 2026-12-07: the list comma (、) is a mark of its own: it only sets off
+; the members of a list (comma-conjunct-phrase).
+plain-comma-mark-lex := comma-mark-lex.
+list-comma-mark-lex := comma-mark-lex.
 final-mark-lex := punct-mark-lex.
 stop-mark-lex := final-mark-lex.
 ques-mark-lex := final-mark-lex.
@@ -6683,15 +6825,18 @@ no-or-inner-rfinal := rfinal.
 ; settled: every value but inner-ques-rfinal, a quoted question that
 ; ques-inner-phrase has still to make a question
 settled-rfinal := rfinal.
+; 2026-12-07: unasked: every raw value but inner-quesdone-rfinal (see the
+; addendum to bottom-coord-phrase below)
+unasked-rfinal := rfinal.
 no-rfinal := root-rfinal & raw-rfinal & nonfinal-rfinal &
-             no-or-inner-rfinal & settled-rfinal.
+             no-or-inner-rfinal & settled-rfinal & unasked-rfinal.
 inner-rfinal := raw-rfinal & no-or-inner-rfinal.
 inner-stop-rfinal := inner-rfinal & nonfinal-rfinal & settled-rfinal &
-                     stoppable-rfinal.
-inner-ques-rfinal := inner-rfinal.
+                     stoppable-rfinal & unasked-rfinal.
+inner-ques-rfinal := inner-rfinal & unasked-rfinal.
 inner-quesdone-rfinal := inner-rfinal & nonfinal-rfinal & root-rfinal &
                          settled-rfinal.
-some-rfinal := raw-rfinal.
+some-rfinal := raw-rfinal & unasked-rfinal.
 ; 2026-12-04: an utterance that ends in a full stop, in or out of a
 ; closing quotation mark, is a statement (stop-final-phrase), so these
 ; two are no longer what the roots take; stopdone-rfinal is.
@@ -6714,6 +6859,11 @@ basic-ternary-phrase :+ [ SYNSEM.RFINAL #rfinal,
                           ARGS < [ SYNSEM.RFINAL nonfinal-rfinal ],
                                  [ SYNSEM.RFINAL nonfinal-rfinal ],
                                  [ SYNSEM.RFINAL #rfinal & raw-rfinal ] > ].
+; 2026-12-07: a quoted question that ends a coordination is made a
+; question once, over the whole coordination (the quotation opens before
+; the first conjunct), not also at the last conjunct: the two had one
+; MRS in 「 係唔係 你 肚餓 ， 食 咗 貓貓 啊 ？ 」.
+bottom-coord-phrase :+ [ NONCONJ-DTR.SYNSEM.RFINAL unasked-rfinal ].
 rpunct-phrase :+ [ SYNSEM [ RFINAL #rfinal,
                             LEXID phrase-lexid ],
                    ARGS < [ SYNSEM.RFINAL #rfinal & nonfinal-rfinal ] > ].
@@ -6725,6 +6875,14 @@ rpunct-phrase :+ [ SYNSEM [ RFINAL #rfinal,
 ;;; voc-np-phrase and rpunct-phrase.  The comma between conjuncts is
 ;;; still a word of its own (，_conj).
 synsem :+ [ RCOMMA bool ].
+; 2026-12-07: what kind of comma.  ， gives +, and can be either; 、 gives
+; list-comma, which the rules for fronted and dislocated phrases
+; (clause-comma) do not take.
+list-comma := +.
+clause-comma := +.
+; No one-daughter rule takes an unfinished conjunct (a comma-conjunct
+; is [ COORD + ]; np-time-adv-phrase took one: 今日 ， 佢 食 蘋果).
+basic-unary-phrase :+ [ ARGS < [ SYNSEM.LOCAL.COORD - ] > ].
 lex-item :+ [ SYNSEM.RCOMMA - ].
 lex-rule :+ [ SYNSEM.RCOMMA #rcomma,
               DTR.SYNSEM.RCOMMA #rcomma ].
@@ -6796,7 +6954,7 @@ features from the second daughter.
                                                     HCONS #h2,
                                                     ICONS #i2 ] ],
                              RFINAL nonfinal-rfinal,
-                             RCOMMA + ] ],
+                             RCOMMA clause-comma ] ],
            sign & [ INFLECTED infl-satisfied,
                     SYNSEM [ LOCAL local & [ COORD -,
                                              CONT [ RELS #r3,
@@ -6953,9 +7111,19 @@ it.
            comma-mark-lex > ].
 
 comma-punct-word-phrase := comma-punct-phrase &
-  [ ARGS < word-or-lexrule, [ ] > ].
+  [ ARGS < word-or-lexrule, plain-comma-mark-lex > ].
 comma-punct-rquote-phrase := comma-punct-phrase &
-  [ ARGS < rquote-phrase, [ ] > ].
+  [ ARGS < rquote-phrase, plain-comma-mark-lex > ].
+list-comma-punct-word-phrase := comma-punct-phrase &
+"""
+A word and a list comma after it (、).
+
+<ex> 我 食 蘋果 、 麵 同埋 飯
+<nex> 今日 、 佢 食 蘋果
+<nex> 佢 食 蘋果 、 我 食 麵
+"""
+  [ SYNSEM.RCOMMA list-comma,
+    ARGS < word-or-lexrule, list-comma-mark-lex > ].
 
 final-punct-phrase := copy-mark-phrase &
 """

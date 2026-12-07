@@ -59,18 +59,24 @@ bare-clp := bare-clp-phrase.
 
 np1-top-coord := np1-top-coord-rule.
 
-np1-mid-coord := np1-mid-coord-rule.
+np1-top-comma-coord := np1-top-comma-coord-rule.
+np1-mid-last-coord := np1-mid-last-coord-rule.
+np1-mid-comma-coord := np1-mid-comma-coord-rule.
 
 np1-bottom-coord := np1-bottom-coord-rule.
 
 vp1-top-coord := vp1-top-coord-rule.
 
-vp1-mid-coord := vp1-mid-coord-rule.
+vp1-top-comma-coord := vp1-top-comma-coord-rule.
+vp1-mid-last-coord := vp1-mid-last-coord-rule.
+vp1-mid-comma-coord := vp1-mid-comma-coord-rule.
 
 vp1-bottom-coord := vp1-bottom-coord-rule.
 
 adj1-top-coord := adj1-top-coord-rule.
-adj1-mid-coord := adj1-mid-coord-rule.
+adj1-top-comma-coord := adj1-top-comma-coord-rule.
+adj1-mid-last-coord := adj1-mid-last-coord-rule.
+adj1-mid-comma-coord := adj1-mid-comma-coord-rule.
 adj1-bottom-coord := adj1-bottom-coord-rule.
 
 in-situ-ques-sh := insitu-int-sh-cl.
@@ -179,10 +185,17 @@ frag-mod-int-adp := frag-mod-int-adp-phrase.
 frag-mod-scop-adv := frag-mod-scop-adv-phrase.
 
 s3-top-coord := s3-top-coord-rule.
-s3-mid-coord := s3-mid-coord-rule.
+; 2026-12-07: three or more conjuncts.  Each conjunct before the last but
+; one ends in a comma (comma-conjunct); see comma-conjunct-phrase.
+comma-conjunct := comma-conjunct-phrase.
+s3-top-comma-coord := s3-top-comma-coord-rule.
+s3-mid-last-coord := s3-mid-last-coord-rule.
+s3-mid-comma-coord := s3-mid-comma-coord-rule.
+vp3-top-comma-coord := vp3-top-comma-coord-rule.
+vp3-mid-last-coord := vp3-mid-last-coord-rule.
+vp3-mid-comma-coord := vp3-mid-comma-coord-rule.
 s3-bottom-coord := s3-bottom-coord-rule.
 vp3-top-coord := vp3-top-coord-rule.
-vp3-mid-coord := vp3-mid-coord-rule.
 vp3-bottom-coord := vp3-bottom-coord-rule.
 mod-comma := mod-comma-phrase.
 
@@ -226,6 +239,7 @@ rquote-inner-ques := rquote-inner-ques-phrase.
 ques-inner := ques-inner-phrase.
 comma-punct-word := comma-punct-word-phrase.
 comma-punct-rquote := comma-punct-rquote-phrase.
+list-comma-punct-word := list-comma-punct-word-phrase.
 stop-punct-word := stop-punct-word-phrase.
 stop-punct-rquote := stop-punct-rquote-phrase.
 ques-punct-word := ques-punct-word-phrase.

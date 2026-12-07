@@ -64,13 +64,13 @@ possessor-N-adp := possessor-adp-N-lex &
 """ /tung4/ """
   [ STEM < "同" >,
     SYNSEM.LKEYS.KEYREL.PRED _同_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 同埋 := conj-lex &
 """ /tung4 maai4/ """
   [ STEM < "同埋" >,
     SYNSEM.LKEYS.KEYREL.PRED _同埋_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
     
     
     ;;; -*- Mode: TDL; Coding: utf-8 -*-
@@ -4208,7 +4208,7 @@ how-question a second reading that was not a question.
 與_conj := conj-lex &
   [ STEM < "與" >,
     SYNSEM.LKEYS.KEYREL.PRED _與_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 ; 2026-11-27: 定, 定係, 或者 and 或 are "or"; they had the predicate of "and"
 ; (found by the literature check of the coordination section).
@@ -4218,46 +4218,46 @@ how-question a second reading that was not a question.
 """ /ding6/ """
   [ STEM < "定" >,
     SYNSEM.LKEYS.KEYREL.PRED _定_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 定係_conj := conj-lex &
 """ /ding6 hai6/ """
   [ STEM < "定係" >,
     SYNSEM.LKEYS.KEYREL.PRED _定係_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 或者_conj := conj-lex &
 """ /waak6 ze2/ """
   [ STEM < "或者" >,
     SYNSEM.LKEYS.KEYREL.PRED _或者_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 或_conj := conj-lex &
   [ STEM < "或" >,
     SYNSEM.LKEYS.KEYREL.PRED _或_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 及_conj := conj-lex &
   [ STEM < "及" >,
     SYNSEM.LKEYS.KEYREL.PRED _及_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 和_conj := conj-lex &
   [ STEM < "和" >,
     SYNSEM.LKEYS.KEYREL.PRED _和_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 跟_conj := conj-lex &
 """ /gan1/ """
   [ STEM < "跟" >,
     SYNSEM.LKEYS.KEYREL.PRED _跟_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 加_conj := conj-lex &
 """ /gaa1/ """
   [ STEM < "加" >,
     SYNSEM.LKEYS.KEYREL.PRED _加_c_rel,
-    CFORM "1" ].
+    CFORM strat-1 ].
 
 一百_num2 := numeral-lex &
 """ /jat1 baak3/ """
@@ -4478,13 +4478,16 @@ unk6_a := pred-adj-optspr-lex &
 
 ;;; Commas and class-specific placeholders for unknown words (2026-11)
 
-，_mark := comma-mark-lex &
+，_mark := plain-comma-mark-lex &
   [ STEM < "，" > ].
+
+、_mark := list-comma-mark-lex &
+  [ STEM < "、" > ].
 
 ，_conj := conj-lex &
   [ STEM < "，" >,
     SYNSEM.LKEYS.KEYREL.PRED implicit_conj_rel,
-    CFORM "3" ].
+    CFORM strat-3 ].
 
 阿_fam := fam-prefix-lex &
 """ /aa3/ familiar prefix """

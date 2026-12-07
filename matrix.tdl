@@ -209,13 +209,24 @@ mod-local := avm.
 ; is a bool that's used to enforce the syntax of coordination.
 ; COORD-REL is the coordination relation.
 
+; 2026-12-07: the coordination strategy is a type, no longer a string, so
+; that a rule can ask for "any strategy but the comma one" (see
+; comma-conjunct-phrase in cantonese.tdl).
+coord-strat := *top*.
+no-comma-strat := coord-strat.
+strat-1 := no-comma-strat.
+strat-2 := no-comma-strat.
+strat-none := no-comma-strat.
+strat-3 := coord-strat.
+strat-comma-conjunct := coord-strat.
+
 local-min := mod-local &
   [ CAT cat-min,
     CONT mrs-min,
     AGR individual,
     COORD bool,
     COORD-REL coordination-relation,
-    COORD-STRAT string ].
+    COORD-STRAT coord-strat ].
 
 local := local-min &
   [ CTXT ctxt-min ].
@@ -3594,7 +3605,7 @@ null-coord-rel := coordination-relation &
 ; Conjunction parts of speech
 
 basic-conj-lex := norm-zero-arg & no-hcons-lex-item &
-  [ CFORM string ].
+  [ CFORM coord-strat ].
 
 conj-lex := basic-conj-lex & single-rel-lex-item &
   [ SYNSEM [ LOCAL [ CAT [ HEAD conj & [ MOD null ],

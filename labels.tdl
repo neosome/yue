@@ -62,14 +62,14 @@ ge-marker-label := label &
 asp-marker-label := label &
   [ SYNSEM [ LOCAL [ CAT [ HEAD marker,
 			   VAL.COMPS.FIRST lex-synsem ],
-		     COORD-STRAT "" ], 
+		     COORD-STRAT strat-none ], 
 	     LIGHT +  ],
     LABEL-NAME "Asp" ].
     
 sfp-marker-label := label &
   [ SYNSEM [ LOCAL [ CAT [ HEAD marker,
 			   VAL.COMPS.FIRST phr-synsem ],
-		     COORD-STRAT "" ], 
+		     COORD-STRAT strat-none ], 
 	     LIGHT +  ],
     LABEL-NAME "SFP" ].
 
@@ -101,7 +101,7 @@ n-bottom-label := label &
 n-label := label &
   [ SYNSEM [ LOCAL [ CAT [ HEAD noun,
 			   VAL.SPR < [ ] > ],
-		     COORD-STRAT "" ], 
+		     COORD-STRAT strat-none ], 
 	     LIGHT +  ],
     LABEL-NAME "N" ].
           
@@ -109,7 +109,7 @@ n-label := label &
 nbar-label := label & 
   [ SYNSEM [LOCAL [ CAT [ HEAD noun,
 			  VAL.SPR < [ ] > ],
-		    COORD-STRAT "" ],
+		    COORD-STRAT strat-none ],
 	    LIGHT -  ],
     LABEL-NAME "N′" ]. 
           
@@ -135,19 +135,19 @@ np-bottom-label := label &
 clp-label := label & 
             [ SYNSEM.LOCAL [ CAT [ HEAD cls,
                                    VAL.SPR < > ],
-                             COORD-STRAT "" ],
+                             COORD-STRAT strat-none ],
               LABEL-NAME "ClP" ].
               
 cl-label := label & 
             [ SYNSEM.LOCAL [ CAT [ HEAD cls,
                                    VAL.SPR < [ ] > ],
-                             COORD-STRAT "" ],
+                             COORD-STRAT strat-none ],
               LABEL-NAME "Cl" ].
               
 np-label := label & 
             [ SYNSEM.LOCAL [ CAT [ HEAD noun,
                                    VAL.SPR < > ],
-                             COORD-STRAT "" ],
+                             COORD-STRAT strat-none ],
               LABEL-NAME "NP" ].
 
 np-top-label := label & 
@@ -171,7 +171,7 @@ v-bottom-label := label &
 v-label := label & 
            [ SYNSEM.LOCAL [ CAT [ HEAD verb,
                                   VAL.COMPS < [ ], ... > ],
-                            COORD-STRAT "" ],
+                            COORD-STRAT strat-none ],
              LABEL-NAME "V" ].
 
 v-top-label := label & 
@@ -198,7 +198,7 @@ vp-label := label &
             [ SYNSEM.LOCAL [ CAT [ HEAD verb,
                                    VAL [ COMPS < >,
                                          SUBJ < [ ] > ]],
-                             COORD-STRAT "" ],
+                             COORD-STRAT strat-none ],
               LABEL-NAME "VP" ].
 
 vp-top-label := label & 
@@ -230,7 +230,7 @@ s-label := label &
  [ SYNSEM [LOCAL [ CAT [ HEAD +vj,
 			  VAL [ COMPS < >,
 				SUBJ < > ] ],
-		    COORD-STRAT "" ] ],
+		    COORD-STRAT strat-none ] ],
    LABEL-NAME "S"] .
 
 s-top-label := label &
@@ -276,7 +276,7 @@ adv-bottom-label := label &
 
 adv-label := label & 
 	     [ SYNSEM.LOCAL [ CAT.HEAD adv,
-                              COORD-STRAT "" ],
+                              COORD-STRAT strat-none ],
                LABEL-NAME "Adv" ].
 
 adv-top-label := label & 
@@ -296,7 +296,7 @@ adj-bottom-label := label &
 
 adj-label := label & 
 	   [ SYNSEM.LOCAL[ CAT.HEAD adj,
-                           COORD-STRAT "" ],
+                           COORD-STRAT strat-none ],
 	     LABEL-NAME "Adj" ].
 
 adj-top-label := label & 
