@@ -9076,10 +9076,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "出口" >,
     SYNSEM.LKEYS.KEYREL.PRED "_出口_v_rel" ].
 
-出咗去_vt := simple_transitive-verb-lex &  ; guess:v guess-gloss; to leave
-  [ STEM < "出咗去" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_出咗去_v_rel" ].
-
 出場_n := common-noun-lex &  ; dict:n wn; go on stage
   [ STEM < "出場" >,
     SYNSEM.LKEYS.KEYREL.PRED "_出場_n_rel" ].
@@ -14700,10 +14696,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "返來" >,
     SYNSEM.LKEYS.KEYREL.PRED "_返來_v_rel" ].
 
-返到嚟_n := unknown-noun-lex &  ; 外婆 guess:n guess-cmn; come back
-  [ STEM < "返到嚟" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_返到嚟_n_rel" ].
-
 追問_vs := clause-comp-verb-lex &  ; 追问 v_s_le single; follow up to ask
   [ STEM < "追問" >,
     SYNSEM.LKEYS.KEYREL.PRED "_追問_v_rel" ].
@@ -14755,10 +14747,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 運輸_vt := simple_transitive-verb-lex &  ; 运输 v_np_le used
   [ STEM < "運輸" >,
     SYNSEM.LKEYS.KEYREL.PRED "_運輸_v_rel" ].
-
-過到去_vt := simple_transitive-verb-lex &  ; guess:v guess-upos
-  [ STEM < "過到去" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_過到去_v_rel" ].
 
 過咗身_tm := time-noun-lex &  ; 去世 guess:tm guess-cmn
   [ STEM < "過咗身" >,
