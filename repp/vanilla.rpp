@@ -22,5 +22,9 @@
 ; 她 鍾意唔鍾意
 ; 識 唔 識
 ; 識唔識
-! (\S{1,2}) ?唔 ?\1 			 \1唔々 
+; 2026-12-08: the two copies stay two tokens here (A唔 A) and token
+; mapping joins them as A唔々 (anota_join_tmr).  Written here as A唔々
+; the token ended one copy short: ACE gives a rewritten token the extent
+; of the characters it finds in the input, and 々 is not one.
+! (\S{1,2}) ?唔 ?(\1) 			 \1唔 \2 
 

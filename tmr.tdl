@@ -79,6 +79,22 @@ ord_split_tmr := token_mapping_rule &
 ;; <ex> 阿 湯 食 蘋果
 ;; <ex> 我 鍾意 阿 仔
 ;; <ex> 我 鍾意 阿 陳
+; 2026-12-08: A-not-A.  The preprocessor leaves A唔 and A as two tokens
+; (repp/vanilla.rpp); joined here as A唔々, the form the lexical rule
+; takes, with the extent of both.  No other token ends in 唔.
+anota_join_tmr := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM ^(.+)唔$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+               +ID [ LIST #front, LAST #middle ], +FROM #from ],
+             [ +FORM ^.+$,
+               +ID [ LIST #middle, LAST #back ], +TO #to ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}唔々", +CARG "${I1:+FORM:1}唔々",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos,
+                +ID [ LIST #front, LAST #back ], +FROM #from, +TO #to ] >,
+    +POSITION "I1<I2, O1@I1, O1@I2" ].
+
 fam_join_tmr := two_one_tmt &
   [ +INPUT < [ +FORM ^(阿)$,
                +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
