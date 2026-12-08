@@ -4921,6 +4921,28 @@ directional verbs.
 clause-comp-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 vp-comp-verb :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 basic-obj-control-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+pred-prep-lex := basic-int-mod-adposition-lex & non-local-none-lex-item &
+"""
+A preposition whose phrase goes before a verb phrase or an adjectival
+predicate: 同 "with, as" (佢 同 我 一樣 "the same as me"), 對 "to, for" (水
+對 我哋 好 緊要).  As prep-lex but for MOD HEAD +vj.  2026-12-07: 同 with
+a person and a predicate was an object-control verb (同_voc), which made
+the person the one who does it; that entry is gone.
+
+<ex> 佢 同 我 一樣
+<ex> 我 同 佢 去 餐廳
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD [ INIT +,
+                              MOD < [ LOCAL.CAT [ HEAD +vj,
+                                                  VAL [ SUBJ cons,
+                                                        COMPS < > ] ] ] > ],
+                       VAL [ SUBJ < >,
+                             SPR < >,
+                             SPEC < >,
+                             COMPS < [ OPT -,
+                                       LOCAL.CAT [ HEAD noun,
+                                                   VAL.SPR < > ] ] > ],
+                       POSTHEAD - ] ].
 ditrans-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 inner-aspect-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 
@@ -7607,6 +7629,7 @@ pfv-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
 possessor-adp-N-lex :+ [ SYNSEM.LEXID other-lexid ].
 possessor-adp-NP-lex :+ [ SYNSEM.LEXID other-lexid ].
 prep-lex :+ [ SYNSEM.LEXID other-lexid ].
+pred-prep-lex :+ [ SYNSEM.LEXID other-lexid ].
 prog-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
 ques-mark-lex :+ [ SYNSEM.LEXID other-lexid ].
 rquote-mark-lex :+ [ SYNSEM.LEXID other-lexid ].

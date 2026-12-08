@@ -953,7 +953,7 @@ Sentence final particle for polar questions
   [ STEM < "喺" >,
     SYNSEM.LKEYS.KEYREL.PRED "_喺_p_rel" ].
 
-同_p := prep-lex &
+同_p := pred-prep-lex &
 """ /tung4/ """
   [ STEM < "同" >,
     SYNSEM.LKEYS.KEYREL.PRED "_同_p_rel" ].
@@ -962,7 +962,7 @@ Sentence final particle for polar questions
   [ STEM < "畀" >,
     SYNSEM.LKEYS.KEYREL.PRED "_畀_p_rel" ].
 
-對_p := prep-lex &
+對_p := pred-prep-lex &
 """ /deoi3/ """
   [ STEM < "對" >,
     SYNSEM.LKEYS.KEYREL.PRED "_對_p_rel" ].
@@ -2867,11 +2867,6 @@ sir_title := title-noun-lex &
 """ /wan2/ """
   [ STEM < "揾" >,
     SYNSEM.LKEYS.KEYREL.PRED "_揾_v_3_rel" ].
-
-同_voc := obj-control-verb-lex &
-""" /tung4/ """
-  [ STEM < "同" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_同_v_3_rel" ].
 
 令_voc := obj-control-verb-lex &
 """ /ling6/ """
