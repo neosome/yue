@@ -3031,6 +3031,16 @@ Zhong: v_sequi-lex (v_vp_sequi_le), e.g. 想, 开始.
 """.
 
 
+adj-control-verb-lex := control-verb-lex &
+"""
+A subject control verb whose complement is an adjectival predicate: 感到
+"feel" (Francis, 2026-12-08: one word, which takes an adjective phrase).
+
+<ex> 佢 感到 好 開心
+<nex> 佢 感到 食 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD adj ] > ].
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Punctuation
 ;;;
@@ -4052,6 +4062,17 @@ the word is found only after 阿.
 """
   [ SYNSEM [ LOCAL.CAT.HEAD proper & [ TIME -, PRON - ],
              LKEYS.KEYREL named-relation ] ].
+
+perception-clause-verb-lex := clause-comp-verb-lex &
+"""
+A verb of perception with what is perceived as a clause: 我 聽 唔到 貓貓
+講 早晨.  The clause has its subject (COMPS < [ SDROP - ] >): 見 到 and
+聽 到 are the verb and the particle 到, and were also read as the verb
+and a clause "arrive" with its subject dropped (我 聽 到 你 把 聲).
+
+<ex> 我 聽 貓貓 講 早晨
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ SDROP - ] > ].
 
 deg-adv-vp-lex := int-adv-vp-pre-lex &
 """
@@ -7065,6 +7086,21 @@ basic-head-opt-comp-phrase :+ [ SYNSEM.LOCAL.COORD-STRAT #strat,
 ;;; that build on such a clause, where the two derivations remain.
 synsem :+ [ SDROP bool ].
 basic-head-opt-subj-phrase :+ [ SYNSEM.SDROP + ].
+; 2026-12-07: a particle on such a clause does not hide the mark (見_vs
+; took [ 到 㗎 ] as a clause with a subject).
+head-marker-phrase :+ [ SYNSEM.SDROP #sdrop,
+                        ARGS.FIRST.SYNSEM.SDROP #sdrop ].
+; 2026-12-08: two clauses joined by a comma count as one with its subject
+; dropped when the first is (聽 took [ 到 ， 有啲 唔 開心 ] as what was
+; heard, with 到 "arrive").
+s3-top-coord-rule :+ [ SYNSEM.SDROP #sdrop,
+                       LCOORD-DTR.SYNSEM.SDROP #sdrop ].
+; The same for three or more (cat story: 睇 took [ 到 一 個 公園 ， 有 花 ，
+; 有 兔仔 ] as what was watched).
+comma-conjunct-phrase :+ [ SYNSEM.SDROP #sdrop,
+                           ARGS.FIRST.SYNSEM.SDROP #sdrop ].
+s3-top-comma-coord-rule :+ [ SYNSEM.SDROP #sdrop,
+                             LCOORD-DTR.SYNSEM.SDROP #sdrop ].
 ; 2026-12-07: for verbs, and for an adjective that still needs its degree
 ; word (就 好 喇 in 你 知 就 好 喇).  Any other adjectival predicate
 ; without a subject is adj-opt-subj-phrase; with a degree word or 唔

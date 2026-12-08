@@ -196,6 +196,46 @@ default_class_tmr := one_one_tmt &
     +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS plain_non_ne,
                 +PRED #pred, +CARG #carg, +POS #pos ] > ].
 
+;; 2026-12-08: a marker or 到 written onto its verb (食咗, 睇緊, 跟住, 聽到)
+;; becomes two tokens, and the whole token stays in the chart beside them.
+;; The lexicon then decides (lfr.tdl, whole+parts_lfr): where the whole
+;; word has an entry (遲到, 感到, 經過, 為咗) the parts are thrown out;
+;; where it has none, only the parts have entries.  Three words keep both,
+;; as real ambiguities: 跟住 "then" or 跟 住 "following", 諗住, 除咗.
+;; A word that means what verb + marker means (記住, 抱住, 捉住, 掛住) has
+;; no entry of its own, so it is built from the parts.
+;; Not the forms with 唔 (唔到, 諗唔到, 對唔住), which wait for the
+;; potential construction.
+;; First the token is given twice: one copy marked as the whole word, one
+;; marked to be split.  The copy to split keeps the tagger's tag for its
+;; first part (a verb the lexicon lacks: 揼咗), so that it still gets a
+;; generic entry; the whole word gets none.
+whole_copy_tmr := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM #form & ^(?!.*唔).+(住|咗|緊|過|到)$,
+               +TRAIT native_trait, +CLASS plain_non_ne, +PRED #pred,
+               +CARG #carg, +POS #pos, +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS whole_non_ne,
+                +PRED #pred, +CARG #carg, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ],
+              [ +FORM #form, +TRAIT native_trait, +CLASS split_non_ne,
+                +PRED #pred, +CARG #carg, +POS #pos,
+                +ID #id, +FROM #from, +TO #to ] >,
+    +POSITION "O1@I1, O2@I1" ].
+
+part_split_tmr := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM ^(.+)(住|咗|緊|過|到)$,
+               +TRAIT native_trait, +CLASS split_non_ne, +PRED #pred,
+               +POS #pos, +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}", +CARG "${I1:+FORM:1}",
+                +TRAIT native_trait, +CLASS part_non_ne, +PRED #pred,
+                +POS #pos, +ID #id, +FROM #from, +TO #to ],
+              [ +FORM "${I1:+FORM:2}", +CARG "${I1:+FORM:2}",
+                +TRAIT native_trait, +CLASS part_non_ne, +PRED #pred,
+                +POS null_pos, +ID #id, +FROM #from, +TO #to ] >,
+    +POSITION "O1<O2, I1@O1, I1@O2" ].
+
 ;; Numbers: any numeral gets a generic token beside the native one, for
 ;; numerals the lexicon does not list (二十九, 三十五萬, 2025).
 card_tmr := add_generic_tmt &

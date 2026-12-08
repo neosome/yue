@@ -76,6 +76,12 @@ redup_le := token_class.
 ; so the other rules treat them alike; the compound rule in cantonese.tdl
 ; takes plain tokens only.
 plain_non_ne := non_ne.
+; 2026-12-08: a token that is also given as its two parts (跟住 beside
+; 跟 住, whole_copy_tmr in tmr.tdl)
+whole_non_ne := non_ne.
+; 2026-12-08: the copy of such a token that is to be split, and its parts
+split_non_ne := non_ne.
+part_non_ne := plain_non_ne.
 redup_part := non_ne.
 named_entity := token_class.
 card_ne := named_entity.

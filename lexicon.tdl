@@ -2197,23 +2197,6 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
   [ STEM < "嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_嚟_v_rel" ].
 
-去到_vt2 := simple_transitive-verb-lex &
-""" /heoi3 dou3/ """
-  [ STEM < "去到" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_去到_v_rel" ].
-
-返到_vt2 := simple_transitive-verb-lex &
-  [ STEM < "返到" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_返到_v_rel" ].
-
-嚟到_vt2 := simple_transitive-verb-lex &
-  [ STEM < "嚟到" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_嚟到_v_rel" ].
-
-行到_vt2 := simple_transitive-verb-lex &
-  [ STEM < "行到" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_行到_v_rel" ].
-
 離開_vt2 := simple_transitive-verb-lex &
 """ /lei4 hoi1/ """
   [ STEM < "離開" >,
@@ -5096,11 +5079,6 @@ unk6a_only := pred-adj-optspr-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_生物_n_rel" ].
 
 ; 27 units; HKCanCor: v 5; object after 2 of 5
-受到_vo := simple_transitive-verb-lex &
-""" /sau6 dou3/ """
-  [ STEM < "受到" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_受到_v_rel" ].
-
 ; 23 units; HKCanCor: n 7
 日文_n := common-noun-lex &
 """ /jat6 man2/ """
@@ -6515,6 +6493,12 @@ check_vo := simple_transitive-verb-lex &
 """ /gei3/ """
   [ STEM < "記" >,
     SYNSEM.LKEYS.KEYREL.PRED "_記_v_rel" ].
+
+; 2026-12-08: to catch, hold; 捉住 is now built as 捉 + 住
+捉_vo := simple_transitive-verb-lex &
+""" /zuk1/ """
+  [ STEM < "捉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_捉_v_rel" ].
 
 ; good to drink; HKCanCor a 7
 好飲_adj := pred-adj-optspr-lex &
@@ -8482,7 +8466,27 @@ check_vo := simple_transitive-verb-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_遞_v_rel" ].
 
 ;;; 2026-12-04: for the story 貓貓 唔見 咗 (tsdb/skeletons/hbl/hbl256)
-聽_vs := clause-comp-verb-lex &
+見_vs := perception-clause-verb-lex &
+""" /gin3/ see someone do something: 我 見 佢 走.  Was generated, as clause-comp-verb-lex. """
+  [ STEM < "見" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_見_v_rel" ].
+
+感到_vc2 := adj-control-verb-lex &
+""" /gam2 dou3/ feel (+ adjective phrase) """
+  [ STEM < "感到" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_感到_v_rel" ].
+
+公園_n := common-noun-lex &
+""" /gung1 jyun2/ park.  The generated entry was a proper noun (公園_pn) with this predicate. """
+  [ STEM < "公園" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_公園_n_rel" ].
+
+睇_vs := perception-clause-verb-lex &
+""" /tai2/ see someone do something.  Was generated, as clause-comp-verb-lex: 睇 到 一 個 公園 had 到 "arrive" as a clause with its subject dropped. """
+  [ STEM < "睇" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_睇_v_rel" ].
+
+聽_vs := perception-clause-verb-lex &
 """ /teng1/ hear someone do something: 我 聽 唔到 貓貓 講 早晨.  The generated 聽_vt gave only a serial verb, with the hearer as the one speaking """
   [ STEM < "聽" >,
     SYNSEM.LKEYS.KEYREL.PRED "_聽_v_rel" ].
