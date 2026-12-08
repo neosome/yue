@@ -7023,10 +7023,35 @@ basic-ternary-phrase :+ [ SYNSEM.RCOMMA #rcomma,
 ;;; dropped from it: the marker goes on after the object is dropped
 ;;; (head-marker over basic-head-opt-comp), which is the order the serial
 ;;; verb rules take.  Before, 貓貓 食 咗 had both orders, with one MRS.
-synsem :+ [ MKD bool ].
-lex-item :+ [ SYNSEM.MKD - ].
-head-marker-phrase :+ [ SYNSEM.MKD + ].
-basic-head-opt-comp-phrase :+ [ HEAD-DTR.SYNSEM.MKD - ].
+; 2026-12-07: the values are types, so that a sentence particle
+; (sfp-mkd) can be told from an aspect marker or verbal particle
+; (asp-mkd).  The marker says which, in its HEAD (MKVAL).
+mkd-val := *top*.
+non-sfp-mkd := mkd-val.
+mkd-plus := mkd-val.
+mkd-minus := non-sfp-mkd.
+asp-mkd := mkd-plus & non-sfp-mkd.
+sfp-mkd := mkd-plus.
+synsem :+ [ MKD mkd-val ].
+lex-item :+ [ SYNSEM.MKD mkd-minus ].
+marker :+ [ MKVAL mkd-plus ].
+head-marker-phrase :+ [ SYNSEM.MKD #mkd,
+                        ARGS < [ ], [ SYNSEM.LOCAL.CAT.HEAD.MKVAL #mkd ] > ].
+sentence-marker :+ [ SYNSEM.LOCAL.CAT.HEAD.MKVAL sfp-mkd ].
+basic-head-opt-comp-phrase :+ [ HEAD-DTR.SYNSEM.MKD mkd-minus ].
+; 2026-12-07: a sentence particle goes on last, after the subject of an
+; adjective is dropped, after a modifier before the clause and after an
+; opening fragment.  Each of these also applied above the particle, with
+; one MRS (好 靚 呀; 而家 你 食 飯 啦; 喂 ， 你 食 飯 啦).  The
+; right-dislocation rules still take the particle on a predicate that
+; waits for its subject (好 靚 呀 ， 佢).
+adj-opt-subj-phrase :+ [ HEAD-DTR.SYNSEM.MKD non-sfp-mkd ].
+basic-head-mod-phrase-simple :+ [ HEAD-DTR.SYNSEM.MKD non-sfp-mkd ].
+frag-clause-phrase :+ [ ARGS < [ ], [ SYNSEM.MKD non-sfp-mkd ] > ].
+frag-comma-clause-phrase :+ [ ARGS < [ ], [ SYNSEM.MKD non-sfp-mkd ] > ].
+; 2026-12-07: no marker on an adjective used before a noun (attr-adj):
+; 靚 咗 had that as a second reading, a predicate of nothing.
+head-marker-phrase :+ [ ARGS.FIRST.SYNSEM.LOCAL.CAT.HEAD.MOD < > ].
 ; 2026-12-07: a coordination that drops its object is still a
 ; coordination for the markers that take a word (佢 食 同 飲 咗 had 咗
 ; on 食 同 飲 through this rule).
