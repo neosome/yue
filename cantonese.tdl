@@ -7375,12 +7375,20 @@ an opening quotation mark, most after 話, 講, 問, 答.
 <ex> 佢 話 ： 我 食 蘋果
 <ex> 佢 話 ： 「 我 食 蘋果 。 」
 <nex> ： 佢 話 我 食 蘋果
+
+2026-12-07: the verb is one that is still waiting for a clause (its
+COMPS is one +vj element with no subject wanted).  Before, a transitive
+verb of saying with its object dropped took the colon too, and what was
+said followed as a serial verb phrase (An鴨 答 ： 「 唔 知 呀 ！ 」 had
+答_vt that way beside 答_vs).
 """
   [ SYNSEM [ PUNCTUATED -,
              LOCAL [ CAT.VAL [ COMPS < lex-synsem &
                                        [ MODIFIED notmod,
                                          LOCAL [ CAT [ HEAD verb,
-                                                       VAL.SPEC #spec ],
+                                                       VAL [ SPEC #spec,
+                                                             COMPS < [ LOCAL.CAT [ HEAD +vj,
+                                                                                   VAL.SUBJ < > ] ] > ] ],
                                                  CONT.HOOK [ LTOP #lbl,
                                                              INDEX #arg1 ] ] ] >,
                                SPEC #spec ],
