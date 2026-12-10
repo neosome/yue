@@ -1,0 +1,36 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;;
+;;; Lexical filtering (2026-11-21), after Zhong and the ERG: where the
+;;; lexicon has an entry for a word, the generic entries for the same
+;;; stretch of input are thrown out.  A native entry looked up on a
+;;; generic token counts as generic here, and so goes too.
+
+generic+native_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ TRAITS native_token_list ] >,
+    +INPUT < [ TRAITS generic_token_list ] >,
+    +OUTPUT < >,
+    +POSITION "I1@C1" ].
+
+;;; 2026-12-01: the one syllable after 阿 (a fam_ne token, fam_name_tmr)
+;;; is a name with named_rel.  Entries the lexicon has for the same
+;;; character (陳 the surname, 湯 "soup") are thrown out there: their
+;;; predicate is a string.
+fam_name_lfr := lexical_filtering_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ SYNSEM.LKEYS.KEYREL.PRED string,
+               TOKENS.+LIST < [ +CLASS fam_ne ] > ] >,
+    +OUTPUT < >,
+    +POSITION "" ].
+
+;;; 2026-12-08: a token that ends in a marker or 到 is in the chart whole
+;;; and as its two parts (tmr.tdl, whole_copy_tmr).  Where the lexicon has
+;;; an entry for the whole word, the entries on its parts are thrown out
+;;; (遲到, not 遲 到).  Three words keep both.  "C1@I1": the whole covers
+;;; the part.
+whole+parts_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ TRAITS native_token_list,
+                 TOKENS.+LIST < [ +CLASS whole_non_ne,
+                                  +FORM ^(?!跟住|諗住|除咗).+$ ] > ] >,
+    +INPUT < [ TOKENS.+LIST < [ +CLASS part_non_ne ] > ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].

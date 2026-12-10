@@ -15,7 +15,21 @@
 :include "mtr".
 
 
+:include "tmt".
 :end :type.
+
+;; token mapping (2026-11-21)
+:begin :instance :status token-mapping-rule.
+:include "tmr".
+:end :instance.
+
+:begin :instance :status lexical-filtering-rule.
+:include "lfr".
+:end :instance.
+
+:begin :instance :status generic-lex-entry.
+:include "gle".
+:end :instance.
 
 ;;
 ;; lexicon entries (instances of status lex-entry or generic-lex-entry)
@@ -23,6 +37,7 @@
 
 :begin :instance :status lex-entry.
 :include "lexicon".
+:include "lexicon-auto".
 :end :instance.
 
 ;;

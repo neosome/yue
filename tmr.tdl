@@ -1,0 +1,387 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;;
+;;; Token mapping rules (2026-11-21), applied in order.  See tmt.tdl.
+
+;; the form is the default CARG
+default_carg_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT #trait, +CLASS #class,
+               +PRED #pred, +CARG anti_string, +POS #pos ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS #class,
+                +PRED #pred, +CARG #form, +POS #pos ] > ].
+
+;; Years: a four-digit numeral and 年 become one generic token, 一九九七年,
+;; as in Zhong (year_ne_2_tmr), where the segmenter already joins them.
+;; 三 年 'three years' is not touched.
+year_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^([零〇一二三四五六七八九]{4}|[12１２][0-9０-９]{3})$ ],
+             [ +FORM ^年$ ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}年", +CARG "${I1:+FORM:1}年",
+                +TRAIT generic_trait, +CLASS year_ne, +POS null_pos ] > ].
+
+year_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form & ^([零〇一二三四五六七八九]{4}|[12１２][0-9０-９]{3})年$,
+               +TRAIT anti_trait, +CARG #carg ] >,
+    +OUTPUT < [ +FORM #form, +CARG #carg,
+                +TRAIT generic_trait, +CLASS year_ne, +POS null_pos ] > ].
+
+;; Months (2026-11-27): a number from one to twelve and 月 become one
+;; token, 四月 or 4月, which the lexicon lists (month-noun-lex).  "Three
+;; months" is 三 個 月, so a number directly before 月 is a month name.
+;; The corpus writes 4 月 as two tokens (186 clauses, none parsed).
+month_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^([一二三四五六七八九十]|十[一二]|[1-9１-９]|1[0-2]|１[０-２])$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
+             [ +FORM ^月$ ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}月", +CARG "${I1:+FORM:1}月",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos ] > ].
+
+;; Days of the month (2026-11-27): after a month, a number and 號 or 日
+;; become one generic token (generic_day).  Only after a month: elsewhere
+;; 三 日 is "three days" and 3 號 a number (of a bus, a typhoon signal).
+;; 2026-11-28: the number is 1 to 31 (it was any two digits: 99 號 passed).
+;; Full-width digits are not covered.
+day_join_tmr := token_mapping_rule &
+  [ +CONTEXT < [ +FORM ^([一二三四五六七八九十]|十[一二]|[1-9１-９]|1[0-2]|１[０-２])月$ ] >,
+    +INPUT < [ +FORM ^([一二三四五六七八九十]|十[一二三四五六七八九]|二十[一二三四五六七八九]?|廿[一二三四五六七八九]?|三十一?|卅一?|0?[1-9]|[12][0-9]|3[01])$,
+               +ID [ LIST #front, LAST #middle ], +FROM #from ],
+             [ +FORM ^(號|日)$,
+               +ID [ LIST #middle, LAST #back ], +TO #to ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}", +CARG "${I1:+FORM:1}",
+                +TRAIT generic_trait, +CLASS day_ne, +POS null_pos,
+                +ID [ LIST #front, LAST #back ], +FROM #from, +TO #to ] >,
+    +POSITION "C1<I1, I1<I2, O1@I1, O1@I2" ].
+
+;; Ordinals (2026-11-26): 第一, 第四十二 written as one token become 第
+;; and the number, which the grammar joins again (ord-link-lex), so that
+;; the number is analysed like any other.
+ord_split_tmr := token_mapping_rule &
+  [ +CONTEXT < >,
+    +POSITION "O1<O2, I1@O1, I1@O2",
+    +INPUT < [ +FORM ^第([零〇一二三四五六七八九十廿卅百千萬万億亿幾0-9０-９]+)$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+               +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM "第", +CARG "第", +TRAIT anti_trait,
+                +CLASS #class, +PRED #pred, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ],
+              [ +FORM "${I1:+FORM:1}", +CARG "${I1:+FORM:1}", +TRAIT anti_trait,
+                +CLASS #class, +PRED #pred, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] > ].
+
+;; 阿 and one character (2026-11-28; 2026-12-01).  Kin terms the lexicon
+;; has as one word become that word (阿 仔 for 阿仔).  Any other single
+;; character after 阿 is a name (阿 湯, 阿 陳: 90 and 1 uses in the
+;; corpus): it becomes a generic token of the class fam_ne, which only
+;; generic_fam_name takes, so 湯 is not "soup" here.  阿 stays a word of
+;; its own (fam-name-phrase).  Not before a pronoun or a function word,
+;; where 阿 is the sentence particle 呀.  After Sio & Tang (2020), for
+;; whom 阿 and one syllable is a kind of its own.
+;; <ex> 阿 湯 食 蘋果
+;; <ex> 我 鍾意 阿 仔
+;; <ex> 我 鍾意 阿 陳
+; 2026-12-08: A-not-A.  The preprocessor leaves A唔 and A as two tokens
+; (repp/vanilla.rpp); joined here as A唔々, the form the lexical rule
+; takes, with the extent of both.  No other token ends in 唔.
+anota_join_tmr := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM ^(.+)唔$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+               +ID [ LIST #front, LAST #middle ], +FROM #from ],
+             [ +FORM ^.+$,
+               +ID [ LIST #middle, LAST #back ], +TO #to ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}唔々", +CARG "${I1:+FORM:1}唔々",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos,
+                +ID [ LIST #front, LAST #back ], +FROM #from, +TO #to ] >,
+    +POSITION "I1<I2, O1@I1, O1@I2" ].
+
+fam_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^(阿)$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
+             [ +FORM ^([仔女爺哥爸媽妹姨叔婆])$ ] >,
+    +OUTPUT < [ +FORM "阿${I2:+FORM:1}", +CARG "阿${I2:+FORM:1}",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos ] > ].
+fam_name_tmr := token_mapping_rule &
+  [ +CONTEXT < [ +FORM ^阿$ ] >,
+    +INPUT < [ +FORM #form & ^(?![我你佢係唔都就又好有冇喺同嘅個])([一-龥])$,
+               +TRAIT anti_trait,
+               +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM #form, +CARG #form,
+                +TRAIT generic_trait, +CLASS fam_ne, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] >,
+    +POSITION "C1<I1, O1@I1" ].
+
+;; Words the corpus writes as one token (2026-11-28) become the two
+;; words they are, as with the ordinals above.  Listed pair by pair: each
+;; had no entry or a wrong generated one (都會 a name, 仲未 a transitive
+;; verb, 先好 and 冇乜 nouns), and each kept its clause from parsing: 好鍾意
+;; 22 units that parse once split, 都會 15, 仲未 13, 我唔知 7, 先好 4, 冇乜 3,
+;; 冇嘢 3.  Merged tokens with a hand entry (都係, 就係, 仲有, 唔好, 有冇,
+;; 係咪) are left alone.  split_two_tmt is in tmt.tdl.
+;; 唔知 has no entry at all; it is split wherever it occurs.
+;; <ex> 我 都會 食 蘋果
+;; <ex> 佢 仲未 食 蘋果
+;; <ex> 我 好鍾意 佢
+;; <ex> 我唔知 佢 食 蘋果
+merged_dou_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(都)(會)$ ] > ].
+merged_zung_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(仲)(未)$ ] > ].
+merged_hou_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(好)(鍾意)$ ] > ].
+merged_sin_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(先)(好)$ ] > ].
+merged_mou_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(冇)(乜|嘢)$ ] > ].
+merged_ngo_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(我)(唔知)$ ] > ].
+merged_m_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(唔)(知)$ ] > ].
+;; 2026-12-09: 唔 written onto a verbal particle, the potential (聽 唔到:
+;; 181 tokens of 唔到 in the corpus).  Two tokens, so that 唔 is the
+;; potential marker and the particle is itself (potential-marker-lex).
+;; <ex> 我 聽 唔到 佢
+pot_m_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(唔)(到|倒|晒|完|起)$ ] > ].
+
+;; A number and a classifier written as one token (一個, 兩次, 幾年):
+;; 一個 alone is in 873 units that do not parse, 兩個 in 130.  Not 一啲
+;; (a pronoun and a quantifier in the lexicon) and not 幾歲 (a question
+;; word).
+;; <ex> 一個 蘋果 好 大
+;; <ex> 佢 食 咗 兩個 蘋果
+;; <ex> 我 食 一個
+num_cl_split_tmr := split_two_tmt &
+  [ +INPUT < [ +FORM ^([一二兩三四五六七八九十])([個隻條本張間次日年歲])$ ] > ].
+several_cl_split_tmr := split_two_tmt &
+  [ +INPUT < [ +FORM ^(幾)([個隻條本張間次日年])$ ] > ].
+
+;; Other spellings (2026-11-28) become the spelling the lexicon has: 無
+;; for 冇 (70 units that do not parse), 渠 for 佢 (46), 有無 for 有冇 (13),
+;; 恁 for 諗 (12), and written 的 for 嘅 (6).  俾 for 畀 has entries of its
+;; own.  The predicate is then that of the lexicon's spelling.
+;; <ex> 渠 無 食 蘋果
+variant_mou_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^無$ ] >, +OUTPUT < [ +FORM "冇", +CARG "冇" ] > ].
+variant_keoi_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^渠$ ] >, +OUTPUT < [ +FORM "佢", +CARG "佢" ] > ].
+variant_jaumou_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^有無$ ] >, +OUTPUT < [ +FORM "有冇", +CARG "有冇" ] > ].
+variant_nam_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^恁$ ] >, +OUTPUT < [ +FORM "諗", +CARG "諗" ] > ].
+variant_ge_tmr := respell_tmt &
+  [ +INPUT < [ +FORM ^的$ ] >, +OUTPUT < [ +FORM "嘅", +CARG "嘅" ] > ].
+
+;; 度 "place" after 喺, 呢, 嗰 and 邊 (2026-11-28).  Some of the corpus
+;; writes it 到 and as a token of its own (喺 到, 呢 到: 58 units that do
+;; not parse); the lexicon has 喺度, 呢度, 嗰度 and 邊度.  The two tokens
+;; become that word.  到 "arrive, until" directly after one of the four
+;; is taken to be 度 as well.
+;; <ex> 我 喺 呢 到 食 蘋果
+;; <ex> 我 喺 嗰 度 食 蘋果
+;; <ex> 佢 喺 到 食 蘋果
+loc_dou_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^(喺|呢|嗰|邊)$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
+             [ +FORM ^到$ ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}度", +CARG "${I1:+FORM:1}度",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos ] > ].
+loc_dou2_join_tmr := two_one_tmt &
+  [ +INPUT < [ +FORM ^(呢|嗰|邊)$,
+               +TRAIT anti_trait, +CLASS #class, +PRED #pred ],
+             [ +FORM ^度$ ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}度", +CARG "${I1:+FORM:1}度",
+                +TRAIT anti_trait, +CLASS #class, +PRED #pred,
+                +POS null_pos ] > ].
+
+;; everything else is native, and not a named entity until a rule says so
+default_trait_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT anti_trait, +CLASS #class,
+               +PRED #pred, +CARG #carg, +POS #pos ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS #class,
+                +PRED #pred, +CARG #carg, +POS #pos ] > ].
+
+default_class_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT #trait, +CLASS no_class,
+               +PRED #pred, +CARG #carg, +POS #pos ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS plain_non_ne,
+                +PRED #pred, +CARG #carg, +POS #pos ] > ].
+
+;; 2026-12-08: a marker or 到 written onto its verb (食咗, 睇緊, 跟住, 聽到)
+;; becomes two tokens, and the whole token stays in the chart beside them.
+;; The lexicon then decides (lfr.tdl, whole+parts_lfr): where the whole
+;; word has an entry (遲到, 感到, 經過, 為咗) the parts are thrown out;
+;; where it has none, only the parts have entries.  Three words keep both,
+;; as real ambiguities: 跟住 "then" or 跟 住 "following", 諗住, 除咗.
+;; A word that means what verb + marker means (記住, 抱住, 捉住, 掛住) has
+;; no entry of its own, so it is built from the parts.
+;; Not the forms with 唔 (唔到, 諗唔到, 對唔住), which wait for the
+;; potential construction.
+;; First the token is given twice: one copy marked as the whole word, one
+;; marked to be split.  The copy to split keeps the tagger's tag for its
+;; first part (a verb the lexicon lacks: 揼咗), so that it still gets a
+;; generic entry; the whole word gets none.
+whole_copy_tmr := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM #form & ^(?!.*唔).+(住|咗|緊|過|到)$,
+               +TRAIT native_trait, +CLASS plain_non_ne, +PRED #pred,
+               +CARG #carg, +POS #pos, +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS whole_non_ne,
+                +PRED #pred, +CARG #carg, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ],
+              [ +FORM #form, +TRAIT native_trait, +CLASS split_non_ne,
+                +PRED #pred, +CARG #carg, +POS #pos,
+                +ID #id, +FROM #from, +TO #to ] >,
+    +POSITION "O1@I1, O2@I1" ].
+
+part_split_tmr := token_mapping_rule &
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM ^(.+)(住|咗|緊|過|到)$,
+               +TRAIT native_trait, +CLASS split_non_ne, +PRED #pred,
+               +POS #pos, +ID #id, +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM "${I1:+FORM:1}", +CARG "${I1:+FORM:1}",
+                +TRAIT native_trait, +CLASS part_non_ne, +PRED #pred,
+                +POS #pos, +ID #id, +FROM #from, +TO #to ],
+              [ +FORM "${I1:+FORM:2}", +CARG "${I1:+FORM:2}",
+                +TRAIT native_trait, +CLASS part_non_ne, +PRED #pred,
+                +POS null_pos, +ID #id, +FROM #from, +TO #to ] >,
+    +POSITION "O1<O2, I1@O1, I1@O2" ].
+
+;; Numbers: any numeral gets a generic token beside the native one, for
+;; numerals the lexicon does not list (二十九, 三十五萬, 2025).
+card_tmr := add_generic_tmt &
+  [ +CONTEXT < [ +FORM ^[零〇一二兩两三四五六七八九十廿卅百千萬万億亿0-9０-９]+$ ] >,
+    +OUTPUT < [ +CLASS card_ne ] > ].
+
+;; Unknown words by part of speech.  The tags are those of the Hong Kong
+;; Cantonese Corpus (HKCanCor), as pycantonese gives them; each rule
+;; rewrites its group to one tag, which a generic entry asks for.  X means
+;; no usable class: the word is taken to be a noun.
+noun_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(n|Ng|an|vn|xn)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_n_unknown_rel",
+                     +POS.+TAGS < "n" > ] > ].
+
+name_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(nr|ns|nt|nz|nx|xnr|xns|xnt|xnz)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_n_unknown_rel",
+                     +POS.+TAGS < "nr" > ] > ].
+
+time_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(t|Tg)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_n_unknown_rel",
+                     +POS.+TAGS < "t" > ] > ].
+
+classifier_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(q|xq)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_x_unknown_rel",
+                     +POS.+TAGS < "q" > ] > ].
+
+verb_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(v|Vg|vd|xv)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_v_unknown_rel",
+                     +POS.+TAGS < "v" > ] > ].
+
+adj_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(a|Ag|xa)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_a_unknown_rel",
+                     +POS.+TAGS < "a" > ] > ].
+
+adv_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^(d|Dg|xd)$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_a_unknown_rel",
+                     +POS.+TAGS < "d" > ] > ].
+
+any_tag_tmr := tagged_tmt &
+  [ +INPUT < [ +FORM ^(.+)$, +POS.+TAGS < ^X$ > ] >,
+    +OUTPUT < [ ], [ +PRED "_${I1:+FORM:1}_n_unknown_rel",
+                     +POS.+TAGS < "X" > ] > ].
+
+;; other tags are not used
+drop_tag_tmr := one_one_tmt &
+  [ +INPUT < [ +FORM #form, +TRAIT #trait & native_trait, +CLASS #class,
+               +PRED #pred, +CARG #carg, +POS.+TAGS < string, ... > ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS #class,
+                +PRED #pred, +CARG #carg, +POS null_pos ] > ].
+
+;; Reduplication (2026-11-23), from Zhong's tmr/redup.tdl (Francis Bond 2012,
+;; Luis Morgado da Costa).  A reduplicated form gets one more token, the
+;; base followed by 々AA; the tokens it was made from stay in the chart
+;; (+CONTEXT, not +INPUT), so the other analyses of the string remain.
+;; The inflection rules in irules.tdl take the 々AA forms: verbs,
+;; adjectives and classifiers.  Only single characters, as in Zhong.
+;;
+;; The rule for a pair of tokens is given twice, with the two tokens in
+;; either order.  ACE 0.9.31 (lattice-mapping.c) builds a table of which
+;; token can fill which place in a rule, and leaves the last test (the
+;; last token in the last place) unified into the rule.  The first token
+;; then tried in the first place fails if it is not the same word, because
+;; the two places share +FORM, and the failure is remembered.  So Zhong's
+;; rule alone applied in 佢 隻 隻 貓 (佢 took the failure) but not in
+;; 隻 隻 貓 or 佢哋 隻 隻 貓.  With both orders, the token that takes the
+;; failure in one rule is found by the other, and each pair is added once.
+
+redup_aa := token_mapping_rule &
+"""
+AA written as one token: 次次 gets 次々AA beside it.
+"""
+  [ +CONTEXT < [ +FORM ^(.)\1$, +TRAIT native_trait, +CLASS non_ne,
+                 +FROM #from, +TO #to ] >,
+    +OUTPUT < [ +FORM "${C1:+FORM:1}々AA",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +POS null_pos,
+                +FROM #from, +TO #to ] >,
+    +POSITION "O1@C1" ].
+
+redup_aa_sp := token_mapping_rule &
+"""
+AA written as two tokens: 隻 隻 gets 隻々AA beside it.  Zhong: redup_aa_sp,
+which has the two tokens as context.  Here they are input and are put
+back marked as the halves of a doubled word (redup_part), so that the
+grammar can tell them from other words: 貓 貓 is not a noun compound.
+"""
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS plain_non_ne,
+               +PRED #pred1, +CARG #carg1, +POS #pos1, +ID #id1,
+               +FROM #from1, +TO #to1 ],
+             [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS plain_non_ne,
+               +PRED #pred2, +CARG #carg2, +POS #pos2, +ID #id2,
+               +FROM #from2, +TO #to2 ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS redup_part,
+                +PRED #pred1, +CARG #carg1, +POS #pos1, +ID #id1,
+                +FROM #from1, +TO #to1 ],
+              [ +FORM #form, +TRAIT native_trait, +CLASS redup_part,
+                +PRED #pred2, +CARG #carg2, +POS #pos2, +ID #id2,
+                +FROM #from2, +TO #to2 ],
+              [ +FORM "${I1:+FORM:1}々AA",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +POS null_pos,
+                +FROM #from1, +TO #to2 ] >,
+    +POSITION "I1<I2, O1@I1, O2@I2, O3@I1, O3@I2" ].
+
+redup_aa_sp_2 := token_mapping_rule &
+"""
+The same with the second token first (see above).
+"""
+  [ +CONTEXT < >,
+    +INPUT < [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS plain_non_ne,
+               +PRED #pred1, +CARG #carg1, +POS #pos1, +ID #id1,
+               +FROM #from1, +TO #to1 ],
+             [ +FORM #form & ^(.)$, +TRAIT native_trait, +CLASS plain_non_ne,
+               +PRED #pred2, +CARG #carg2, +POS #pos2, +ID #id2,
+               +FROM #from2, +TO #to2 ] >,
+    +OUTPUT < [ +FORM #form, +TRAIT native_trait, +CLASS redup_part,
+                +PRED #pred1, +CARG #carg1, +POS #pos1, +ID #id1,
+                +FROM #from1, +TO #to1 ],
+              [ +FORM #form, +TRAIT native_trait, +CLASS redup_part,
+                +PRED #pred2, +CARG #carg2, +POS #pos2, +ID #id2,
+                +FROM #from2, +TO #to2 ],
+              [ +FORM "${I1:+FORM:1}々AA",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +POS null_pos,
+                +FROM #from2, +TO #to1 ] >,
+    +POSITION "I2<I1, O1@I1, O2@I2, O3@I1, O3@I2" ].
+
+;; two identical tokens in one cell: keep one
+uniq_tmr := token_mapping_rule &
+  [ +CONTEXT < #token >,
+    +INPUT < #token >,
+    +OUTPUT < >,
+    +POSITION "I1@C1" ].

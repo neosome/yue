@@ -21,7 +21,7 @@ trivial-tokenizer.
 ;;
 ;; type of a valid parse, start symbol
 ;;
-start-symbols := $root.
+start-symbols := $root $root-frag.
 
 ;;
 ;; word-breaking characters in tokenization --- treated as whitespace

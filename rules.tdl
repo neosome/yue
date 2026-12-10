@@ -1,5 +1,6 @@
 ;;; -*- Mode: TDL; Coding: utf-8 -*-
-decl-head-opt-subj := decl-head-opt-subj-phrase.
+decl-head-opt-subj := decl-head-opt-subj-verb-phrase.
+decl-head-opt-subj-adj := decl-head-opt-subj-adj-phrase.
 
 basic-head-opt-comp := basic-head-opt-comp-phrase.
 
@@ -21,11 +22,35 @@ This is used for sentence final particles and outer aspect particles.
 
 adj-head-int := adj-head-int-phrase.
 
+#| 2026-11-23: switched off; never applied (see poss-phrase-2).  The
+   poss-kin rules below cover its examples.
 poss-2 := poss-phrase-2.
+|#
 
 spec-head := spec-head-phrase.
 
+deg-spec-head := deg-spec-head-phrase.
+; 2026-11-28: 唔 in the degree slot of an adjective that needs one (唔 好)
+neg-spec-head := neg-spec-head-phrase.
+
 cl-head := cl-head-phrase.
+num-no-comp := num-no-comp-phrase.
+num-no-mult := num-no-mult-phrase.
+num-mult := num-mult-phrase.
+num-add := num-add-phrase.
+num-zero := num-zero-phrase.
+num-ord := num-ord-phrase.
+num-frac := num-frac-phrase.
+num-pair := num-pair-phrase.
+clp-add := clp-add-phrase.
+num-min := num-min-phrase.
+hour-minute := hour-minute-phrase.
+hour-step := hour-step-phrase.
+clp-n-hour := clp-n-hour-phrase.
+num-short-hundred := num-short-hundred-phrase.
+num-short-thousand := num-short-thousand-phrase.
+num-short-myriad := num-short-myriad-phrase.
+frag-num := frag-num-phrase.
 
 bare-np := bare-np-phrase.
 
@@ -35,17 +60,32 @@ bare-clp := bare-clp-phrase.
 
 np1-top-coord := np1-top-coord-rule.
 
-np1-mid-coord := np1-mid-coord-rule.
+np1-top-comma-coord := np1-top-comma-coord-rule.
+np1-mid-last-coord := np1-mid-last-coord-rule.
+np1-mid-comma-coord := np1-mid-comma-coord-rule.
 
 np1-bottom-coord := np1-bottom-coord-rule.
+npl-bottom-coord := npl-bottom-coord-rule.
 
 vp1-top-coord := vp1-top-coord-rule.
 
-vp1-mid-coord := vp1-mid-coord-rule.
+vp1-top-comma-coord := vp1-top-comma-coord-rule.
+vp1-mid-last-coord := vp1-mid-last-coord-rule.
+vp1-mid-comma-coord := vp1-mid-comma-coord-rule.
 
 vp1-bottom-coord := vp1-bottom-coord-rule.
+vpl-bottom-coord := vpl-bottom-coord-rule.
 
-in-situ-ques := insitu-int-cl.
+adj1-top-coord := adj1-top-coord-rule.
+adj1-top-comma-coord := adj1-top-comma-coord-rule.
+adj1-mid-last-coord := adj1-mid-last-coord-rule.
+adj1-mid-comma-coord := adj1-mid-comma-coord-rule.
+adj1-bottom-coord := adj1-bottom-coord-rule.
+adjl-bottom-coord := adjl-bottom-coord-rule.
+
+in-situ-ques-sh := insitu-int-sh-cl.
+in-situ-ques-os := insitu-int-os-cl.
+in-situ-ques-hc := insitu-int-hc-cl.
 
 mod-head-scop := adj-head-scop-phrase.
 
@@ -53,6 +93,14 @@ mod-head-scop := adj-head-scop-phrase.
 ; RESULTATIVE CONSTRUCTIONS
 ;============================================================================
 
+;; 2026-11: the resultative rules are switched off for now, as in Zhong.
+;; They combine any verb with any following verb or adjective word.  On the
+;; Hambaanglaang and UD-HK corpora 63 parses used them, and in a sample of
+;; 30 uses 9 were real (攞 走, 做 完, 行 出去); the rest were things like
+;; 就 走, 要 踢波, 鍾意 行路.  The common result and directional words
+;; (走, 完, 出去, 到 ...) are also verbal particles (vpart-lex), which covers
+;; most of the real cases.  The types are still in cantonese.tdl.
+#|
 rslt-1_1-sbj := rslt-1_1-sbj-phrase
 """
 <ex> 明恩 跌 死 咗
@@ -74,3 +122,161 @@ rslt-event := rslt-event-phrase
 <ex>我 食 掂 麵
 FIXME better example
 """.
+|#
+
+; 2026-12-09: two of the resultative rules are back on, for a listed
+; class of result words only (result-lexid): the result of an
+; intransitive verb is predicated of its subject, that of a transitive
+; verb of its object, or of its subject for 飽, 醉 (subj-result-adj-lex).
+rslt-1_1-sbj := rslt-1_1-sbj-phrase
+"""
+<ex> 佢 跌 死 咗
+<nex> 佢 跌 咗 死
+""".
+
+rslt-12_1-sbj := rslt-12_1-sbj-phrase
+"""
+<ex> 佢 食 飽 咗
+""".
+
+rslt-12_1-obj := rslt-12_1-obj-phrase
+"""
+<ex> 佢 打 爛 咗 個 杯
+<ex> 我 拉 開 佢 個 口
+<nex> 佢 冇 爛 咗 個 杯
+<nex> 佢 去 爛 咗 個 杯
+""".
+
+np-time-adv := np-time-adv-phrase.
+np-time-adv-wh := np-time-adv-wh-phrase.
+
+frag-np := frag-np-phrase.
+frag-interj := frag-interj-phrase.
+loc-np := loc-np-phrase.
+
+frag-marker := frag-marker-phrase.
+frag-adv-int := frag-adv-int-phrase.
+frag-adv-scop := frag-adv-scop-phrase.
+adj-opt-subj := adj-opt-subj-phrase.
+attr-adj := attr-adj-phrase.
+poss-cl-np := poss-cl-np-phrase.
+poss-dem-np := poss-dem-np-phrase.
+poss-kin-np := poss-kin-np-phrase.
+poss-possessed-np := poss-possessed-np-phrase.
+poss-kin-name-np := poss-kin-name-np-phrase.
+title-np := title-noun-np-phrase.
+title-kin-np := title-kin-np-phrase.
+fam-name := fam-name-phrase.
+fam-kin-role := fam-kin-role-phrase.
+fam-title := fam-title-phrase.
+vp2-top-hc-coord := vp2-top-hc-coord-rule.
+#| 2026-11-28: switched off the same day.  Two verbs sharing an object
+   (種 菜 賣).  The rule gives 佢 種 菜 賣 the right meaning (the object of
+   賣 is 菜), but with no limit on the verbs it was the chosen analysis of
+   277 corpus clauses, nearly all wrong (跟 我 嚟, 去 果園 玩, 我 幫 你 講,
+   媽媽 對住 我 笑), and it let the test item *佢 食 麵 餐廳 喺 through.
+   It needs the verb classes of Müller and Lipenkova (2009): creation or
+   acquisition for the first verb, disposal for the second.
+serial-shared-obj := serial-shared-obj-phrase.
+|#
+vp2-top-mk-coord := vp2-top-mk-coord-rule.
+vp2-bottom-hc-coord := vp2-bottom-hc-coord-rule.
+vp2-bottom-mk-coord := vp2-bottom-mk-coord-rule.
+vp2-bottom-int-coord := vp2-bottom-int-coord-rule.
+vp2-bottom-scop-coord := vp2-bottom-scop-coord-rule.
+vp2-bottom-top-coord := vp2-bottom-top-coord-rule.
+;; 2026-11: clauses are joined by a comma (strategy 3 below), no longer by
+;; juxtaposition.  Compared with the ERG's analysis of the translations,
+;; juxtaposition gave about 2,600 coordinations too many.
+#|
+s2-top-coord := s2-top-coord-rule.
+s2-bottom-subj-coord := s2-bottom-subj-coord-rule.
+s2-bottom-scop-coord := s2-bottom-scop-coord-rule.
+s2-bottom-int-coord := s2-bottom-int-coord-rule.
+|#
+vp2-bottom-say-coord := vp2-bottom-say-coord-rule.
+ge-mod := ge-mod-phrase.
+frag-clp := frag-clp-phrase.
+gam-adv := gam-adv-phrase.
+frag-interj-clause := frag-interj-clause-phrase.
+frag-marker-clause := frag-marker-clause-phrase.
+clp-n-num := clp-n-num-phrase.
+clp-n-bare := clp-n-bare-phrase.
+clp-n-each-person := clp-n-each-person-phrase.
+; 2026-11-26: the same for event classifiers (次, 下): a time expression
+clp-n-event-num := clp-n-event-num-phrase.
+clp-n-event-bare := clp-n-event-bare-phrase.
+vp-event-count := vp-event-count-phrase.
+frag-mod-int-adv := frag-mod-int-adv-phrase.
+frag-mod-int-adp := frag-mod-int-adp-phrase.
+frag-mod-scop-adv := frag-mod-scop-adv-phrase.
+
+s3-top-coord := s3-top-coord-rule.
+; 2026-12-07: three or more conjuncts.  Each conjunct before the last but
+; one ends in a comma (comma-conjunct); see comma-conjunct-phrase.
+comma-conjunct := comma-conjunct-phrase.
+s3-top-comma-coord := s3-top-comma-coord-rule.
+s3-mid-last-coord := s3-mid-last-coord-rule.
+s3-mid-comma-coord := s3-mid-comma-coord-rule.
+vp3-top-comma-coord := vp3-top-comma-coord-rule.
+vp3-mid-last-coord := vp3-mid-last-coord-rule.
+vp3-mid-comma-coord := vp3-mid-comma-coord-rule.
+s3-bottom-coord := s3-bottom-coord-rule.
+vp3-top-coord := vp3-top-coord-rule.
+vp3-top-adj-coord := vp3-top-adj-coord-rule.
+vp3-bottom-coord := vp3-bottom-verb-coord-rule.
+vp3-bottom-adj-coord := vp3-bottom-adj-coord-rule.
+mod-comma := mod-comma-phrase.
+
+voc-np := voc-np-phrase.
+voc-clause := voc-clause-phrase.
+voc-final-np := voc-final-np-phrase.
+voc-final-clause := voc-final-clause-phrase.
+rdisloc-gap-comp := rdisloc-gap-comp-phrase.
+rpunct-comp := rpunct-comp-phrase.
+rpunct-subj-decl := rpunct-subj-decl-phrase.
+rpunct-subj-wh := rpunct-subj-wh-phrase.
+rdisloc-pron := rdisloc-pron-phrase.
+rdisloc-spec := rdisloc-spec-phrase.
+rdisloc-cl := rdisloc-cl-phrase.
+rdisloc-poss := rdisloc-poss-phrase.
+clp-n-quant := clp-n-quant-phrase.
+clp-n-quant-time := clp-n-quant-time-phrase.
+n-n-compound := n-n-compound-common-phrase.
+n-pn-compound := n-n-compound-name-phrase.
+
+; 2026-11-27: dates (year, month, day)
+date-ym := date-ym-phrase.
+date-md := date-md-phrase.
+date-ymd := date-ymd-phrase.
+
+frag-interj-comma-clause := frag-interj-comma-clause-phrase.
+frag-marker-comma-clause := frag-marker-comma-clause-phrase.
+
+frag-interj-comma-frag := frag-interj-comma-frag-phrase.
+voc-frag-marker := voc-frag-marker-phrase.
+voc-frag-interj := voc-frag-interj-phrase.
+
+voc-bare-frag := voc-bare-frag-phrase.
+
+lquote-word := lquote-word-word-phrase.
+lquote-word-rmark := lquote-word-rmark-phrase.
+rquote-word := rquote-word-word-phrase.
+rquote-word-edge := rquote-word-edge-phrase.
+rquote-inner-stop := rquote-inner-stop-phrase.
+rquote-inner-ques := rquote-inner-ques-phrase.
+ques-inner := ques-inner-phrase.
+comma-punct-word := comma-punct-word-phrase.
+comma-punct-rquote := comma-punct-rquote-phrase.
+list-comma-punct-word := list-comma-punct-word-phrase.
+stop-punct-word := stop-punct-word-phrase.
+stop-punct-rquote := stop-punct-rquote-phrase.
+ques-punct-word := ques-punct-word-phrase.
+ques-punct-rquote := ques-punct-rquote-phrase.
+ques-final := ques-final-phrase.
+stop-final := stop-final-prop-phrase.
+stop-final-wh := stop-final-wh-phrase.
+
+said-gap-comp := said-gap-comp-phrase.
+said-first-comma := said-first-comma-phrase.
+said-first-quote := said-first-quote-phrase.
