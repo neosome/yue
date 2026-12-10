@@ -23,6 +23,42 @@
 ; NumP); single letters and the coordination suffixes -T, -M, -B stay.
 ; A label that picks a word by its spelling (嘅) also needs a head
 ; constraint: STEM is unspecified on phrases.
+; 2026-12-10: the potential (聽 唔 到, 食 得 晒).  唔 is Neg; 唔 or 得 with
+; its particle is Asp.  Both come before the mark labels: the phrase has
+; no STEM of its own and would be taken for the colon.  LIGHT - keeps
+; the second from the colon and the sentence particles.  The manner
+; phrase (得 好 快) has the same shape and is Asp too, for now.
+neg-pot-label := label &
+  [ STEM < "唔" >,
+    SYNSEM [ LOCAL.CAT [ HEAD comp-marker,
+                         VAL.COMPS < [ LOCAL.CAT.HEAD marker ], [ ] > ],
+             LIGHT + ],
+    LABEL-NAME "Neg" ].
+
+pot-phrase-label := label &
+  [ SYNSEM [ LOCAL.CAT [ HEAD comp-marker,
+                         VAL.COMPS < [ LOCAL.CAT.HEAD verb ] > ],
+             LIGHT - ],
+    LABEL-NAME "Asp" ].
+
+; 2026-12-10: 冇 and 未 before a verb phrase are Neg (see neg-adv-label
+; below); here, because they must come before v-label.
+neg-mou-label := label &
+  [ STEM < "冇" >,
+    SYNSEM [ LOCAL [ CAT.HEAD verb,
+                     COORD-STRAT strat-none ],
+             LEXID aux-verb-lex-only-id,
+             LKEYS.KEYREL.PRED _冇_v_modal_rel ],
+    LABEL-NAME "Neg" ].
+
+neg-mei-label := label &
+  [ STEM < "未" >,
+    SYNSEM [ LOCAL [ CAT.HEAD verb,
+                     COORD-STRAT strat-none ],
+             LEXID aux-verb-lex-only-id,
+             LKEYS.KEYREL.PRED _未_v_modal_rel ],
+    LABEL-NAME "Neg" ].
+
 punct-label := label &
   [ SYNSEM.LOCAL.CAT.HEAD punct,
     LABEL-NAME "Punct" ].
@@ -226,6 +262,19 @@ s-bottom-label := label &
 ; removed: it matched every clause with a particle on it, which now shows
 ; as S.
 
+; 2026-12-10: a modifier with 嘅 before a noun (好 靚 嘅 公園) is ModP
+; (Francis Bond); it was S, having no subject or complement left.  The
+; bare attributive adjective (靚 公園, attr-adj-phrase) has the same
+; shape and is ModP over Adj too; it was S as well.
+ge-mod-label := label &
+  [ SYNSEM [ LOCAL [ CAT [ HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ],
+                           VAL [ SUBJ < >,
+                                 COMPS < > ],
+                           POSTHEAD - ],
+                     COORD-STRAT strat-none ],
+             LEXID phrase-lexid ],
+    LABEL-NAME "ModP" ].
+
 s-label := label & 
  [ SYNSEM [LOCAL [ CAT [ HEAD +vj,
 			  VAL [ COMPS < >,
@@ -273,6 +322,37 @@ adv-bottom-label := label &
 	   [ SYNSEM.LOCAL [ CAT.HEAD adv,
                             COORD + ],
 	     LABEL-NAME "Adv-B" ].
+
+; 2026-12-10: the other negators are Neg too (Francis Bond): 冇 and 未
+; before a verb phrase (auxiliaries), 未 and 咪 as adverbs.  冇 "not
+; have" with an object stays V.
+neg-mei-adv-label := label &
+  [ STEM < "未" >,
+    SYNSEM [ LOCAL [ CAT.HEAD adv,
+                     COORD-STRAT strat-none ],
+             LEXID word-lexid,
+             LKEYS.KEYREL.PRED _未_a_rel ],
+    LABEL-NAME "Neg" ].
+
+neg-mai-label := label &
+  [ STEM < "咪" >,
+    SYNSEM [ LOCAL [ CAT.HEAD adv,
+                     COORD-STRAT strat-none ],
+             LEXID word-lexid,
+             LKEYS.KEYREL.PRED "_咪_a_rel" ],
+    LABEL-NAME "Neg" ].
+
+; 2026-12-10: 唔 before a verb or an adjective is Neg, as the potential
+; 唔 is (Francis Bond).  Only the word: a phrase has no STEM of its own,
+; so the label asks for a word's LEXID (但係 ， under mod-comma was Neg
+; without that) and for the predicate.
+neg-adv-label := label &
+  [ STEM < "唔" >,
+    SYNSEM [ LOCAL [ CAT.HEAD adv,
+                     COORD-STRAT strat-none ],
+             LEXID word-lexid,
+             LKEYS.KEYREL.PRED _唔_x_rel ],
+    LABEL-NAME "Neg" ].
 
 adv-label := label & 
 	     [ SYNSEM.LOCAL [ CAT.HEAD adv,
