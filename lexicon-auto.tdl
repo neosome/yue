@@ -12,10 +12,6 @@
   [ STEM < "就" >,
     SYNSEM.LKEYS.KEYREL.PRED "_就_p_rel" ].
 
-一_adv := int-adv-vp-pre-lex &  ; 一 adv_-_vp-pre_le used; one
-  [ STEM < "一" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_一_a_rel" ].
-
 嚟_vi := simple_intransitive-verb-lex &  ; 来 v_-_le aligned-used; come
   [ STEM < "嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_嚟_v_rel" ].
@@ -27,10 +23,6 @@
 啊_sfp := sfp-lex &  ; 啊 sfp particle; (particle)
   [ STEM < "啊" >,
     SYNSEM.LKEYS.KEYREL.PRED "_啊_d_rel" ].
-
-隻_adv := int-adv-vp-pre-lex &  ; 只 adv_-_vp-pre_le used; (measure)
-  [ STEM < "隻" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_隻_a_rel" ].
 
 嘢_n := common-noun-lex &  ; 东西 n_-_le aligned-used; thing
   [ STEM < "嘢" >,
@@ -67,10 +59,6 @@
 多_pr := pronoun-noun-lex &  ; 多 n_-_indef-pr_le used; more
   [ STEM < "多" >,
     SYNSEM.LKEYS.KEYREL.PRED "_多_n_rel" ].
-
-下_adv := int-adv-vp-pre-lex &  ; 一下 adv_-_vp-pre_le aligned-pos; a bit
-  [ STEM < "下" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_下_a_rel" ].
 
 因為_p := prep-lex &  ; 因为 p_-_n-mod_le used; because
   [ STEM < "因為" >,
@@ -236,10 +224,6 @@
   [ STEM < "雀仔" >,
     SYNSEM.LKEYS.KEYREL.PRED "_雀仔_n_rel" ].
 
-馬_pn := proper-noun-lex &  ; 马 n_-_pn_le used; horse
-  [ STEM < "馬" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_馬_n_rel" ].
-
 地方_n := common-noun-lex &  ; 地方 n_-_le used; place
   [ STEM < "地方" >,
     SYNSEM.LKEYS.KEYREL.PRED "_地方_n_rel" ].
@@ -277,10 +261,6 @@
     SYNSEM.LKEYS.KEYREL.PRED "_規則_n_rel" ].
 
 太陽_n := common-noun-lex &  ; 太阳 n_-_le used; sun
-  [ STEM < "太陽" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_太陽_n_rel" ].
-
-太陽_pn := proper-noun-lex &  ; 太阳 n_-_pn_le used; sun
   [ STEM < "太陽" >,
     SYNSEM.LKEYS.KEYREL.PRED "_太陽_n_rel" ].
 
@@ -340,17 +320,9 @@
   [ STEM < "唱歌" >,
     SYNSEM.LKEYS.KEYREL.PRED "_唱歌_v_rel" ].
 
-熱_vt := simple_transitive-verb-lex &  ; 热 v_np_le used; hot
-  [ STEM < "熱" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_熱_v_rel" ].
-
 小雲_pn := proper-noun-lex &  ; 小云 n_-_pn_le used; Wendy
   [ STEM < "小雲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_小雲_n_rel" ].
-
-死_a := pred-adj-optspr-lex &  ; 死 a_-_pred_le used; die
-  [ STEM < "死" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_死_a_rel" ].
 
 種_vt := simple_transitive-verb-lex &  ; 种 v_np_le used; type
   [ STEM < "種" >,
@@ -508,10 +480,6 @@
   [ STEM < "重" >,
     SYNSEM.LKEYS.KEYREL.PRED "_重_a_rel" ].
 
-重_vt := simple_transitive-verb-lex &  ; 重 v_np_le used; heavy
-  [ STEM < "重" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_重_v_rel" ].
-
 世界_pn := proper-noun-lex &  ; 世界 n_-_l_pn_le used; world
   [ STEM < "世界" >,
     SYNSEM.LKEYS.KEYREL.PRED "_世界_n_rel" ].
@@ -608,10 +576,6 @@
   [ STEM < "錢" >,
     SYNSEM.LKEYS.KEYREL.PRED "_錢_n_rel" ].
 
-錢_pn := proper-noun-lex &  ; 钱 n_-_s_pn_le used; money
-  [ STEM < "錢" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_錢_n_rel" ].
-
 停_vt := simple_transitive-verb-lex &  ; 停 v_np_le used; stop
   [ STEM < "停" >,
     SYNSEM.LKEYS.KEYREL.PRED "_停_v_rel" ].
@@ -675,10 +639,6 @@
 海龜_n := common-noun-lex &  ; 海龟 n_-_le used; turtle
   [ STEM < "海龜" >,
     SYNSEM.LKEYS.KEYREL.PRED "_海龜_n_rel" ].
-
-班_pn := proper-noun-lex &  ; 班 n_-_l_pn_le used; class
-  [ STEM < "班" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_班_n_rel" ].
 
 班_n := common-noun-lex &  ; 班 n_-_le used; class
   [ STEM < "班" >,
@@ -1296,10 +1256,6 @@ Tom_pn := proper-noun-lex &  ; Tom n_-_h_pn_le used
   [ STEM < "陪" >,
     SYNSEM.LKEYS.KEYREL.PRED "_陪_v_rel" ].
 
-雲_pn := proper-noun-lex &  ; 云 n_-_l_pn_le used; cloud
-  [ STEM < "雲" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_雲_n_rel" ].
-
 雲_n := common-noun-lex &  ; 云 n_-_le used; cloud
   [ STEM < "雲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_雲_n_rel" ].
@@ -1636,10 +1592,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
   [ STEM < "力" >,
     SYNSEM.LKEYS.KEYREL.PRED "_力_n_rel" ].
 
-咦_adv := int-adv-vp-pre-lex &  ; 咦 adv_-_vp-pre_le used; Look!
-  [ STEM < "咦" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_咦_a_rel" ].
-
 嘉善_pn := proper-noun-lex &  ; 嘉善 n_-_pn_le name; Kathy
   [ STEM < "嘉善" >,
     SYNSEM.LKEYS.KEYREL.PRED "_嘉善_n_rel" ].
@@ -1820,10 +1772,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
   [ STEM < "回答" >,
     SYNSEM.LKEYS.KEYREL.PRED "_回答_v_rel" ].
 
-壞_a := pred-adj-optspr-lex &  ; 坏 a_-_pred_le used; bad
-  [ STEM < "壞" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_壞_a_rel" ].
-
 壞_vt := simple_transitive-verb-lex &  ; 坏 v_np_le used; bad
   [ STEM < "壞" >,
     SYNSEM.LKEYS.KEYREL.PRED "_壞_v_rel" ].
@@ -1835,10 +1783,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
 小玲_pn := proper-noun-lex &  ; 小玲 n_-_pn_le name; Siu Ling
   [ STEM < "小玲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_小玲_n_rel" ].
-
-小草_n := common-noun-lex &  ; 小草 n_-_le used; Charles
-  [ STEM < "小草" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_小草_n_rel" ].
 
 尾_n := common-noun-lex &  ; 尾巴 n_-_le aligned-used; tail
   [ STEM < "尾" >,
@@ -2004,10 +1948,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
   [ STEM < "好食" >,
     SYNSEM.LKEYS.KEYREL.PRED "_好食_a_rel" ].
 
-廚房_pn := proper-noun-lex &  ; 厨房 n_-_l_pn_le used; kitchen
-  [ STEM < "廚房" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_廚房_n_rel" ].
-
 心諗_vt := simple_transitive-verb-lex &  ; guess:v guess-eng; think
   [ STEM < "心諗" >,
     SYNSEM.LKEYS.KEYREL.PRED "_心諗_v_rel" ].
@@ -2167,10 +2107,6 @@ Sam仔_pn := proper-noun-lex &  ; Sam仔 n_-_pn_le name; Little Sam
 匙羹_n := common-noun-lex &  ; dict:n cccanto; spoon
   [ STEM < "匙羹" >,
     SYNSEM.LKEYS.KEYREL.PRED "_匙羹_n_rel" ].
-
-半_pr := pronoun-noun-lex &  ; 半 n_-_indef-pr_le used; half
-  [ STEM < "半" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_半_n_rel" ].
 
 去街_vt := simple_transitive-verb-lex &  ; dict:v wn; go out
   [ STEM < "去街" >,
@@ -2760,10 +2696,6 @@ Eason_pn := unknown-name-lex &  ; guess:pn guess-upos
   [ STEM < "黃" >,
     SYNSEM.LKEYS.KEYREL.PRED "_黃_n_rel" ].
 
-黃_pn := proper-noun-lex &  ; 黄 n_-_s_pn_le used; yellow
-  [ STEM < "黃" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_黃_n_rel" ].
-
 VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
   [ STEM < "VR" >,
     SYNSEM.LKEYS.KEYREL.PRED "_VR_n_rel" ].
@@ -2871,10 +2803,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 啪_n := unknown-noun-lex &  ; guess:n guess-eng; pop
   [ STEM < "啪" >,
     SYNSEM.LKEYS.KEYREL.PRED "_啪_n_rel" ].
-
-喵_n := unknown-noun-lex &  ; guess:n guess-eng; meow
-  [ STEM < "喵" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_喵_n_rel" ].
 
 嘢飲_n := common-noun-lex &  ; 饮料 n_-_le aligned-used; drinks
   [ STEM < "嘢飲" >,
@@ -3123,10 +3051,6 @@ VR_pn := proper-noun-lex &  ; VR n_-_pn_le name; VR
 睇落_vt := simple_transitive-verb-lex &  ; dict:v wn; looks
   [ STEM < "睇落" >,
     SYNSEM.LKEYS.KEYREL.PRED "_睇落_v_rel" ].
-
-秒_n := unknown-noun-lex &  ; guess:n guess-upos; second
-  [ STEM < "秒" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_秒_n_rel" ].
 
 秘書_n := common-noun-lex &  ; 秘书 n_-_le used
   [ STEM < "秘書" >,
@@ -3980,10 +3904,6 @@ An鴨_pn := proper-noun-lex &  ; An鸭 n_-_pn_le name; An Duck
   [ STEM < "花園" >,
     SYNSEM.LKEYS.KEYREL.PRED "_花園_n_rel" ].
 
-花園_pn := proper-noun-lex &  ; 花园 n_-_l_pn_le used; garden
-  [ STEM < "花園" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_花園_n_rel" ].
-
 苦_a := pred-adj-optspr-lex &  ; 苦 a_-_pred_le used; bitter
   [ STEM < "苦" >,
     SYNSEM.LKEYS.KEYREL.PRED "_苦_a_rel" ].
@@ -4083,10 +4003,6 @@ An鴨_pn := proper-noun-lex &  ; An鸭 n_-_pn_le name; An Duck
 郵輪_n := common-noun-lex &  ; 邮轮 n_-_le used
   [ STEM < "郵輪" >,
     SYNSEM.LKEYS.KEYREL.PRED "_郵輪_n_rel" ].
-
-醉_a := pred-adj-optspr-lex &  ; 醉 a_-_pred_le used
-  [ STEM < "醉" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_醉_a_rel" ].
 
 醉_vi := simple_intransitive-verb-lex &  ; 醉 v_-_le used
   [ STEM < "醉" >,
@@ -4497,10 +4413,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
     SYNSEM.LKEYS.KEYREL.PRED "_字典_n_rel" ].
 
 孫_n := common-noun-lex &  ; 孙 n_-_le pos; grandchildren
-  [ STEM < "孫" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_孫_n_rel" ].
-
-孫_pn := proper-noun-lex &  ; 孙 n_-_s_pn_le used; grandchildren
   [ STEM < "孫" >,
     SYNSEM.LKEYS.KEYREL.PRED "_孫_n_rel" ].
 
@@ -5032,10 +4944,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
   [ STEM < "站" >,
     SYNSEM.LKEYS.KEYREL.PRED "_站_n_rel" ].
 
-竹_pn := proper-noun-lex &  ; 竹 n_-_l_pn_le used; bamboo
-  [ STEM < "竹" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_竹_n_rel" ].
-
 竹_n := common-noun-lex &  ; 竹 n_-_le used; bamboo
   [ STEM < "竹" >,
     SYNSEM.LKEYS.KEYREL.PRED "_竹_n_rel" ].
@@ -5175,10 +5083,6 @@ Mary_pn := proper-noun-lex &  ; Mary n_-_h_pn_le used
 行業_n := common-noun-lex &  ; 行业 n_-_le used
   [ STEM < "行業" >,
     SYNSEM.LKEYS.KEYREL.PRED "_行業_n_rel" ].
-
-行街_vt := simple_transitive-verb-lex &  ; dict:v wn+cccanto; walk on street
-  [ STEM < "行街" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_行街_v_rel" ].
 
 襯_vt := simple_transitive-verb-lex &  ; dict:v wn+cccanto
   [ STEM < "襯" >,
@@ -7208,10 +7112,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
   [ STEM < "空" >,
     SYNSEM.LKEYS.KEYREL.PRED "_空_n_rel" ].
 
-穿_n := unknown-noun-lex &  ; 箭 guess:n guess-cmn; through
-  [ STEM < "穿" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_穿_n_rel" ].
-
 窮_a := pred-adj-optspr-lex &  ; 穷 a_-_pred_le used; poor
   [ STEM < "窮" >,
     SYNSEM.LKEYS.KEYREL.PRED "_窮_a_rel" ].
@@ -7871,10 +7771,6 @@ tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 飯堂_n := unknown-noun-lex &  ; guess:n guess-eng; canteen
   [ STEM < "飯堂" >,
     SYNSEM.LKEYS.KEYREL.PRED "_飯堂_n_rel" ].
-
-飽_a := pred-adj-optspr-lex &  ; 饱 a_-_pred_le used; full
-  [ STEM < "飽" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_飽_a_rel" ].
 
 香港人_pn := proper-noun-lex &  ; 香港人 n_-_pn_le name; Hongkongers
   [ STEM < "香港人" >,
@@ -8923,10 +8819,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
 冤家_n := unknown-noun-lex &  ; guess:n guess-eng; enemy
   [ STEM < "冤家" >,
     SYNSEM.LKEYS.KEYREL.PRED "_冤家_n_rel" ].
-
-冧_n := unknown-noun-lex &  ; guess:n guess-eng; collapse
-  [ STEM < "冧" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_冧_n_rel" ].
 
 冲_n := unknown-noun-lex &  ; 澡 guess:n guess-cmn
   [ STEM < "冲" >,
@@ -15735,11 +15627,6 @@ tei1唔tei1si2_n := unknown-noun-lex &  ; guess:n guess-upos
     SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].
 
 有冇_q0 := simple_transitive-verb-lex &  ; question form of 有
-  [ STEM < "有冇" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_有_v_rel",
-    SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].
-
-有冇_q1 := strict_transitive-verb-lex &  ; question form of 有
   [ STEM < "有冇" >,
     SYNSEM.LKEYS.KEYREL.PRED "_有_v_rel",
     SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ].

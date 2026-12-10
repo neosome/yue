@@ -124,6 +124,27 @@ FIXME better example
 """.
 |#
 
+; 2026-12-09: two of the resultative rules are back on, for a listed
+; class of result words only (result-lexid): the result of an
+; intransitive verb is predicated of its subject, that of a transitive
+; verb of its object, or of its subject for 飽, 醉 (subj-result-adj-lex).
+rslt-1_1-sbj := rslt-1_1-sbj-phrase
+"""
+<ex> 佢 跌 死 咗
+<nex> 佢 跌 咗 死
+""".
+
+rslt-12_1-sbj := rslt-12_1-sbj-phrase
+"""
+<ex> 佢 食 飽 咗
+""".
+
+rslt-12_1-obj := rslt-12_1-obj-phrase
+"""
+<ex> 佢 打 爛 咗 個 杯
+<ex> 我 拉 開 佢 個 口
+""".
+
 np-time-adv := np-time-adv-phrase.
 np-time-adv-wh := np-time-adv-wh-phrase.
 

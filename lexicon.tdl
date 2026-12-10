@@ -42,6 +42,16 @@
   [ STEM < "唔" >,
     SYNSEM.LKEYS.KEYREL.PRED _唔_x_rel ].
 
+唔_pot := potential-lex &
+""" /m4/ between a verb and its particle: 聽 唔 到 """
+  [ STEM < "唔" >,
+    SYNSEM.LKEYS.KEYREL.PRED _唔_x_rel ].
+
+得_pot := potential-lex &
+""" /dak1/ between a verb and its particle: 聽 得 到 """
+  [ STEM < "得" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_得_x_rel" ].
+
 唔_s := neg-spec-adv-lex &
 """ /m4/ before an adjective that needs its degree word: 唔 好 """
   [ STEM < "唔" >,
@@ -491,7 +501,8 @@ sei2 := simple_intransitive-verb-lex &
   [ STEM < "望" >,
     SYNSEM.LKEYS.KEYREL.PRED "_望_v_rel" ].
 
-行 := simple_transitive-verb-lex &
+行 := strict_transitive-verb-lex &
+""" /haang4/ walk something: 行 樓梯.  2026-12-07: the object is not dropped (was simple_transitive): with no object 行 is 行_vi, and the two gave 佢 行 入去 a second reading with 入去 as a particle. """
   [ STEM < "行" >,
     SYNSEM.LKEYS.KEYREL.PRED "_行_v_rel" ].
 
@@ -777,7 +788,7 @@ Sentence final particle for polar questions
   [ STEM < "矮" >,
     SYNSEM.LKEYS.KEYREL.PRED "_矮_a_rel" ].
 
-爛 := pred-adj-optspr-lex &
+爛 := result-adj-lex &
 """ /laan6/ """
   [ STEM < "爛" >,
     SYNSEM.LKEYS.KEYREL.PRED "_爛_a_rel" ].
@@ -1028,6 +1039,16 @@ Sentence final particle for polar questions
   [ STEM < "講" >,
     SYNSEM.LKEYS.KEYREL.PRED "_講_v_rel" ].
 
+話_vsf := say-frag-verb-lex &
+""" /waa6/ """
+  [ STEM < "話" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_話_v_rel" ].
+
+講_vsf := say-frag-verb-lex &
+""" /gong2/ """
+  [ STEM < "講" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_講_v_rel" ].
+
 問_vs := clause-comp-verb-lex &
 """ /man6/ """
   [ STEM < "問" >,
@@ -1117,6 +1138,11 @@ Sentence final particle for polar questions
   [ STEM < "鍾意" >,
     SYNSEM.LKEYS.KEYREL.PRED "_鍾意_v_rel" ].
 
+一_adv := verb-adv-lex &
+""" /jat1/ as soon as: 一 見到 婆婆 ， 就 衝 埋去 """
+  [ STEM < "一" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_一_a_rel" ].
+
 識得_vc := control-verb-lex &
 """ /sik1 dak1/ know how to: 人類 識得 諗 嘢 同 講嘢.  The transitive entry is generated (識得_vt). """
   [ STEM < "識得" >,
@@ -1154,6 +1180,10 @@ Sentence final particle for polar questions
 ;;; Punctuation
 
 colon-punct := colon-marker-lex &
+  [ STEM < "：" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
+
+colon-frag-punct := colon-marker-frag-lex &
   [ STEM < "：" >,
     SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
 
@@ -1247,6 +1277,17 @@ lquote-inner-punct := lquote-mark-lex &
 
 rquote-inner-punct := rquote-mark-lex &
   [ STEM < "』" > ].
+
+;;; Title marks (2026-12-08), as quotation marks: on a word, with no
+;;; relation.  Zhong has them as brackets with a relation of their own
+;;; (ldangle-marker, rdangle-marker), the analysis it gave up for the
+;;; quotation marks on 2026-12-04.
+
+ltitle-punct := lquote-mark-lex &
+  [ STEM < "《" > ].
+
+rtitle-punct := rquote-mark-lex &
+  [ STEM < "》" > ].
 
 ;;; Verbs of saying with a noun phrase object (問 媽媽, 答 佢, 講 故事)
 
@@ -1583,10 +1624,6 @@ rquote-inner-punct := rquote-mark-lex &
 倒_vpart := vpart-lex &
   [ STEM < "倒" >,
     SYNSEM.LKEYS.KEYREL.PRED "_倒_x_rel" ].
-
-唔到_vpart := vpart-lex &
-  [ STEM < "唔到" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_唔到_x_rel" ].
 
 好_vpart := vpart-lex &
 """ /hou2/ """
@@ -1937,15 +1974,6 @@ rquote-inner-punct := rquote-mark-lex &
   [ STEM < "順便" >,
     SYNSEM.LKEYS.KEYREL.PRED "_順便_a_rel" ].
 
-呢度_pro := pronoun-noun-lex &
-  [ STEM < "呢度" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_呢度_n_rel" ].
-
-嗰度_pro := pronoun-noun-lex &
-""" /go2 dou6/ """
-  [ STEM < "嗰度" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_嗰度_n_rel" ].
-
 呢啲_pro := pronoun-noun-lex &
   [ STEM < "呢啲" >,
     SYNSEM.LKEYS.KEYREL.PRED "_呢啲_n_rel" ].
@@ -2105,6 +2133,11 @@ rquote-inner-punct := rquote-mark-lex &
 """ /lap1/ """
   [ STEM < "粒" >,
     SYNSEM.LKEYS.KEYREL.PRED "_粒_x_rel" ].
+
+碟_cl2 := classifier-lex &
+""" /dip6/ a plate of: 一 碟 餸 (Tang 6.50) """
+  [ STEM < "碟" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_碟_x_rel" ].
 
 碗_cl2 := classifier-lex &
   [ STEM < "碗" >,
@@ -2427,10 +2460,6 @@ CHECK the semantics: doubled, the rule gives every_q over occasions, but
 好想_degv := deg-adv-vp-lex &
   [ STEM < "好想" >,
     SYNSEM.LKEYS.KEYREL.PRED "_好想_x_deg_rel" ].
-
-仲_degv := deg-adv-vp-lex &
-  [ STEM < "仲" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_仲_x_deg_rel" ].
 
 有啲_degv := deg-adv-vp-lex &
 """ /jau5 di1/ """
@@ -2809,11 +2838,20 @@ sir_title := title-noun-lex &
   [ STEM < "帶" >,
     SYNSEM.LKEYS.KEYREL.PRED "_帶_v_3_rel" ].
 
-畀_voc := obj-control-optobj-verb-lex &
+畀_voc := obj-control-verb-lex &
   [ STEM < "畀" >,
     SYNSEM.LKEYS.KEYREL.PRED "_畀_v_3_rel" ].
 
-俾_voc := obj-control-optobj-verb-lex &
+畀_vocp := allowed-control-verb-lex &
+  [ STEM < "畀" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_畀_v_3_rel" ].
+
+俾_voc := obj-control-verb-lex &
+""" /bei2/ """
+  [ STEM < "俾" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_俾_v_3_rel" ].
+
+俾_vocp := allowed-control-verb-lex &
 """ /bei2/ """
   [ STEM < "俾" >,
     SYNSEM.LKEYS.KEYREL.PRED "_俾_v_3_rel" ].
@@ -2956,11 +2994,6 @@ sir_title := title-noun-lex &
   [ STEM < "走" >,
     SYNSEM.LKEYS.KEYREL.PRED "_走_x_rel" ].
 
-開_vpart := vpart-lex &
-""" /hoi1/ """
-  [ STEM < "開" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_開_x_rel" ].
-
 埋嚟_vpart := vpart-lex &
   [ STEM < "埋嚟" >,
     SYNSEM.LKEYS.KEYREL.PRED "_埋嚟_x_rel" ].
@@ -3017,26 +3050,6 @@ sir_title := title-noun-lex &
 """ /dim6/ """
   [ STEM < "掂" >,
     SYNSEM.LKEYS.KEYREL.PRED "_掂_x_rel" ].
-
-飽_vpart := vpart-lex &
-""" /baau2/ """
-  [ STEM < "飽" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_飽_x_rel" ].
-
-壞_vpart := vpart-lex &
-""" /waai6/ """
-  [ STEM < "壞" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_壞_x_rel" ].
-
-爛_vpart := vpart-lex &
-""" /laan6/ """
-  [ STEM < "爛" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_爛_x_rel" ].
-
-乾淨_vpart := vpart-lex &
-""" /gon1 zeng6/ """
-  [ STEM < "乾淨" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_乾淨_x_rel" ].
 
 清楚_vpart := vpart-lex &
 """ /cing1 co2/ """
@@ -3425,11 +3438,6 @@ sir_title := title-noun-lex &
 第二日_tm := time-noun-lex &
   [ STEM < "第二日" >,
     SYNSEM.LKEYS.KEYREL.PRED "_第二日_n_rel" ].
-
-今_tm := time-noun-lex &
-""" /gam1/ """
-  [ STEM < "今" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_今_n_rel" ].
 
 今晚_tm := time-noun-lex &
 """ /gam1 maan5/ """
@@ -4148,11 +4156,6 @@ how-question a second reading that was not a question.
 """ /maai6/ """
   [ STEM < "賣" >,
     SYNSEM.LKEYS.KEYREL.PRED "_賣_v_2_rel" ].
-
-買_vdt := ditrans-verb-lex &
-""" /maai5/ """
-  [ STEM < "買" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_買_v_2_rel" ].
 
 寫_vdt := ditrans-verb-lex &
 """ /se2/ """
@@ -6274,6 +6277,21 @@ unk6a_only := pred-adj-optspr-lex &
     SYNSEM.LKEYS.KEYREL.PRED "_部_x_rel" ].
 
 ; every; mui5 (Tang 4.14 每隻貓)
+上_det := demonstrative-determiner-lex &
+""" /soeng6/ last, before a classifier and a time noun: 上 個 禮拜.  2026-12-07, interim: a determiner like 呢, so that the phrase is one noun phrase; it does not say that the noun is a time. """
+  [ STEM < "上" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_上_q_rel" ].
+
+下_det := demonstrative-determiner-lex &
+""" /haa6/ next: 下 個 禮拜, 下 個 月.  See 上_det. """
+  [ STEM < "下" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_下_q_rel" ].
+
+今_det := demonstrative-determiner-lex &
+""" /gam1/ this: 今 個 禮拜, 今 次.  See 上_det. """
+  [ STEM < "今" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_今_q_rel" ].
+
 每_det := demonstrative-determiner-lex &
 """ /mui5/ """
   [ STEM < "每" >,
@@ -6493,6 +6511,39 @@ check_vo := simple_transitive-verb-lex &
 """ /gei3/ """
   [ STEM < "記" >,
     SYNSEM.LKEYS.KEYREL.PRED "_記_v_rel" ].
+
+; 2026-12-08: five words whose clauses stopped parsing when a marker or 到
+; written onto its verb became a token of its own (Francis: add them).
+; 穿 and 冧 were generated as nouns, guessed from the translation.
+穿_vo := simple_transitive-verb-lex &
+""" /cyun1/ be worn through, pierce: 隻 襪 穿 咗 個 窿 """
+  [ STEM < "穿" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_穿_v_rel" ].
+
+冧_vi := result-verb-lex &
+""" /lam3/ collapse: 間 屋 冧 咗 """
+  [ STEM < "冧" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_冧_v_rel" ].
+
+聞_vo := simple_transitive-verb-lex &
+""" /man4/ smell: 小黑 聞 到 啲 薯仔 """
+  [ STEM < "聞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聞_v_rel" ].
+
+聞_vs := perception-clause-verb-lex &
+""" /man4/ smell something happening: 小黑 聞 到 啲 薯仔 喺 邊 """
+  [ STEM < "聞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_聞_v_rel" ].
+
+因住_vc2 := control-verb-lex &
+""" /jan1 zyu6/ be careful (not) to: 因住 整 爛 """
+  [ STEM < "因住" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_因住_v_rel" ].
+
+日出_n := common-noun-lex &
+""" /jat6 ceot1/ sunrise: 睇 日出.  The generated entry is a verb. """
+  [ STEM < "日出" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_日出_n_rel" ].
 
 ; 2026-12-08: to catch, hold; 捉住 is now built as 捉 + 住
 捉_vo := simple_transitive-verb-lex &
@@ -8392,7 +8443,7 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "溫暖" >,
     SYNSEM.LKEYS.KEYREL.PRED "_溫暖_a_rel" ].
 
-濕_a := pred-adj-optspr-lex &
+濕_a := result-adj-lex &
   [ STEM < "濕" >,
     SYNSEM.LKEYS.KEYREL.PRED "_濕_a_rel" ].
 
@@ -8404,7 +8455,7 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "失意" >,
     SYNSEM.LKEYS.KEYREL.PRED "_失意_a_rel" ].
 
-乾淨_a := pred-adj-optspr-lex &
+乾淨_a := result-adj-lex &
   [ STEM < "乾淨" >,
     SYNSEM.LKEYS.KEYREL.PRED "_乾淨_a_rel" ].
 
@@ -8697,3 +8748,33 @@ check_vo := simple_transitive-verb-lex &
 生活_vi := motion-verb-lex &
   [ STEM < "生活" >,
     SYNSEM.LKEYS.KEYREL.PRED "_生活_v_rel" ].
+
+;;; 2026-12-09: result words (result-adj-lex, result-verb-lex; see
+;;; rslt-compound-phrase).  死, 飽, 壞, 醉 were generated adjectives.
+
+開_vi := result-verb-lex &
+""" /hoi1/ be open, come open: 拉 開 佢 個 口 """
+  [ STEM < "開" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_開_v_2_rel" ].
+
+斷_vi := result-verb-lex &
+""" /tyun5/ break in two: 條 繩 斷 咗 """
+  [ STEM < "斷" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_斷_v_2_rel" ].
+
+
+死_a := result-adj-lex &
+  [ STEM < "死" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_死_a_rel" ].
+
+飽_a := subj-result-adj-lex &
+  [ STEM < "飽" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_飽_a_rel" ].
+
+壞_a := result-adj-lex &
+  [ STEM < "壞" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_壞_a_rel" ].
+
+醉_a := subj-result-adj-lex &
+  [ STEM < "醉" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_醉_a_rel" ].

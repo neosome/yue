@@ -131,6 +131,11 @@ merged_sin_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(先)(好)$ ] > ].
 merged_mou_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(冇)(乜|嘢)$ ] > ].
 merged_ngo_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(我)(唔知)$ ] > ].
 merged_m_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(唔)(知)$ ] > ].
+;; 2026-12-09: 唔 written onto a verbal particle, the potential (聽 唔到:
+;; 181 tokens of 唔到 in the corpus).  Two tokens, so that 唔 is the
+;; potential marker and the particle is itself (potential-marker-lex).
+;; <ex> 我 聽 唔到 佢
+pot_m_tmr := split_two_tmt & [ +INPUT < [ +FORM ^(唔)(到|倒|晒|完|起)$ ] > ].
 
 ;; A number and a classifier written as one token (一個, 兩次, 幾年):
 ;; 一個 alone is in 873 units that do not parse, 兩個 in 130.  Not 一啲

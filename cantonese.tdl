@@ -576,15 +576,21 @@ second dtr = non-marker
 		   [ LOCAL [ CAT.VAL [ SUBJ #subj,
 				       SPR #spr,
 				       COMPS #comps ],
-			     CONT.HOOK #hook,
+			     CONT.HOOK [ INDEX #index,
+					 XARG #xarg ],
 			     AGR #agr,
 			     COORD -,
 			     COORD-REL #crel ] ] ],
-	  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < >,
-				   SPR < >,
-				   COMPS < #synsem >,
-				   SPEC #spec ] ] >,
-    C-CONT [ HOOK #hook,
+	  [ SYNSEM.LOCAL [ CAT.VAL [ SUBJ < >,
+				     SPR < >,
+				     COMPS < #synsem >,
+				     SPEC #spec ],
+			   CONT.HOOK.LTOP #ltop ] ] >,
+    ; 2026-12-09: the label is the marker's, which for every marker but
+    ; the potential 唔 and 得 (potential-lex) is its host's.
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index,
+		    XARG #xarg ],
 	     RELS.LIST < >,
 	     HCONS.LIST < >,
 	     ICONS.LIST < > ] ].
@@ -806,8 +812,11 @@ sentence-marker  := verbal-marker &
   """
   [ SYNSEM.LOCAL.CAT [ MC #mc, 
 		       VAL.COMPS < phr-synsem  &
-				   [ LOCAL.CAT cat-sat &
-					       [ MC #mc & + ] ] > ]].
+				   [ LOCAL.CAT [ MC #mc & +,
+						 HEAD.MOD olist,
+						 VAL [ SPR olist,
+						       SPEC olist,
+						       COMPS olist ] ] ] > ]].
 
 
 sfp-norels := sentence-marker & raise-sem-lex-item.
@@ -1805,7 +1814,7 @@ supplies is numbered_hour, not an understood thing.
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD plain-common & [ MOD < >,
                                            POSSESSOR nonpossessive,
-                                           TIME +,
+                                           TIME time-plus,
                                            VOC -,
                                            PRON - ],
                            POSSESSUM nonpossessive,
@@ -2086,8 +2095,14 @@ where apple is a bare N:  食  呢 個 [ 明恩 嘅 ] 蘋果
 
 <nex> 食 呢 明恩 嘅 個 蘋果
 Blocked as the clp-N [個 蘋果] is looking for a a determiner
+
+2026-12-07: the noun it modifies must then take its classifier
+(SPR < [ OPT - ] >).  A possessed noun with no classifier is the noun
+phrase entry's (possessor-adp-NP-lex over the bare noun phrase): 你 嘅
+電話 had both, with one MRS.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.MOD.FIRST.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT.HEAD cls ] > ].
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD.FIRST.LOCAL.CAT.VAL.SPR < [ OPT -,
+                                                          LOCAL.CAT.HEAD cls ] > ].
 
 
 
@@ -2756,11 +2771,10 @@ See also "When lions eat die gazelles, they give them to their cubs."
       [ SYNSEM lex-synsem &
 	        [ LIGHT +,
 		  LOCAL [ CAT [ HEAD +vj,
-				VAL.SPEC < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT #asp] >,
 				MC na-or-- ],
 			  CONT.HOOK.LTOP #larg ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
-		    INDEX #arg1 & [ E.ASPECT #asp] ],
+		    INDEX #arg1 ],
 	     RELS.LIST < [ LBL #ltop,
 		       PRED rslt,
 		       ARG1 #arg1, 
@@ -2769,6 +2783,51 @@ See also "When lions eat die gazelles, they give them to their cubs."
 			    LARG #larg ] >, 
 	     ICONS.LIST < > ] ].
 	     
+; 2026-12-09: the result is one of a listed class of words (result-lexid:
+; result-adj-lex, result-verb-lex).  With any verb or adjective as the
+; result, 9 of a sample of 30 uses were real (see rules.tdl).  The rule
+; no longer takes the aspect of the whole from the result word's SPEC
+; (that was for inner-aspect-lex: 完, 飽 as aspect); an adjective has an
+; empty SPEC.
+rslt-compound-phrase :+ [ NON-HEAD-DTR.SYNSEM.LEXID result-lexid ].
+
+result-adj-lex := pred-adj-anyspr-lex &
+"""
+2026-12-09: an adjective that is also the result in a verb + result
+compound (打 爛, 食 飽, 跌 死).  As a predicate it is an ordinary
+adjective (as pred-adj-optspr-lex, with its own LEXID).
+
+<ex> 佢 打 爛 個 杯
+<ex> 佢 食 飽 咗
+<ex> 個 杯 好 爛
+<nex> 佢 打 個 杯 爛 貓
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ].
+
+subj-result-adj-lex := pred-adj-anyspr-lex &
+"""
+2026-12-09: a result adjective that is predicated of the subject also
+after a transitive verb: 食 飽 "eat one's fill", 飲 醉 "drink oneself
+drunk" (rslt-12_1-sbj-phrase).  The others are predicated of the object
+there (打 爛 個 杯).
+
+<ex> 佢 食 飽 咗
+<ex> 我 食 飽 咗 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ].
+
+result-verb-lex := intransitive-verb-lex &
+"""
+2026-12-09: an intransitive verb that is also the result in a verb +
+result compound (拉 開, 推 冧).  Cat story: 我 拉 開 佢 個 口 had 開 only
+as a particle on the event.
+
+<ex> 我 拉 開 佢 個 口
+<ex> 道 門 開 咗
+<nex> 我 食 試 蘋果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+
 rslt-1_1-phrase := rslt-compound-phrase & 
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < >,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
@@ -2981,6 +3040,35 @@ Zhong: v_s-comp-lex (v_s_le), e.g. 说, 觉得, 知道.
                               SERIAL -,
                               DIR - ] ] ].
 
+say-frag-verb-lex := verb-lex & clausal-second-arg-trans-lex-item &
+"""
+2026-12-09: a verb of saying with a quoted fragment as what is said: an
+interjection, or another utterance that is not a clause.  The fragment
+is ARG2 under a qeq, as a clause is for clause-comp-verb-lex, and as
+the fragment after a speaker's name is (colon-label-frag-lex).  It must
+end in a closing quotation mark.  A quoted noun phrase alone is the
+object of the transitive entry (講 「 蘋果 」), and is not taken here
+(other-fragment-head).  Cat story: 貓貓 冇 同 我 講 「 早晨 」 had 早晨
+as a noun.
+
+<ex> 佢 講 「 早晨 」
+<ex> 佢 話 「 哎吔 ！ 」
+<nex> 佢 話 哎吔
+<ex> 佢 話 ： 「 媽媽 早晨 ！ 」
+"""
+  [ ARG-ST < [ LOCAL.CAT.HEAD noun ],
+             #comp &
+             [ OPT -,
+               RQUOTE +,
+               RFINAL settled-rfinal,
+               LOCAL.CAT [ HEAD other-fragment-head,
+                           VAL [ SUBJ < >,
+                                 COMPS < > ] ] ] >,
+    SYNSEM.LOCAL.CAT [ VAL.COMPS < #comp >,
+                       HEAD [ INIT +,
+                             SERIAL -,
+                             DIR - ] ] ].
+
 vp-comp-verb := verb-lex &
 """
 Constraints shared by verbs that take a verb phrase: the complement has
@@ -3158,19 +3246,30 @@ well-formed predication.)
 
 ; TIME marks the nouns that np-time-adv-phrase may turn into modifiers.
 ; (Zhong uses the semantic sort of the index, which this grammar lacks.)
-noun :+ [ TIME bool ].
+; 2026-12-07: TIME has values of its own (was bool), so that a count of
+; events (一 眼, 兩 下: event-time) can be told from other time noun
+; phrases (今日, 嗰陣, 三 點: plain-time).  A time noun says time-plus;
+; np-time-adv-phrase takes time-plus; an ordinary transitive verb's object
+; is non-event-time.
+time-val := *top*.
+non-event-time := time-val.
+time-minus := non-event-time.
+time-plus := time-val.
+plain-time := time-plus & non-event-time.
+event-time := time-plus.
+noun :+ [ TIME time-val ].
 
-basic-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
-pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
-proper-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
-kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
-role-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
-interrogative_pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+basic-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus ].
+pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus ].
+proper-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus ].
+kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus ].
+role-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus ].
+interrogative_pronoun-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus ].
 
 ; A coordination of noun phrases is not a time expression (for now), and
 ; neither is the conjunct that carries the conjunction.
-np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
-np-bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME - ].
+np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus ].
+np-bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus ].
 
 basic-time-noun-lex := noun-lex &
 """
@@ -3178,7 +3277,7 @@ Nouns that name a time.  They are ordinary nouns (今日 係 星期日), and
 np-time-adv-phrase lets them modify a clause or a predicate.
 Zhong: time-noun-lex (n_-_tm_le), e.g. 今天, 现在.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME + ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME time-plus ] ].
 
 ; 2026-12-04: the entries' own type, apart from the year, month and day
 ; nouns, so that its LEXID is not theirs.
@@ -3291,7 +3390,7 @@ constants are not normalised: 26 號 gives "26" and 二十六 日 "二十六".
                                SPEC #spec ],
                          POSSESSUM #possessum ],
                    COORD - ],
-    HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD #head & [ TIME + ],
+    HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD #head & [ TIME time-plus ],
                                   VAL [ SPR < [ ] >,
                                         SUBJ #subj,
                                         COMPS #comps,
@@ -3300,7 +3399,7 @@ constants are not normalised: 26 號 gives "26" and 二十六 日 "二十六".
                             CONT.HOOK #hook & [ LTOP #ltop,
                                                 INDEX #part ] ],
     ; the specifier is the larger unit's: a day has none of its own
-    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME + ],
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME time-plus ],
                                       VAL [ SPR #spr & < [ ] >,
                                             SUBJ < >,
                                             COMPS < > ] ],
@@ -3384,9 +3483,15 @@ Zhong: np-time-adp-phrase.
 <nex> 佢 食 今日 蘋果
 <nex> 佢 食 蘋果 今日
 <nex> 蘋果 佢 食 麵
+
+2026-12-07: not on a clause whose subject was dropped at its top
+([ SDROP - ] on what it modifies): with no subject the time phrase goes
+on the predicate, below the rule that drops the subject.  Both heights
+had one MRS (聽日 先 係 星期三).
 """
   [ SYNSEM [ LOCAL.CAT [ HEAD adp &
-                         [ MOD < [ LOCAL intersective-mod &
+                         [ MOD < [ SDROP -,
+                                   LOCAL intersective-mod &
                                    [ CAT [ HEAD +vj,
                                            VAL.COMPS < > ],
                                      CONT.HOOK [ LTOP #ltop,
@@ -3407,7 +3512,7 @@ Zhong: np-time-adp-phrase.
                            ARG2 #index ] >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME + ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME time-plus ],
                                     VAL [ SPR < >,
                                           COMPS < > ] ],
                               CONT.HOOK.INDEX #index ],
@@ -3547,7 +3652,7 @@ names the reference object (餐廳 入面).
 Zhong treats these as postpositions (p_loc_post_le); here they stay
 nouns so that 喺 can take them like any other noun phrase.
 """
-  [ SYNSEM [ LOCAL.CAT.HEAD plain-common & [ TIME - ],
+  [ SYNSEM [ LOCAL.CAT.HEAD plain-common & [ TIME time-minus ],
              LKEYS.KEYREL noun-arg1-relation ] ].
 
 loc-np-phrase := head-final & binary-nonloc-phrase &
@@ -3594,8 +3699,13 @@ Zhong: adv_-_wh types, e.g. 为什么, 怎么.
 <ex> 佢 點解 食 蘋果
 <ex> 佢 點樣 去 餐廳
 <nex> 佢 食 點解 蘋果
+
+2026-12-07: not on a clause whose subject was dropped at its top
+([ SDROP - ]): with no subject the adverb is on the predicate, as for a
+time phrase (np-time-adv-phrase).  「 點樣 搭 車 出去 呀 ？ 」 had both.
 """
-  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL [ CAT [ HEAD +vj,
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ SDROP -,
+                                      LOCAL [ CAT [ HEAD +vj,
                                                     VAL.COMPS < > ],
                                               CONT.HOOK.INDEX.SF ques ] ] >,
                          VAL [ SUBJ < >,
@@ -3774,13 +3884,13 @@ only the reading with 而家 as a time adverb.
 Not covered: a numeral without a demonstrative; that phrase is built by
 the bare noun phrase rule and cannot be told from a plain noun here.
 """
-  [ SYNSEM.LOCAL [ CAT [ HEAD #head & noun & [ TIME - ],
+  [ SYNSEM.LOCAL [ CAT [ HEAD #head & noun & [ TIME time-minus ],
                          VAL #val ],
                    COORD - ],
     HEAD-DTR [ SYNSEM.LOCAL [ CAT [ HEAD #head,
                                     VAL #val ],
                               CONT.HOOK #hook & [ INDEX #possessum ] ] ],
-    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME - ],
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME time-minus ],
                                       VAL [ SPR < >,
                                             SUBJ < >,
                                             COMPS < > ] ],
@@ -3864,7 +3974,7 @@ title-noun-lex := noun-lex &
 """
 Titles that follow a name: 獅子 先生, 陳 老師.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME - ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME time-minus ] ].
 
 kin-title-noun-lex := noun-lex &
 """
@@ -3877,7 +3987,7 @@ other kin terms (plain-kin) do not follow a name this way.
 <ex> 我 媽媽 食 蘋果
 <ex> 媽媽 ， 你 食 蘋果
 """
-  [ SYNSEM.LOCAL.CAT.HEAD title-kin & [ TIME -, PRON - ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD title-kin & [ TIME time-minus, PRON - ] ].
 
 title-np-phrase := head-final & binary-nonloc-phrase &
 """
@@ -4032,7 +4142,7 @@ another 阿.
 <ex> 阿 爸 ， 你 食 蘋果
 <nex> 阿 阿 仔 食 蘋果
 """
-  [ SYNSEM.LOCAL [ CAT.HEAD kin & [ TIME -, PRON - ],
+  [ SYNSEM.LOCAL [ CAT.HEAD kin & [ TIME time-minus, PRON - ],
                    CONT [ HOOK [ LTOP #ltop,
                                  INDEX #person ],
                           RELS.LIST < relation,
@@ -4060,7 +4170,7 @@ named_rel and the syllable as its CARG.  The only entry is the generic
 one (generic_fam_name in gle.tdl), for the token fam_name_tmr makes, so
 the word is found only after 阿.
 """
-  [ SYNSEM [ LOCAL.CAT.HEAD proper & [ TIME -, PRON - ],
+  [ SYNSEM [ LOCAL.CAT.HEAD proper & [ TIME time-minus, PRON - ],
              LKEYS.KEYREL named-relation ] ].
 
 perception-clause-verb-lex := clause-comp-verb-lex &
@@ -4073,6 +4183,15 @@ and a clause "arrive" with its subject dropped (我 聽 到 你 把 聲).
 <ex> 我 聽 貓貓 講 早晨
 """
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ SDROP - ] > ].
+
+verb-adv-lex := int-adv-vp-pre-lex &
+"""
+An adverb that goes before a verb only: 一 "as soon as" (一 見到 婆婆 ，
+就 ...).
+
+<ex> 佢 一 食 蘋果 就 跑
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD verb ] > ].
 
 deg-adv-vp-lex := int-adv-vp-pre-lex &
 """
@@ -4359,6 +4478,7 @@ Zhong: v_a-equi-lex types.
                        CONT.HOOK.INDEX #pivot ] ],
              #vp &
              [ OPT -,
+               MKD non-sfp-mkd,
                LOCAL [ CAT [ HEAD +vj,
                              VAL [ SUBJ < [ ] >,
                                    COMPS < > ] ],
@@ -4379,6 +4499,10 @@ Zhong: v_a-equi-lex types.
 obj-control-verb-lex := basic-obj-control-verb-lex &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT - ].
 
+#| 2026-12-09: switched off.  俾 or 畀 with no object before the verb
+   phrase is not "let (someone)": 你 唔 俾 出去 cannot mean "you do not let
+   (someone) go out" (Francis Bond).  The one allowed is the subject; see
+   allowed-control-verb-lex.
 obj-control-optobj-verb-lex := basic-obj-control-verb-lex &
 """
 An object control verb whose object can be left out (2026-12-04): 俾, 畀
@@ -4393,10 +4517,53 @@ object, not a second entry.  With it 媽媽 畀 係 parses ("lets be"), as
 <nex> 門 俾 出去 唔
 """
   [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.OPT + ].
+|#
+
+allowed-control-verb-lex := verb-lex & non-local-none-lex-item &
+                            basic-icons-lex-item &
+"""
+2026-12-09: 俾, 畀 "let" with no one who lets: the subject is the one
+allowed, and the subject of the verb phrase, as though it were a
+passive.  The predicate and its arguments are those of the
+object-control entry (basic-obj-control-verb-lex): ARG2 the one
+allowed, ARG3 the verb phrase under a qeq; ARG1, the one who lets, is
+not expressed.  Cat story: 你 冇 鎖匙 ， 唔 俾 出去 喎 "you have no key,
+(you) are not let out".
+
+<ex> 你 唔 俾 出去
+<ex> 門 唔 俾 我 出去
+<nex> 你 俾 出去 唔
+"""
+  [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
+                       CONT.HOOK.INDEX #pivot ] ],
+             #vp &
+             [ OPT -,
+               MKD non-sfp-mkd,
+               LOCAL [ CAT [ HEAD +vj,
+                             VAL [ SUBJ < [ ] >,
+                                   COMPS < > ] ],
+                       CONT.HOOK [ XARG #pivot,
+                                   LTOP #larg ] ] ] >,
+    SYNSEM [ LOCAL [ CAT [ VAL.COMPS < #vp >,
+                           HEAD [ INIT +,
+                                  SERIAL -,
+                                  DIR - ] ],
+                     CONT.HCONS.LIST < qeq &
+                                       [ HARG #harg,
+                                         LARG #larg ] > ],
+             LKEYS.KEYREL arg123-ev-relation &
+                          [ ARG2 #pivot,
+                            ARG3 #harg ] ] ].
 
 frag-clp-phrase := unary-phrase &
 """
-A number and classifier used as an utterance: 兩 個.
+A number and an event classifier used as an utterance: 兩 次 "twice".
+2026-12-07: event classifiers only (was count-cls).  A number with a
+classifier of things, people or times is a noun phrase with an
+underspecified noun (clp-n-num-phrase: 兩 個 "two of them"), and as an
+utterance it is frag-np-phrase over that; 八 位 and 三 年 had both.
+
+<ex> 兩 次
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD nom-fragment-head & [ MOD < > ],
                            VAL [ SUBJ < >,
@@ -4415,7 +4582,7 @@ A number and classifier used as an utterance: 兩 個.
              HCONS.LIST < >,
              ICONS.LIST < > ],
     ; 2026-11-26: not the hour of the clock, which is a noun phrase (was cls)
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD count-cls,
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD event-cls,
                                     VAL [ SPR < >,
                                           COMPS < > ] ],
                               CONT.HOOK.XARG #index ],
@@ -4560,12 +4727,12 @@ clp-n-bare-super := clp-n-phrase &
 
 ; number + classifier: may be a noun phrase by itself
 clp-n-num-phrase := clp-n-num-super &
-  [ SYNSEM.LOCAL.CAT.HEAD.TIME -,
+  [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus,
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD np-cls ] > ].
 
 ; bare classifier: needs a demonstrative
 clp-n-bare-phrase := clp-n-bare-super &
-  [ SYNSEM.LOCAL.CAT.HEAD.TIME -,
+  [ SYNSEM.LOCAL.CAT.HEAD.TIME time-minus,
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD noun-cls ] > ].
 
 ; 每 人 "each person": 人 as a classifier with no number, after 每 only
@@ -4575,7 +4742,7 @@ clp-n-each-person-phrase := clp-n-bare-super &
 <ex> 每 人 食 一 個 蘋果
 <nex> 呢 人 食 蘋果
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD.TIME -,
+  [ SYNSEM.LOCAL.CAT [ HEAD.TIME time-minus,
                        VAL.SPR < [ LKEYS.KEYREL.PRED "_每_q_rel" ] > ],
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD person-cls ] > ].
 
@@ -4626,7 +4793,10 @@ frag-mod-phrase := basic-binary-phrase &
     C-CONT [ RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD +rp & [ MOD < [ ] > ],
+    ; 2026-12-07: the modifier is one of a predicate (今日, 喺 屋企), not
+    ; of a noun: a 嘅 phrase before a noun is inside the noun phrase
+    ; (你 嘅 電話 had 你 嘅 as a modifier of the fragment as well).
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD +rp & [ MOD < [ LOCAL.CAT.HEAD +vj ] > ],
                                     VAL [ SUBJ < >,
                                           COMPS < >,
                                           SPR < > ],
@@ -4661,8 +4831,13 @@ frag-mod-scop-phrase := frag-mod-phrase &
 
 ; The modifier is a single adverb or an adpositional phrase (a time noun
 ; phrase or a preposition with its object), not a subordinate clause.
+; 2026-12-07: the adverb is one that can go with a predicate that is not a
+; verb (MOD < [ HEAD adj ] >: 已經 大個 仔, 就嚟 六 點).  Degree adverbs
+; before a verb (好_degv, 幾_degv) and 一 "as soon as" (verb-adv-lex) take
+; verbs only; 幾 隻 杯 and 一 架 車 had them as modifiers of a fragment.
 frag-mod-int-adv-phrase := frag-mod-int-phrase &
-  [ ARGS.FIRST [ SYNSEM.LEXID word-lexid ] & [ SYNSEM.LOCAL.CAT.HEAD adv ] ].
+  [ ARGS.FIRST [ SYNSEM.LEXID word-lexid ] &
+               [ SYNSEM.LOCAL.CAT.HEAD adv & [ MOD < [ LOCAL.CAT.HEAD adj ] > ] ] ].
 
 frag-mod-int-adp-phrase := frag-mod-int-phrase &
   [ ARGS.FIRST.SYNSEM.LOCAL.CAT.HEAD adp ].
@@ -4942,6 +5117,7 @@ directional verbs.
 clause-comp-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 vp-comp-verb :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
 basic-obj-control-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+
 pred-prep-lex := basic-int-mod-adposition-lex & non-local-none-lex-item &
 """
 A preposition whose phrase goes before a verb phrase or an adjectival
@@ -4985,6 +5161,21 @@ Transitive verbs that take a directional complement
 放, 搬, 整, 講).  See motion-verb-lex.
 """
   [ SYNSEM.LOCAL.CAT.HEAD.DIR - ].
+
+; 2026-12-07: a count of events (一 眼, 兩 下) is not the object of an
+; ordinary transitive verb: 望 一 眼 is a count after the verb
+; (vp-event-count-phrase), and was its object as well.  Other time noun
+; phrases still are objects (the corpus has "clause + 嗰陣" parsed that
+; way, wrongly, 19 times), and existential 有 takes a count (有 一 次).
+simple_transitive-verb-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.LOCAL.CAT.HEAD.TIME non-event-time ].
+move-verb-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.LOCAL.CAT.HEAD.TIME non-event-time ].
+
+; 2026-12-07: no particle on an auxiliary (係 好 矮 had 好 "done" as a
+; particle on emphatic 係).  Control and clause-taking verbs keep their
+; particles: 驚 到 跑 走 咗 and 講 到 有啲 唔 開心 parse with 到 on the verb
+; and what follows as its complement, until extent 到 has an analysis.
+; The directional particles are kept off those too (dir-vpart-lex).
+vpart-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ HLEXID vpart-host-lexid ] > ].
 
 dir-vpart-lex := vpart-lex &
 """
@@ -5350,7 +5541,7 @@ role-noun-lex or kin-noun-lex in the lexicon.
              HCONS.LIST < >,
              ICONS.LIST < > ],
     ARGS < [ INFLECTED infl-satisfied,
-             SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+             SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME time-minus,
                                                   PRON -,
                                                   VOC + ],
                                     VAL [ SPR < >,
@@ -5433,7 +5624,7 @@ rdisloc-phrase.
              RELS.LIST < >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME time-minus,
                                                   VOC + ],
                                     VAL [ SPR < >,
                                           COMPS < > ] ],
@@ -5707,7 +5898,7 @@ the corpus those were calls (嚟 啦 ， 阿仔; 生日快樂 ， Muriel).
                                           SPEC #spec ] ],
                               COORD -,
                               CONT.HOOK #hook ] ] ],
-           [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME - ],
+           [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME time-minus ],
                                     VAL [ SPR < >,
                                           COMPS < > ] ],
                               COORD - ],
@@ -5994,7 +6185,7 @@ ERG: when is loc_nonsp, time_n and which_q; here the first is time_p.
 
 <ex> 佢 幾時 去 餐廳
 """
-  [ SYNSEM [ LOCAL.CAT.HEAD.TIME +,
+  [ SYNSEM [ LOCAL.CAT.HEAD.TIME time-plus,
              LKEYS.KEYREL.PRED "time_n_rel" ] ].
 
 np-time-adv-wh-phrase := basic-np-time-adv-phrase &
@@ -6021,7 +6212,8 @@ for that thing, and which_q.  Syntax as wh-adv-lex: before the predicate
 or the clause, which they mark as a question.
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD adv &
-                           [ MOD < [ LOCAL [ CAT [ HEAD +vj,
+                           [ MOD < [ SDROP -,
+                                     LOCAL [ CAT [ HEAD +vj,
                                                    VAL.COMPS < > ],
                                              CONT.HOOK.INDEX.SF ques ] ] > ],
                            VAL [ SUBJ < >,
@@ -6221,7 +6413,7 @@ so the result is a complete noun phrase.
 <ex> 個 個 都 食 蘋果
 <ex> 我 鍾意 個 個
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD.TIME -,
+  [ SYNSEM.LOCAL.CAT [ HEAD.TIME time-minus,
                        VAL.SPR < > ],
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD thing-quant-cls ] > ].
 
@@ -6235,7 +6427,7 @@ np-time-adv-phrase makes a modifier of the verb phrase or the clause.
 <ex> 佢 晚 晚 食 蘋果
 <nex> 佢 個 個 食 蘋果
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD.TIME +,
+  [ SYNSEM.LOCAL.CAT [ HEAD.TIME time-plus,
                        VAL.SPR < > ],
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD time-quant-cls ] > ].
 
@@ -6317,7 +6509,7 @@ the count after the verb has its own analysis.
 <ex> 第一 次 佢 食 蘋果
 <nex> 佢 食 第一 次 蘋果
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.TIME +,
+  [ SYNSEM.LOCAL.CAT.HEAD.TIME event-time,
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD event-cls ] > ].
 
 clp-n-event-bare-phrase := clp-n-bare-super &
@@ -6328,7 +6520,7 @@ time", 每 次 "every time".  A time noun, as clp-n-event-num-phrase.
 <ex> 呢 次 佢 食 蘋果
 <ex> 佢 每 次 都 遲到
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.TIME +,
+  [ SYNSEM.LOCAL.CAT.HEAD.TIME event-time,
     ARGS < [ SYNSEM.LOCAL.CAT.HEAD event-cls ] > ].
 
 vp-event-count-phrase := head-initial & binary-nonloc-phrase &
@@ -6473,7 +6665,7 @@ objects (畀 學生 蘋果): the compound reading is extra there.
                               CONT.HOOK #hook & [ LTOP #ltop,
                                                   INDEX #thing ] ] ],
     NON-HEAD-DTR [ SYNSEM.TCLASS plain_non_ne,
-                   SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME - ],
+                   SYNSEM.LOCAL [ CAT [ HEAD noun & [ TIME time-minus ],
                                       VAL [ SPR < [ ] >,
                                             SUBJ < >,
                                             COMPS < > ] ],
@@ -6517,14 +6709,14 @@ common-noun-lex, so that a guessed noun cannot be a
 member of a compound: of 851 compounds in a corpus run, 238 had an
 unknown word in them, nearly all wrong (嗰個 公仔 with 嗰個 as a noun).
 """
-  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME -, VOC -, PRON - ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD plain-common & [ TIME time-minus, VOC -, PRON - ] ].
 
 unknown-name-lex := noun-lex &
 """
 An unknown word taken to be a name (generic_name) or a generated entry
 guessed to be a name; as above for proper-noun-lex.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD proper & [ TIME -, PRON - ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD proper & [ TIME time-minus, PRON - ] ].
 
 
 
@@ -6566,11 +6758,14 @@ the clause.  Not covered: the copied verb (彈 琴 彈 得
 好 叻) is read as two verb phrases, and the potential 得 (食 得, 買 得
 起) and extent 到 are separate.
 
+2026-12-09: 佢 彈 得 好 叻 琴 was a negative example (no object after the
+adjective phrase).  It now parses another way, as the potential 得 with
+the particle 好 and 叻 琴 as the object (potential-lex).
+
 <ex> 佢 彈 得 好 叻
 <ex> 佢 行 得 好 快
 <ex> 佢 彈 得 好 叻 呀
 <nex> 佢 得 好 叻 彈
-<nex> 佢 彈 得 好 叻 琴
 <nex> 佢 彈 得
 """
   [ SYNSEM [ PUNCTUATED -,
@@ -6604,6 +6799,54 @@ the clause.  Not covered: the copied verb (彈 琴 彈 得
                          REL.LIST < >,
                          QUE.LIST < > ] ] ].
 
+
+potential-lex := no-icons-lex-item & norm-sem-lex-item &
+"""
+2026-12-09: 唔 and 得 between a verb and its particle, the potential:
+聽 唔 到 "cannot hear", 食 得 晒 "can eat it all".  The word first takes
+the particle as a complement (head-comp), then the verb, as the
+particle alone would (head-marker); manner 得 is built the same way
+(manner-de-lex).  The particle's own complement, the verb, is passed
+on, so the particle's relation is on the verb's event as usual.  The
+relation of 唔 (neg) or 得 takes the verb's label under a qeq, and its
+label is the label of the whole, so it scopes over verb and particle:
+neg(聽 + 到).  Francis Bond, 2026-12-09: 唔 and 到 are two morphemes,
+negation its own relation.  The particle is a verbal particle
+(vpart-lex: one relation), not an aspect marker.  Not covered: 唔 or 得
+before a result word (拉 唔 開, 打 唔 爛).
+
+<ex> 我 聽 唔 到 佢
+<ex> 我 食 得 晒 蘋果
+<nex> 我 聽 唔 咗 佢
+<nex> 我 唔 到 聽 佢
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ HEAD comp-marker & [ MOD < >,
+                                                INIT + ],
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 SPEC #spec,
+                                 COMPS < lex-synsem &
+                                         [ LOCAL [ CAT [ HEAD marker,
+                                                         VAL.COMPS < #verb > ],
+                                                   CONT.RELS.LIST < [ ] > ],
+                                           NON-LOCAL non-local-none,
+                                           OPT - ],
+                                         #verb & lex-synsem &
+                                         [ LOCAL [ CAT [ HEAD verb,
+                                                         VAL.SPEC #spec ],
+                                                   CONT.HOOK.LTOP #vltop ] ] > ],
+                           POSTHEAD + ],
+                     CONT [ HOOK.LTOP #ltop,
+                            RELS.LIST < [ LBL #ltop,
+                                          ARG1 #harg ] >,
+                            HCONS.LIST < qeq &
+                                         [ HARG #harg,
+                                           LARG #vltop ] > ] ],
+             NON-LOCAL [ SLASH.LIST < >,
+                         REL.LIST < >,
+                         QUE.LIST < > ],
+             LKEYS.KEYREL arg1-ev-relation ] ].
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; A fragment set off by a comma before a clause (2026-11-28)
@@ -6755,7 +6998,7 @@ is the doubled classifier only: the noun 人 is an undoubled-noun-lex.
 <nex> 大佬 大佬 食 蘋果 貓
 """
   [ SYNSEM.LOCAL.CAT [ HEAD plain-common & [ MOD #mod, POSSESSOR #poss, INIT #init,
-                                            TIME -, PRON - ],
+                                            TIME time-minus, PRON - ],
                        VAL #val,
                        MKG #mkg,
                        HC-LIGHT #light,
@@ -6803,7 +7046,7 @@ or a doubled noun (redup-noun-lex-rule).
                            ARG2 #event ] >,
              HCONS.LIST < >,
              ICONS.LIST < > ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME -,
+    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ TIME time-minus,
                                                   PRON -,
                                                   VOC + ],
                                     VAL [ SPR < >,
@@ -6874,9 +7117,12 @@ title-noun-lexid := noun-lexid.
 noun-lexid := noun-wordid.
 fam-prefix-lexid := entry-lexid.
 opt-obj-verb-lexid := verb-lexid.
-dir-host-lexid := verb-lexid.
+; 2026-12-07: vpart-host-lexid: a verb that a particle can follow, which
+; is every verb but the auxiliaries and the colon labels
+vpart-host-lexid := verb-lexid.
+dir-host-lexid := vpart-host-lexid.
 nonhost-verb-lexid := verb-lexid.
-part-host-lexid := nonhost-verb-lexid.
+part-host-lexid := nonhost-verb-lexid & vpart-host-lexid.
 ge-rel-lexid := entry-lexid.
 gam-adv-lexid := entry-lexid.
 verb-lexid := entry-lexid.
@@ -6884,6 +7130,12 @@ basic-common-noun-lexid := noun-lexid.
 proper-noun-lexid := noun-lexid.
 
 other-lexid := entry-lexid.
+result-lexid := entry-lexid.
+obj-result-lexid := result-lexid.
+subj-result-lexid := result-lexid.
+result-adj-lex-only-id := pred-adj-lexid & obj-result-lexid.
+subj-result-adj-lex-only-id := pred-adj-lexid & subj-result-lexid.
+result-verb-lex-only-id := part-host-lexid & obj-result-lexid.
 basic-classifier-lex-only-id := basic-classifier-lexid.
 basic-common-noun-lex-only-id := basic-common-noun-lexid.
 cl-add-lex-only-id := cl-add-lexid.
@@ -6903,7 +7155,8 @@ pred-adj-lex-only-id := pred-adj-lexid.
 proper-noun-lex-only-id := proper-noun-lexid.
 title-noun-lex-only-id := title-noun-lexid.
 unit-numeral-lex-only-id := unit-numeral-lexid.
-verb-lex-only-id := nonhost-verb-lexid.
+verb-lex-only-id := nonhost-verb-lexid & vpart-host-lexid.
+aux-verb-lex-only-id := nonhost-verb-lexid.
 plain-verb-lex-only-id := part-host-lexid.
 motion-verb-lex-only-id := dir-host-lexid.
 move-verb-lex-only-id := dir-host-lexid & opt-obj-verb-lexid.
@@ -7003,6 +7256,14 @@ basic-ternary-phrase :+ [ SYNSEM.RFINAL #rfinal,
                           ARGS < [ SYNSEM.RFINAL nonfinal-rfinal ],
                                  [ SYNSEM.RFINAL nonfinal-rfinal ],
                                  [ SYNSEM.RFINAL #rfinal & raw-rfinal ] > ].
+; 2026-12-07: likewise nothing is added above a quoted clause once it has
+; been made a question: a modifier before it and the dropping of its
+; subject come first (「 點樣 搭 車 出去 呀 ？ 」 had ques-inner-phrase
+; above and below 點樣, with one MRS).
+basic-head-mod-phrase-simple :+ [ HEAD-DTR.SYNSEM.RFINAL unasked-rfinal ].
+basic-head-opt-subj-phrase :+ [ HEAD-DTR.SYNSEM.RFINAL unasked-rfinal ].
+adj-opt-subj-phrase :+ [ HEAD-DTR.SYNSEM.RFINAL unasked-rfinal ].
+
 ; 2026-12-07: a quoted question that ends a coordination is made a
 ; question once, over the whole coordination (the quotation opens before
 ; the first conjunct), not also at the last conjunct: the two had one
@@ -7050,8 +7311,10 @@ basic-ternary-phrase :+ [ SYNSEM.RCOMMA #rcomma,
 mkd-val := *top*.
 non-sfp-mkd := mkd-val.
 mkd-plus := mkd-val.
-mkd-minus := non-sfp-mkd.
-asp-mkd := mkd-plus & non-sfp-mkd.
+markable-mkd := non-sfp-mkd.
+mkd-minus := markable-mkd.
+asp-mkd := mkd-plus & markable-mkd.
+frag-mkd := non-sfp-mkd.
 sfp-mkd := mkd-plus.
 synsem :+ [ MKD mkd-val ].
 lex-item :+ [ SYNSEM.MKD mkd-minus ].
@@ -7073,6 +7336,42 @@ frag-comma-clause-phrase :+ [ ARGS < [ ], [ SYNSEM.MKD non-sfp-mkd ] > ].
 ; 2026-12-07: no marker on an adjective used before a noun (attr-adj):
 ; 靚 咗 had that as a second reading, a predicate of nothing.
 head-marker-phrase :+ [ ARGS.FIRST.SYNSEM.LOCAL.CAT.HEAD.MOD < > ].
+; 2026-12-07: the cleft and focus verbs do not take a predicate or clause
+; that ends in a sentence particle: the particle goes on the whole (係
+; 媽媽 畀 蘋果 呀 had it at both heights, with one MRS).
+cleft-verb-super :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ ], [ MKD non-sfp-mkd ] > ].
+; 2026-12-09: a verb that takes a verb phrase does not take one that
+; ends in a sentence particle (佢 想 出去 喎 had the particle on 出去 as
+; well as on the whole).
+vp-comp-verb :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD non-sfp-mkd ] > ].
+; 2026-12-09: a sentence particle no longer makes the subject of what it
+; follows optional (cat-sat on its complement); the subject rules say
+; that their head does not end in a particle.  A coordination of verb
+; phrases whose last member has a particle can then take a subject: 你
+; [[冇 鎖匙] ， [[唔 俾 出去] 喎]] (Joanna Sio: wo3 goes on the last
+; clause, wo5 on either; the tone is not in the text, so both parse).
+subj-head-phrase :+ [ HEAD-DTR.SYNSEM.MKD non-sfp-mkd ].
+basic-head-opt-subj-phrase :+ [ HEAD-DTR.SYNSEM.MKD non-sfp-mkd ].
+; The optional subject also kept the particle off the last verb phrase of
+; a serial verb phrase and off the adjective phrase after manner 得.
+vp2-bottom-coord-rule :+ [ NONCONJ-DTR.SYNSEM.MKD non-sfp-mkd ].
+vp2-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.MKD non-sfp-mkd ].
+manner-de-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.MKD non-sfp-mkd ].
+; 2026-12-09: the head-marker rule now takes its label from the marker,
+; so manner 得 gives the label it shares with the verb and the adjective
+; (without this the top of 佢哋 跑 得 好 快 pointed at no label).
+manner-de-lex :+
+  [ SYNSEM.LOCAL [ CONT.HOOK.LTOP #ltop,
+                   CAT.VAL.COMPS.FIRST.LOCAL.CONT.HOOK.LTOP #ltop ] ].
+focus-clause-verb-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD non-sfp-mkd ] > ].
+; 2026-12-07: after an opening fragment is joined to its clause only a
+; sentence particle follows.  An aspect marker or verbal particle on the
+; whole had one MRS with the same on the verb (我 嘅 吠 咗 喇).
+frag-clause-phrase :+ [ SYNSEM.MKD frag-mkd ].
+frag-comma-clause-phrase :+ [ SYNSEM.MKD frag-mkd ].
+aspect-marker :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD markable-mkd ] > ].
+vpart-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD markable-mkd ] > ].
+adjpart-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD markable-mkd ] > ].
 ; 2026-12-07: a coordination that drops its object is still a
 ; coordination for the markers that take a word (佢 食 同 飲 咗 had 咗
 ; on 食 同 飲 through this rule).
@@ -7101,6 +7400,11 @@ comma-conjunct-phrase :+ [ SYNSEM.SDROP #sdrop,
                            ARGS.FIRST.SYNSEM.SDROP #sdrop ].
 s3-top-comma-coord-rule :+ [ SYNSEM.SDROP #sdrop,
                              LCOORD-DTR.SYNSEM.SDROP #sdrop ].
+; 2026-12-07: a modifier can see whether what it modifies dropped its
+; subject (np-time-adv-phrase asks for [ SDROP - ]).
+basic-head-mod-phrase-simple :+
+  [ HEAD-DTR.SYNSEM.SDROP #sdrop,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.MOD < [ SDROP #sdrop ] > ].
 ; 2026-12-07: for verbs, and for an adjective that still needs its degree
 ; word (就 好 喇 in 你 知 就 好 喇).  Any other adjectival predicate
 ; without a subject is adj-opt-subj-phrase; with a degree word or 唔
@@ -7127,6 +7431,63 @@ basic-binary-phrase :+ [ SYNSEM.RQUOTE #rquote,
 basic-ternary-phrase :+ [ SYNSEM.RQUOTE #rquote,
                           ARGS < [ ], [ ], [ SYNSEM.RQUOTE #rquote ] > ].
 rpunct-phrase :+ [ SYNSEM.RQUOTE - ].
+
+; 2026-12-09: LQUOTE, on the sign: it begins with an opening quotation
+; mark.  Passed up from the first daughter.  門 話 ： 「 你 冇 鎖匙 ， 唔 俾
+; 出去 喎 。 」 also had 話 over 「 你 冇 鎖匙 alone, coordinated with the
+; rest.  A verb that takes a clause records in its HEAD whether the
+; clause begins with 「 (QCL) and ends with 」 (QCR), and the first
+; member of a coordination is not headed by a verb whose clause begins
+; with 「 and does not end with 」.  A clause left open at the end of the
+; utterance still parses (佢 話 ： 「 我 食 蘋果 。 with the rest of the
+; quotation in the next item).  The verb reaches LQUOTE through QBAL,
+; which the head-complement rule ties to its complement daughter's
+; LQUOTE.  The value lq-plus carries RQ +, which the coordination rule
+; identifies with QCR.
+lq-val := *top* & [ RQ bool ].
+lq-minus := lq-val.
+lq-plus := lq-val & [ RQ + ].
+sign :+ [ LQUOTE lq-val ].
+synsem :+ [ QBAL lq-val ].
+lex-item :+ [ LQUOTE lq-minus ].
+lex-rule :+ [ LQUOTE #lquote,
+              DTR.LQUOTE #lquote ].
+basic-unary-phrase :+ [ LQUOTE #lquote,
+                        ARGS < [ LQUOTE #lquote ] > ].
+basic-binary-phrase :+ [ LQUOTE #lquote,
+                         ARGS < [ LQUOTE #lquote ], [ ] > ].
+basic-ternary-phrase :+ [ LQUOTE #lquote,
+                          ARGS < [ LQUOTE #lquote ], [ ], [ ] > ].
+basic-head-comp-phrase :+ [ NON-HEAD-DTR [ LQUOTE #lquote,
+                                           SYNSEM.QBAL #lquote ] ].
+head :+ [ QCL lq-val,
+          QCR bool ].
+clause-comp-verb-lex :+
+  [ SYNSEM.LOCAL.CAT [ HEAD [ QCL #lquote,
+                              QCR #rquote ],
+                       VAL.COMPS < [ QBAL #lquote,
+                                     RQUOTE #rquote ] > ] ].
+coord-phrase :+
+  [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD [ QCL.RQ #rquote,
+                                       QCR #rquote ] ].
+; nor does a sentence particle follow such a verb's clause from outside
+sentence-marker :+
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD [ QCL.RQ #rquote,
+                                                    QCR #rquote ] ] > ].
+; 2026-12-09: a coordination builds a new HEAD, so QCL and QCR were lost
+; in a serial verb phrase: 門 跟 住 話 ： 「 貓貓 都 冇 鎖匙 with 跟 住 話
+; as two verb phrases passed the check and was coordinated with the
+; rest of the quotation.  The mother takes them from its last member.
+coord-phrase :+
+  [ SYNSEM.LOCAL.CAT.HEAD [ QCL #lquote,
+                            QCR #rquote ],
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD [ QCL #lquote,
+                                       QCR #rquote ] ].
+bottom-coord-phrase :+
+  [ SYNSEM.LOCAL.CAT.HEAD [ QCL #lquote,
+                            QCR #rquote ],
+    NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD [ QCL #lquote,
+                                        QCR #rquote ] ].
 
 comma-first-binary-phrase := phrase &
 """
@@ -7173,10 +7534,12 @@ A word with a punctuation mark beside it.  The mark adds nothing.
              HCONS.LIST < >,
              ICONS.LIST < > ] ].
 
-rmark-word-phrase := punct-word-phrase
+rmark-word-phrase := punct-word-phrase &
 """
 A word with a mark after it.
-""".
+"""
+  [ LQUOTE #lquote,
+    ARGS.FIRST.LQUOTE #lquote ].
 
 lquote-word-phrase := punct-word-phrase &
 """
@@ -7188,6 +7551,7 @@ word.  ERG: pct-hd_c with dqleft_pct.
 <nex> 佢 跑 「
 """
   [ SYNSEM #synsem,
+    LQUOTE lq-plus,
     ARGS < lquote-mark-lex,
            [ SYNSEM #synsem,
              INFLECTED infl-satisfied ] > ].
@@ -7446,7 +7810,7 @@ stop-final-prop-phrase := stop-final-phrase &
 stop-final-wh-phrase := stop-final-phrase &
   [ ARGS < insitu-int-cl & [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SF ques ] > ].
 
-colon-marker-lex := verbal-marker & norm-sem-lex-item &
+basic-colon-marker-lex := verbal-marker & norm-sem-lex-item &
 """
 The colon after a verb, before what is said or listed: 話 ： 「 ... 」.
 It adds a relation on the verb's event.  ERG: colon_namely_pp
@@ -7470,14 +7834,28 @@ said followed as a serial verb phrase (An鴨 答 ： 「 唔 知 呀 ！ 」 had
                                        [ MODIFIED notmod,
                                          LOCAL [ CAT [ HEAD verb,
                                                        VAL [ SPEC #spec,
-                                                             COMPS < [ LOCAL.CAT [ HEAD +vj,
-                                                                                   VAL.SUBJ < > ] ] > ] ],
+                                                             COMPS < [ LOCAL.CAT.VAL.SUBJ < > ] > ] ],
                                                  CONT.HOOK [ LTOP #lbl,
                                                              INDEX #arg1 ] ] ] >,
                                SPEC #spec ],
                      CONT.RELS.LIST < [ LBL #lbl,
                                         ARG1 #arg1 ] > ],
              LKEYS.KEYREL arg1-ev-relation ] ].
+
+colon-marker-lex := basic-colon-marker-lex &
+"""
+The colon on a verb that waits for a clause.
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD +vj ] > ] > ].
+
+colon-marker-frag-lex := basic-colon-marker-lex &
+"""
+2026-12-09: the colon on a verb of saying that waits for a quoted
+fragment (say-frag-verb-lex).
+
+<ex> 佢 話 ： 「 早晨 ！ 」
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD fragment-head ] > ] > ].
 
 colon-label-lex := verb-lex & clausal-second-arg-trans-lex-item &
 """
@@ -7655,7 +8033,8 @@ approx-link-lex :+ [ SYNSEM.LEXID other-lexid ].
 cleft-verb-lex :+ [ SYNSEM.LEXID other-lexid ].
 focus-clause-verb-lex :+ [ SYNSEM.LEXID other-lexid ].
 clock-minute-lex :+ [ SYNSEM.LEXID other-lexid ].
-colon-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+basic-colon-marker-lex :+ [ SYNSEM.LEXID other-lexid ].
+potential-lex :+ [ SYNSEM.LEXID other-lexid ].
 comma-mark-lex :+ [ SYNSEM.LEXID other-lexid ].
 conj-lex :+ [ SYNSEM.LEXID other-lexid ].
 conn-adv-lex :+ [ SYNSEM.LEXID other-lexid ].
@@ -7747,13 +8126,19 @@ dir-verb-lex :+ [ SYNSEM.LEXID opt-obj-verb-lex-only-id ].
 simple_transitive-verb-lex :+ [ SYNSEM.LEXID opt-obj-verb-lex-only-id ].
 pred-adj-optspr-lex :+ [ SYNSEM.LEXID pred-adj-lex-only-id ].
 pred-adj-spr-lex :+ [ SYNSEM.LEXID pred-adj-lex-only-id ].
+result-adj-lex :+ [ SYNSEM.LEXID result-adj-lex-only-id ].
+subj-result-adj-lex :+ [ SYNSEM.LEXID subj-result-adj-lex-only-id ].
+rslt-12_1-sbj-phrase :+ [ NON-HEAD-DTR.SYNSEM.LEXID subj-result-lexid ].
+rslt-12_1-obj-phrase :+ [ NON-HEAD-DTR.SYNSEM.LEXID obj-result-lexid ].
+result-verb-lex :+ [ SYNSEM.LEXID result-verb-lex-only-id ].
 proper-noun-lex :+ [ SYNSEM.LEXID proper-noun-lex-only-id ].
 title-noun-lex :+ [ SYNSEM.LEXID title-noun-lex-only-id ].
 unit-numeral-lex :+ [ SYNSEM.LEXID unit-numeral-lex-only-id ].
-aux-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+aux-verb-lex :+ [ SYNSEM.LEXID aux-verb-lex-only-id ].
 clause-comp-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-colon-label-clause-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-colon-label-frag-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+say-frag-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+colon-label-clause-lex :+ [ SYNSEM.LEXID aux-verb-lex-only-id ].
+colon-label-frag-lex :+ [ SYNSEM.LEXID aux-verb-lex-only-id ].
 control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 ditrans-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
 exist-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
@@ -7761,7 +8146,7 @@ loc-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
 motion-verb-lex :+ [ SYNSEM.LEXID motion-verb-lex-only-id ].
 move-verb-lex :+ [ SYNSEM.LEXID move-verb-lex-only-id ].
 obj-control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
-obj-control-optobj-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
+allowed-control-verb-lex :+ [ SYNSEM.LEXID verb-lex-only-id ].
 simple_intransitive-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
 strict_transitive-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
 unknown-verb-lex :+ [ SYNSEM.LEXID plain-verb-lex-only-id ].
