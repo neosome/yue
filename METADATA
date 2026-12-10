@@ -109,3 +109,7 @@ EXAMPLES = ["佢 跑",
 	    "你 係 警察 嗎",
 	    "我 有 一 隻 狗",
 	    "佢 食 咗 個 蘋果" ]
+
+## Treebanks for the LTDB: gold (checked by a speaker) and silver
+## (treebanked by a language model, see tsdb/silver/README.md)
+TSDB_ROOTS = ["tsdb/gold/", "tsdb/silver/"]
