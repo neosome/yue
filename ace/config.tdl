@@ -11,8 +11,10 @@ parse-node-labels         := "../labels.tdl".
 ;; 2026-12-10: parse ranking model, trained with scripts/train_ranker.py
 ;; of the yue-cmn repository on tsdb/gold/hbl256 (the story 貓貓 唔見 咗:
 ;; 18 treebanked items, 11 with more than one analysis) and
-;; tsdb/silver/tang (Tang's examples, chosen by Claude and not checked by
-;; a speaker: 303 items, 38 with more than one analysis).  A first, very
+;; the silver profiles, chosen by Claude and not checked by a speaker:
+;; tsdb/silver/hbl5 (five more Hambaanglaang stories: 47 items, 23 with
+;; more than one analysis), tsdb/silver/tang (Tang's examples: 303 items,
+;; 38) and tsdb/silver/ud (UD Cantonese-HK: 325 items, 126).  Still a
 ;; small model: retrain when the treebank grows.
 maxent-model              := "../yue.mem".
 
