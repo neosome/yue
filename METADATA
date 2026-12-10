@@ -104,11 +104,25 @@ LKB_SCRIPT_FILE=""
 ACE_CONFIG_FILE="ace/config.tdl"
 
 
-EXAMPLES = ["佢 跑",
-	    "我 食 蘋果",
-	    "你 係 警察 嗎",
-	    "我 有 一 隻 狗",
-	    "佢 食 咗 個 蘋果" ]
+EXAMPLES = ["隻 隻 貓 都 好 可愛 。",
+	    "好 靚 呀 ， 隻 狗 。",
+	    "去 咗 邊度 呀 ， 佢 ？",
+	    "我 食 咗 喇 ， 個 蘋果 。",
+	    "我 有 一 隻 狗 。",
+	    "老師 畀 本 書 我 。",
+	    "我 摸摸 佢 個 頭 。",
+	    "佢 食 咗 個 蘋果 。",
+	    "我 着 緊 衫 。",
+	    "我 着 住 衫 。",
+	    "媽咪 去 過 日本 。",
+	    "佢 唱 開 廣東歌 。",
+	    "我 拉 開 佢 個 口 ， 唔 見 貓貓 。",
+	    "阿思 拎 咗 一 幅 畫 出嚟 。",
+	    "我 聽 唔到 貓貓 講 「 早晨 」 。",
+	    "你 明唔明白 ？",
+	    "貓貓 原來 瞓 喺 櫈 上面 ， 我 坐 到 佢 條 尾 啊 ！",
+	    "佢 跑",
+	    "你 係 警察 嗎" ]
 
 ## Treebanks for the LTDB: gold (checked by a speaker) and silver
 ## (treebanked by a language model, see tsdb/silver/README.md)
