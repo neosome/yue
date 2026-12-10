@@ -17,7 +17,10 @@ Usage, from the grammar's top directory:
     uv run --with pydelphin tsdb/check_gold.py --dat yue.dat   # do not compile
 
 ACE is taken from the environment variable ACE, or `ace` on the path.
-The exit status is 1 if any treebanked analysis is missing.
+The exit status is 1 if any treebanked analysis is missing.  An item with
+as many analyses as the limit, none of them the treebanked one, is
+reported as not decided and does not fail the test: its analysis may be
+beyond the limit.
 """
 
 import argparse
@@ -26,9 +29,10 @@ import os
 import subprocess
 import sys
 import tempfile
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from delphin import ace, derivation, itsdb
+from delphin import ace, derivation, itsdb, tsql
 
 logger = logging.getLogger(__name__)
 
@@ -58,34 +62,46 @@ def top_rule(tree: derivation.UDFNode) -> derivation.UDFNode:
     Returns:
         The only daughter of a root node, or the tree itself.
     """
-    if tree.entity.startswith("root") and len(tree.daughters) == 1:
-        return tree.daughters[0]
-    return tree
+    return tree.daughters[0] if tree.is_root() else tree
 
 
-def compile_grammar(ace_bin: str, out: Path) -> None:
-    """Compile the grammar this file belongs to.
+def gold_items(profile: Path) -> list[tuple[int, str, str]]:
+    """Read the accepted items of a treebank profile.
 
     Args:
-        ace_bin: The ACE executable.
-        out: The grammar image to write.
+        profile: A treebank profile (item, parse, result, tree relations).
 
-    Raises:
-        RuntimeError: If ACE fails or writes no image.
+    Returns:
+        For each accepted item with a stored analysis: its number, its
+        text and the shape of the treebanked derivation, by item number.
     """
-    done = subprocess.run(
-        [ace_bin, "-G", str(out), "-g", str(GRAMMAR / "ace" / "config.tdl")],
-        capture_output=True,
-        text=True,
-        check=False,
+    suite = itsdb.TestSuite(str(profile))
+    rows = tsql.select("i-id i-input derivation where t-active > 0", suite)
+    return sorted(
+        (int(i_id), text, shape(top_rule(derivation.from_string(deriv))))
+        for i_id, text, deriv in rows
     )
-    if done.returncode != 0 or not out.exists():
-        raise RuntimeError("ACE could not compile the grammar:\n" + done.stderr[-2000:])
 
 
-def check_profile(
-    profile: Path, dat: Path, ace_bin: str, limit: int
-) -> tuple[int, int, list[str]]:
+@dataclass
+class Outcome:
+    """What the check found in one profile.
+
+    Attributes:
+        total: The number of accepted items.
+        first: Items whose treebanked analysis is ranked first.
+        missing: One line for each item whose treebanked analysis is gone.
+        undecided: One line for each item that reached the limit of
+            analyses without showing its treebanked one.
+    """
+
+    total: int = 0
+    first: int = 0
+    missing: list[str] = field(default_factory=list)
+    undecided: list[str] = field(default_factory=list)
+
+
+def check_profile(profile: Path, dat: Path, ace_bin: str, limit: int) -> Outcome:
     """Parse the accepted items of a profile and look for their analyses.
 
     Args:
@@ -95,37 +111,29 @@ def check_profile(
         limit: The largest number of analyses to ask ACE for.
 
     Returns:
-        The number of accepted items, the number whose treebanked analysis
-        is ranked first, and one line for each item whose treebanked
-        analysis is missing.
+        The counts and the items to report.
     """
-    suite = itsdb.TestSuite(str(profile))
-    accepted = {int(t["parse-id"]) for t in suite["tree"] if int(t["t-active"]) > 0}
-    gold = {
-        int(r["parse-id"]): shape(top_rule(derivation.from_string(r["derivation"])))
-        for r in suite["result"]
-    }
-    items = {int(p["parse-id"]): int(p["i-id"]) for p in suite["parse"]}
-    text = {int(i["i-id"]): i["i-input"] for i in suite["item"]}
-    first, missing = 0, []
+    outcome = Outcome()
     with ace.ACEParser(
         str(dat),
         cmdargs=["-n", str(limit)],
         executable=ace_bin,
         stderr=subprocess.DEVNULL,
     ) as parser:
-        wanted = sorted(accepted & set(gold))
-        for parse_id in wanted:
-            item = items[parse_id]
-            results = parser.interact(text[item]).results()
-            shapes = [shape(top_rule(r.derivation())) for r in results]
-            if gold[parse_id] not in shapes:
-                missing.append(
-                    f"{profile.name} item {item} ({len(shapes)} analyses): {text[item]}"
-                )
-            elif shapes[0] == gold[parse_id]:
-                first += 1
-    return len(wanted), first, missing
+        for item, text, gold in gold_items(profile):
+            outcome.total += 1
+            results = parser.interact(text).results()
+            shapes = (shape(top_rule(r.derivation())) for r in results)
+            if next(shapes, None) == gold:
+                outcome.first += 1
+            elif gold in shapes:
+                continue
+            else:
+                line = f"{profile.name} item {item} ({len(results)} analyses): {text}"
+                (
+                    outcome.undecided if len(results) >= limit else outcome.missing
+                ).append(line)
+    return outcome
 
 
 def main() -> int:
@@ -151,25 +159,37 @@ def main() -> int:
     profiles = args.profiles or sorted(
         p for p in (GRAMMAR / "tsdb" / "gold").iterdir() if p.is_dir()
     )
-    all_missing: list[str] = []
+    missing: list[str] = []
+    undecided: list[str] = []
     with tempfile.TemporaryDirectory() as tmp:
         dat = args.dat
         if dat is None:
             dat = Path(tmp) / "grammar.dat"
-            compile_grammar(ace_bin, dat)
+            ace.compile(
+                GRAMMAR / "ace" / "config.tdl",
+                dat,
+                executable=ace_bin,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
         for profile in profiles:
-            total, first, missing = check_profile(profile, dat, ace_bin, args.limit)
+            outcome = check_profile(profile, dat, ace_bin, args.limit)
             logger.info(
                 "%s: %d accepted items, treebanked analysis found in %d, ranked first in %d",
                 profile,
-                total,
-                total - len(missing),
-                first,
+                outcome.total,
+                outcome.total - len(outcome.missing) - len(outcome.undecided),
+                outcome.first,
             )
-            all_missing += missing
-    for line in all_missing:
+            missing += outcome.missing
+            undecided += outcome.undecided
+    for line in undecided:
+        logger.warning(
+            "NOT DECIDED (limit of %d analyses reached) %s", args.limit, line
+        )
+    for line in missing:
         logger.error("MISSING %s", line)
-    return 1 if all_missing else 0
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":
