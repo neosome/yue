@@ -143,6 +143,8 @@ rslt-12_1-obj := rslt-12_1-obj-phrase
 """
 <ex> 佢 打 爛 咗 個 杯
 <ex> 我 拉 開 佢 個 口
+<nex> 佢 冇 爛 咗 個 杯
+<nex> 佢 去 爛 咗 個 杯
 """.
 
 np-time-adv := np-time-adv-phrase.

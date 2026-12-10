@@ -2790,6 +2790,14 @@ See also "When lions eat die gazelles, they give them to their cubs."
 ; (that was for inner-aspect-lex: 完, 飽 as aspect); an adjective has an
 ; empty SPEC.
 rslt-compound-phrase :+ [ NON-HEAD-DTR.SYNSEM.LEXID result-lexid ].
+; 2026-12-10: the first verb is not stative (existential 有/冇, the
+; copula: SERIAL -) and not a directional verb or 喺 (DIR +).  In the
+; corpus the rules built 22 pairs; the 5 with such a first verb were all
+; wrong (冇 開 門, 冇 壞 嘅 嘢, 係咪 冧 我, 去 死) and none of the 15 right
+; ones had one.  A word the lexicon lacks is SERIAL - too, so a guessed
+; verb takes no result.  Examples on rslt-12_1-obj in rules.tdl.
+rslt-compound-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD [ SERIAL +,
+                                                           DIR - ] ].
 
 result-adj-lex := pred-adj-anyspr-lex &
 """

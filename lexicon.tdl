@@ -8757,6 +8757,11 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "開" >,
     SYNSEM.LKEYS.KEYREL.PRED "_開_v_2_rel" ].
 
+冧_vt := strict_transitive-verb-lex &
+""" /lam1/ fancy, have a crush on: 佢 係咪 冧 我.  The object is obligatory here, so that 冧 "collapse" with nothing after it has one reading. """
+  [ STEM < "冧" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_冧_v_2_rel" ].
+
 斷_vi := result-verb-lex &
 """ /tyun5/ break in two: 條 繩 斷 咗 """
   [ STEM < "斷" >,
