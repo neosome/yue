@@ -1,0 +1,352 @@
+1@Tang:3.1@@@1@s@佢 打 我 。@@@@1@4@He/she hits me.@Jason Tang@2026-11-23
+2@Tang:3.2a@@@1@s@我 係 阿明 。@@@@1@4@I am Ah Ming.@Jason Tang@2026-11-23
+3@Tang:3.2b@@@1@s@佢 係 老師 。@@@@1@4@He/she is teacher.@Jason Tang@2026-11-23
+4@Tang:3.3@@@1@s@你 唔 係 學生 。@@@@1@5@You are not student.@Jason Tang@2026-11-23
+5@Tang:3.4@@@1@s@薯仔 唔 係 生果 。@@@@1@5@Potato is not fruit.@Jason Tang@2026-11-23
+6@Tang:3.5a@@@1@s@我 喺 厠所 度 。@@@@1@5@I am at toilet.@Jason Tang@2026-11-23
+7@Tang:3.5a@@@1@s@我 喺 厠所 。@@@@1@4@I am at toilet.@Jason Tang@2026-11-23
+8@Tang:3.5b@@@1@s@老細 唔 喺 位 度 。@@@@1@6@Boss is not at (his/her) seat.@Jason Tang@2026-11-23
+9@Tang:3.5b@@@1@s@老細 唔 喺 位 。@@@@1@5@Boss is not at (his/her) seat.@Jason Tang@2026-11-23
+10@Tang:3.6a@@@1@s@家姐 高 。@@@@1@3@Older sister is tall.@Jason Tang@2026-11-23
+11@Tang:3.6b@@@1@s@家姐 係 高 。@@@@0@4@@Jason Tang@2026-11-23
+12@Tang:3.6c@@@1@s@我 肚餓 。@@@@1@3@I am hungry.@Jason Tang@2026-11-23
+13@Tang:3.6d@@@1@s@我 係 肚餓 。@@@@0@4@@Jason Tang@2026-11-23
+14@Tang:3.7a@@@1@s@細佬 好 矮 。@@@@1@4@Younger brother very is short.@Jason Tang@2026-11-23
+15@Tang:3.7b@@@1@s@細佬 係 好 矮 。@@@@0@5@@Jason Tang@2026-11-23
+16@Tang:3.7c@@@1@s@電話 幾 貴 。@@@@1@4@Phone quite is expensive.@Jason Tang@2026-11-23
+17@Tang:3.7d@@@1@s@電話 係 幾 貴 。@@@@0@5@@Jason Tang@2026-11-23
+18@Tang:3.8a@@@1@s@家姐 唔 高 。@@@@1@4@Older sister is not tall.@Jason Tang@2026-11-23
+19@Tang:3.8b@@@1@s@我 唔 肚餓 。@@@@1@4@I am not hungry.@Jason Tang@2026-11-23
+20@Tang:3.9a@@@1@s@細佬 唔 係 好 矮 。@@@@1@6@Younger brother not very is short.@Jason Tang@2026-11-23
+21@Tang:3.9b@@@1@s@電話 唔 係 幾 貴 。@@@@1@6@Phone not quite is expensive.@Jason Tang@2026-11-23
+22@Tang:3.10@@@1@s@家姐 係 高 ， 但係 爹哋 高 啲 。@@@@1@9@Older sister (indeed) is tall, but dad is taller.@Jason Tang@2026-11-23
+23@Tang:3.10@@@1@s@家姐 高 ， 但係 爹哋 高 啲 。@@@@1@8@Older sister (indeed) is tall, but dad is taller.@Jason Tang@2026-11-23
+24@Tang:3.11@@@1@frag@黃色 嘅 生果@@@@1@3@yellow-coloured fruit@Jason Tang@2026-11-23
+25@Tang:3.12@@@1@s@香蕉 係 黃色 嘅 生果 。@@@@1@6@Banana is yellow-coloured fruit.@Jason Tang@2026-11-23
+26@Tang:3.13@@@1@s@香蕉 係 黃色 嘅 。@@@@1@5@Banana is yellow-coloured (one/thing).@Jason Tang@2026-11-23
+27@Tang:3.14@@@1@s@雪 唔 係 黑色 嘅 。@@@@1@6@Snow is not black-coloured (one/thing).@Jason Tang@2026-11-23
+28@Tang:3.15a@@@1@s@爹哋 有 車 。@@@@1@4@Dad has car.@Jason Tang@2026-11-23
+29@Tang:3.15b@@@1@s@我 有 細妹 。@@@@1@4@I have younger sister.@Jason Tang@2026-11-23
+30@Tang:3.16a@@@1@s@厠所 有 人 。@@@@1@4@Someone is in the toilet.@Jason Tang@2026-11-23
+31@Tang:3.16b@@@1@s@銀包 有 錢 。@@@@1@4@There is money in the wallet.@Jason Tang@2026-11-23
+32@Tang:3.17a@@@1@s@媽咪 冇 車 。@@@@1@4@Mom doesn't have car.@Jason Tang@2026-11-23
+33@Tang:3.17b@@@1@s@我 冇 阿哥 。@@@@1@4@I don't have older brother.@Jason Tang@2026-11-23
+34@Tang:3.17c@@@1@s@厠所 冇 人 。@@@@1@4@Toilet doesn't have person.@Jason Tang@2026-11-23
+35@Tang:4.1-1@@@1@frag@香蕉@@@@1@1@banana@Jason Tang@2026-11-23
+36@Tang:4.1-2@@@1@frag@科學@@@@1@1@science@Jason Tang@2026-11-23
+37@Tang:4.1-3@@@1@frag@老細@@@@1@1@boss@Jason Tang@2026-11-23
+38@Tang:4.1-4@@@1@frag@貓@@@@1@1@cat@Jason Tang@2026-11-23
+39@Tang:4.2b@@@1@s@老細 唔 係 香港 人 。@@@@1@6@Boss is not Hongkongese.@Jason Tang@2026-11-23
+40@Tang:4.3a@@@1@frag@一 架 車@@@@1@3@one car@Jason Tang@2026-11-23
+41@Tang:4.3b@@@1@frag@兩 架 飛機@@@@1@3@two aeroplanes@Jason Tang@2026-11-23
+42@Tang:4.3c@@@1@frag@三 架 巴士@@@@1@3@three buses@Jason Tang@2026-11-23
+43@Tang:4.4a@@@1@frag@四 個 人@@@@1@3@four people@Jason Tang@2026-11-23
+44@Tang:4.4b@@@1@frag@五 個 蘋果@@@@1@3@five apples@Jason Tang@2026-11-23
+45@Tang:4.4c@@@1@frag@六 個 籃球@@@@1@3@six basketballs@Jason Tang@2026-11-23
+46@Tang:4.5a@@@1@frag@七 位 客人@@@@1@3@seven customers@Jason Tang@2026-11-23
+47@Tang:4.5b@@@1@frag@八 位@@@@1@2@eight people@Jason Tang@2026-11-23
+48@Tang:4.5c@@@1@frag@九 位 人@@@@0@3@@Jason Tang@2026-11-23
+49@Tang:4.6a@@@1@frag@一 蚊@@@@1@2@one dollar@Jason Tang@2026-11-23
+50@Tang:4.6b@@@1@frag@兩 日@@@@1@2@two days@Jason Tang@2026-11-23
+51@Tang:4.6c@@@1@frag@三 年@@@@1@2@three years@Jason Tang@2026-11-23
+52@Tang:4.7a@@@1@frag@一 對 手@@@@1@3@one pair of hands@Jason Tang@2026-11-23
+53@Tang:4.7b@@@1@frag@一 杯 熱 水@@@@1@4@one cup/glass of hot water@Jason Tang@2026-11-23
+54@Tang:4.8a@@@1@frag@一 啲 人@@@@1@3@some people@Jason Tang@2026-11-23
+55@Tang:4.8b@@@1@frag@一 啲 血@@@@1@3@a bit of blood@Jason Tang@2026-11-23
+56@Tang:4.9a@@@1@frag@三 架 嘅 巴士@@@@1@4@three buses@Jason Tang@2026-11-23
+57@Tang:4.9b@@@1@frag@一 杯 嘅 熱 水@@@@1@5@one glass of hot water@Jason Tang@2026-11-23
+58@Tang:4.10@@@1@s@廚房 有 兩 個 橙 。@@@@1@6@Kitchen has two oranges.@Jason Tang@2026-11-23
+59@Tang:4.11@@@1@s@雪櫃 度 有 一 碗 飯 。@@@@1@7@Fridge has a bowl of rice.@Jason Tang@2026-11-23
+60@Tang:4.11@@@1@s@雪櫃 度 有 碗 飯 。@@@@1@6@Fridge has a bowl of rice.@Jason Tang@2026-11-23
+61@Tang:4.11@@@1@s@雪櫃 有 一 碗 飯 。@@@@1@6@Fridge has a bowl of rice.@Jason Tang@2026-11-23
+62@Tang:4.11@@@1@s@雪櫃 有 碗 飯 。@@@@1@5@Fridge has a bowl of rice.@Jason Tang@2026-11-23
+63@Tang:4.12a@@@1@s@個 橙 好 甜 。@@@@1@5@The orange is sweet.@Jason Tang@2026-11-23
+64@Tang:4.12b@@@1@s@啲 人 好 叻 。@@@@1@5@The people are smart.@Jason Tang@2026-11-23
+65@Tang:4.13@@@1@s@我 要 一 杯 果汁 。@@@@1@6@I want a cup of juice.@Jason Tang@2026-11-23
+66@Tang:4.14@@@1@s@隻 隻 貓 都 好 可愛 。@@@@1@7@Every cat is very cute.@Jason Tang@2026-11-23
+67@Tang:4.14@@@1@s@每 隻 貓 都 好 可愛 。@@@@1@7@Every cat is very cute.@Jason Tang@2026-11-23
+68@Tang:4.15@@@1@s@呢 三 本 書 好 舊 。@@@@1@7@These three books are very old.@Jason Tang@2026-11-23
+69@Tang:4.16@@@1@s@嗰 一 架 車 好 靚 。@@@@1@7@That (one) car is very pretty.@Jason Tang@2026-11-23
+70@Tang:4.16@@@1@s@嗰 架 車 好 靚 。@@@@1@6@That (one) car is very pretty.@Jason Tang@2026-11-23
+71@Tang:4.17a@@@1@frag@呢 個@@@@1@2@this one@Jason Tang@2026-11-23
+72@Tang:4.17b@@@1@frag@嗰 個@@@@1@2@that one@Jason Tang@2026-11-23
+73@Tang:4.17c@@@1@frag@呢度@@@@1@1@this place = here@Jason Tang@2026-11-23
+74@Tang:4.17d@@@1@frag@嗰度@@@@1@1@that place = there@Jason Tang@2026-11-23
+75@Tang:4.18@@@1@s@廚房 嗰度 有 兩 個 橙 。@@@@1@7@Kitchen-there has two oranges.@Jason Tang@2026-11-23
+76@Tang:4.19a@@@1@frag@你 嘅 電話@@@@1@3@your phone(s)@Jason Tang@2026-11-23
+77@Tang:4.19b@@@1@frag@我 嘅 老師@@@@1@3@my teacher(s)@Jason Tang@2026-11-23
+78@Tang:4.20a@@@1@frag@你 嘅@@@@1@2@yours@Jason Tang@2026-11-23
+79@Tang:4.20b@@@1@frag@老婆 嘅@@@@1@2@wife's@Jason Tang@2026-11-23
+80@Tang:4.21a@@@1@frag@你 部 電話@@@@1@3@your phone@Jason Tang@2026-11-23
+81@Tang:4.21b@@@1@frag@我 個 老師@@@@1@3@my teacher@Jason Tang@2026-11-23
+82@Tang:4.22a@@@1@frag@我 呢 兩 本 書@@@@1@5@my these two books@Jason Tang@2026-11-23
+83@Tang:4.22b@@@1@frag@佢 嗰 一 本 書@@@@1@5@his/her that (one) book@Jason Tang@2026-11-23
+84@Tang:4.22b@@@1@frag@佢 嗰 本 書@@@@1@4@his/her that (one) book@Jason Tang@2026-11-23
+85@Tang:4.23a@@@1@frag@你 老公@@@@1@2@your husband@Jason Tang@2026-11-23
+86@Tang:4.23b@@@1@frag@佢 老細@@@@1@2@his/her boss@Jason Tang@2026-11-23
+87@Tang:4.24@@@1@frag@我 呢 個 細佬 嘅 女朋友 部 電腦@@@@1@8@this younger brother of mine's girlfriend's computer@Jason Tang@2026-11-23
+88@Tang:4.25a@@@1@frag@中國@@@@1@1@China (lit. central country)@Jason Tang@2026-11-23
+89@Tang:4.25b@@@1@frag@巴黎鐵塔@@@@1@1@Eiffel Tower (lit. 'Paris Iron Tower')@Jason Tang@2026-11-23
+90@Tang:4.26@@@1@s@爹哋 佢 有 車 。@@@@1@5@As for Dad, he has a car.@Jason Tang@2026-11-23
+91@Tang:4.27@@@1@frag@家明 佢哋@@@@1@2@Ka Ming and others@Jason Tang@2026-11-23
+92@Tang:4.28@@@1@s@人哋 見 到 㗎 ！@@@@1@5@People/One can see (it)!@Jason Tang@2026-11-23
+93@Tang:4.29a@@@1@frag@我 自己@@@@1@2@myself@Jason Tang@2026-11-23
+94@Tang:4.29b@@@1@frag@佢哋 自己@@@@1@2@themselves@Jason Tang@2026-11-23
+95@Tang:4.30a@@@1@s@我 去 佢 度 。@@@@1@5@I go to his/her place.@Jason Tang@2026-11-23
+96@Tang:4.30b@@@1@s@你 隻 杯 喺 阿明 度 。@@@@1@7@Your cup is with Ah Ming.@Jason Tang@2026-11-23
+97@Tang:5.1-1@@@1@frag@零@@@@1@1@0@Jason Tang@2026-11-23
+98@Tang:5.1-1@@@1@frag@〇@@@@1@1@0@Jason Tang@2026-11-23
+99@Tang:5.1-2@@@1@frag@一@@@@1@1@1@Jason Tang@2026-11-23
+100@Tang:5.1-3@@@1@frag@六@@@@1@1@6@Jason Tang@2026-11-23
+101@Tang:5.1-4@@@1@frag@二@@@@1@1@2@Jason Tang@2026-11-23
+102@Tang:5.1-5@@@1@frag@七@@@@1@1@7@Jason Tang@2026-11-23
+103@Tang:5.1-6@@@1@frag@三@@@@1@1@3@Jason Tang@2026-11-23
+104@Tang:5.1-7@@@1@frag@八@@@@1@1@8@Jason Tang@2026-11-23
+105@Tang:5.1-8@@@1@frag@四@@@@1@1@4@Jason Tang@2026-11-23
+106@Tang:5.1-9@@@1@frag@九@@@@1@1@9@Jason Tang@2026-11-23
+107@Tang:5.1-10@@@1@frag@五@@@@1@1@5@Jason Tang@2026-11-23
+108@Tang:5.1-11@@@1@frag@十@@@@1@1@10@Jason Tang@2026-11-23
+109@Tang:5.2-1@@@1@frag@十 一@@@@1@2@11@Jason Tang@2026-11-23
+110@Tang:5.2-2@@@1@frag@十 六@@@@1@2@16@Jason Tang@2026-11-23
+111@Tang:5.2-3@@@1@frag@十 二@@@@1@2@12@Jason Tang@2026-11-23
+112@Tang:5.2-4@@@1@frag@十 七@@@@1@2@17@Jason Tang@2026-11-23
+113@Tang:5.2-5@@@1@frag@十 三@@@@1@2@13@Jason Tang@2026-11-23
+114@Tang:5.2-6@@@1@frag@十 八@@@@1@2@18@Jason Tang@2026-11-23
+115@Tang:5.2-7@@@1@frag@十 四@@@@1@2@14@Jason Tang@2026-11-23
+116@Tang:5.2-8@@@1@frag@十 九@@@@1@2@19@Jason Tang@2026-11-23
+117@Tang:5.2-9@@@1@frag@十 五@@@@1@2@15@Jason Tang@2026-11-23
+118@Tang:5.3-1@@@1@frag@二 十@@@@1@2@20@Jason Tang@2026-11-23
+119@Tang:5.3-2@@@1@frag@五 十@@@@1@2@50@Jason Tang@2026-11-23
+120@Tang:5.3-3@@@1@frag@二 十 一@@@@1@3@21@Jason Tang@2026-11-23
+121@Tang:5.3-4@@@1@frag@六 十 五@@@@1@3@65@Jason Tang@2026-11-23
+122@Tang:5.3-5@@@1@frag@三 十 七@@@@1@3@37@Jason Tang@2026-11-23
+123@Tang:5.3-6@@@1@frag@七 十 三@@@@1@3@73@Jason Tang@2026-11-23
+124@Tang:5.3-7@@@1@frag@四 十 二@@@@1@3@42@Jason Tang@2026-11-23
+125@Tang:5.3-8@@@1@frag@九 十 九@@@@1@3@99@Jason Tang@2026-11-23
+126@Tang:5.4@@@1@frag@二零二四年@@@@1@1@the year 2024@Jason Tang@2026-11-23
+127@Tang:5.4@@@1@frag@二〇二四年@@@@1@1@the year 2024@Jason Tang@2026-11-23
+128@Tang:5.5-1@@@1@frag@兩 個 人@@@@1@3@two people@Jason Tang@2026-11-23
+129@Tang:5.5-2@@@1@frag@十 二 歲@@@@1@3@twelve years (of age)@Jason Tang@2026-11-23
+130@Tang:5.5-3@@@1@frag@二 十 蚊@@@@1@3@twenty dollars@Jason Tang@2026-11-23
+131@Tang:5.5-4@@@1@frag@二 個 人@@@@0@3@@Jason Tang@2026-11-23
+132@Tang:5.5-5@@@1@frag@十 兩 歲@@@@0@3@@Jason Tang@2026-11-23
+133@Tang:5.5-6@@@1@frag@兩 十 蚊@@@@0@3@@Jason Tang@2026-11-23
+134@Tang:5.6-2@@@1@frag@廿 蚊@@@@1@2@@Jason Tang@2026-11-23
+135@Tang:5.6-3@@@1@frag@三 十 二@@@@1@3@@Jason Tang@2026-11-23
+136@Tang:5.6-4@@@1@frag@卅 二@@@@1@2@@Jason Tang@2026-11-23
+137@Tang:5.6-5@@@1@frag@四 十 四@@@@1@3@@Jason Tang@2026-11-23
+138@Tang:5.6-7@@@1@frag@六 十 歲@@@@1@3@@Jason Tang@2026-11-23
+139@Tang:5.7a@@@1@frag@百@@@@1@1@100@Jason Tang@2026-11-23
+140@Tang:5.7b@@@1@frag@千@@@@1@1@1,000@Jason Tang@2026-11-23
+141@Tang:5.7c@@@1@frag@萬@@@@1@1@10,000@Jason Tang@2026-11-23
+142@Tang:5.7d@@@1@frag@億@@@@1@1@10^8@Jason Tang@2026-11-23
+143@Tang:5.7e@@@1@frag@兆@@@@1@1@10^12@Jason Tang@2026-11-23
+144@Tang:5.8-1@@@1@frag@三 百 五 十 七@@@@1@5@357@Jason Tang@2026-11-23
+145@Tang:5.8-2@@@1@frag@四 千 一 百 一 十 一@@@@1@7@4,111@Jason Tang@2026-11-23
+146@Tang:5.8-3@@@1@frag@四 百 零 六@@@@1@4@406@Jason Tang@2026-11-23
+147@Tang:5.8-4@@@1@frag@七 千 零 二@@@@1@4@7,002@Jason Tang@2026-11-23
+148@Tang:5.9@@@1@frag@四 萬 三 千 零 七 十 六@@@@1@8@43,076@Jason Tang@2026-11-23
+149@Tang:5.10@@@1@frag@七 億 零 六 百 二 十 四 萬 九 千 二 百 二 十 二@@@@1@16@706,249,222@Jason Tang@2026-11-23
+150@Tang:5.11-1@@@1@frag@兩 萬 蚊@@@@1@3@twenty thousand dollars@Jason Tang@2026-11-23
+151@Tang:5.11-2@@@1@frag@二 萬 蚊@@@@1@3@twenty thousand dollars@Jason Tang@2026-11-23
+152@Tang:5.12-1@@@1@frag@第 一@@@@1@2@first@Jason Tang@2026-11-23
+153@Tang:5.12-2@@@1@frag@第 二@@@@1@2@second@Jason Tang@2026-11-23
+154@Tang:5.12-3@@@1@frag@第 一 日@@@@1@3@first day@Jason Tang@2026-11-23
+155@Tang:5.12-4@@@1@frag@第 三 名@@@@1@3@third place (ranking)@Jason Tang@2026-11-23
+156@Tang:5.13-1@@@1@frag@負 二 點 五@@@@1@4@-2.5@Jason Tang@2026-11-23
+157@Tang:5.13-2@@@1@frag@零 點 三 零 六@@@@1@5@0.306@Jason Tang@2026-11-23
+158@Tang:5.13-3@@@1@frag@八 分之 三@@@@1@3@3/8@Jason Tang@2026-11-23
+159@Tang:5.13-4@@@1@frag@百 分之 八 十@@@@1@4@80%@Jason Tang@2026-11-23
+160@Tang:5.13-5@@@1@frag@八 成@@@@1@2@80%@Jason Tang@2026-11-23
+161@Tang:5.14-1@@@1@frag@一 半@@@@1@2@a half@Jason Tang@2026-11-23
+162@Tang:5.14-2@@@1@frag@半 碗 飯@@@@1@3@half a bowl of rice@Jason Tang@2026-11-23
+163@Tang:5.14-3@@@1@frag@一 碗 半 飯@@@@1@4@one and half bowls of rice@Jason Tang@2026-11-23
+164@Tang:5.15a@@@1@s@七 大 過 四 。@@@@1@5@Seven is larger than four.@Jason Tang@2026-11-23
+165@Tang:5.15b@@@1@s@負 二 細 過 二 。@@@@1@6@Minus two is smaller than two.@Jason Tang@2026-11-23
+166@Tang:5.15c@@@1@s@一 加 一 等如 二 。@@@@1@6@One plus one equals two.@Jason Tang@2026-11-23
+167@Tang:5.16@@@1@s@七 個 蘋果 多 過 四 個 蘋果 。@@@@1@9@Seven apples are more than four apples.@Jason Tang@2026-11-23
+168@Tang:5.17@@@1@s@七 個 蘋果 多啲 。@@@@1@5@Seven apples are more.@Jason Tang@2026-11-23
+169@Tang:5.18a@@@1@frag@十 八 歲 以上 嘅 學生@@@@1@6@students over 18 years old@Jason Tang@2026-11-23
+170@Tang:5.18b@@@1@frag@五 歲 以下 嘅 小朋友@@@@1@5@child(ren) under 5 years old@Jason Tang@2026-11-23
+171@Tang:5.19a@@@1@frag@五 年 以內 畢業@@@@1@4@graduate within five years@Jason Tang@2026-11-23
+172@Tang:5.19b@@@1@frag@兩 個 鐘 內 完成@@@@1@5@finish within two hours@Jason Tang@2026-11-23
+173@Tang:5.20a@@@1@s@呢度 有 大約 六 個 人 。@@@@1@7@There are roughly six people here.@Jason Tang@2026-11-23
+174@Tang:5.20b@@@1@s@呢度 差唔多 有 五 十 箱 文件 。@@@@1@8@There are roughly fifty boxes of documents here.@Jason Tang@2026-11-23
+175@Tang:5.21a@@@1@frag@一 公斤 咁上下@@@@1@3@more or less one kilogram@Jason Tang@2026-11-23
+176@Tang:5.21b@@@1@frag@三 日 左右@@@@1@3@about three days@Jason Tang@2026-11-23
+177@Tang:5.22a@@@1@frag@三 四 分鐘@@@@1@3@three or four minutes@Jason Tang@2026-11-23
+178@Tang:5.22b@@@1@frag@一 兩 日@@@@1@3@a day or two@Jason Tang@2026-11-23
+179@Tang:5.23-1@@@1@frag@幾 隻 杯@@@@1@3@a few cups@Jason Tang@2026-11-23
+180@Tang:5.23-2@@@1@frag@幾 日@@@@1@2@a few days@Jason Tang@2026-11-23
+181@Tang:5.23-3@@@1@frag@零 點 幾@@@@1@3@zero point something (a decimal)@Jason Tang@2026-11-23
+182@Tang:5.24@@@1@frag@一九九六年 三月 二 十 五 號@@@@1@6@March 25, 1996@Jason Tang@2026-11-23
+183@Tang:5.24@@@1@frag@1996 年 3 月 25 號@@@@1@6@March 25, 1996@Jason Tang@2026-11-23
+184@Tang:5.25@@@1@s@今日 係 二零二四年 一月 七 號 。@@@@1@7@Today is January 7, 2024.@Jason Tang@2026-11-23
+185@Tang:5.25@@@1@s@今日 係 2024 年 1 月 7 號 。@@@@1@9@Today is January 7, 2024.@Jason Tang@2026-11-23
+186@Tang:5.26-1@@@1@frag@星期日@@@@1@1@Sunday@Jason Tang@2026-11-23
+187@Tang:5.26-2@@@1@frag@禮拜日@@@@1@1@Sunday@Jason Tang@2026-11-23
+188@Tang:5.26-3@@@1@frag@星期一@@@@1@1@Monday@Jason Tang@2026-11-23
+189@Tang:5.26-4@@@1@frag@禮拜一@@@@1@1@Monday@Jason Tang@2026-11-23
+190@Tang:5.26-5@@@1@frag@星期二@@@@1@1@Tuesday@Jason Tang@2026-11-23
+191@Tang:5.26-6@@@1@frag@禮拜二@@@@1@1@Tuesday@Jason Tang@2026-11-23
+192@Tang:5.26-7@@@1@frag@星期三@@@@1@1@Wednesday@Jason Tang@2026-11-23
+193@Tang:5.26-8@@@1@frag@禮拜三@@@@1@1@Wednesday@Jason Tang@2026-11-23
+194@Tang:5.26-9@@@1@frag@星期四@@@@1@1@Thursday@Jason Tang@2026-11-23
+195@Tang:5.26-10@@@1@frag@禮拜四@@@@1@1@Thursday@Jason Tang@2026-11-23
+196@Tang:5.26-11@@@1@frag@星期五@@@@1@1@Friday@Jason Tang@2026-11-23
+197@Tang:5.26-12@@@1@frag@禮拜五@@@@1@1@Friday@Jason Tang@2026-11-23
+198@Tang:5.26-13@@@1@frag@星期六@@@@1@1@Saturday@Jason Tang@2026-11-23
+199@Tang:5.26-14@@@1@frag@禮拜六@@@@1@1@Saturday@Jason Tang@2026-11-23
+200@Tang:5.27-1@@@1@frag@大前日@@@@1@1@three days ago@Jason Tang@2026-11-23
+201@Tang:5.27-2@@@1@frag@前日@@@@1@1@the day before yesterday@Jason Tang@2026-11-23
+202@Tang:5.27-3@@@1@frag@尋日@@@@1@1@yesterday@Jason Tang@2026-11-23
+203@Tang:5.27-3@@@1@frag@琴日@@@@1@1@yesterday@Jason Tang@2026-11-23
+204@Tang:5.27-4@@@1@frag@今日@@@@1@1@today@Jason Tang@2026-11-23
+205@Tang:5.27-5@@@1@frag@聽日@@@@1@1@tomorrow@Jason Tang@2026-11-23
+206@Tang:5.27-6@@@1@frag@後日@@@@1@1@the day after tomorrow@Jason Tang@2026-11-23
+207@Tang:5.27-7@@@1@frag@大後日@@@@1@1@three days after@Jason Tang@2026-11-23
+208@Tang:5.27-8@@@1@frag@上 個 禮拜@@@@1@3@last week@Jason Tang@2026-11-23
+209@Tang:5.27-8@@@1@frag@上 個 星期@@@@1@3@last week@Jason Tang@2026-11-23
+210@Tang:5.27-9@@@1@frag@今 個 禮拜@@@@1@3@this week@Jason Tang@2026-11-23
+211@Tang:5.27-9@@@1@frag@今 個 星期@@@@1@3@this week@Jason Tang@2026-11-23
+212@Tang:5.27-10@@@1@frag@下 個 禮拜@@@@1@3@next week@Jason Tang@2026-11-23
+213@Tang:5.27-10@@@1@frag@下 個 星期@@@@1@3@next week@Jason Tang@2026-11-23
+214@Tang:5.27-11@@@1@frag@上 個 月@@@@1@3@last month@Jason Tang@2026-11-23
+215@Tang:5.27-12@@@1@frag@今 個 月@@@@1@3@this month@Jason Tang@2026-11-23
+216@Tang:5.27-13@@@1@frag@下 個 月@@@@1@3@next month@Jason Tang@2026-11-23
+217@Tang:5.28-1@@@1@frag@前年@@@@1@1@the year before last@Jason Tang@2026-11-23
+218@Tang:5.28-2@@@1@frag@上年@@@@1@1@last year@Jason Tang@2026-11-23
+219@Tang:5.28-2@@@1@frag@舊年@@@@1@1@last year@Jason Tang@2026-11-23
+220@Tang:5.28-3@@@1@frag@今年@@@@1@1@this year@Jason Tang@2026-11-23
+221@Tang:5.28-4@@@1@frag@下年@@@@1@1@next year@Jason Tang@2026-11-23
+222@Tang:5.28-4@@@1@frag@出年@@@@1@1@next year@Jason Tang@2026-11-23
+223@Tang:5.28-5@@@1@frag@後年@@@@1@1@the year after next@Jason Tang@2026-11-23
+224@Tang:5.29-1@@@1@frag@朝早@@@@1@1@morning: after sunrise@Jason Tang@2026-11-23
+225@Tang:5.29-1@@@1@frag@上晝@@@@1@1@morning: after sunrise@Jason Tang@2026-11-23
+226@Tang:5.29-2@@@1@frag@中午@@@@1@1@noon@Jason Tang@2026-11-23
+227@Tang:5.29-3@@@1@frag@晏晝@@@@1@1@afternoon: before sunset@Jason Tang@2026-11-23
+228@Tang:5.29-3@@@1@frag@下晝@@@@1@1@afternoon: before sunset@Jason Tang@2026-11-23
+229@Tang:5.29-4@@@1@frag@夜晚@@@@1@1@night: after sunset@Jason Tang@2026-11-23
+230@Tang:5.29-5@@@1@frag@深夜@@@@1@1@late night: after midnight@Jason Tang@2026-11-23
+231@Tang:5.29-6@@@1@frag@凌晨@@@@1@1@before dawn@Jason Tang@2026-11-23
+232@Tang:5.30a@@@1@frag@上晝 八 點 十 六 分@@@@1@6@morning 8:16 (8:16 am)@Jason Tang@2026-11-23
+233@Tang:5.30b@@@1@frag@聽日 晏晝 四 點@@@@1@4@tomorrow afternoon 4 o'clock (4:00 pm)@Jason Tang@2026-11-23
+234@Tang:5.31@@@1@s@而家 係 深夜 兩 點鐘 。@@@@1@6@It's now late night 2 o'clock (2:00 am).@Jason Tang@2026-11-23
+235@Tang:5.32a@@@1@frag@八 點 搭 七@@@@1@4@8:35@Jason Tang@2026-11-23
+236@Tang:5.32a@@@1@frag@八 點 七@@@@1@3@8:35@Jason Tang@2026-11-23
+237@Tang:5.32b@@@1@frag@凌晨 四 點 搭 半@@@@1@5@4:30 in the morning@Jason Tang@2026-11-23
+238@Tang:5.32b@@@1@frag@凌晨 四 點 半@@@@1@4@4:30 in the morning@Jason Tang@2026-11-23
+239@Tang:5.32c@@@1@frag@七 點 搭 正@@@@1@4@7:00 sharp@Jason Tang@2026-11-23
+240@Tang:5.32c@@@1@frag@七 點 正@@@@1@3@7:00 sharp@Jason Tang@2026-11-23
+241@Tang:5.33-1@@@1@frag@一 秒 鐘@@@@1@3@a second@Jason Tang@2026-11-23
+242@Tang:5.33-1@@@1@frag@一 秒@@@@1@2@a second@Jason Tang@2026-11-23
+243@Tang:5.33-2@@@1@frag@一 分鐘@@@@1@2@a minute@Jason Tang@2026-11-23
+244@Tang:5.33-3@@@1@frag@一 個 字@@@@1@3@five minutes@Jason Tang@2026-11-23
+245@Tang:5.33-4@@@1@frag@一 個 鐘頭@@@@1@3@an hour@Jason Tang@2026-11-23
+246@Tang:5.33-4@@@1@frag@一 個 鐘@@@@1@3@an hour@Jason Tang@2026-11-23
+247@Tang:5.33-5@@@1@frag@一 日@@@@1@2@a day@Jason Tang@2026-11-23
+248@Tang:5.33-6@@@1@frag@一 個 禮拜@@@@1@3@a week@Jason Tang@2026-11-23
+249@Tang:5.33-7@@@1@frag@一 個 星期@@@@1@3@a week@Jason Tang@2026-11-23
+250@Tang:5.33-8@@@1@frag@一 個 月@@@@1@3@a month@Jason Tang@2026-11-23
+251@Tang:5.33-9@@@1@frag@一 年@@@@1@2@a year@Jason Tang@2026-11-23
+252@Tang:5.34a@@@1@frag@一 年 零 四 個 月 之後@@@@1@7@1 year and 4 months later@Jason Tang@2026-11-23
+253@Tang:5.34b@@@1@frag@兩 個 鐘頭 三 十 六 分鐘 零 五 秒@@@@1@10@2 hours 36 minutes 5 seconds@Jason Tang@2026-11-23
+254@Tang:6.1b@@@1@s@細佬 食 甜品 。@@@@1@4@Younger brother eats dessert.@Jason Tang@2026-11-23
+255@Tang:6.2a@@@1@s@我 寄 封 信 畀 你 。@@@@1@7@I mail a letter to you.@Jason Tang@2026-11-23
+256@Tang:6.2b@@@1@s@老師 畀 本 書 畀 我 。@@@@1@7@Teacher gives the book to me.@Jason Tang@2026-11-23
+257@Tang:6.2b@@@1@s@老師 畀 本 書 我 。@@@@1@6@Teacher gives the book to me.@Jason Tang@2026-11-23
+258@Tang:6.3a@@@1@s@啲 水 滾 。@@@@1@4@The water boils.@Jason Tang@2026-11-23
+259@Tang:6.3b@@@1@s@佢 肚餓 。@@@@1@3@He/she is hungry.@Jason Tang@2026-11-23
+260@Tang:6.4a@@@1@s@小朋友 跳 。@@@@1@3@Children jump.@Jason Tang@2026-11-23
+261@Tang:6.4b@@@1@s@家姐 跳舞 。@@@@1@3@Older sister dances.@Jason Tang@2026-11-23
+262@Tang:6.5a@@@1@s@我 今日 飲 咖啡 。@@@@1@5@I today drink coffee.@Jason Tang@2026-11-23
+263@Tang:6.5b@@@1@s@今日 我 飲 咖啡 。@@@@1@5@Today I drink coffee.@Jason Tang@2026-11-23
+264@Tang:6.6a@@@1@s@我 而家 喺度 煮 緊 飯 。@@@@1@7@I right now am cooking.@Jason Tang@2026-11-23
+265@Tang:6.6a@@@1@s@我 而家 煮 緊 飯 。@@@@1@6@I right now am cooking.@Jason Tang@2026-11-23
+266@Tang:6.6b@@@1@s@我 喺度 着 緊 衫 。@@@@1@6@I am putting on clothes.@Jason Tang@2026-11-23
+267@Tang:6.6b@@@1@s@我 着 緊 衫 。@@@@1@5@I am putting on clothes.@Jason Tang@2026-11-23
+268@Tang:6.7a@@@1@s@我 着 住 衫 。@@@@1@5@I am wearing clothes. (The clothes have already been put on.)@Jason Tang@2026-11-23
+269@Tang:6.7b@@@1@s@我哋 食 住 等 你 。@@@@1@6@We eat while waiting for you.@Jason Tang@2026-11-23
+270@Tang:6.8a@@@1@s@佢 唱 開 廣東歌 。@@@@1@5@He/she usually sings Cantonese songs.@Jason Tang@2026-11-23
+271@Tang:6.8b@@@1@s@呢 位 運動員 跑 開 長跑 。@@@@1@7@This athlete usually runs long-distance.@Jason Tang@2026-11-23
+272@Tang:6.9a@@@1@s@媽咪 去 過 日本 。@@@@1@5@Mum has been to Japan.@Jason Tang@2026-11-23
+273@Tang:6.9b@@@1@s@我 學 過 跳舞 。@@@@1@5@I have learned to dance. (But possibly can't dance anymore.)@Jason Tang@2026-11-23
+274@Tang:6.10a@@@1@s@我 食 咗 飯 。@@@@1@5@I had a meal. (Implies the most recent meal.)@Jason Tang@2026-11-23
+275@Tang:6.10b@@@1@s@今日 我 飲 咗 咖啡 。@@@@1@6@Today I drank coffee.@Jason Tang@2026-11-23
+276@Tang:6.11a@@@1@s@細佬 啱啱 去 完 台灣 。@@@@1@6@Younger brother has just been to Taiwan.@Jason Tang@2026-11-23
+277@Tang:6.11b@@@1@s@我 煮 完 飯 。@@@@1@5@I've just finished cooking the meal.@Jason Tang@2026-11-23
+278@Tang:6.12@@@1@s@細妹 食 晒 啲 朱古力 。@@@@1@6@Younger sister ate all the chocolate.@Jason Tang@2026-11-23
+279@Tang:6.13@@@1@s@個 個 人 都 走 晒 。@@@@1@7@Everyone has left.@Jason Tang@2026-11-23
+280@Tang:6.13@@@1@s@個 個 都 走 晒 。@@@@1@6@Everyone has left.@Jason Tang@2026-11-23
+281@Tang:6.14a@@@1@s@我 試 吓 件 衫 。@@@@1@6@I try this item of clothing.@Jason Tang@2026-11-23
+282@Tang:6.14b@@@1@s@你 休息 吓 。@@@@1@4@You rest for a bit.@Jason Tang@2026-11-23
+283@Tang:6.15@@@1@s@我 買 埋 你 嗰 份 。@@@@1@7@I buy your portion as well.@Jason Tang@2026-11-23
+284@Tang:6.16@@@1@s@佢 食 埋 啲 垃圾 食物 。@@@@1@7@He/she eats all these junk food.@Jason Tang@2026-11-23
+285@Tang:6.17a@@@1@s@我 聽 到 你 把 聲 。@@@@1@7@I can hear your voice.@Jason Tang@2026-11-23
+286@Tang:6.17b@@@1@s@你 掂 到 我 。@@@@1@5@You touched me. (Emphasise on the result that you touched me.)@Jason Tang@2026-11-23
+287@Tang:6.18@@@1@s@俾 佢 講 落去 。@@@@1@5@Let him continue speaking.@Jason Tang@2026-11-23
+288@Tang:6.19@@@1@s@你 再 食 落去 會 病 。@@@@1@7@If you continue eating, you will get sick.@Jason Tang@2026-11-23
+289@Tang:6.20a@@@1@s@阿怡 食 極 都 唔 肥 。@@@@1@7@Ah Yi doesn't get fat no matter how much he/she eats.@Jason Tang@2026-11-23
+290@Tang:6.20b@@@1@s@細佬 講 極 都 唔 明 。@@@@1@7@Younger brother doesn't understand no matter how much one explains.@Jason Tang@2026-11-23
+291@Tang:6.21a@@@1@s@老豆 聽 親 呢 隻 歌 都 會 喊 。@@@@1@10@Every time dad listens to this song, he cries.@Jason Tang@2026-11-23
+292@Tang:6.21b@@@1@s@我 約 親 佢 都 唔 得閒 。@@@@1@8@Every time I make an appointment with him/her, he/she is not free.@Jason Tang@2026-11-23
+293@Tang:6.22a@@@1@s@佢 突然間 喊 起上嚟 。@@@@1@5@He/she suddenly starts crying.@Jason Tang@2026-11-23
+294@Tang:6.22b@@@1@s@女朋友 嬲 起上嚟 好 恐怖 。@@@@1@6@When girlfriend gets angry, she is very scary.@Jason Tang@2026-11-23
+295@Tang:6.23a@@@1@frag@講 埋 落去@@@@1@3@continue/finish speaking@Jason Tang@2026-11-23
+296@Tang:6.23b@@@1@frag@阻 住 晒@@@@1@3@blocking the way completely, or to a large extent (Implies disapproval)@Jason Tang@2026-11-23
+297@Tang:6.24a@@@1@s@我 喺 三 點 搵 你 。@@@@1@7@I look for you at 3.@Jason Tang@2026-11-23
+298@Tang:6.24a@@@1@s@我 三 點 搵 你 。@@@@1@6@I look for you at 3.@Jason Tang@2026-11-23
+299@Tang:6.24b@@@1@s@我 喺 商場 行街 。@@@@1@5@I stroll around in the mall.@Jason Tang@2026-11-23
+300@Tang:6.24c@@@1@s@你 唔 喺 八 點 開會 。@@@@1@7@Your meeting is not at 8.@Jason Tang@2026-11-23
+301@Tang:6.24d@@@1@s@阿爸 唔 喺 屋企 食飯 。@@@@1@6@Dad is not at home for this meal.@Jason Tang@2026-11-23
+302@Tang:6.25@@@1@s@我 同 朋友 行街 。@@@@1@5@I stroll around with friend(s).@Jason Tang@2026-11-23
+303@Tang:6.26@@@1@s@佢 唔 同 我 講嘢 。@@@@1@6@He/she doesn't talk to me.@Jason Tang@2026-11-23
+304@Tang:6.27@@@1@s@你 同 我 企 好 。@@@@1@6@I'm telling you to stand properly.@Jason Tang@2026-11-23
+305@Tang:6.28a@@@1@frag@對 你 講 笑話@@@@1@4@tell jokes to you@Jason Tang@2026-11-23
+306@Tang:6.28b@@@1@frag@由 呢度 出發@@@@1@3@set off from here@Jason Tang@2026-11-23
+307@Tang:6.29a@@@1@s@我 識 廣東話 ， 你 都 識 廣東話 。@@@@1@9@I know Cantonese, you also know (Cantonese).@Jason Tang@2026-11-23
+308@Tang:6.29a@@@1@s@我 識 廣東話 ， 你 都 識 。@@@@1@8@I know Cantonese, you also know (Cantonese).@Jason Tang@2026-11-23
+309@Tang:6.29b@@@1@s@爹哋 高 ， 媽咪 都 高 。@@@@1@7@Dad is tall, mom is also tall.@Jason Tang@2026-11-23
+310@Tang:6.29c@@@1@s@爹哋 高 ， 媽咪 都 係 。@@@@1@7@Dad is tall, mom is too.@Jason Tang@2026-11-23
+311@Tang:6.30@@@1@s@呢度 全部 都 係 垃圾 。@@@@1@6@Here everything is rubbish.@Jason Tang@2026-11-23
+312@Tang:6.31@@@1@s@我 學 緊 法文 ， 又 學 緊 英文 。@@@@1@10@I am learning French, and learning English.@Jason Tang@2026-11-23
+313@Tang:6.32@@@1@s@細佬 淨係 聽 韓文 歌 。@@@@1@6@Younger brother only listens to Korean songs.@Jason Tang@2026-11-23
+314@Tang:6.33a@@@1@s@佢 仲 未 走 。@@@@1@5@He/she still hasn't left.@Jason Tang@2026-11-23
+315@Tang:6.33b@@@1@s@佢哋 食 咗 飯 ， 仲 食 埋 甜品 。@@@@1@10@They had a meal, and had desserts as well.@Jason Tang@2026-11-23
+316@Tang:6.34a@@@1@s@我 返 屋企 就 瞓覺 。@@@@1@6@I come back home and subsequently go to bed.@Jason Tang@2026-11-23
+317@Tang:6.34b@@@1@s@學校 就 喺 對面 。@@@@1@5@School is precisely on the other side.@Jason Tang@2026-11-23
+318@Tang:6.35a@@@1@s@聽日 先 係 星期三 。@@@@1@5@Tomorrow is only Wednesday (not any closer to the weekend).@Jason Tang@2026-11-23
+319@Tang:6.35b@@@1@s@今日 先 淨係 賺 得 五 百 蚊 。@@@@1@9@Today (one) only earned 500 dollars.@Jason Tang@2026-11-23
+320@Tang:6.36a@@@1@frag@一定 去@@@@1@2@definitely go@Jason Tang@2026-11-23
+321@Tang:6.36b@@@1@frag@突然間 醒@@@@1@2@suddenly wake up@Jason Tang@2026-11-23
+322@Tang:6.37a@@@1@frag@好 快 咁 跑@@@@1@4@quickly run@Jason Tang@2026-11-23
+323@Tang:6.37b@@@1@frag@好 慢 咁 行@@@@1@4@slowly walk@Jason Tang@2026-11-23
+324@Tang:6.38a@@@1@frag@跑 得 好 快@@@@1@4@run quickly@Jason Tang@2026-11-23
+325@Tang:6.38b@@@1@frag@彈 得 好 叻@@@@1@4@play (an instrument) skilfully@Jason Tang@2026-11-23
+326@Tang:6.39a@@@1@frag@不停 咁 食@@@@1@3@non-stop eat@Jason Tang@2026-11-23
+327@Tang:6.39a@@@1@frag@不停 食@@@@1@2@non-stop eat@Jason Tang@2026-11-23
+328@Tang:6.39b@@@1@frag@慢慢 咁 行@@@@1@3@slowly walk@Jason Tang@2026-11-23
+329@Tang:6.39b@@@1@frag@慢慢 行@@@@1@2@slowly walk@Jason Tang@2026-11-23
+330@Tang:6.40@@@1@frag@係 咁 講@@@@1@3@talk non-stop@Jason Tang@2026-11-23
+331@Tang:6.41a@@@1@frag@食 到 嘔@@@@1@3@'ate too much that one feels unwell'@Jason Tang@2026-11-23
+332@Tang:6.41b@@@1@frag@悶 到 死@@@@1@3@'extremely bored'@Jason Tang@2026-11-23
+333@Tang:6.42@@@1@s@試 咗 三 次 都 唔 成功 。@@@@1@8@Tried three times without succeeding.@Jason Tang@2026-11-23
+334@Tang:6.43@@@1@s@佢 掂 咗 我 一 下 。@@@@1@7@He/she touched me once.@Jason Tang@2026-11-23
+335@Tang:6.44a@@@1@frag@食 一 餐 飯@@@@1@4@have a meal@Jason Tang@2026-11-23
+336@Tang:6.44b@@@1@s@喊 一 餐 。@@@@1@4@cry for a while@Jason Tang@2026-11-23
+337@Tang:6.45@@@1@s@我 數 三 聲 。@@@@1@5@'I count to three.'@Jason Tang@2026-11-23
+338@Tang:6.46a@@@1@frag@望 一 眼@@@@1@3@look/glance once@Jason Tang@2026-11-23
+339@Tang:6.46b@@@1@frag@踢 一 腳@@@@1@3@kick once@Jason Tang@2026-11-23
+340@Tang:6.46c@@@1@frag@打 一 拳@@@@1@3@punch once@Jason Tang@2026-11-23
+341@Tang:6.47a@@@1@frag@食 咗 三 個 鐘頭 飯@@@@1@6@Had a three-hour meal@Jason Tang@2026-11-23
+342@Tang:6.47b@@@1@frag@去 兩 日 旅行@@@@1@4@Go on a two-day trip@Jason Tang@2026-11-23
+343@Tang:6.48a@@@1@frag@決定 減肥@@@@1@2@decide to lose weight@Jason Tang@2026-11-23
+344@Tang:6.48b@@@1@frag@表演 畀 大家 睇@@@@1@4@perform for everyone to watch@Jason Tang@2026-11-23
+345@Tang:6.48c@@@1@frag@講 畀 你 聽@@@@1@4@speak for you to listen (i.e. tell you)@Jason Tang@2026-11-23
+346@Tang:d1@@@1@s@你 塊 面 度 有 啲 嘢 。@@@@1@8@There's something on your face.@Jason Tang@2026-11-23
+347@Tang:d2@@@1@s@你 聽 緊 乜嘢 啊 ？@@@@1@6@What are you listening to?@Jason Tang@2026-11-23
+348@Tang:d3@@@1@s@冇 嘢 。@@@@1@3@Nothing.@Jason Tang@2026-11-23
+349@Tang:d4@@@1@s@雪櫃 第 二 格 有 碟 嘢 喎 。@@@@1@9@There's a plate of something on the second shelf in the fridge.@Jason Tang@2026-11-23
+350@Tang:d5@@@1@s@你 兩 隻 嘢 快啲 坐 低 食飯 ！@@@@1@9@Sit down and eat, the two of you!@Jason Tang@2026-11-23
+351@Tang:d6@@@1@s@我 最近 見 到 啲 搞笑 嘢 。@@@@1@8@I recently saw some funny things.@Jason Tang@2026-11-23
+352@Tang:d7@@@1@s@不如 開 Netflix 搵 啲 嘢 睇 ？@@@@1@8@Why don't we find something to watch on Netflix?@Jason Tang@2026-11-23

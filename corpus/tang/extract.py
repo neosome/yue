@@ -42,10 +42,7 @@ FINAL_PUNCT = "。！？"
 STRIP_PUNCT = "。，！？、「」"
 PUNCT_SPLIT_RE = re.compile(rf"([{STRIP_PUNCT}])")
 RULES = ("midrule", "cmidrule", "toprule", "bottomrule", "addlinespace")
-RULE_RE = re.compile(
-    r"^\s*\\(midrule|cmidrule|toprule|bottomrule|addlinespace)"
-    r"(?:\([^)]*\))?(?:\{[^}]*\})?"
-)
+RULE_RE = re.compile(rf"^\s*\\({'|'.join(RULES)})" r"(?:\([^)]*\))?(?:\{[^}]*\})?")
 MULTICOL_RE = re.compile(r"\\multicolumn\{(\d+)\}\{[^}]*\}\{(.*)\}\s*$", re.DOTALL)
 EXAMPLE_RE = re.compile(
     r"\\begin\{example\}\{([^}]*)\}(.*?)\\end\{example\}", re.DOTALL
@@ -177,7 +174,6 @@ class Block:
     number: int
     chapter: int
     section: str
-    title: str
     colspec: str
     raw: str
     rows: list[Row]
@@ -230,14 +226,12 @@ def split_groups(rows: list[Row]) -> list[tuple[list[Row], list[Row]]]:
 def split_stanzas(rows: list[Row]) -> list[list[Row]]:
     """Split content rows into stanzas, each starting at a new Chinese line."""
     stanzas: list[list[Row]] = []
-    seen_other = True
     for row in rows:
-        if row.kind == "Z" and seen_other and (not stanzas or _has_jp(stanzas[-1])):
+        if row.kind == "Z" and (not stanzas or _has_jp(stanzas[-1])):
             stanzas.append([])
         if not stanzas:
             stanzas.append([])
         stanzas[-1].append(row)
-        seen_other = row.kind != "Z" or seen_other
     return stanzas
 
 
@@ -339,7 +333,7 @@ def split_mixed(cell: str) -> list[tuple[str, str]]:
     text = clean(cell)
     k = kind(cell)
     if k != "m":
-        return [(k, text)] if k else [("", text)]
+        return [(k, text)]
     match = re.match(rf"^([^{CJK}]*)(.*?[{CJK})]+)\s+([a-z].*)$", text)
     if not match:
         return [("e", text)]
@@ -374,8 +368,9 @@ def list_items(block: Block) -> list[Item]:
                     gloss = after[0][1]
                 else:
                     gloss = row_gloss
-                marker = re.match(r"^[=→ ]*", text).group(0).strip()
-                text = text[len(re.match(r"^[=→ ]*", text).group(0)) :]
+                lead = re.match(r"^[=→ ]*", text)
+                marker = lead.group(0).strip()
+                text = text[lead.end() :]
                 if not gloss and marker:
                     gloss = previous_gloss
                 gloss = gloss.strip("= ")
@@ -398,30 +393,32 @@ def headings(text: str) -> list[tuple[int, str, str]]:
     return found
 
 
+def chapter_files(source: Path) -> list[tuple[int, Path]]:
+    """Return the guide's chapter files with their chapter numbers, in order."""
+    return [(int(p.name[:2]), p) for p in sorted(source.glob("0[0-9] *.tex"))]
+
+
 def read_blocks(source: Path) -> tuple[list[Block], dict[Path, list]]:
     """Parse every example block of every chapter, in document order."""
     blocks, spans = [], {}
-    for path in sorted(source.glob("0[0-9] *.tex")):
-        chapter = int(path.name[:2])
+    for chapter, path in chapter_files(source):
         text = path.read_text(encoding="utf-8")
         heads = headings(text)
         spans[path] = []
         for match in EXAMPLE_RE.finditer(text):
-            section, sub, title = 0, 0, ""
-            for position, level, heading in heads:
+            section, sub = 0, 0
+            for position, level, _ in heads:
                 if position > match.start():
                     break
                 if level == "section":
                     section, sub = section + 1, 0
                 elif level == "subsection":
                     sub += 1
-                title = heading
             label = ".".join(str(n) for n in (chapter, section, sub) if n)
             block = Block(
                 number=len(blocks) + 1,
                 chapter=chapter,
                 section=label,
-                title=title,
                 colspec=match.group(1),
                 raw=match.group(0),
                 rows=parse_rows(match.group(2)),
@@ -580,8 +577,8 @@ BARE_MENTION_RE = re.compile(rf"([{CJK}]+)\s+\\textit\{{((?:{SYL}\s*)+)\}}")
 def read_vocabulary(source: Path, blocks: list[Block]) -> Vocabulary:
     """Collect vocabulary lists, word lists and in-text mentions."""
     vocab = Vocabulary()
-    for path in sorted(source.glob("0[0-9] *.tex")):
-        chapter = str(int(path.name[:2]))
+    for number, path in chapter_files(source):
+        chapter = str(number)
         text = strip_comments(path.read_text(encoding="utf-8"))
         for match in VOCAB_ENV_RE.finditer(text):
             for line in (match.group(1) or match.group(2)).split(r"\item")[1:]:
@@ -639,7 +636,10 @@ class Segmenter:
         self.words = (words - NOT_WORDS) | EXTRA_WORDS | set(SINGLETONS)
         self.words = {w for w in self.words if len(w) == 1 or set(w) - set(NUMERALS)}
         self.longest = max(5, *(len(w) for w in self.words))
-        self.unknown: Counter[str] = Counter()
+
+    def is_word(self, form: str) -> bool:
+        """Say whether a string of characters is a word the segmenter knows."""
+        return form in self.words or bool(YEAR_RE.fullmatch(form))
 
     @staticmethod
     def units(text: str) -> list[Unit]:
@@ -663,8 +663,7 @@ class Segmenter:
             for size in range(min(self.longest, len(units) - i), 0, -1):
                 span = units[i : i + size]
                 broken = any(u.post for u in span[:-1]) or any(u.pre for u in span[1:])
-                form = "".join(u.char for u in span)
-                if not broken and (form in self.words or YEAR_RE.fullmatch(form)):
+                if not broken and self.is_word(chars(span)):
                     words.append(span)
                     unknown = False
                     break
@@ -677,19 +676,30 @@ class Segmenter:
                     words.append(span)
                 unknown = not latin
             i += size
-        for word in words:
-            form = "".join(u.char for u in word)
-            known = form in self.words or YEAR_RE.fullmatch(form)
-            if not known and CJK_RE.search(form):
-                self.unknown[form] += 1
         return words
 
 
-def show(word: list[Unit], punctuation: bool = True) -> str:
-    """Return the surface string of a segmented word."""
-    if punctuation:
-        return "".join(u.pre + u.char + u.post for u in word)
+def chars(word: list[Unit]) -> str:
+    """Return the characters of a segmented word, without punctuation."""
     return "".join(u.char for u in word)
+
+
+def show(word: list[Unit]) -> str:
+    """Return the surface string of a segmented word, with its punctuation."""
+    return "".join(u.pre + u.char + u.post for u in word)
+
+
+def unknown_words(blocks: list[Block], seg: Segmenter) -> Counter[str]:
+    """Count the words of the examples that the segmenter does not know."""
+    counts: Counter[str] = Counter()
+    for block in blocks:
+        for item in block.items:
+            for cell in item.zh:
+                for word in seg.segment(clean(cell)):
+                    form = chars(word)
+                    if not seg.is_word(form) and CJK_RE.search(form):
+                        counts[form] += 1
+    return counts
 
 
 def syllable_count(chars: Iterable[str]) -> int:
@@ -755,7 +765,7 @@ def tokenise(text: str, segmenter: Segmenter) -> str:
                 tokens.append(piece)
             else:
                 words = segmenter.segment(piece)
-                tokens += [show(w, punctuation=False) for w in words]
+                tokens += [chars(w) for w in words]
     return " ".join(t for t in tokens if t)
 
 
@@ -811,17 +821,17 @@ def write_skeleton(
     """Write a [incr tsdb()] skeleton with one item per distinct string."""
     path.mkdir(parents=True, exist_ok=True)
     shutil.copy(path.parent / "mrs" / "relations", path / "relations")
-    seen: dict[str, int] = {}
+    seen: set[str] = set()
     lines = []
     items = [i for b in blocks for i in b.items] + draft
     for item in items:
         texts = expansions(item) + [clean(v) for v in item.variants]
+        wf = 0 if item.starred else 1
         for text in texts:
             tokens = tokenise(text, seg)
-            wf = 0 if item.starred else 1
             if not tokens or tokens in seen:
                 continue
-            seen[tokens] = wf
+            seen.add(tokens)
             fields = [
                 len(lines) + 1,
                 f"Tang:{item.ident}",
@@ -844,10 +854,14 @@ def write_skeleton(
     return len(lines)
 
 
-def write_vocabulary(
-    path: Path, vocab: Vocabulary, blocks: list[Block], seg: Segmenter, stems: set[str]
+def add_example_words(
+    vocab: Vocabulary,
+    blocks: list[Block],
+    seg: Segmenter,
+    stems: set[str],
+    unknown: Counter[str],
 ) -> None:
-    """Write the vocabulary, adding words found only inside examples."""
+    """Add to the vocabulary the words found only inside examples."""
     known = {orth for orth, _ in vocab.entries}
     for block in blocks:
         for item in block.items:
@@ -855,8 +869,8 @@ def write_vocabulary(
                 words = seg.segment(clean(cell))
                 readings = align(words, clean(item.jp[n]) if n < len(item.jp) else "")
                 for i, word in enumerate(words):
-                    form = show(word, punctuation=False)
-                    if form in known or not (form in stems or form in seg.unknown):
+                    form = chars(word)
+                    if form in known or not (form in stems or form in unknown):
                         continue
                     whole = (
                         len(words) == 1 and block.layout == "igt" and n < len(item.en)
@@ -868,6 +882,10 @@ def write_vocabulary(
                         "example",
                         block.section,
                     )
+
+
+def write_vocabulary(path: Path, vocab: Vocabulary, stems: set[str]) -> None:
+    """Write the vocabulary."""
     with path.open("w", encoding="utf-8", newline="") as handle:
         out = csv.writer(handle, delimiter="\t", lineterminator="\n")
         out.writerow(
@@ -1054,18 +1072,19 @@ def write_latex(source: Path, target: Path, spans: dict, seg: Segmenter) -> None
     """Write the v1 (numbered) and v2 (numbered and glossed) versions."""
     main = (source / "main.tex").read_text(encoding="utf-8")
     anchor = "% Editing"
+    numbered = V1_PREAMBLE.strip() in main  # the source is already numbered
     for version, preamble in (("v1", V1_PREAMBLE), ("v2", V2_PREAMBLE)):
         out = target / version
         out.mkdir(parents=True, exist_ok=True)
         for extra in source.glob("*.png"):
             shutil.copy(extra, out / extra.name)
-        if V1_PREAMBLE.strip() in main:  # the source is already numbered
+        if numbered:
             preamble = preamble.replace(V1_PREAMBLE, "")
         patched = main
         if preamble.strip():
             patched = main.replace(anchor, preamble.strip() + "\n\n" + anchor)
         (out / "main.tex").write_text(patched, encoding="utf-8")
-        for path in sorted(source.glob("0[0-9] *.tex")):
+        for _, path in chapter_files(source):
             text = path.read_text(encoding="utf-8")
             if version == "v2":
                 for (start, end), block in reversed(spans[path]):
@@ -1081,7 +1100,7 @@ def write_latex(source: Path, target: Path, spans: dict, seg: Segmenter) -> None
 
 
 def write_report(
-    path: Path, blocks: list[Block], vocab: Vocabulary, seg: Segmenter
+    path: Path, blocks: list[Block], vocab: Vocabulary, unknown: Counter[str]
 ) -> None:
     """Report places where characters and Jyutping do not line up."""
     readings: dict[str, Counter] = defaultdict(Counter)
@@ -1146,7 +1165,7 @@ def write_report(
             places = ", ".join(dict.fromkeys(where[char, syllable]))
             lines.append(f"- {char}: usually {common}, but {syllable} in {places}")
     lines += ["", "## Words not in any vocabulary list (automatic segmentation)", ""]
-    lines.append(" ".join(f"{w} ({n})" for w, n in seg.unknown.most_common()))
+    lines.append(" ".join(f"{w} ({n})" for w, n in unknown.most_common()))
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -1182,14 +1201,11 @@ def main() -> None:
 
     write_examples(args.out / "examples.tsv", blocks, draft, segmenter)
     count = write_skeleton(args.skeleton, blocks, draft, segmenter)
-    segmenter.unknown.clear()
-    for block in blocks:
-        for item in block.items:
-            for cell in item.zh:
-                segmenter.segment(clean(cell))
+    unknown = unknown_words(blocks, segmenter)
     if args.report:
-        write_report(args.report, blocks, vocab, segmenter)
-    write_vocabulary(args.out / "vocab.tsv", vocab, blocks, segmenter, stems)
+        write_report(args.report, blocks, vocab, unknown)
+    add_example_words(vocab, blocks, segmenter, stems, unknown)
+    write_vocabulary(args.out / "vocab.tsv", vocab, stems)
     if args.latex:
         write_latex(args.source, args.latex, spans, segmenter)
 
