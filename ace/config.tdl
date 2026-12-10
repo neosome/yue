@@ -12,10 +12,11 @@ parse-node-labels         := "../labels.tdl".
 ;; of the yue-cmn repository on tsdb/gold/hbl256 (the story 貓貓 唔見 咗:
 ;; 18 treebanked items, 11 with more than one analysis) and
 ;; the silver profiles, chosen by Claude and not checked by a speaker:
-;; tsdb/silver/hbl5 (five more Hambaanglaang stories: 47 items, 23 with
-;; more than one analysis), tsdb/silver/tang (Tang's examples: 303 items,
-;; 38) and tsdb/silver/ud (UD Cantonese-HK: 325 items, 126).  Still a
-;; small model: retrain when the treebank grows.
+;; tsdb/silver/hbl5 (five Hambaanglaang stories: 47 items, 23 with more
+;; than one analysis), tsdb/silver/hbl223 (95 more stories: 902 items,
+;; 519), tsdb/silver/tang (Tang's examples: 303 items, 38) and
+;; tsdb/silver/ud (UD Cantonese-HK: 325 items, 126).  See
+;; tsdb/silver/README.md.
 maxent-model              := "../yue.mem".
 
 quickcheck-code           := qc.tdl.
