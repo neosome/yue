@@ -8690,6 +8690,11 @@ check_vo := simple_transitive-verb-lex &
   [ STEM < "傳" >,
     SYNSEM.LKEYS.KEYREL.PRED "_傳_v_rel" ].
 
+傳_vi := motion-verb-lex &
+""" /cyun4/ spread, travel (of news, a smell): 消息 傳 開 去, 有 陣 味 傳 咗 出嚟 """
+  [ STEM < "傳" >,
+    SYNSEM.LKEYS.KEYREL.PRED "_傳_v_2_rel" ].
+
 射_vt := move-verb-lex &
   [ STEM < "射" >,
     SYNSEM.LKEYS.KEYREL.PRED "_射_v_rel" ].
@@ -8753,7 +8758,7 @@ check_vo := simple_transitive-verb-lex &
 ;;; rslt-compound-phrase).  死, 飽, 壞, 醉 were generated adjectives.
 
 開_vi := result-verb-lex &
-""" /hoi1/ be open, come open: 拉 開 佢 個 口 """
+""" /hoi1/ As a result: "open" (拉 開 佢 個 口, 切 開) or "outwards, away" (傳 開, 行 開).  The two have the same syntax, so there is one entry for now (Francis Bond, 2026-12-10). """
   [ STEM < "開" >,
     SYNSEM.LKEYS.KEYREL.PRED "_開_v_2_rel" ].
 
