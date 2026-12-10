@@ -8,9 +8,11 @@ generation-trigger-rules  := "../trigger.mtr".
 generation-ignore-signs   := "../generation.ignore".
 version                   := "../Version.lsp".
 parse-node-labels         := "../labels.tdl".
-;; 2026-12-10: parse ranking model, trained on tsdb/gold/hbl256 (the story
-;; 貓貓 唔見 咗: 18 treebanked items, 11 with more than one analysis) with
-;; scripts/train_ranker.py of the yue-cmn repository.  A first, very
+;; 2026-12-10: parse ranking model, trained with scripts/train_ranker.py
+;; of the yue-cmn repository on tsdb/gold/hbl256 (the story 貓貓 唔見 咗:
+;; 18 treebanked items, 11 with more than one analysis) and
+;; tsdb/silver/tang (Tang's examples, chosen by Claude and not checked by
+;; a speaker: 303 items, 38 with more than one analysis).  A first, very
 ;; small model: retrain when the treebank grows.
 maxent-model              := "../yue.mem".
 
