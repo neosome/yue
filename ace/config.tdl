@@ -17,6 +17,9 @@ parse-node-labels         := "../labels.tdl".
 ;; 519), tsdb/silver/tang (Tang's examples: 303 items, 38) and
 ;; tsdb/silver/ud (UD Cantonese-HK: 325 items, 126).  See
 ;; tsdb/silver/README.md.
+;; 2026-12-10: also trained on the generator's choices for the same items
+;; (train_ranker.py --generation 100), since it ranks the generator's
+;; outputs too.
 maxent-model              := "../yue.mem".
 
 quickcheck-code           := qc.tdl.
@@ -31,7 +34,14 @@ rule-rels-path            := C-CONT RELS.
 label-path                := LABEL-NAME.
 
 parsing-roots             := root root-frag.
-generation-roots          := root.
+;; 2026-12-10: fragments are generated too (noun phrases, interjections)
+generation-roots          := root root-frag.
+;; 2026-12-10: generic entries the generator may use for a relation with
+;; a CARG that is not in the lexicon (a numeral, a year, a day, the
+;; syllable after 阿); the CARG is written out as the word.  ACE 0.9.31
+;; has no way to generate the other generic entries, whose predicate is
+;; made from the word.
+generic-les-for-semantic-index := generic_num generic_year generic_day generic_fam_name.
 
 semarg-type               := semarg.
 handle-type               := h.

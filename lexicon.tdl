@@ -1195,19 +1195,19 @@ colon-label-frag := colon-label-frag-lex &
   [ STEM < "：" >,
     SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
 
-period-punct := stop-mark-lex &
+period-punct := period-mark-lex &
   [ STEM < "。" > ].
 
-period-hw-punct := stop-mark-lex &
+period-hw-punct := period-mark-lex &
   [ STEM < "." > ].
 
-excl-punct := stop-mark-lex &
+excl-punct := excl-mark-lex &
   [ STEM < "！" > ].
 
-excl-hw-punct := stop-mark-lex &
+excl-hw-punct := excl-mark-lex &
   [ STEM < "!" > ].
 
-ellipsis-punct := stop-mark-lex &
+ellipsis-punct := ellipsis-mark-lex &
   [ STEM < "……" > ].
 
 ques-punct := ques-mark-lex &
@@ -1242,21 +1242,21 @@ colon-small-punct-robust := colon-marker-lex &
   [ STEM < "﹕" >,
     SYNSEM.LKEYS.KEYREL.PRED "_colon_p_namely_rel" ].
 
-excl-small-punct-robust := stop-mark-lex &
+excl-small-punct-robust := excl-mark-lex &
   [ STEM < "﹗" > ].
 
 ;;; Ellipsis written once, with the midline character, or as full stops:
 
-ellipsis-1-punct-robust := stop-mark-lex &
+ellipsis-1-punct-robust := ellipsis-mark-lex &
   [ STEM < "…" > ].
 
-ellipsis-mid-1-punct-robust := stop-mark-lex &
+ellipsis-mid-1-punct-robust := ellipsis-mark-lex &
   [ STEM < "⋯" > ].
 
-ellipsis-mid-punct-robust := stop-mark-lex &
+ellipsis-mid-punct-robust := ellipsis-mark-lex &
   [ STEM < "⋯⋯" > ].
 
-ellipsis-dots-punct-robust := stop-mark-lex &
+ellipsis-dots-punct-robust := ellipsis-mark-lex &
   [ STEM < "......" > ].
 
 ;;; Curly quotation marks.  No entries for the single ones: the only one

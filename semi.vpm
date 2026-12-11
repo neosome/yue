@@ -17,6 +17,10 @@ SF : SF
   prop-or-ques >> prop-or-ques
   prop << prop-or-ques
   comm <> comm
+  ; 2026-12-10: in the input of the generator an event with no sentence
+  ; force (a verb inside a clause) is not a question either; before, any
+  ; verb could come back in its A-not-A form or with a question particle
+  prop << iforce
   * <> *
 
 COG-ST : COG-ST
@@ -52,7 +56,20 @@ PNG.GEND : PNG.GEND
 E.TENSE : E.TENSE
   * <> *
 
+; 2026-12-10: an aspect value in the input of the generator is read as
+; exactly that value (the -only types in cantonese.tdl), and no value or
+; an underspecified one as no aspect marker.  == matches the value
+; itself, << the value or one below it; the first rule that matches is
+; taken.  Nothing changes in the output of the parser.
 E.ASPECT : E.ASPECT
+  perfective-only == perfective
+  continuous-only == continuous
+  progressive-only == progressive
+  habitual-only == habitual
+  accustomed-only == accustomed
+  habitual-perfective-only == habitual-perfective
+  * << has-aspect
+  no-aspect << aspect
   * <> *
 
 E.MOOD : E.MOOD

@@ -702,6 +702,21 @@ habitual-perfective := habitual & perfective.
 habitual-progressive := habitual & progressive.
 accustomed-perfective := accustomed & habitual-perfective.
 
+; 2026-12-10: for generation only.  The generator accepts an output that
+; says more than its input, and the aspect values are built so that the
+; markers' values unify: perfective (咗) is above habitual-perfective
+; (開 咗), and an event with no marker has the top value.  From the
+; semantics of 我 食 咗 飯 it therefore also gave 我 食 開 咗 飯 and
+; 我 食 住 咗 飯, and from 我 食 飯 every marker.  These types are what
+; an aspect value of the input is read as (semi.vpm): exactly that
+; value, with none of the values below it.  No rule or entry uses them.
+perfective-only := perfective.
+continuous-only := continuous.
+progressive-only := progressive.
+habitual-only := habitual.
+accustomed-only := accustomed.
+habitual-perfective-only := habitual-perfective.
+
 verbal-marker :=  no-icons-lex-item &
 """
 
@@ -728,7 +743,7 @@ aspect-marker := verbal-marker & raise-sem-lex-item &
 						 VAL.SPEC #spec ] ] >,
 			   SPEC #spec ] ].
 
-pfv-marker-lex := aspect-marker &
+pfv-marker-lex := outer-aspect-marker &
 """
 This is used for 咗, to mark perfective aspect.
 
@@ -741,7 +756,7 @@ This is used for 咗, to mark perfective aspect.
  [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT perfective ] > ] ].
 
 
-exp-marker-lex := aspect-marker &
+exp-marker-lex := outer-aspect-marker &
 """
 This is used for 過, to mark experiential aspect.
 
@@ -756,7 +771,7 @@ was entered as the habitual marker.
  [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT experiential ] > ] ].
 
 
-cont-marker-lex := aspect-marker &
+cont-marker-lex := inner-aspect-marker &
 """
 This is used for 住, to mark continous aspect.
 
@@ -766,7 +781,7 @@ This is used for 住, to mark continous aspect.
 """
  [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT continuous ] > ] ].
 					    
-prog-marker-lex := aspect-marker &
+prog-marker-lex := outer-aspect-marker &
 """
 This is used for 緊, to mark progressive aspect.
 
@@ -777,7 +792,7 @@ This is used for 緊, to mark progressive aspect.
 """
  [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT progressive ] > ] ].
 					    
-ten-marker-lex := aspect-marker &
+ten-marker-lex := outer-aspect-marker &
 """
 This is used for 吓, to mark tentative aspect.
 
@@ -788,7 +803,7 @@ This is used for 吓, to mark tentative aspect.
 """
  [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CONT.HOOK.INDEX.E.ASPECT tentative ] > ] ].
 					    
-hab-marker-lex := aspect-marker &
+hab-marker-lex := inner-aspect-marker &
 """
 This is used for 開／慣, to mark habitual aspect.
 
@@ -885,6 +900,13 @@ anota-lex-rule :=  same-modified-lex-rule &
 """
 Rule for a-not-a questions, A-not-A patterns captured in vanilla.rpp
  based on Zhong's rule by ZZF
+
+2026-12-10: the daughter is a lexical entry that is a verb or an
+adjective.  Before, it was any word or the output of any lexical rule,
+this rule included.  Parsing never showed it, since the form A唔々 only
+comes from the token mapping, but the generator applied the rule to its
+own output without end and to particles and punctuation marks (呀唔々).
+In the treebanks the rule is only ever on a lexical entry.
 """
  [ SYNSEM [ LOCAL [ CAT [ MC luk,
 			  HEAD #head & [POLAR +], 
@@ -897,7 +919,7 @@ Rule for a-not-a questions, A-not-A patterns captured in vanilla.rpp
             NON-LOCAL [ QUE #que,
                         SLASH #slash,
                         REL #rel ] ],
-   DTR word-or-lexrule & [ SYNSEM [ LOCAL [ CAT [ HEAD #head & 
+   DTR lex-item & [ SYNSEM [ LOCAL [ CAT [ HEAD #head & +vj &
                                                      [ 
                                                        MOD < > ], 
 					        VAL #val, 
@@ -7210,6 +7232,13 @@ plain-comma-mark-lex := comma-mark-lex.
 list-comma-mark-lex := comma-mark-lex.
 final-mark-lex := punct-mark-lex.
 stop-mark-lex := final-mark-lex.
+; 2026-12-10: a type for each of the three marks.  They differ in nothing
+; the grammar checks.  The ranking model names a word by its lexical
+; type, so with one type it could not tell 。 from ！ or ……, and the
+; generator's first output ended in …… as often as not.
+period-mark-lex := stop-mark-lex.
+excl-mark-lex := stop-mark-lex.
+ellipsis-mark-lex := stop-mark-lex.
 ques-mark-lex := final-mark-lex.
 
 ;;; RFINAL: the sign ends in a sentence-final mark.  Words have none; a
@@ -7317,19 +7346,42 @@ basic-ternary-phrase :+ [ SYNSEM.RCOMMA #rcomma,
 ; (sfp-mkd) can be told from an aspect marker or verbal particle
 ; (asp-mkd).  The marker says which, in its HEAD (MKVAL).
 mkd-val := *top*.
-non-sfp-mkd := mkd-val.
+; 2026-12-10: a question particle with no relation (嗎, 未, 嘛: sfpq-mkd)
+; does not follow another one.  你 食 飯 嗎 嗎 parsed, and the generator
+; added the particles without end.
+non-sfpq-mkd := mkd-val.
+non-sfp-mkd := non-sfpq-mkd.
 mkd-plus := mkd-val.
 markable-mkd := non-sfp-mkd.
-mkd-minus := markable-mkd.
+; 2026-12-10: the aspect markers are ordered and none is doubled.  住,
+; 開 and 慣 (asp-inner-mkd) go on a verb with no aspect marker yet; 咗,
+; 緊, 過 and 吓 (asp-outer-mkd) go on a verb with no outer marker yet.
+; This is the order the note of 2026-11-28 on the aspect values asked
+; for (攞 住 咗, not 食 咗 住).  Before, a marker could follow itself
+; (食 咗 咗), which a parser only sees if it is written, but which gave
+; the generator infinitely many candidates for one perfective event.
+; The verbal particles (part-mkd: 晒, 到, 返) are not ordered against
+; the aspect markers; they have a relation each, so they cannot be
+; doubled without a change in the meaning.
+outer-host-mkd := markable-mkd.
+inner-host-mkd := outer-host-mkd.
+mkd-minus := inner-host-mkd.
 asp-mkd := mkd-plus & markable-mkd.
+part-mkd := asp-mkd & inner-host-mkd.
+asp-inner-mkd := asp-mkd & outer-host-mkd.
+asp-outer-mkd := asp-mkd.
 frag-mkd := non-sfp-mkd.
 sfp-mkd := mkd-plus.
+plain-sfp-mkd := sfp-mkd & non-sfpq-mkd.
+sfpq-mkd := sfp-mkd.
 synsem :+ [ MKD mkd-val ].
 lex-item :+ [ SYNSEM.MKD mkd-minus ].
 marker :+ [ MKVAL mkd-plus ].
 head-marker-phrase :+ [ SYNSEM.MKD #mkd,
                         ARGS < [ ], [ SYNSEM.LOCAL.CAT.HEAD.MKVAL #mkd ] > ].
 sentence-marker :+ [ SYNSEM.LOCAL.CAT.HEAD.MKVAL sfp-mkd ].
+sfp-q-lex :+ [ SYNSEM.LOCAL.CAT [ HEAD.MKVAL sfpq-mkd,
+                                  VAL.COMPS < [ MKD non-sfpq-mkd ] > ] ].
 basic-head-opt-comp-phrase :+ [ HEAD-DTR.SYNSEM.MKD mkd-minus ].
 ; 2026-12-07: a sentence particle goes on last, after the subject of an
 ; adjective is dropped, after a modifier before the clause and after an
@@ -7378,8 +7430,16 @@ focus-clause-verb-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD non-sfp-mkd ] > ].
 frag-clause-phrase :+ [ SYNSEM.MKD frag-mkd ].
 frag-comma-clause-phrase :+ [ SYNSEM.MKD frag-mkd ].
 aspect-marker :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD markable-mkd ] > ].
-vpart-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD markable-mkd ] > ].
-adjpart-lex :+ [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ MKD markable-mkd ] > ].
+vpart-lex :+ [ SYNSEM.LOCAL.CAT [ HEAD.MKVAL part-mkd,
+                                  VAL.COMPS < [ MKD markable-mkd ] > ] ].
+adjpart-lex :+ [ SYNSEM.LOCAL.CAT [ HEAD.MKVAL part-mkd,
+                                    VAL.COMPS < [ MKD markable-mkd ] > ] ].
+inner-aspect-marker := aspect-marker &
+  [ SYNSEM.LOCAL.CAT [ HEAD.MKVAL asp-inner-mkd,
+                       VAL.COMPS < [ MKD inner-host-mkd ] > ] ].
+outer-aspect-marker := aspect-marker &
+  [ SYNSEM.LOCAL.CAT [ HEAD.MKVAL asp-outer-mkd,
+                       VAL.COMPS < [ MKD outer-host-mkd ] > ] ].
 ; 2026-12-07: a coordination that drops its object is still a
 ; coordination for the markers that take a word (佢 食 同 飲 咗 had 咗
 ; on 食 同 飲 through this rule).

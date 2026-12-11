@@ -1,6 +1,198 @@
 ;;; -*- Mode: TDL; Coding: utf-8 -*-
 ;;; Semantically Empty Lexical Entries
+;;;
+;;; 2026-12-10: one rule for every lexical entry with no relation of its
+;;; own.  The generator only uses such an entry when a rule here names it
+;;; (FLAGS.TRIGGER); before, only 嗎 had a rule, and that named an entry
+;;; that does not exist, so nothing with an aspect marker or a
+;;; punctuation mark could be generated.  Where the entry leaves a trace
+;;; in the semantics (aspect, a question), the rule asks for it; the
+;;; others are offered with every input and the grammar's rules decide
+;;; where they fit.  The -robust marks and the inner quotation marks are
+;;; in generation.ignore and have no rule.
+;;;
+;;; FLAGS.SUBSUME: the input must say as much as the rule.  Without it the
+;;; two are unified, and an event with no aspect given gets every aspect
+;;; marker (我 食 飯 came back as 我 食 緊 飯 and 我 食 開 飯 as well).
 
-嗎_gr := generator_rule &
-  [ CONTEXT.RELS.LIST < [ ARG0.SF ques ] >,
-    FLAGS.TRIGGER "嗎" ].
+;;; Aspect markers: the aspect of some event
+
+咗_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.E.ASPECT #e & perfective ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "咗" ] ].
+
+過_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.E.ASPECT #e & experiential ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "過" ] ].
+
+住_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.E.ASPECT #e & continuous ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "住" ] ].
+
+緊_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.E.ASPECT #e & progressive ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "緊" ] ].
+
+下_ten_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.E.ASPECT #e & tentative ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "下_ten" ] ].
+
+吓_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.E.ASPECT #e & tentative ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "吓" ] ].
+
+開_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.E.ASPECT #e & habitual ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "開" ] ].
+
+慣_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.E.ASPECT #e & accustomed ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "慣" ] ].
+
+;;; Question particles with no relation: a question
+
+未_sfpq_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.SF #e & ques ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "未_sfpq" ] ].
+
+嗎_sfp_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.SF #e & ques ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "嗎_sfp" ] ].
+
+嘛_sfpq_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.SF #e & ques ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "嘛_sfpq" ] ].
+
+;;; Cleft 係: the focus is in ICONS, which a trigger rule cannot ask for
+
+係_cleft_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0 event ] >,
+    FLAGS.TRIGGER "係_cleft" ].
+
+係咪_cleft_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.SF #e & ques ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "係咪_cleft" ] ].
+
+;;; Markers between a modifier and its head
+
+嘅_rel_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0 event ] >,
+    FLAGS.TRIGGER "嘅_rel" ].
+
+噉_gam_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0 event ] >,
+    FLAGS.TRIGGER "噉_gam" ].
+
+咁_gam_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0 event ] >,
+    FLAGS.TRIGGER "咁_gam" ].
+
+噉樣_gam_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0 event ] >,
+    FLAGS.TRIGGER "噉樣_gam" ].
+
+得_manner_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0 event ] >,
+    FLAGS.TRIGGER "得_manner" ].
+
+;;; Clock time: the hour that clp-n-hour-phrase supplies
+
+點_cl_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "numbered_hour_rel" ] >,
+    FLAGS.TRIGGER "點_cl" ].
+
+點鐘_cl_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "numbered_hour_rel" ] >,
+    FLAGS.TRIGGER "點鐘_cl" ].
+
+分_min_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "numbered_hour_rel" ] >,
+    FLAGS.TRIGGER "分_min" ].
+
+搭_step_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "numbered_hour_rel" ] >,
+    FLAGS.TRIGGER "搭_step" ].
+
+搭_min_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "numbered_hour_rel" ] >,
+    FLAGS.TRIGGER "搭_min" ].
+
+;;; 零 inside a number: a number that is a sum
+
+零_z1_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "plus_rel" ] >,
+    FLAGS.TRIGGER "零_z1" ].
+
+零_z2_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "plus_rel" ] >,
+    FLAGS.TRIGGER "零_z2" ].
+
+零_z3_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "plus_rel" ] >,
+    FLAGS.TRIGGER "零_z3" ].
+
+零_z4_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "plus_rel" ] >,
+    FLAGS.TRIGGER "零_z4" ].
+
+零_z8_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "plus_rel" ] >,
+    FLAGS.TRIGGER "零_z8" ].
+
+零_z12_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ PRED "plus_rel" ] >,
+    FLAGS.TRIGGER "零_z12" ].
+
+;;; Final marks: stop-final-phrase makes the utterance a statement and
+;;; ques-final-phrase a question
+
+period-punct_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.SF #e & prop ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "period-punct" ] ].
+
+excl-punct_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.SF #e & prop ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "excl-punct" ] ].
+
+ellipsis-punct_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.SF #e & prop ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "ellipsis-punct" ] ].
+
+ques-punct_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ARG0.SF #e & ques ] >,
+    FLAGS [ SUBSUME < #e >,
+            TRIGGER "ques-punct" ] ].
+
+;;; Commas: nothing in the semantics.  Each place a comma can stand gives
+;;; an output with it and one without.
+;;;
+;;; The quotation marks (lquote-punct, rquote-punct) and title marks
+;;; (ltitle-punct, rtitle-punct) have no rule, so they are not generated.
+;;; The grammar lets them stand on any word, paired or not, and nothing
+;;; in the semantics says where they were: with a rule each, 我 好 開心 。
+;;; came back as 我 「 好 「 開心 」 …… 」 and a thousand more, and most
+;;; inputs ran out of time.
+
+，_mark_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ] >,
+    FLAGS.TRIGGER "，_mark" ].
+
+、_mark_gr := generator_rule &
+  [ CONTEXT.RELS.LIST < [ ] >,
+    FLAGS.TRIGGER "、_mark" ].
+

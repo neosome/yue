@@ -118,6 +118,11 @@ here with `scripts/train_ranker.py` of the `yue-cmn` repository:
     uv run --with numpy --with scipy scripts/train_ranker.py \
         tsdb/gold/hbl256 GRAMMAR.dat yue.mem \
         --also tsdb/silver/hbl5 --also tsdb/silver/hbl223 \
-        --also tsdb/silver/tang --also tsdb/silver/ud
+        --also tsdb/silver/tang --also tsdb/silver/ud \
+        --generation 100
 
-Only accepted items with more than one reading affect the model.
+Only accepted items with more than one reading affect the model.  With
+`--generation` the model is also trained on the generator's choices: for
+each accepted item, its first 100 outputs from the semantics of the
+treebanked analysis, with that analysis as the right one.  `GRAMMAR.dat`
+is compiled with the model it replaces.
